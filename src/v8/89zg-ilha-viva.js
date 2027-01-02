@@ -9,13 +9,13 @@ viva:{
   const RUI=[['O Farol',6646,3829],['A Capela',1892,3837],['A Aldeia',-5181,2027],['A Torre',-3864,-4166],['As Antas',-3149,3506],['O Aqueduto',5921,2031]];
   const REG=[['Ilha da Caldeira',(x,z)=>hyp(x-5750,z+500)<1050?1:0],
     ['Baía de Seixo',(x,z)=>z>2950&&x>-1700&&x<2300?1:0],
-    ['Dentes Brancos',(x,z)=>w('gelo',x,z)],['Planície da Cinza',(x,z)=>w('cinza',x,z)],
+    ...(V8.alagado?V8.alagado.nomes:[]),...(V8.frio?V8.frio.nomes:[]),['Dentes Brancos',(x,z)=>w('gelo',x,z)],['Planície da Cinza',(x,z)=>w('cinza',x,z)],
     ['Dunas',(x,z)=>x>4700?w('areia',x,z):0],['Terra das Pedras em Pé',(x,z)=>w('seco',x,z)+(x>4700?0:w('areia',x,z))],
     ['Brejo dos Devolvidos',(x,z)=>z>2150?w('brejo',x,z):0],['Vale Afogado',(x,z)=>x<-1900&&z>650?Math.max(z>2150?0:w('brejo',x,z),z<2300?.62:0):0],
     ['Mata sem Fundo',(x,z)=>x<-1500&&z<-250?w('pinho',x,z)+w('mata',x,z):0],['Mata do Meio',(x,z)=>x<-600&&x>-3000&&z>-250&&z<1900?w('mata',x,z)+w('pinho',x,z):0]];
   let reg=-1;
   /* entra com peso .6 e só sai abaixo de .4: na divisa o nome não pisca */
-  const regiao=W.regiao=(x,z)=>{for(const[n,a,b]of RUI)if(hyp(x-a,z-b)<120)return n;if(reg>=0&&REG[reg][1](x,z)>=.4)return REG[reg][0];reg=REG.findIndex(r=>r[1](x,z)>=.6);return reg<0?'':REG[reg][0];};
+  const regiao=W.regiao=(x,z)=>{for(const[n,a,b]of RUI)if(hyp(x-a,z-b)<120)return n;const f=REG.findIndex(r=>r[1](x,z)>=.6);/* a terra de dentro (antes na lista) toma o nome da de fora: quem vinha da Cinza chegava à Caldeira sem ler o nome dela */if(reg>=0&&REG[reg][1](x,z)>=.4&&(f<0||f>=reg))return REG[reg][0];reg=f;return reg<0?'':REG[reg][0];};
   const _ca=currentArea;currentArea=function(){const a=_ca();if(player.zone!=='vila'||a.id!=='fora')return a;const n=regiao(player.pos.x,player.pos.z);return n?{id:'terra-'+n,name:n}:a;};
   /* ================= BICHOS ================= */
   const VIVE={gelo:[['lobo',2],['cervo',2],null,['urso',1],['coelho',2]],pinho:[['cervo',3],['javali',2],['lobo',2],['coelho',2],['urso',1]],mata:[['coelho',2],['cervo',3],['javali',2],['cervo',2],['lobo',2]],
@@ -37,17 +37,19 @@ viva:{
   const qx=-14,cais=H.mundo(qx,H.beira(qx)-2.6),fim=[T.X[T.n-1],T.Z[T.n-1]];
   /* da ponta da trilha até perto da água: onde o casco fica puxado no seixo */
   const pt=I.paraTerra(fim[0],fim[1]);let mar=[...fim];for(let d=0;d<260;d+=2){const x=fim[0]-pt[0]*d,z=fim[1]-pt[1]*d;if(I.costa(x,z)<7||groundH(x,z)<I.MAR+1.1)break;mar=[x,z];}
-  const PORTO={hrafnvik:{x:cais[0],z:cais[1]},seixo:{x:mar[0]+pt[0]*4,z:mar[1]+pt[1]*4}},HORAS=16,BASE=22;W.porto=PORTO;
-  /* três dias: sai de Hrafnvik, volta do Seixo, descansa */
-  const ciclo=()=>((gameDay%3)+3)%3,onde=W.onde=()=>ciclo()===0?'hrafnvik':ciclo()===1?'seixo':null,frete=()=>BASE+Math.ceil(carryWeight()*.6);
+  /* com o Canal do Sal (16zh) o casco entra no lago: espera na boca do canal, e a canoa deixa a gente no cais de Salmoura */const CS=V8.canalSal&&V8.salmoura?V8.canalSal:null;
+  if(CS){const q=CS.ponto(CS.s0+16,-(CS.W-1.7));mar=[q[0],q[1]];pt[0]=-q[2];pt[1]=-q[3];}
+  const PORTO={hrafnvik:{x:cais[0],z:cais[1]},seixo:CS?{x:V8.salmoura.OX+2.4,z:2213.2}:{x:mar[0]+pt[0]*4,z:mar[1]+pt[1]*4}},HORAS=16,BASE=22;W.porto=PORTO;
+  /* três dias: sai de Hrafnvik, volta do Seixo, descansa. Com o dia de 90 minutos (05b), sai todo dia, um dia de cada lado */
+  const CI=V8.ciclo&&V8.ciclo.ativo?2:3,ciclo=()=>((gameDay%CI)+CI)%CI,onde=W.onde=()=>ciclo()===0?'hrafnvik':ciclo()===1?'seixo':null,frete=()=>BASE+Math.ceil(carryWeight()*.6);
   const nevoa=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105,aqui=l=>onde()===l&&dayCycle.hour>=6&&dayCycle.hour<11;
   const viaja=W.viaja=l=>{const f=frete();if(nevoa())return showDialogue('O barco do mar','Com névoa a Boca chama. Ninguém solta a corda.');if(weather.cur.storm>.4)return showDialogue('O barco do mar','Com esse mar, não. Nem por Lume.');if(V8.carga)return showDialogue('O barco do mar','Isso aí fica em terra.');
     if(player.coins<f)return showDialogue('O barco do mar','São '+f+' Lume. O mar não fia.');player.coins-=f;V8.som&&V8.som('remo',player.pos.x,player.pos.z,{v:.55,ref:6,legenda:'remo na água'});
     const p=PORTO[l==='seixo'?'hrafnvik':'seixo'];teleport('vila',p.x,p.z,0);
     setTimeout(()=>{const h=dayCycle.hour+HORAS;if(h>=24)lastHourSeen=23.9;setDayHour(h%24);player.fatigue=Math.min(100,player.fatigue+14);player.hunger=Math.max(0,player.hunger-18);player.thirst=Math.max(0,player.thirst-18);player.cold=Math.min(100,player.cold+22);
-      showDialogue('O barco do mar',l==='seixo'?'Hrafnvik. Os corvos avisaram antes de nós.':'Baía de Seixo. Daqui até o lago, só a pé.');saveGame();},900);};
-  const quando=l=>{for(let d=0;d<4;d++)if((((gameDay+d)%3)+3)%3===(l==='hrafnvik'?0:1)&&(d||dayCycle.hour<11))return d===0?'hoje':d===1?'amanhã':'em '+d+' dias';return'em 3 dias';};
-  const para={hrafnvik:'a Baía de Seixo',seixo:'Hrafnvik'};
+      showDialogue('O barco do mar',l==='seixo'?'Hrafnvik. Os corvos avisaram antes de nós.':CS?'Salmoura. O casco ficou na boca do canal; a canoa trouxe o resto.':'Baía de Seixo. Daqui até o lago, só a pé.');saveGame();},900);};
+  const quando=l=>{for(let d=0;d<4;d++)if((((gameDay+d)%CI)+CI)%CI===(l==='hrafnvik'?0:1)&&(d||dayCycle.hour<11))return d===0?'hoje':d===1?'amanhã':'em '+d+' dias';return'em 3 dias';};
+  const para={hrafnvik:CS?'Salmoura':'a Baía de Seixo',seixo:'Hrafnvik'};
   for(const l in PORTO){const p=PORTO[l];
     addInteract('vila',p.x,p.z,3,'Embarcar para '+para[l],()=>openChoice('O barco do mar','Dá a volta por fora da ilha. Um dia de sal na cara, umas '+HORAS+' horas. Frete, com o que você carrega: '+frete()+' Lume.',[['Embarcar, '+frete()+' Lume',()=>setTimeout(()=>viaja(l),0)],['Ficar em terra',null]]),{cond:()=>aqui(l)});
     addInteract('vila',p.x,p.z,3,'Ler a tábua do barco',()=>showDialogue('A tábua do barco','Para '+para[l]+': sai '+quando(l)+', das seis às onze da manhã. Com névoa ou tempestade, não sai.'),{cond:()=>!aqui(l)});}
@@ -60,7 +62,7 @@ viva:{
     const h=new THREE.Mesh(g,m);h.castShadow=h.receiveShadow=true;G.add(h);
     poe(boxG(.12,.16,LG*.96),0,-.02,0);for(const s of[-1,1])poe(boxG(.11,1.5,.16),0,1.35,s*LG*.545,s*.22);for(const z of[-2,-.4,1.3])poe(boxG(1.62,.05,.26),0,.66,z);
     for(const s of[-1,1])poe(cylG(.03,.035,3.6,6),s*.42,.76,.1,Math.PI/2-.03,s*.04,0);
-    const X=mar[0],Z=mar[1];G.position.set(X,groundH(X,Z)+.06,Z);G.rotation.set(0,Math.atan2(-pt[0],-pt[1]),.16);{const e=2.6,a=groundH(X-pt[0]*e,Z-pt[1]*e),b=groundH(X+pt[0]*e,Z+pt[1]*e);G.rotation.order='YXZ';G.rotation.x=Math.atan2(b-a,2*e);}scene.add(G);G.visible=false;
+    const X=mar[0],Z=mar[1];G.position.set(X,CS?I.MAR-.34:groundH(X,Z)+.06,Z);G.rotation.set(0,Math.atan2(-pt[0],-pt[1]),.16);{const e=2.6,a=groundH(X-pt[0]*e,Z-pt[1]*e),b=groundH(X+pt[0]*e,Z+pt[1]*e);G.rotation.order='YXZ';if(CS)G.rotation.z=0;else G.rotation.x=Math.atan2(b-a,2*e);}scene.add(G);G.visible=false;
     let t=0;const _us=updateSystems;updateSystems=function(dt){_us(dt);if((t-=dt)>0)return;t=1;G.visible=player.zone==='vila'&&onde()!=='hrafnvik'&&hyp(player.pos.x-X,player.pos.z-Z)<380;W.solido();};
     /* não se atravessa o casco, quando ele está lá */
     const ob=[-2.4,-.8,.8,2.4].map(d=>({x:X-pt[0]*d,z:Z-pt[1]*d,r:.95})),SO=V8.solidosOrla;W.solido=()=>{if(!SO)return;if(G.visible)SO.set('barco',{x0:X-5,x1:X+5,z0:Z-5,z1:Z+5,l:ob});else SO.delete('barco');};}

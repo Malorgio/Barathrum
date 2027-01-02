@@ -44,7 +44,7 @@
     MIX[k*4]=pasto;MIX[k*4+1]=mata;MIX[k*4+2]=neve;MIX[k*4+3]=(D.campo||0)-.35*(D.sebe||0);
     /* a cor que o anel teria aqui (mesma conta de 20-territorio.js) */
     const sh=.60+D.rid*.55,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(D.campo||0)-.35*(D.sebe||0)),vv=D.verde,mt=D.mata;
-    const c0=[mix(mix(.105*sh,.096*sp,vv),.042*sp,mt),mix(mix(.108*sh,.108*sp,vv),.056*sp,mt),mix(mix(.112*sh,.056*sp,vv),.036*sp,mt)],sn=ss(118,196,h+(V8.noise(x*.03,z*.03)-.5)*80)*D.neve;
+    const c0=[mix(mix(.105*sh,.205*sp,vv),.042*sp,mt),mix(mix(.108*sh,.190*sp,vv),.056*sp,mt),mix(mix(.112*sh,.108*sp,vv),.036*sp,mt)],sn=ss(118,196,h+(V8.noise(x*.03,z*.03)-.5)*80)*D.neve;
     COR[k*3]=mix(c0[0],.62,sn);COR[k*3+1]=mix(c0[1],.66,sn);COR[k*3+2]=mix(c0[2],.72,sn);
     BORDA[k]=ss(0,70,Math.min(t-T0,T1-t,LM-Math.abs(l)));}}
   const idx=[];for(let i=0;i<NT;i++)for(let j=0;j<NL;j++){const a=i*(NL+1)+j;idx.push(a,a+NL+1,a+NL+2,a,a+NL+2,a+1);}
@@ -72,10 +72,10 @@
         ${V8.JANELA}/* onde o chão de perto já está montado (estrada de Ferrugal), esta malha cede */
         vec3 n=normalize(vWn),bw=pow(abs(n),vec3(4.0));bw/=dot(bw,vec3(1.0));
         float mac=texture2D(tCap,vWp.xz/520.0).g*1.6+0.35;            /* mancha grande: quebra a repetição */
-        vec3 roc=tri(tRoc,vWp/16.0,bw)*vec3(0.92,0.90,0.86);
+        vec3 pg=vec3(vWp.x*.86+vWp.z*.51,vWp.y*.62+vWp.x*.21,vWp.z*.86-vWp.x*.51);vec3 roc=mix(tri(tRoc,pg/61.0,bw),tri(tRoc,vWp/23.0,bw),0.34)*vec3(0.92,0.90,0.86);/* uma escala só, a 16 m, lia como parede de tijolo (27/12) */
         float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
         roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
-        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
+        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);cap=mix(cap,vec3(dot(cap,vec3(.36,.50,.14))),.55)*vec3(3.9,3.65,3.6);/* o chão de perto é palha clara; o de longe era quase três vezes mais escuro e a emenda aparecia (medido na foto, 27/12) */
         vec3 mat=tri(tMat,vWp/11.0,bw)*${V8.PALETA.g('valeMata')};
         vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
         vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
@@ -92,10 +92,10 @@
   const chao=new THREE.Mesh(geo,chaoM);chao.frustumCulled=true;/* fora do quadro, não desenha */chao.userData.keep=true;chao.userData.tag='vale';chao.receiveShadow=false;
   const G=new THREE.Group();G.add(chao);
   /* ---- coníferas: cones em três andares, a mata que sobe e espaça ---- */
-  {const g=new V8Geo(),S=7,AND=[[0,2.7,1.0,8.4,.62],[1,2.05,5.2,12.6,.78],[2,1.35,9.4,16.6,.95]];
-   for(const[k,r,y0,y1,cl]of AND){const ap=g.v(0,y1,0,0,1,0,0,0,[.045*cl,.062*cl,.040*cl]);const b0=g.count;
-     for(let s=0;s<=S;s++){const a=s/S*6.2832;g.v(Math.cos(a)*r,y0,Math.sin(a)*r,Math.cos(a),.45,Math.sin(a),0,0,[.030*cl,.044*cl,.030*cl]);}
-     for(let s=0;s<S;s++)g.i.push(ap,b0+s+1,b0+s);}
+  {const g=new V8Geo(),S=5,AND=6;/* 28/12: três cones lisos liam como papel dobrado. Seis andares de galho caído, com ponta e recorte, cada um torto do seu jeito */
+   for(let k=0;k<AND;k++){const q=k/(AND-1),r=mix(2.75,.72,Math.pow(q,.85)),y0=mix(1.3,13.6,q),y1=y0+mix(4.6,3.2,q),cl=mix(.62,1,q),dx=Math.sin(k*2.4)*.16,dz=Math.cos(k*3.1)*.16,ap=g.v(dx*.4,y1,dz*.4,0,1,0,0,0,[.030*cl,.041*cl,.027*cl]),b0=g.count;
+     for(let s=0;s<S*2;s++){const po=s%2===0,a=s/(S*2)*6.2832+k*1.13,e=r*(po?1+.16*Math.sin(s*3.7+k*5.1):.50),c=po?1.22:.55;g.v(dx+Math.cos(a)*e,y0+(po?-.55:.75),dz+Math.sin(a)*e,Math.cos(a)*.8,.6,Math.sin(a)*.8,0,0,[.034*cl*c,.047*cl*c,.031*cl*c]);}
+     for(let s=0;s<S*2;s++)g.i.push(ap,b0+(s+1)%(S*2),b0+s);}
    const geoA=g.build(true),pos=[],R=V8.rnd(808);
    for(let i=0;i<=NT;i++)for(let j=0;j<=NL;j++){const k=i*(NL+1)+j,w=MIX[k*4+1];if(w<.3||R()>w*.42)continue;
      const x=P[k*3]+(R()-.5)*2.2,z=P[k*3+2]+(R()-.5)*2.2;pos.push([x,H[k]-.6,z,.75+R()*.75,R()*6.28,.8+R()*.4]);}
@@ -118,12 +118,15 @@
   /* ---- a cachoeira do Circo do Sino: lâmina que escorre o degrau, e o véu de água no pé ---- */
   {const cv=document.createElement('canvas');cv.width=64;cv.height=256;const c=cv.getContext('2d'),R=V8.rnd(91);c.fillStyle='#000';c.fillRect(0,0,64,256);
    for(let i=0;i<70;i++){const x=R()*64,w=1+R()*4;const gr=c.createLinearGradient(0,0,0,256);const a=.12+R()*.55;gr.addColorStop(0,`rgba(255,255,255,0)`);gr.addColorStop(R()*.5,`rgba(255,255,255,${a})`);gr.addColorStop(1,`rgba(255,255,255,${a*.6})`);c.fillStyle=gr;c.fillRect(x,0,w,256);}
-   const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2,3);
+   /* a borda morre em dente de serra: de borda reta a queda lia como fita de pano (Felipe, 27/12) */for(let y=0;y<256;y+=2)for(const l of[0,1]){const w=9+R()*13,g=c.createLinearGradient(l?64:0,0,l?64-w:w,0);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.35,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(l?64-w:0,y,w,2);}
+   const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1,3);
    const g=new V8Geo();let p0=-1;const pts=[];for(let t=812;t>=rioT1-2;t-=2.5){const l=rioL(t),[x,z]=VL.ponto(t,l);pts.push([x,V8.valeH(x,z),z,t]);}
-   pts.forEach((p,i)=>{const w=mix(2.2,6.5,Math.pow(i/(pts.length-1),1.5)),lx=VL.DZ*-1,lz=VL.DX;/* largura de lado, no sentido l */
-     const a=g.v(p[0]-lx*w,p[1]+1.1,p[2]-lz*w,-VL.DX,0,-VL.DZ,0,i/(pts.length-1)),b=g.v(p[0]+lx*w,p[1]+1.1,p[2]+lz*w,-VL.DX,0,-VL.DZ,1,i/(pts.length-1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;});
+   /* o veio grande abre em degraus, bate na rocha e se parte; dois fios mais finos descem ao lado e não vão até o fim */
+   const lx=-VL.DZ,lz=VL.DX,yv=(p,o)=>Math.min(p[1]+6,Math.max(p[1],V8.valeH(p[0]+lx*o,p[2]+lz*o)))+1.3/* a água assenta na rocha de cada lado; antes o fio de fora sumia dentro dela */,N=pts.length-1,veio=(de,ate,des,w0,w1,s0,lado)=>{p0=-1;for(let i=Math.round(de*N);i<=Math.round(ate*N);i++){const p=pts[i],u=i/N,f=u*5+s0,e=f-Math.floor(f),bate=Math.exp(-Math.pow((e-.06)*9,2)),fim=ate<1?Math.min(1,(ate-u)*9):1,w=mix(w0,w1,Math.pow(u,1.2))*(.72+.35*e+.55*bate)*fim+.05,o=des*(1+.5*Math.sin(u*7+s0))+lado*Math.sin(u*19+s0*3)*.9;
+     const a=g.v(p[0]+lx*(o-w),yv(p,o-w),p[2]+lz*(o-w),-VL.DX,0,-VL.DZ,0,u+s0*.37),b=g.v(p[0]+lx*(o+w),yv(p,o+w),p[2]+lz*(o+w),-VL.DX,0,-VL.DZ,1,u+s0*.37);if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
+   veio(0,1,0,2.6,7.5,0,1);veio(.16,.72,-7,.8,2.2,1.3,1);veio(.34,1,8.5,.7,3.2,2.6,-1);
    const m=new THREE.MeshBasicMaterial({color:0x9ea6aa,opacity:.8,alphaMap:tx,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false});
-   const ca=new THREE.Mesh(g.build(false),m);ca.frustumCulled=false;ca.userData.keep=true;ca.userData.tag='vale';let tp=performance.now();ca.onBeforeRender=()=>{const t=performance.now();tx.offset.y-=(t-tp)/1000*1.1;tp=t;};G.add(ca);
+   const ca=new THREE.Mesh(g.build(false),m);ca.frustumCulled=false;ca.userData.keep=true;ca.userData.tag='vale';let tp=performance.now(),cQ=new THREE.Color(0x9ea6aa);ca.onBeforeRender=()=>{const t=performance.now();/* água não tem luz própria: de noite escurece com o céu */m.color.copy(cQ).multiplyScalar(1-.86*V8.ss(.15,.85,dayCycle.darkness||0));tx.offset.y-=(t-tp)/1000*1.1;tp=t;};G.add(ca);
    /* véu de água no pé da queda */
    const vc=document.createElement('canvas');vc.width=vc.height=64;const v=vc.getContext('2d'),rg=v.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'rgba(255,255,255,.75)');rg.addColorStop(1,'rgba(255,255,255,0)');v.fillStyle=rg;v.fillRect(0,0,64,64);
    const[xp,zp]=VL.ponto(rioT1+4,rioL(rioT1+4)),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(vc),color:0xd6dade,opacity:.38,transparent:true,depthWrite:false,fog:false}));

@@ -1,0 +1,13 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');window.w2=ms=>new Promise(r=>setTimeout(r,ms));\nwindow.vai2=async(x,z)=>{teleport('vila',x,z,0,true);await w2(700);const p=document.getElementById('pas');for(let i=0;i<50&&p&&p.classList.contains('on');i++){p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w2(250);}player.pos.x=x;player.pos.z=z;await w2(500);};\nwindow.limpa=()=>{for(const id of['pas'])try{document.getElementById(id).style.display='none'}catch(e){}};\n/* câmera parada: olho a h metros do chão em (x,z), mirando (ax,az) a ah metros do chão de lá */\nwindow.olha=(x,z,h,ax,az,ah)=>{const y=groundH(x,z)+h,b=groundH(ax,az)+ah;V8.fotoCam=c=>{c.position.set(x,y,z);c.lookAt(ax,b,az);};};",
+"t": 500
+},
+{
+"v": "const I=V8.ilha,W=V8.relevo.peso,L=[];let area=0,ba=0;for(let x=-7400;x<=-1500;x+=100)for(let z=-5200;z<=-250;z+=100){const w=W('pinho',x,z)+W('mata',x,z);if(w<.5||I.costa(x,z)<150)continue;area++;let b=0;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)b+=I.bosque(x+i*45,z+j*45);b/=49;ba+=b;L.push([x,z,+b.toFixed(2),+w.toFixed(2),Math.round(I.trilha(x,z)[0]),Math.round(groundH(x,z))]);}\nL.sort((a,b)=>b[2]-a[2]);const s=[];for(const l of L)if(!s.some(q=>Math.hypot(q[0]-l[0],q[1]-l[1])<500)){s.push(l);if(s.length>13)break;}window.__L=L;window.__S=s;\nconst xs=L.map(l=>l[0]),zs=L.map(l=>l[1]);return {km2:area/100,densMedia:+(ba/area).toFixed(2),caixa:[Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs)],melhores:s,er:__er.slice(0,3)};",
+"t": 50
+}
+]
+}

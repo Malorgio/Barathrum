@@ -356,7 +356,74 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 ## Texturas das armas, escudos e armaduras
 
 `assets/textures/item_madeira.jpg` e `item_ferro.jpg`: detalhe de matéria montado a partir de fotos CC0 que já estavam no repositório (madeira, basalto, pedra e ferro das cidades, `rough_wood` da Poly Haven e `Fabric087` do ambientCG). Origem anotada em `previas/itens/LEIA.md`, na branch `itens/concept`.
-### Lago da Revelação (Freesound, CC0 1.0; só na prévia, em `previas/lago-da-revelacao/sons`)
+### Instrumentos e voz do protagonista (28/12, CC0 1.0)
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| `assets/instrumentos/` (didgeridoo, tambor, saltério de arco, flauta tenor, chocalhos), na música rara e na da luta | [Versilian Community Sample Library](https://github.com/sgossner/VCSL) | Versilian Studios e colaboradores |
+| vozLeve, vozPesado, vozDor, vozDorForte, vozQueda | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup |
+
+### Respiração, corpo e passos (28/12, CC0 1.0, gravações do Freesound pelo acervo [FSD50K](https://zenodo.org/records/4060432))
+
+| Família | Gravação | Autoria |
+|---|---|---|
+| respCurta | [Male_Slow_Breathing_01](https://freesound.org/s/345459/) | Artmasterrich |
+| respGasta | [breathing](https://freesound.org/s/202271/) | dragdark |
+| respExausta | [Breathless Panting_1](https://freesound.org/s/317477/), [Breathless Panting_2](https://freesound.org/s/317478/) | Drkvixn91 |
+| vozTosse | [Breathless Coughing_2](https://freesound.org/s/317439/), [Breathless Coughing_1](https://freesound.org/s/318079/) | Drkvixn91 |
+| vozArFora | [Whimper_Gasp_1_Male](https://freesound.org/s/318077/), [Male Choking_2](https://freesound.org/s/317440/) | Drkvixn91 |
+| vozSuspiro | [Sigh_2_Male](https://freesound.org/s/318081/), [Sigh_1_Male](https://freesound.org/s/318083/), [Sigh_3_Male_Deep](https://freesound.org/s/318087/), [Sigh_5_Male](https://freesound.org/s/318091/) | Drkvixn91 |
+| vozDorContinua | [Male Choking_2](https://freesound.org/s/317440/), [Breathless Coughing_1](https://freesound.org/s/318079/) | Drkvixn91 |
+| vozFrio | [Person Rub Hands Together 1.MP3](https://freesound.org/s/361673/) | FunWithSound |
+| dentes | cortes de `armaPedra` ([Tiny Hammer on Stone.wav](https://freesound.org/s/389692/)), por `ferramentas/som/corpo.py` | meggiepie |
+| roncoFome | cortes de `gargarejo` ([Gargling Underwater.aif](https://freesound.org/people/ftpalad/sounds/119915/)), por `ferramentas/som/corpo.py` | ftpalad |
+| respSeca | `respGasta` filtrada, por `ferramentas/som/corpo.py` | os mesmos de respGasta |
+| zumbido | a nota da `sineta` esticada, por `ferramentas/som/corpo.py` | o mesmo da sineta |
+| passoNeve | [walking in the deep snow](https://freesound.org/s/379212/) | 13F_Panska_Petruzelova_Anna |
+| correNeve | [småspring i djupsnö 1.wav](https://freesound.org/s/94345/) | Ryding |
+| passoLama | [mud of jungle footsteps by paul.wav](https://freesound.org/s/30934/) | aust_paul |
+| passoTabua | [WoodType_1_Footstep_LeatherBoot.wav](https://freesound.org/s/405112/) | monte32 |
+| passoMata | [Footsteps Undergrowth 01](https://freesound.org/s/264470/) | aglinder |
+| correMata | [Footsteps Undergrowth 01](https://freesound.org/s/264470/) | aglinder |
+| passoCapim | [footstepswetgrass.WAV](https://freesound.org/s/48248/) | stomachache |
+| passoPoca | [Running](https://freesound.org/s/173596/) | WarcakeStudios |
+| carga | [Running with leather bag filled with rocks](https://freesound.org/s/391882/) | Ephisus |
+| couro | [Leather.wav](https://freesound.org/s/127555/) | romulofs |
+| tabuaRange | [Creak_floorboard 01.wav](https://freesound.org/s/164494/) | Adam_N |
+
+### Armas, criaturas, menus e vento (28/12, CC0 1.0, gravações do Freesound pelo acervo [FSD50K](https://zenodo.org/records/4060432))
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| quedaCorpo | [Body fall_04.wav](https://freesound.org/s/346692/), [Body fall_03.wav](https://freesound.org/s/346693/), [Body fall_02.wav](https://freesound.org/s/346694/), [Body fall_01.wav](https://freesound.org/s/346695/), [BodyFall.wav](https://freesound.org/s/187136/) | Adam_N, 000600 |
+| corteCarne | [slashkut.wav](https://freesound.org/s/35213/) | Abyssmal |
+| quebraOsso | [Small Bones Breaking.wav](https://freesound.org/s/234235/), [Bones Crack.wav](https://freesound.org/s/257926/), [BreakingNeck.wav](https://freesound.org/s/144159/) | ProductionNow, Kane53126, cinevid |
+| armaMadeira | [Clatter wood_04.wav](https://freesound.org/s/349263/), [Clatter wood_02.wav](https://freesound.org/s/349265/), [Clatter wood_08.wav](https://freesound.org/s/349267/), [Wood impact 1.wav](https://freesound.org/s/164587/), [Chopping Kindling.wav](https://freesound.org/s/320733/) | Adam_N, PapercutterJohn |
+| galhoParte | [Crack_of_branch_2.wav](https://freesound.org/s/144945/), [destruction of tree branch.wav](https://freesound.org/s/378292/) | Adam_N, 13GPanska_Langerova_Lucie |
+| armaPedra | [Tiny Hammer on Stone.wav](https://freesound.org/s/389692/) | meggiepie |
+| pedra | [Stone dropping to ground_northern87](https://freesound.org/s/369981/) | northern87 |
+| armaMetal | [Sword_Clash (12).wav](https://freesound.org/s/326782/), [Sword_Clash (46).wav](https://freesound.org/s/326795/), [Sword_Clash (50).wav](https://freesound.org/s/326800/), [Sword_Clash (22).wav](https://freesound.org/s/326838/), [Sword_Clash (40).wav](https://freesound.org/s/326848/), [Clink1.wav](https://freesound.org/s/96134/) | JohnBuhr, BMacZero |
+| armaMetalGrave | [Thud2.wav](https://freesound.org/s/96137/), [Thud3.wav](https://freesound.org/s/96138/) | BMacZero |
+| sacaLamina | [Machette drawn from a sheath](https://freesound.org/s/245204/), [Drawing a sword](https://freesound.org/s/394338/) | Mafon2, Denys |
+| golpeAr | [Woosh (stick swung in the air)](https://freesound.org/s/352719/), [Whoosh #1](https://freesound.org/s/427823/), [Short Swooshes.wav](https://freesound.org/s/181263/) | Dalesome, Kinoton, CapsLok |
+| golpeArPeso | [Metal pipe Swing-1.wav](https://freesound.org/s/421094/) | Deathscyp |
+| folegoPorco | [Pig - Breathing and chewing 1 - 96kHz.wav](https://freesound.org/s/233111/), [Pig - Breath 2 - 96kHz.wav](https://freesound.org/s/233114/), [Pig - Breath 1 - 96kHz.wav](https://freesound.org/s/233115/), [Pig - Breath 4 - 96kHz.wav](https://freesound.org/s/233116/), [Pig - Breath 3 - 96kHz.wav](https://freesound.org/s/233117/), [Pig - Breath 6 - 96kHz.wav](https://freesound.org/s/233118/), [Pig - Breath 5 - 96kHz.wav](https://freesound.org/s/233119/) | JarredGibb |
+| bufoPorco | [Pig - Snort 1 - 96kHz.wav](https://freesound.org/s/233147/), [Pig - Snort 10 - 96kHz.wav](https://freesound.org/s/233148/), [Pig - Snort 2 - 96kHz.wav](https://freesound.org/s/233156/), [Pig - Snort 3 - 96kHz.wav](https://freesound.org/s/233157/), [Pig - Snort 9 - 96kHz.wav](https://freesound.org/s/233158/) | JarredGibb |
+| folegoVaca | [Cow - Breath Multiple 1 - 96kHz.wav](https://freesound.org/s/233137/) | JarredGibb |
+| gemidoVaca | [Cow - Moan 1 - 96kHz.wav](https://freesound.org/s/233141/), [Cow - Moan 2 - 96kHz.wav](https://freesound.org/s/233146/) | JarredGibb |
+| papel | [paper - crumple 02.wav](https://freesound.org/s/398897/), [paper - crumple 01.wav](https://freesound.org/s/398898/) | Anthousai |
+| pagina | [Old Heavy Parchment.wav](https://freesound.org/s/112579/) | Dredile |
+| gaveta | [Large Drawer.wav](https://freesound.org/s/165110/) | Alvinwhatup2 |
+| moeda | [Coin on coins_04.wav](https://freesound.org/s/349274/), [Coin on coins_03.wav](https://freesound.org/s/349275/), [Coin on coins_02.wav](https://freesound.org/s/349276/), [Coin on coins_07.wav](https://freesound.org/s/349279/) | Adam_N |
+| ventoNeve | [whislingwind.WAV](https://freesound.org/s/45642/) | stomachache |
+| nevasca | [wind_gust.aif](https://freesound.org/s/352421/) | joseph.larralde |
+| chuvaGelo | [Ambience - Freezing Rain falling on snow-covered leaves](https://freesound.org/s/413854/) | jaegrover |
+| ventoFresta | [kitchen window 15 - 3.2.11.wav](https://freesound.org/s/182904/) | toiletrolltube |
+| ventoLargo | [wind1.wav](https://freesound.org/s/29530/) | eliasheuninck |
+
+### Lago da Revelação (Freesound, CC0 1.0; em `previas/lago-da-revelacao/sons`)
+
+Desde 28/12, `chuva1`, `pinho1`, `fogo1`, `trovao1` a `trovao4`, `passo1` a `passo8` e `corre1` a `corre4` tocam também no jogo, em `assets/sons/`.
 
 | Som | Gravação | Autoria |
 |---|---|---|
@@ -374,6 +441,10 @@ Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
 
 - [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`): burned_ground_01, farm_soil, stony_dirt_path, withered_grass, stacked_stone_wall, jolcham_oak_bark_01.
 - [ambientCG](https://ambientcg.com), CC0 (`https://ambientcg.com/a/NOME`): LeafSet029 (`parra_*`), LeafSet003 (`folha_*`).
+- `assets/ilha/galho-c.jpg` e `galho-a.jpg` (Mata sem Fundo) são compostos por `ferramentas/mata/galhos.html` com as folhas de LeafSet003 acima, CC0. O leito das trilhas usa `brown_mud_leaves_01`, do Poly Haven, CC0.
+- **Charco das Vigias e Mata Afogada** (27/12/2026): nada baixado. Formas por código do Barathrum; as árvores da mata usam o mesmo galho composto acima e a casca `bark_brown_02`, do Poly Haven, CC0, já no jogo.
+
+- Bioma frio (Serra da Geada Velha, Dentes Brancos, Altos de Hrafnvik): nada baixado. Pedra, gelo, árvores e obras são forma própria, com as fotos já creditadas neste arquivo.
 
 ## Arredores de Aldermere
 
@@ -386,3 +457,19 @@ Só na prévia `previas/arredores-ukhumar/tex/`, ainda fora do jogo. Tudo de [Po
 ## Arredores de Ferrugal
 
 Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: forrest_ground_01, rocks_ground_02, brown_mud_rocks_01, snow_02, e o ramo e a casca do modelo fir_tree_01. O capim seco e a terra queimada são os da prévia de Aurelia. Materiais de construção, relevo e gente são os da prévia da cidade.
+
+## Reaproveitadas em 27/12/2026
+
+`assets/leito/` (estradas) e `assets/teropolitata/` são cópias menores de fotos do Poly Haven, CC0, já listadas acima: sandstone_blocks_05 e 08, monastery_stone_floor, seaworn_stone_tiles, dark_wooden_planks, damaged_plaster, clay_roof_tiles_02, weathered_brown_planks, castle_wall_slates (`seco`), marble_01 e a terra da Europa esquecida.
+
+Para Morkberath: [multicolored_pebble_floor](https://polyhaven.com/a/multicolored_pebble_floor), Poly Haven, CC0; duas fotos de 1024 px baixadas em 27/12/2026 (0,9 MB e 1,0 MB), comprimidas em `assets/elysum/`. A pedra das muralhas é a old_stone_wall já creditada acima (Poly Haven, CC0), copiada como `bruta-c` e `bruta-n`.
+
+## Fundo do Seixo (27/12/2026)
+
+Quatro matérias do [Poly Haven](https://polyhaven.com), CC0, em 1K, cor e relevo, reduzidas a 768 px em `assets/submerso/`: [coast_sand_04](https://polyhaven.com/a/coast_sand_04) (`areia`; baixados 1,0 e 1,3 MB), [shell_floor_01](https://polyhaven.com/a/shell_floor_01) (`concha`; 0,8 e 1,4 MB), [coral_mud_01](https://polyhaven.com/a/coral_mud_01) (`crosta`; 0,8 e 1,2 MB) e [seaworn_sandstone_brick](https://polyhaven.com/a/seaworn_sandstone_brick) (`cantaria`; 0,5 e 1,0 MB). A madeira da nau é a que o jogo já usa. Modelos, plantas e bichos são feitos no código. Nenhum som novo.
+
+## Prévia de Lumia (28/12/2026)
+
+`previas/lumia/` e o pacote `dados/lumia.js` do jogo não baixaram nada novo. Reaproveita, por caminho relativo, fotos já creditadas aqui, em CC0: `sandstone_blocks_05`, `sandstone_blocks_08` e `weathered_brown_planks` de Aurelia, pedra, rocha, terra e ferro de Ferrugal e o ramo da ilha (Poly Haven); cabeça e pele do Profeta, do MakeHuman. Céu, manto e toda a obra são feitos no próprio Barathrum.
+
+`assets/hud/saco.png` (ícone do Lume): recorte de uma imagem fornecida pelo autor do jogo em 28/12/2026.

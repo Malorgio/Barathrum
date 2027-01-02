@@ -30,7 +30,7 @@
      #include <colorspace_fragment>
     }`});
   const fogos=[];V8.fogo=(x,y,z,h,luz=0,al=16)=>{fogos.push([x,y,z,h]);if(luz){const l=new THREE.PointLight(0xff8136,luz,al,1.7);l.position.set(x,y+h*.75,z);l.userData.b=luz;scene.add(l);return l;}};
-  V8.pertoFogo=()=>hyp(player.pos.x-59.4,player.pos.z+38.3)<3.4;
+  V8.pertoFogo=()=>!(V8.planta&&V8.planta.fora(59.4,-38.3))&&hyp(player.pos.x-59.4,player.pos.z+38.3)<3.4;
   /* o caldeirão dos ladrões enfim tem brasa */V8.fogo(59.4,groundH(59.4,-38.3)+.05,-38.3,.5,12,13);
   for(const f of V8.fogosLonge||[])V8.fogo(...f);
 
@@ -38,7 +38,12 @@
   {/* todas as chamas numa chamada só */const q=new THREE.PlaneGeometry(1,1),g=new THREE.InstancedBufferGeometry();g.setIndex(q.index);g.setAttribute('position',q.attributes.position);g.setAttribute('uv',q.attributes.uv);g.setAttribute('o',new THREE.InstancedBufferAttribute(new Float32Array(fogos.flat()),4));g.instanceCount=fogos.length;const o=new THREE.Mesh(g,FM);o.frustumCulled=false;o.renderOrder=6;o.userData.keep=true;scene.add(o);V8.chamas=o;}
   {/* a tocha que se carrega usa a mesma chama, sempre para cima */const q=new THREE.PlaneGeometry(1,1),g=new THREE.InstancedBufferGeometry(),A4=new THREE.InstancedBufferAttribute(new Float32Array(4),4);g.setIndex(q.index);g.setAttribute('position',q.attributes.position);g.setAttribute('uv',q.attributes.uv);g.setAttribute('o',A4);g.instanceCount=1;const o=new THREE.Mesh(g,FM);o.frustumCulled=false;o.renderOrder=6;o.userData.keep=true;scene.add(o);const v=new THREE.Vector3();
     const eu=new THREE.Euler(),lz=new THREE.Vector3();scene.add(handTorch);handTorch.userData.keep=true;{const c=makeTorchMesh(1);for(const m of[c.children[1],c.children[0]]){m.scale.set(.5,m===c.children[0]?1.15:.9,.5);handTorch.add(m);m.userData.keep=true;}}handFlame.layers.mask=0;    for(const tm of[handTorch,beltTorch])for(const k of['outer','inner'])tm.userData[k].layers.mask=0;
-    const ts=V8.tickShadow;V8.tickShadow=function(){ts();const tm=handTorch.visible?handTorch:beltTorch.visible?beltTorch:null;o.visible=!!tm&&P.g.visible;handTorch.position.y+=o.visible||tm!==handTorch?0:-900;if(!o.visible)return;if(tm===handTorch){/* o cabo fica na mão, em pé, um pouco à frente */const J=P.J;P.g.updateMatrixWorld();v.set(0,-.10,.02);J.wristL.localToWorld(v);handTorch.position.copy(v);eu.set(.22,P.g.rotation.y,0,'YXZ');handTorch.quaternion.setFromEuler(eu);handTorch.updateMatrixWorld(true);}v.set(0,.66,0);tm.localToWorld(v);lz.copy(v);lz.y+=.75;lz.x+=Math.sin(P.g.rotation.y)*.75;lz.z+=Math.cos(P.g.rotation.y)*.75;playerLight.position.copy(P.g.worldToLocal(lz));A4.setXYZW(0,v.x,v.y,v.z,tm===handTorch?.50:.34);A4.needsUpdate=true;};}
+    const ts=V8.tickShadow;
+    /* chama e luz saem do mesmo ponto, na ponta do cabo; V8.tochaMao diz em que mão ela vai (0 esquerda, 1 direita) */
+    V8.poeTocha=()=>{const cb=P.sword.userData.fogo&&P.sword.visible&&player.torch>0&&!(V8.arma&&V8.arma.st==='guardada')&&P.sword;const tm=handTorch.visible?handTorch:beltTorch.visible?beltTorch:cb||null;o.visible=!!tm&&P.g.visible;if(!o.visible){if(tm===handTorch)handTorch.position.y=-900;return;}
+      P.g.updateMatrixWorld();if(tm===handTorch){const D=V8.tochaMao?1:0,q=V8.tochaInc||[.22,.14];{const g=V8.PALMA;v.set(D?-g[0]:g[0],g[1],g[2]);}(D?P.J.wristR:P.J.wristL).localToWorld(v);handTorch.position.copy(v);eu.set(q[0],P.g.rotation.y,(D?1:-1)*(V8.espelho?1:-1)*q[1],'YXZ');handTorch.quaternion.setFromEuler(eu);handTorch.updateMatrixWorld(true);}
+      v.set(0,cb&&tm===cb?cb.userData.fogo:.66,0);if(tm===cb)cb.updateWorldMatrix(true,false);tm.localToWorld(v);lz.copy(v);lz.y+=.12;lz.x+=Math.sin(P.g.rotation.y)*.10;lz.z+=Math.cos(P.g.rotation.y)*.10;playerLight.position.copy(P.g.worldToLocal(lz));A4.setXYZW(0,v.x,v.y,v.z,tm===beltTorch?.34:V8.fp>.5?.40:.50);A4.needsUpdate=true;};
+    V8.tickShadow=function(){ts();V8.poeTocha();};}
   V8.tickWorld=(_t=>function(dt){_t(dt);V8.chamas.visible=player.zone==='vila';})(V8.tickWorld);
   /* ---- a mata que cobre a cabeceira do vale, onde era a bacia ---- */
   {const B=V8.bosque,tr=[[],[],[],[],[],[],[]],ja=[];

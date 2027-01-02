@@ -1,0 +1,140 @@
+{
+ "antes": 2500,
+ "passos": [
+  {
+   "n": "0-ini",
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(String(e.message).slice(0,160)));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;ensureAudio();startAmbient();for(let i=0;i<80&&!realAudio.ready;i++)await w2(250);\nwindow.L=V8.musicaLuta;window.__q=0;(function f(){__q++;requestAnimationFrame(f)})();\nwindow.nivel=async ms=>{const a=audioCtx.createAnalyser();a.fftSize=8192;AudioNode.prototype.connect.call(V8.mesa.saida,a);const b=new Float32Array(8192);let s=0,n=0,p=0;const t=performance.now();while(performance.now()-t<ms){a.getFloatTimeDomainData(b);for(const v of b){s+=v*v;p=Math.max(p,Math.abs(v));}n+=b.length;await w2(170);}try{V8.mesa.saida.disconnect(a);}catch(e){}return[+(10*Math.log10(s/n+1e-9)).toFixed(1),+p.toFixed(2)];};\nwindow.est=()=>({toca:L.toca,nivel:L.nivel,chefe:L.chefe,fim:L.fim,lutas:L.lutas,atrasos:L.atrasos,erro:L.erro,batida:L.batida});\nwindow.grava=async f=>{const D=audioCtx.createMediaStreamDestination();AudioNode.prototype.connect.call(V8.mesa.saida,D);const m=new MediaRecorder(D.stream,{mimeType:'audio/webm;codecs=opus',audioBitsPerSecond:72000}),P=[];m.ondataavailable=e=>P.push(e.data);m.start(1000);await f();await new Promise(r=>{m.onstop=r;m.stop();});const u=new Uint8Array(await new Blob(P).arrayBuffer());let s='';for(let i=0;i<u.length;i+=8190)s+=btoa(String.fromCharCode(...u.subarray(i,i+8190)));return s;};\nwindow.bicho=(d,o)=>{const e=makeEnemy('vila',player.pos.x+d,player.pos.z+1,{hp:160,dmg:1,speed:2.4,aggro:40,...o});const r=e||enemies[enemies.length-1];r.state='chase';r.alert=2;return r;};\nwindow.prende=(e,d)=>{const i=setInterval(()=>{if(e.dead)return clearInterval(i);e.state='chase';e.alert=2;const p=player.pos,q=Math.hypot(e.pos.x-p.x,e.pos.z-p.z);if(q>d()+1.5){e.pos.x=p.x+d();e.pos.z=p.z+1;}},60);};\nteleport(\"vila\",-3766,1314,0,true);await w2(500);{const p=document.getElementById(\"pas\"),t=performance.now();while(p&&p.classList.contains(\"on\")&&performance.now()-t<90000)await w2(150);}await w2(2500);setInterval(()=>{player.hp=player.maxHp;},50);window.por=()=>({n:enemies.length,ch:enemies.filter(e=>e.state===\"chase\").map(e=>[e.name,Math.round(Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z)),e.zone,!!e.dead]),seguro:inSafe(player.pos.x,player.pos.z)});return[Math.round(player.pos.x),Math.round(player.pos.z),por(),audioCtx.state,realAudio.ready,!!L,L&&!!L.trecho,!!V8.console.C.combate,__er]",
+   "t": 3000
+  },
+  {
+   "js": "const q0=__q,t=performance.now(),a=await nivel(4000);return{ambiente:a,fps:+((__q-q0)*1000/(performance.now()-t)).toFixed(1)}"
+  },
+  {
+   "n": "1-luta",
+   "js": "window.__log=[];const b=await grava(async()=>{const t0=performance.now(),nota=n=>__log.push([n,+((performance.now()-t0)/1000).toFixed(1),est().toca,L.nivel,+V8.duck.toFixed(2)]);\nawait w2(3000);nota('antes');let d=16;const e=bicho(16);prende(e,()=>d);await w2(900);nota('visto');await w2(7000);nota('cerco');d=2.2;for(let i=0;i<9;i++){await w2(1300);damageEnemy(e,5);V8.som('corteCarne',player.pos.x+1.5,player.pos.z,{v:.8});player.hurtT=.1;}nota('luta');\nconst m=[bicho(5),bicho(-5),bicho(6)];m.forEach(x=>prende(x,()=>3));for(let i=0;i<9;i++){await w2(1300);damageEnemy(m[i%3],8);player.hurtT=.1;}nota('aperto');for(const x of[e,...m]){damageEnemy(x,9999);await w2(350);}nota('mortos');await w2(1500);nota('fim');await w2(7500);nota('depois');});window.__b1=b;return{log:__log,n:b.length,...est(),er:__er,quem:por()}"
+  },
+  {
+   "n": "2-chefe",
+   "js": "window.__log=[];const b=await grava(async()=>{const nota=n=>__log.push([n,est().fim,est().toca,L.nivel,L.chefe]);await w2(1500);const e=bicho(8,{boss:true,hp:1200,name:'Teste'});prende(e,()=>5);await w2(12000);nota('chefe');damageEnemy(e,Math.round(e.hp*.6));await w2(11000);nota('raiva');player.hurtT=0;e.hp=1;damageEnemy(e,9999);await w2(1500);nota('morto');await w2(7500);});window.__b2=b;return{log:__log,...est(),n:b.length,er:__er,quem:por()}"
+  },
+  {
+   "js": "const e=bicho(8);let foge=0;prende(e,()=>foge?80:5);await w2(6000);const a=est();const i=enemies.indexOf(e);enemies.splice(i,1);await w2(5000);const c=est();const f=bicho(6);prende(f,()=>5);await w2(5000);const g=est();const h=player.hp;player.dead=true;await w2(900);const k=est();player.dead=false;player.hp=h;f.dead=true;return{luta:a,fugiu:c,outra:g,morte:k,er:__er}"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(0*60000,1*60000);return s?'AUD1 0 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(1*60000,2*60000);return s?'AUD1 1 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(2*60000,3*60000);return s?'AUD1 2 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(3*60000,4*60000);return s?'AUD1 3 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(4*60000,5*60000);return s?'AUD1 4 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(5*60000,6*60000);return s?'AUD1 5 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(6*60000,7*60000);return s?'AUD1 6 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(7*60000,8*60000);return s?'AUD1 7 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(8*60000,9*60000);return s?'AUD1 8 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(9*60000,10*60000);return s?'AUD1 9 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(10*60000,11*60000);return s?'AUD1 10 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(11*60000,12*60000);return s?'AUD1 11 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(12*60000,13*60000);return s?'AUD1 12 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b1.slice(13*60000,14*60000);return s?'AUD1 13 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(0*60000,1*60000);return s?'AUD2 0 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(1*60000,2*60000);return s?'AUD2 1 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(2*60000,3*60000);return s?'AUD2 2 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(3*60000,4*60000);return s?'AUD2 3 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(4*60000,5*60000);return s?'AUD2 4 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(5*60000,6*60000);return s?'AUD2 5 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(6*60000,7*60000);return s?'AUD2 6 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(7*60000,8*60000);return s?'AUD2 7 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(8*60000,9*60000);return s?'AUD2 8 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(9*60000,10*60000);return s?'AUD2 9 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(10*60000,11*60000);return s?'AUD2 10 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(11*60000,12*60000);return s?'AUD2 11 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(12*60000,13*60000);return s?'AUD2 12 '+s+' FIM':''"
+  },
+  {
+   "t": 30,
+   "js": "const s=__b2.slice(13*60000,14*60000);return s?'AUD2 13 '+s+' FIM':''"
+  },
+  {
+   "n": "fim",
+   "js": "return 1"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf8><title>Masmorras grandes: prévia</title><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id=c></canvas>
+<script type=module>
+/* Abre a obra fora do jogo, com o mesmo arquivo de desenho. ?l=comportas escolhe o lugar; ?v=nome mostra uma vista; ?fotos=a,b tira várias; ?w=&h= o tamanho. */
+import * as THREE from '../../three.module.js';
+const q=new URLSearchParams(location.search),R0='../../',LG=q.get('l')||'comportas',le=(u,t)=>new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('GET',u);x.responseType=t;x.onload=()=>ok(x.response);x.onerror=no;x.send();});
+const V8={};new Function('THREE','V8',await le(R0+'src/v8/89zzy2-masmorra-obra.js','text'))(THREE,V8);
+const W=+(q.get('w')||1280),H=+(q.get('h')||720),R=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=+(q.get('exp')||1.4);
+const cena=new THREE.Scene(),raiz=new THREE.Group();cena.add(raiz);const cam=new THREE.PerspectiveCamera(58,W/H,.08,400);
+const FT={},tl=new THREE.TextureLoader();await Promise.all(Object.entries(V8.masmorra.fotos).flatMap(([k,a])=>a.map((p,i)=>tl.loadAsync(R0+'assets/'+p+'.jpg').then(t=>{FT[k+(i?'-n':'-c')]=t;}))));
+const O=window.O=await V8.masmorra.obra(await le(R0+'assets/'+LG+'/obra.bin','arraybuffer'),FT,raiz);
+cena.background=new THREE.Color(O.COR.nev);/* vistas: olho e alvo */const VI=O.PL.vistas||{};
+const foto=v=>{const[a,b,d,e,f,g]=VI[v]||v.split(',').map(Number);cam.position.set(a,b,d);cam.lookAt(e,f,g);cam.updateMatrixWorld();O.mostra(a,d);if(v==='planta')for(const k in O.salas)O.salas[k].visible=true;O.passa(3,cam,+(q.get('dia')||1));R.info.autoReset=false;R.info.reset();O.espelha(R,cena,cam);const t1=R.info.render.triangles;R.render(cena,cam);console.log(v,'triângulos',R.info.render.triangles,'(espelho',t1+')','chamadas',R.info.render.calls);return c.toDataURL('image/jpeg',.9);};
+window.__fotos=(q.get('fotos')||q.get('v')||Object.keys(VI)[0]).split(/[;]|,(?=[a-z])/).map(foto);document.title='PRONTO';
+if(!q.get('fotos')){const L=()=>{requestAnimationFrame(L);O.passa(.016,cam);O.espelha(R,cena,cam);R.render(cena,cam);};L();}
+</script>

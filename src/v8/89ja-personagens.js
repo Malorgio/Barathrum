@@ -24,6 +24,14 @@
       if(e.escudo){poe('barathrum-shield',e.escudo);player.shieldType=e.escudo;V8.buildShield&&V8.buildShield(e.escudo);}return true;}catch(x){console.warn('vidas',x);return false;}}
   const horas=s=>s<60?'':s<3600?(s/60|0)+' min':(s/3600|0)+' h'+(s%3600>=60?' '+(s%3600/60|0)+' min':'');
   function diz(d){let t='';try{t=V8.quandoSave(d);}catch(e){}const lugar=t.split('. ').pop().replace(/\.$/,'').replace(/^(A|O|As|Os) /,a=>a.toLowerCase()),dia='dia '+((d.world||{}).gameDay||1),h=horas(+d.tempo||0),ap=d.v6&&d.v6.appearance||{};
-    return{nome:(ap.name||ap.nome||'').trim()||'Sem nome',onde:[lugar,dia,h].filter(Boolean).join(', ')};}
-  V8.personagens={guarda,troca,diz,get tempo(){return tempo;},todas(){const a=atual();return[...(a?[{...a,agora:true}]:[]),...lista().filter(e=>!a||e.id!==a.id).sort((x,y)=>y.at-x.at)].map(e=>({...e,d:dado(e.raw)})).filter(e=>e.d);}};
+    return{nome:(ap.name||ap.nome||'').trim()||'Sem nome',onde:[lugar,dia,h].filter(Boolean).join(', '),lugar:lugar.charAt(0).toUpperCase()+lugar.slice(1),dia,horas:h,nivel:(d.player||{}).level||1};}
+  /* ---- a tela Carregar também apaga, duplica e recebe de arquivo. Nada disso mexe nos outros saves ---- */
+  let ultima=null;/* a última apagada, até o jogo fechar */
+  const acha=q=>{const a=atual();return a&&a.id===q?a:lista().find(e=>e.id===q)||null;};
+  const entra=e=>{try{poe(CH,JSON.stringify([e,...lista().filter(x=>x.id!==e.id)]));return true;}catch(x){return false;}};
+  function apaga(q){const a=atual(),e=acha(q);if(!e)return false;try{const L=lista().filter(x=>x.id!==q);poe(CH,JSON.stringify(L));if(a&&a.id===q){localStorage.removeItem(SAVE_KEY);const p=L.filter(x=>dado(x.raw)).sort((x,y)=>y.at-x.at)[0];if(p)troca(p.id);}ultima=e;return true;}catch(x){console.warn('vidas',x);return false;}}
+  function desfaz(){const e=ultima;if(!e||!entra(e))return null;ultima=null;if(!atual())troca(e.id);return e.id;}
+  const nova=(d,escudo)=>{const c=JSON.parse(JSON.stringify(d));c.vida=novoId();const e={id:c.vida,at:c.at||Date.now(),raw:JSON.stringify(c),escudo:escudo||''};if(!entra(e))return null;if(!atual())troca(e.id);return e.id;};
+  const duplica=q=>{const e=acha(q),d=e&&dado(e.raw);return d?nova(d,e.escudo):null;};
+  V8.personagens={guarda,troca,diz,apaga,desfaz,duplica,recebe:d=>nova(d,''),get ultima(){return ultima&&dado(ultima.raw);},get tempo(){return tempo;},todas(){const a=atual();return[...(a?[{...a,agora:true}]:[]),...lista().filter(e=>!a||e.id!==a.id).sort((x,y)=>y.at-x.at)].map(e=>({...e,d:dado(e.raw)})).filter(e=>e.d);}};
 }

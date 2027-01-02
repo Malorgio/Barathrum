@@ -12,7 +12,7 @@ if(V8.charcoNegro&&V8.negro){
   let raiz=null,fase=0,fora=1,emp=null,D=null,acido=null,fel=0,tF=0,vento=0,abre=0,nL=0;
 
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.42};};
-  const fere=(x,z,pct,tira,forca,som)=>{const p=player.pos,ax=x-p.x,az=z-p.z,q=H(ax,az)||1,frente=Math.abs(volta(Math.atan2(ax,az)-player.yaw))<1.3;parryT=0;V8.danoDe&&V8.danoDe(x,z);let d=player.maxHp*pct/100;L.acertos++;
+  const fere=(x,z,pct,tira,forca,som)=>{const p=player.pos,ax=x-p.x,az=z-p.z,q=H(ax,az)||1,frente=Math.abs(volta(Math.atan2(ax,az)-player.yaw))<1.3;parryT=0;V8.danoDe&&V8.danoDe(x,z);let d=V8.vidaRef({bossId:"negro"})*pct/100;L.acertos++;
     if(tira&&player.blocking&&player.st>0&&frente){player.st-=player.maxSt*tira;V8.som('tabua',p.x,p.z,{v:1,rate:.7});if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.9;d*=.6;}else d*=.3;const b=player.blocking;player.blocking=false;damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:NOME});player.blocking=b;joga(-ax/q,-az/q,forca*.7);return'bloqueou';}
     damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:NOME});hitStopT=Math.max(hitStopT,.07);camShake=Math.max(camShake,.1+pct*.010);V8.som(som,p.x,p.z,{v:1,rate:.7});joga(-ax/q,-az/q,forca);return'feriu';};
   const corroi=()=>{fel=4;tF=Math.min(tF,.5);if(!L.aviso){L.aviso=1;flashPrompt('O ácido come o ferro. Role na água para lavar.');}};
@@ -27,7 +27,7 @@ if(V8.charcoNegro&&V8.negro){
     no(n,x,y,z){const h=this.C.def[n][1];return V(x-h[0],y-h[1],z-h[2]).applyQuaternion(this.C.rot[n]).add(this.C.pos[n]).applyMatrix4(this.C.g.matrixWorld);}
     som(n,o){V8.som(n,this.x,this.z,{max:220,...o});}
     /* o rugido que não acha a boca: grave, abafado, com o ácido no meio */
-    ronca(v=1,r=1,leg){this.som('urso',{v:v*.8,rate:.27*r,ref:24,prio:3,legenda:leg||'um ronco que não acha a boca'});this.som('gargarejo',{v:v*.9,rate:.42*r,ref:14});}
+    ronca(v=1,r=1,leg){this.som('urso',{v:v*.8,rate:.27*r,ref:24,prio:3,legenda:leg??'um ronco que não acha a boca'});this.som('gargarejo',{v:v*.9,rate:.42*r,ref:14});}
     larga(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
     zera(){this.larga();Object.assign(this,{est:'ausente',x:P0.X,z:P0.Z,yaw:0,clip:null,modo:'vigia',t:0,ta:0,ant:null,bl:0,bd:.3,p:null,feito:{},cd:{sopro:5,mergulho:14,ameaca:0},tP:0,soma:0,longe:1e9,tc:0,far:0,esp:0,sob:0,lon:0,ping:0,resto:0,tj:0});this.C.g.visible=false;}
     vive(){const h=L.hp>0?L.hp:HP;this.e={k:{g:this.C.g},pos:new THREE.Vector3(this.x,0,this.z),home:new THREE.Vector3(P0.X,0,P0.Z),yaw:this.yaw,state:'chase',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,hitDone:false,zone:Zn,dmg:10,speed:1,alert:3,aggro:0,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'corrompido',zoneId:null,eco:true,ng:this,name:NOME,hp:h,maxHp:HP,souls:1600,posture:1e6,brain:(e,dt)=>this.pensa(e,dt)};enemies.push(this.e);}
@@ -76,7 +76,7 @@ if(V8.charcoNegro&&V8.negro){
       const fr=[];if(b<-3.5&&d<14&&q>1.9)fr.push('cauda','cauda');if(b>6&&b<11&&Math.abs(a)<4.4)fr.push('cabeca','cabeca');if(!(this.cd.sopro>0)&&q<.42&&d>5&&d<17)fr.push('sopro','sopro');
       if(fr.length){const n=fr[Math.random()*fr.length|0];if(n==='sopro')this.cd.sopro=k<.55?9:13;this.ataca(n);return;}
       this.anda(this.yaw+an,dt,d>12?2.1:1.6);}
-    ataca(n){this.toca(n,.3);if(n==='sopro')this.som('gargarejo',{v:1,rate:.4,ref:16,prio:2,legenda:'o papo enche'});else if(n==='ameaca')this.ronca(1,.9);else{this.som('rosnado',{v:.7,rate:.32,ref:14});V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}}
+    ataca(n){this.toca(n,.3);if(n==='sopro')this.som('gargarejo',{v:1,rate:.4,ref:16,prio:2});else if(n==='ameaca')this.ronca(1,.9,'');else{this.som('rosnado',{v:.7,rate:.32,ref:14});V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}}
     fimDe(cl){const k=this.e.hp/HP;this.tP=cl==='sopro'?.3:cl==='engasga'?.5:cl==='afunda'?.25:k<.55?sorte(.3,.7):sorte(.6,1.3);if(cl==='sopro')L.papo*=.5;this.segue('vigia',.4);}
     golpe(cl,dt,d){const t=this.t,F=this.feito,p=player.pos,liv=player.rollT<=0,T=A=>t>=A[0]&&t<=A[1];
       if(cl==='cabeca'){if(t<1.0)this.gira(this.yaw+this.para(p.x,p.z),30,dt);if(!F.s&&t>1.2){F.s=1;this.som('chicote',{v:.8,rate:.33,ref:12});}
@@ -97,7 +97,7 @@ if(V8.charcoNegro&&V8.negro){
       this.ping+=dt*(3+22*p.ac*p.ac);while(this.ping>1){this.ping--;const z=sorte(8,9.75),s=Math.random()<.5?1:-1,b=this.no('cabeca',s*mix(.44,.22,(z-8)/1.75),2.05,z);if(b.y>piso(b.x,b.z)+.1)acido.novo(b.x,b.y,b.z,sorte(-.1,.1),-.2,sorte(-.1,.1),.9,sorte(.8,1.5),2);if(Math.random()<.12)P0.onda(b.x,b.z,.12);}
       const j=m.jato;if(!j||!this.clip||t<j[0]||t>j[1])return;this.resto+=j[2]*640*dt;const k=this.resto|0;this.resto-=k;const q=this.C.g.quaternion.clone().multiply(this.C.rot.cabeca);for(let i=0;i<k;i++){/* quatro cordões, cada um de uma falha da costura: o rumo ondula devagar, sem sorteio por gota, e o fio não se desfaz em grão */const l=i&3,s=[-1,1,-.35,.35][l],o=t*7+l*2.1,b=this.no('cabeca',s*.24,2.13,l<2?9.3:9.7),d=V(s*.17+.022*Math.sin(o),-.24+.018*Math.sin(o*1.7),1).normalize().applyQuaternion(q);/* fio fino e junto: gota grande de longe parece grão */const v=15.4+sorte(-.35,.35),e=sorte(.05,.62),j_=()=>sorte(-.13,.13);acido.novo(b.x+d.x*e,b.y+d.y*e,b.z+d.z*e,d.x*v+j_(),d.y*v+j_(),d.z*v+j_(),sorte(1.5,2.0),sorte(1.0,1.5),0);}
       if(j[2]<.9||(this.tj-=dt)>0||player.dead||player.zone!==Zn)return;const b=this.no('cabeca',0,2.1,9.7),d=V(0,0,1).applyQuaternion(q),l=H(d.x,d.z)||1,rx=g.x-b.x,rz=g.z-b.z,al=(rx*d.x+rz*d.z)/l,la=Math.abs(rx*d.z-rz*d.x)/l;/* o jato leva tempo para chegar longe */if(t-j[0]<al/15)return;
-      if(al>-.6&&al<13&&la<.75+al*.085&&player.rollT<=0){this.tj=.3;const bl=player.blocking&&player.st>0;if(bl){player.st=Math.max(0,player.st-player.maxSt*.12);player.blocking=false;}damagePlayer(Math.max(1,player.maxHp*JATO*(bl?.4:1)/100),{trueDmg:true,attackerName:NOME});player.blocking=bl;V8.danoDe&&V8.danoDe(b.x,b.z);L.acertos++;if(!bl)corroi();}}
+      if(al>-.6&&al<13&&la<.75+al*.085&&player.rollT<=0){this.tj=.3;const bl=player.blocking&&player.st>0;if(bl){player.st=Math.max(0,player.st-player.maxSt*.12);player.blocking=false;}damagePlayer(Math.max(1,V8.vidaRef({bossId:"negro"})*JATO*(bl?.4:1)/100),{trueDmg:true,attackerName:NOME});player.blocking=bl;V8.danoDe&&V8.danoDe(b.x,b.z);L.acertos++;if(!bl)corroi();}}
     /* flecha e virote: o pescoço erguido fica acima da altura de um homem */
     tiros(){if(!this.e||this.e.dead||!this.p||this.fundo)return;const pa=this.papoAberto,A=pa?[['n1',.8,'papo'],['n2',.8,'papo'],['n3',.7,'papo'],['n4',.6,'papo'],...ALTO]:ALTO;for(let i=projectiles.length-1;i>=0;i--){const s=projectiles[i],w=s.m.position;if(s.zone!==Zn||H(w.x-this.x,w.z-this.z)>16)continue;for(const[n,r,k]of A){if(this.pt(n).distanceTo(w)<r*RG){scene.remove(s.m);projectiles.splice(i,1);this.parte=k;this.leva_(s.dmg*(k==='papo'?1.5:1),1);break;}}if(!this.e||this.e.dead)return;}}
 
@@ -126,7 +126,7 @@ if(V8.charcoNegro&&V8.negro){
       c.g.visible=false;L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Negro',x);L.erro=String(x)+' '+(x&&x.stack||'');});};
 
   /* ================= TEMPO ================= */
-  const agora=()=>gameDay+(dayCycle.hour||0)/24;
+  const agora=()=>V8.agoraR();/* a volta depois de fugir conta no ritmo do dia antigo (05b) */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};
   function tique(dt){const d=player.zone!==Zn?1e9:dC(player.pos.x,player.pos.z);if(!fase){if(d<230)monta();return;}L.lamina=Math.max(0,L.lamina-dt);if(!L.ok)return;raiz.visible=d<380;if(d>=380){if(!fora){fora=1;D.zera();vento=abre=0;acido.limpa();}return;}fora=0;if(dt<=0)return;dt=Math.min(dt,.05);
     const u=acido.u;u.uH.value=renderer.domElement.height;u.uL.value=mix(.12,1,dayCycle.daylight);CV.uTc.value=V8.uTime.value;const sl=dayCycle.sunElev>-.04;CV.uSoD.value.copy(sl?dayCycle.sunDir:dayCycle.moonDir);CV.uSoC.value.set(1.9,1.7,1.4).multiplyScalar(sl?ss(-.02,.25,dayCycle.sunElev)*(1-.75*clamp(V8.cover||0,0,1)):.05);
@@ -135,7 +135,7 @@ if(V8.charcoNegro&&V8.negro){
     {const em=!!D.e&&!D.e.dead&&d<90;if(em)V8.perigo=.5;else if(L.perigo)V8.perigo=0;L.perigo=em;}
     if(D.e){if(!D.e.dead&&!enemies.includes(D.e))enemies.push(D.e);if(D.e.dead){if(D.est!=='morto')D.morre();D.cai(dt);vento*=1-dt*.3;abre*=1-dt*.3;}D.tiros();}if(D.C.g.visible)D.quadro();
     acido.passa(dt);for(const[x,,z]of acido.cai.splice(0))if(Math.random()<.35)P0.onda(x,z,sorte(.3,.8));
-    /* o que ele comeu do ferro não volta: só parar */if(fel>0){const p=player.pos;fel-=dt;if(player.dead)fel=0;else if(player.swimming||weather.cur.rainAmt>.8||player.rollT>0&&P0.agua(p.x,p.z)>.03){fel=0;V8.som('splash',p.x,p.z,{v:.5,rate:1.2});}else{if(player.rollT>0)fel-=dt*2;if(Math.random()<dt*8)acido.novo(p.x+sorte(-.25,.25),chao(p.x,p.z)+sorte(.4,1.4),p.z+sorte(-.25,.25),0,.3,0,.8,.35,3);if((tF-=dt)<0){tF=.8;const b=player.blocking,w=player.weapon,mx=weaponMaxDur(w);player.blocking=false;damagePlayer(Math.max(1,player.maxHp*.016),{trueDmg:true,attackerName:NOME});player.blocking=b;if(mx<1e4)durability[w]=Math.max(1,(durability[w]??mx)-mx*.012);}}}
+    /* o que ele comeu do ferro não volta: só parar */if(fel>0){const p=player.pos;fel-=dt;if(player.dead)fel=0;else if(player.swimming||weather.cur.rainAmt>.8||player.rollT>0&&P0.agua(p.x,p.z)>.03){fel=0;V8.som('splash',p.x,p.z,{v:.5,rate:1.2});}else{if(player.rollT>0)fel-=dt*2;if(Math.random()<dt*8)acido.novo(p.x+sorte(-.25,.25),chao(p.x,p.z)+sorte(.4,1.4),p.z+sorte(-.25,.25),0,.3,0,.8,.35,3);if((tF-=dt)<0){tF=.8;const b=player.blocking,w=player.weapon,mx=weaponMaxDur(w);player.blocking=false;damagePlayer(Math.max(1,V8.vidaRef({bossId:"negro"})*.016),{trueDmg:true,attackerName:NOME});player.blocking=b;if(mx<1e4)durability[w]=Math.max(1,(durability[w]??mx)-mx*.012);}}}
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}}
   const _us=updateSky;updateSky=function(dt){_us(dt);if(player.zone!==Zn||vento<.01&&abre<.01)return;const k=ss(120,50,dC(player.pos.x,player.pos.z));scene.fog.density*=1-.35*abre*k;if(vento>0){const q=vento*k*1.6*(.75+.25*Math.sin(V8.uTime.value*.8));V8.vt[0]=mix(V8.vt[0],q,vento*k);V8.vt[1]=mix(V8.vt[1],q*.4,vento*k);}};
 
@@ -147,5 +147,5 @@ if(V8.charcoNegro&&V8.negro){
   /* ================= GUARDAR ================= */
   const CH=['fim','revistado','visto','hp','depois'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),negro:Object.fromEntries(CH.map(n=>[n,L[n]]))});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.negro||{};for(const n of CH)L[n]=+q[n]||0;L.papo=L.lamina=0;emp=null;fel=0;if(L.ok){D.zera();acido.limpa();}};
-  /* para os testes */Object.assign(L,{monta,HP,PAPO,quem:()=>player,bate:(d,k)=>{if(k)D.parte=k;D.e&&D.leva_(d);},chao,P0,ar:()=>({vento,abre}),fel:()=>fel,item:l=>interactables.filter(q=>q.label===l)});
+  /* para os testes */Object.assign(L,{avisos:{cabeca:[CABECA],cauda:[CAUDA],sopro:[[2.0,2.0+JATO,0]],ameaca:[[1.3,1.45,9]]},monta,HP,PAPO,quem:()=>player,bate:(d,k)=>{if(k)D.parte=k;D.e&&D.leva_(d);},chao,P0,ar:()=>({vento,abre}),fel:()=>fel,item:l=>interactables.filter(q=>q.label===l)});
 }

@@ -1,0 +1,69 @@
+{
+"antes": 1500,
+"passos": [
+{
+"n": "entra",
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);const pq=document.getElementById('pas'),w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<300&&(i<8||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}await w(2500);weather.kind='limpo';return [started,!!V8.P.gs]",
+"t": 200
+},
+{
+"n": "ini",
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(13);\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<90000){for(const k of['keydown','keyup'])if(V8.lendo&&V8.lendo())dispatchEvent(new KeyboardEvent(k,{code:'KeyE',key:'e',bubbles:true}));await w2(250);}await w2(5000);};\nwindow.quadros=async(ms,faz)=>{const Q=[];let u=await new Promise(r=>requestAnimationFrame(r));const t0=u;while(u-t0<ms){const k=await new Promise(r=>requestAnimationFrame(r));Q.push(k-u);faz&&faz((k-u)/1000);u=k;}const s=Q.reduce((a,b)=>a+b,0),n=Q.length,L=[...Q].sort((a,b)=>a-b);return{fps:+(1000*n/s).toFixed(1),p95:+L[n*.95|0].toFixed(1),pior:+L[n-1].toFixed(0),acima33:+(100*Q.filter(q=>q>34).length/n).toFixed(1)};};\nconst g=renderer.getContext(),d=g.getExtension('WEBGL_debug_renderer_info');return{placa:d&&g.getParameter(d.UNMASKED_RENDERER_WEBGL),tela:[innerWidth,innerHeight,renderer.getPixelRatio()],visivel:document.visibilityState}"
+},
+{
+"n": "p-inicio",
+"js": "{const gl=renderer.getContext(),px=new Uint8Array(4);window.setPR=v=>{const f=renderer.__sp||(renderer.__sp=renderer.setPixelRatio);renderer.setPixelRatio=()=>{};f.call(renderer,v);renderer.setSize(innerWidth,innerHeight,false);};\nconst um=()=>{renderer.shadowMap.needsUpdate=false;const t=performance.now();renderer.render(scene,camera);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};\n/* par a par: liga, mede, desliga, mede. A diferença mediana cancela a placa que muda de ritmo */\nwindow.par=(tira,volta,n=11)=>{tira();um();um();volta();um();um();const o=[],a=[];for(let i=0;i<n;i++){const x=um();tira();um();const y=um();volta();um();o.push(x-y);a.push(x);}o.sort((p,q)=>p-q);a.sort((p,q)=>p-q);return [+a[n>>1].toFixed(1),+o[n>>1].toFixed(1),+o[2].toFixed(1),+o[n-3].toFixed(1)];};\nwindow.esc=L=>{const k=L.map(o=>o.layers.mask);return [()=>L.forEach(o=>{o.layers.mask=0;}),()=>L.forEach((o,i)=>{o.layers.mask=k[i];})];};}\nconst l={};scene.traverseVisible(o=>{if(o.isLight)l[o.type+(o.castShadow?'+sombra':'')]=(l[o.type+(o.castShadow?'+sombra':'')]||0)+1;});return [l,renderer.getContext().getContextAttributes().antialias,renderer.getContext().getParameter(renderer.getContext().SAMPLES)];"
+},
+{
+"n": "",
+"t": 10,
+"js": "\nwindow.onde=async(x,z,yaw,p=.08)=>{await vaiA(x,z);camPitch=p;camYaw=yaw;await w2(3500);setPR(.67);};\nwindow.conta=()=>{renderer.shadowMap.needsUpdate=false;renderer.render(scene,camera);const i=renderer.info.render;return [+(i.triangles/1e6).toFixed(3),i.calls];};\nconst dentro=e=>e.n.startsWith('dentro');\nwindow.mede=(S,n=9)=>{const c0=S.corta,cor=f=>()=>{S.corta=f;S.refaz();},R={};\n for(const[k,f]of[['aberta',null],['hoje',c0],['fechada',dentro]]){cor(f)();R[k]=conta();}\n cor(null)();R.interiorVisto=S.pecas().filter(e=>dentro(e)&&e.nv<3).map(e=>e.n).join();\n R.msInterior=par(cor(dentro),cor(null),n);\n R.msHojeParaFechada=par(cor(dentro),cor(c0),n);S.corta=c0;S.refaz();return R;};\nwindow.familias=(S,L,n=5)=>{const c0=S.corta,R={};for(const f of L){const re=new RegExp(f);const tira=()=>{S.corta=e=>re.test(e.n)||!!(c0&&c0(e));S.refaz();},volta=()=>{S.corta=c0;S.refaz();};tira();const c=conta();volta();const d=conta();R[f]=[+(d[0]-c[0]).toFixed(2),d[1]-c[1],par(tira,volta,n)[1]];}S.corta=c0;S.refaz();return R;};\nwindow.portaVista=async(k)=>{const p=V8.porta.L.get(k);await onde(p.out[0],p.out[1],Math.atan2(p.in[0]-p.out[0],p.in[1]-p.out[1]));};\nreturn 1;"
+},
+{
+"n": "sal-chegada",
+"js": "await onde(-250,2230,5.5);return mede(V8.salmoura);",
+"t": 200
+},
+{
+"n": "sal-porta",
+"js": "await portaVista('salvelas');return mede(V8.salmoura);",
+"t": 200
+},
+{
+"n": "sal-armazem",
+"js": "const a=V8.salmoura.casasDentro.find(q=>q.s.id==='armazemB'),b=a.mundo(a.s.px,a.s.d/2+4);await onde(b[0],b[1],a.s.ry+Math.PI);return mede(V8.salmoura);",
+"t": 200
+},
+{
+"n": "sal-fam",
+"js": "await onde(-262,2196,1.2);return [conta(),mede(V8.salmoura,5),familias(V8.salmoura,['^casa','^armaz','^margem','^rua','^barco','^tanque','^chão','.'])];",
+"t": 200
+},
+{
+"n": "hra-cais",
+"js": "const c=PLACES.find(q=>q.id==='hrafnvik');await onde(c.x,c.z,1.57);return mede(V8.hrafnvik);",
+"t": 200
+},
+{
+"n": "hra-porta",
+"js": "await portaVista('hra7');return mede(V8.hrafnvik);",
+"t": 200
+},
+{
+"n": "hra-jarl",
+"js": "await portaVista('hra14');return mede(V8.hrafnvik);",
+"t": 200
+},
+{
+"n": "hra-fam",
+"js": "return [conta(),familias(V8.hrafnvik,['^peças','^capim','^talha','^abeto','^chão','^veu','.'])];",
+"t": 200
+},
+{
+"n": "fim",
+"js": "return __er.slice(0,4)",
+"t": 200
+}
+],
+"busca": "teste=1"
+}

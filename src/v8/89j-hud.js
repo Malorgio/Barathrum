@@ -1,6 +1,6 @@
 /* ---------- HUD: UMA SÓ, LIMPA ----------
    Como em Demon's Souls, cada informação num lugar só, nada por cima de nada:
-   · topo esquerdo: vida, fôlego e (se acesa) a tocha; embaixo, os estados em pictograma
+   · topo esquerdo: vida, fôlego e (se acesa) a tocha. Os estados do corpo voltaram em 01/01/2027, ao lado das barras
    · topo direito: almas (e cobres); embaixo, o objetivo, que acende quando muda e some
    · baixo esquerdo: a cruz de losangos de Demon's Souls (munição/tocha, escudo, arma, cinto),
      com o próximo item do cinto no losango pequeno e o nome embaixo
@@ -14,24 +14,12 @@
   body.playing #hx{opacity:var(--v8op,1)}body.v8pag #hx,body.dlg #hx{opacity:0}
   /* a passagem do título para o jogo é limpa: a HUD só entra quando a foto acabou de sair */body.v8entra :is(#hx,#prompt,#fila,#lugar){opacity:0!important}
   #hx .rec{transition:opacity .8s}#hx .rec.fora{opacity:0}
-  body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx .vit .b{background:#000;box-shadow:0 0 0 2px #000}body.v8con #hx :is(.nome .it,.alm b,.obj2 p,.est){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
+  body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx :is(.nome .it,.alm b,.obj2 p){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
   /* vitais */
-  #hx .vit{position:absolute;left:34px;top:30px}
   /* barras finas: cor chapada, 1 px de contorno escuro, nada de material */
-  #hx .vit .b{position:relative;height:5px;margin:0 0 5px;background:rgba(10,9,8,.55);box-shadow:0 0 0 1px rgba(0,0,0,.75)}
-  #hx .vit .b i,#hx .vit .b u{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%}
-  #hx .vit .b u{background:rgba(232,214,180,.55)}
-  #hx .hp{height:6px}#hx .hp i{background:#9c2f26}
-  #hx .st{height:4px}#hx .st i{background:#7d8f55}
-  #hx .to{height:3px}#hx .to i{background:#c48a42}#hx .to.off{display:none}
   #hx .hp.bate{animation:hxBate .3s}@keyframes hxBate{0%{filter:brightness(2.2)}100%{filter:none}}
   #hx .hp.pouco i{animation:hxPulso 1.1s infinite}@keyframes hxPulso{50%{filter:brightness(1.6)}}
   #hx .st.vazio{animation:hxVazio .5s}@keyframes hxVazio{30%{box-shadow:0 0 0 1px #c8b070}}
-  #hx .est{display:flex;gap:7px;margin-top:4px;height:22px;align-items:center}
-  #hx .est span{display:flex;align-items:center;gap:5px;font-size:14px;color:#d9cfb7}
-  #hx .est svg{width:17px;height:17px;fill:none;stroke:#e2d6b8;stroke-width:1.6;filter:drop-shadow(0 1px 1.5px #000)}
-  #hx .est em{font-style:normal;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .6s}
-  #hx .est span.novo em{max-width:120px}
   /* objetivo */
   #hx .obj2{position:absolute;right:34px;top:30px;max-width:300px;text-align:right;transition:opacity 1.2s}
   #hx .obj2 small{display:block;font:600 10.5px Cinzel,serif;letter-spacing:.22em;color:#c7ad78;margin-bottom:4px}
@@ -58,7 +46,6 @@
   #hx .nome .it{font-size:15px;color:#e8e0cc}#hx .nome .it small{font-size:12px;color:#cfc3a6;margin-left:8px}
   #hx .nome .ar{display:none;position:absolute;left:0;right:0;bottom:100%;margin-bottom:180px;font-size:13.5px;color:#cdbf9f;transition:opacity 1.2s}#hx .nome .ar.calmo{opacity:0}
   /* cada barra tem o seu sinal ao lado */
-  #hx .vit .b{margin-left:calc(var(--u)*2.7)!important}#hx .vit .b svg{position:absolute;right:calc(100% + var(--u)*.7);top:50%;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);transform:translateY(-50%);fill:none;stroke:#d9cba8;stroke-width:1.9;filter:drop-shadow(0 1px 1px #000)}#hx .vit .b{margin-bottom:calc(var(--u)*1.25)!important}
   #hx .alm svg{width:1.05em;height:1.05em;margin-right:.42em;vertical-align:-.12em;fill:none;stroke:#d8c79c;stroke-width:1.5}#hx .alm svg .ch{fill:#e6c987;stroke:none}
   /* almas */
   #hx .alm{position:absolute;right:36px;bottom:36px;text-align:right;padding:6px 0 6px 70px;background:linear-gradient(90deg,transparent,rgba(4,3,3,.45))}
@@ -74,9 +61,6 @@
   #v8ouve{bottom:36%!important}
   /* ---- fase 3: medidas em proporção da tela; arma em cima, escudo à esquerda, munição à direita, cinto embaixo ---- */
   #hx{--u:calc(var(--v8esc,1)*1vh);font-size:calc(var(--u)*1.6)}
-  #hx .vit{left:3vw;top:4.4vh}#hx .vit .b{margin:0 0 calc(var(--u)*.55)}#hx .hp{height:calc(var(--u)*.62)}#hx .st{height:calc(var(--u)*.46)}#hx .to,#hx .arm{height:calc(var(--u)*.3)}
-  #hx .arm i{background:#a98755}#hx .arm.meio i{background:#d0963a}#hx .arm.fim i{background:#a8322a}
-  #hx .est{gap:calc(var(--u)*.9);margin-top:calc(var(--u)*.7);height:calc(var(--u)*2.4)}#hx .est svg{width:calc(var(--u)*2);height:calc(var(--u)*2)}#hx .est span{font-size:calc(var(--u)*1.7);gap:0}#hx .est em{padding-left:0}#hx .est span.novo em{padding-left:.4em}
   #hx .cruz{--c:calc(var(--u)*5.2);--p:calc(var(--u)*6.5);left:calc(3vw + var(--u)*2.6);bottom:8.6vh;width:calc(var(--c) + var(--p));height:calc(var(--c) + var(--p))}
   #hx .sl{width:var(--c);height:var(--c);background:rgba(8,7,6,.62);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.45)}
   #hx .sl.d{left:var(--p)}#hx .sl.e{top:var(--p)}#hx .sl.b{left:var(--p);top:var(--p)}
@@ -94,23 +78,64 @@
   #bossBar,body #bossBar{width:40vw!important;bottom:13vh!important;text-align:left!important}
   #bossBar .bar{height:max(5px,.62vh)!important;padding:0!important;background:rgba(10,9,8,.6)!important;box-shadow:0 0 0 1px rgba(0,0,0,.8)!important}#bossBar #bossHp{background:#9c2f26!important}
   #bossName{font:400 2vh/1 Cinzel,serif!important;text-align:left!important;margin:0 0 .9vh!important}
-  /* ---- topo aprovado em 26/12: coração que ancora as barras, calha de ferro com bico, líquido com volume ---- */
-  #hx .vit{top:3.8vh;height:calc(var(--u)*16)}#hx .vit .b{position:absolute;margin:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.85))}
-  #hx .vit .b.hp{left:calc(var(--u)*6.2);top:calc(var(--u)*1.55);height:calc(var(--u)*1.45)}#hx .vit .b.st{left:calc(var(--u)*7.2);top:calc(var(--u)*3.67);height:calc(var(--u)*1)}#hx .vit .b.arm{left:calc(var(--u)*6.2);top:calc(var(--u)*5.33);height:calc(var(--u)*.74)}#hx .vit .b.to{left:calc(var(--u)*5.2);top:calc(var(--u)*6.67);height:calc(var(--u)*.6)}
-  #hx .vit .b,#hx .vit .ca{--b:calc(var(--u)*.8);clip-path:none}#hx .vit .b::before{content:'';position:absolute;inset:0;background:linear-gradient(#e9cf94,#86683a 30%,#3a2c19 75%,#9c7c45);clip-path:polygon(0 0,calc(100% - var(--b)) 0,100% 50%,calc(100% - var(--b)) 100%,0 100%)}
-  #hx .vit .ca{position:absolute;inset:max(1px,calc(var(--u)*.2));overflow:hidden;background:linear-gradient(#000,#0e0b0a 60%,#241d18);clip-path:polygon(0 0,calc(100% - var(--b)) 0,100% 50%,calc(100% - var(--b)) 100%,0 100%)}#hx .vit .b.arm .ca,#hx .vit .b.to .ca{inset:max(1px,calc(var(--u)*.13))}
-  #hx .vit .ca u{background:rgba(217,189,132,.5)}#hx .vit .ca i{background:linear-gradient(var(--c2),var(--c1) 22%,var(--c3) 55%,var(--c4));box-shadow:none}
-  #hx .vit .ca i::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='14'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .2' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='300' height='14' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/auto 100%;opacity:.55}
-  #hx .vit .ca i::after{content:'';position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(rgba(255,255,255,.45),transparent)}
-  #hx .vit .ca i s{position:absolute;right:0;top:0;bottom:0;width:calc(var(--u)*1.2);background:linear-gradient(90deg,transparent,var(--c2));opacity:.55;border-right:max(1px,calc(var(--u)*.14)) solid #fff0d0}
-  #hx .hp{--c1:#b5302a;--c2:#e8705c;--c3:#7d1716;--c4:#3a0808}#hx .st{--c1:#8a9b52;--c2:#c3d08a;--c3:#56662f;--c4:#232b12}#hx .arm{--c1:#9a9284;--c2:#d8d0bf;--c3:#5d574d;--c4:#26231f}#hx .to{--c1:#d08a3a;--c2:#f6c878;--c3:#8a4d18;--c4:#3a1c07}#hx .arm.meio{--c1:#b98a45;--c2:#e6c07c;--c3:#75521f;--c4:#30200b}#hx .arm.fim{--c1:#a8322a;--c2:#dd7060;--c3:#6d1a17;--c4:#300a09}
   #hx .lz{--q:calc(var(--u)*4.4);flex:none;position:relative;width:var(--q);height:var(--q);filter:drop-shadow(0 2px 3px rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--q)*.07) rgba(var(--g),.35))}#hx .lz b{position:absolute;display:block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
   #hx .lz>b{inset:0;background:linear-gradient(135deg,#f0d9a0,#8c6d3a 35%,#4d3a1f 60%,#c9a562)}#hx .lz>b>b{inset:max(1.5px,calc(var(--q)*.036));background:#0b0a09}#hx .lz>b>b>b{inset:1px;background-size:100% 100%;filter:brightness(1.55) contrast(1.05) saturate(1.12);-webkit-mask:radial-gradient(closest-side,#fff 74%,transparent 90%);mask:radial-gradient(closest-side,#fff 74%,transparent 90%)}
   #hx .lz.cor{--q:calc(var(--u)*8);position:absolute;left:0;top:0;z-index:1}
-  #hx .vit .est{position:absolute;left:0;top:calc(var(--u)*8.8);margin:0;height:auto;gap:calc(var(--u)*.6);align-items:flex-start}#hx .est span{position:relative;display:block}#hx .est em{position:absolute;left:50%;top:100%;max-width:none;overflow:visible;transform:translateX(-50%);padding:0!important;font-size:calc(var(--u)*1.4);color:#d9cfb7;opacity:0;transition:opacity .7s;text-shadow:0 1px 3px #000,0 0 6px #000}#hx .est span.novo em{opacity:1;max-width:none}
-  #hx .est .grave .lz{filter:drop-shadow(0 2px 3px rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--q)*.16) rgba(var(--g),.8))}#hx .est .grave em{color:#f4ecd9}
   #hx .alm{display:flex;align-items:center;gap:calc(var(--u)*.6);top:3.8vh}#hx .alm .lz{--q:calc(var(--u)*3.2);--g:0,0,0!important;opacity:.85}#hx .alm .lz>b>b>b{filter:brightness(1.15) saturate(.85)}#hx .alm b.n{font:400 calc(var(--u)*2.1)/1 Alegreya,serif;letter-spacing:0;color:#cbbb95}
-  body.v8con #hx .vit .b{background:none!important}
+  /* ---- embaixo, aprovado em 26/12: ↑ luz · ← mão esquerda · → mão direita · ↓ cura; os quatro do cinto em quadrados, 1 a 4 ---- */
+  #hx .cruz{--c:calc(var(--u)*7.16);--p:calc(var(--u)*8.7);left:calc(var(--u)*10.57);bottom:calc(var(--u)*18.5)}
+  #hx .sl,#hx .c4>div{background:rgba(8,7,6,.66);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.5)}
+  #hx .sl em,#hx .c4 em{position:absolute;font:500 calc(var(--u)*1.35)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(243,234,214,.82);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .sl em,#hx .sl.b em{left:auto;right:-4%;top:56%}#hx .sl kbd{display:none}#hx .sl .du{bottom:calc(var(--u)*.16);left:calc(var(--u)*.3);right:calc(var(--u)*.3)}
+  #hx .sl.aceso{box-shadow:inset 0 0 0 max(1px,calc(var(--u)*.17)) #d6a05a,0 0 calc(var(--u)*1.9) rgba(214,140,60,.45)}
+  #hx .c4{position:absolute;left:calc(var(--u)*7.72);bottom:calc(var(--u)*8.75);display:flex;gap:calc(var(--u)*.5)}#hx .c4>div{position:relative;width:calc(var(--u)*5);height:calc(var(--u)*5);transition:box-shadow .5s}
+  #hx .c4 img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:brightness(1.3) drop-shadow(0 1px 2px rgba(0,0,0,.8))}#hx .c4 em{right:8%;bottom:7%;font-size:calc(var(--u)*1.2)}
+  #hx .c4 kbd{position:absolute;left:0;right:0;top:calc(100% + var(--u)*.45);text-align:center;font:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(220,207,174,.55);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .c4 .fim img{opacity:.3}#hx .c4 .nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx .c4 .on{box-shadow:inset 0 0 0 1px rgba(236,217,172,.95),0 0 0 1px rgba(0,0,0,.5)}
+  body.v8con #hx .c4>div{background:rgba(0,0,0,.92)}
+  /* ---- pedidos de 28/12. Embaixo à esquerda, as duas mãos, cada uma com a principal e a segunda; à direita, tocha, cura, cinto de 1 a 4, montaria e Lume. O minimapa mora em 89zzv ---- */
+  #hx{--qf:rgba(8,7,6,.66);--ql:rgba(226,212,178,.5);--qs:inset 0 0 0 1px var(--ql),0 0 0 1px rgba(0,0,0,.5);--kt:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif}
+  /* as mãos: a principal grande, a segunda pequena ao lado, no pé */
+  #hx .cruz{--c:calc(var(--u)*7);--c2:calc(var(--u)*3.4);left:3vw;bottom:calc(var(--u)*5.4);width:auto;height:auto;transform:none;display:flex;gap:calc(var(--u)*1.5)}
+  #hx .mao{position:relative;width:calc(var(--c) + var(--c2) + var(--u)*.45);height:var(--c)}
+  #hx .cruz .sl.d,#hx .cruz .sl.e{left:0;top:0;width:var(--c);height:var(--c)}#hx .cruz .sl.s2{left:auto;right:0;top:auto;bottom:0;width:var(--c2);height:var(--c2)}
+  #hx .sl .in{transform:none}#hx .sl img{width:84%;height:84%}#hx .sl.s2 img{filter:brightness(1.1) drop-shadow(0 1px 1px rgba(0,0,0,.8));opacity:.8}
+  #hx .cruz .sl em{right:7%;top:auto;bottom:6%;left:auto}#hx .sl.cede .in{opacity:.32}
+  #hx .cruz kbd,#hx .c2 kbd{display:block!important;position:absolute;left:0!important;right:0!important;bottom:auto!important;top:calc(100% + var(--u)*.45)!important;transform:none!important;text-align:center;font:var(--kt)!important;color:rgba(220,207,174,.55)!important;text-shadow:0 1px 2px #000,0 0 4px #000}#hx .cruz kbd{width:var(--c)}#hx kbd.seta{font-size:calc(var(--u)*1.55)!important;margin-top:calc(var(--u)*-.25)}
+  /* tocha e cura, com a tecla escolhida nas configurações; depois 1 a 4 e a montaria */
+  #hx .c2{position:absolute;right:calc(3vw + var(--u)*29.1);bottom:calc(var(--u)*5.4);display:flex;gap:calc(var(--u)*.5)}#hx .c2 .cx{position:relative;width:calc(var(--u)*5);height:calc(var(--u)*5)}#hx .c2 .sl{inset:0;left:0;top:0;width:100%;height:100%}#hx .c2 .sl em{right:8%;left:auto;top:auto;bottom:7%;font-size:calc(var(--u)*1.2)}
+  #hx .c4{left:auto;right:calc(3vw + var(--u)*6.4);bottom:calc(var(--u)*5.4)}
+  #hx .mt{position:absolute;right:3vw;bottom:calc(var(--u)*5.4);width:calc(var(--u)*5);height:calc(var(--u)*5);background:var(--qf);box-shadow:var(--qs);transition:box-shadow .5s,opacity .8s}
+  #hx .mt i{position:absolute;inset:6%;background:url(@DADOS@hud/montaria.jpg) 42% 40%/118% auto no-repeat;mix-blend-mode:screen;filter:brightness(3.2) contrast(1.1)}
+  #hx .mt em{position:absolute;right:8%;bottom:7%;font:500 calc(var(--u)*1.2)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(243,234,214,.82);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .mt kbd{position:absolute;left:0;right:0;top:calc(100% + var(--u)*.45);text-align:center;font:var(--kt);color:rgba(220,207,174,.55);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .mt.nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx .mt.nada i{opacity:.5;filter:brightness(2.6) grayscale(1)}#hx .mt.on{box-shadow:inset 0 0 0 max(1px,calc(var(--u)*.17)) #d6a05a,0 0 calc(var(--u)*1.6) rgba(214,140,60,.35)}
+  #hx .alm{top:auto;bottom:calc(var(--u)*11.5);right:3vw}
+  /* 28/12, à tarde: as duas mãos e a munição são três casas iguais às do cinto, translúcidas quando vazias; a arma de reserva é só um desenho miúdo no canto */
+  #hx .cruz{--c:calc(var(--u)*5);gap:calc(var(--u)*.5)}#hx .mao{width:var(--c)}#hx .cruz .sl.mu{left:0;top:0;width:var(--c);height:var(--c)}
+  #hx .cruz .sl.s2,#hx .cruz .sl.s2.nada{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);right:0;top:0;bottom:auto;background:none;box-shadow:none}#hx .sl.s2 img{width:100%;height:100%;opacity:.72}
+  #hx .cruz .sl em{right:8%;bottom:7%;font-size:calc(var(--u)*1.2)}
+  #hx :is(.cruz,.c2) .sl:not(.s2).nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx :is(.cruz,.c2) .sl.vz .in{opacity:.3}#hx :is(.cruz,.c2) .sl.vz img{opacity:1}#hx .sl.vz .in em{opacity:1}
+  /* a tocha acesa: só o contorno, e ele encurta com o que resta */
+  #hx .c2 .sl.aceso{box-shadow:var(--qs)}#hx .arde{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .4s;z-index:2;pointer-events:none}#hx .arde path{fill:none;stroke:#e2ac5c;stroke-width:max(2px,calc(var(--u)*.26));vector-effect:non-scaling-stroke;stroke-dasharray:100 100;filter:drop-shadow(0 0 3px rgba(226,150,60,.55))}#hx .arde.on{opacity:1}#hx .arde.fim path{stroke:#cf5a34}
+  
+  /* Lume (28/12): casa igual às outras, à direita da montaria, com o mesmo vão que há entre a montaria e o cinto (1,4 u). Sempre à vista */
+  #hx .mt{right:calc(3vw + var(--u)*6.4)}#hx .c4{right:calc(3vw + var(--u)*12.8)}#hx .c2{right:calc(3vw + var(--u)*35.5)}
+  #hx .alm{display:block;top:auto;right:3vw;bottom:calc(var(--u)*5.4);width:calc(var(--u)*5);height:calc(var(--u)*5);padding:0;background:var(--qf);box-shadow:var(--qs);transition:opacity .8s}
+  #hx .alm img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;filter:brightness(1.25);transition:opacity .25s}
+  #hx .alm b.n{position:absolute;right:7%;bottom:6%;font:600 calc(var(--u)*1.25)/1 "Avenir Next",Alegreya Sans,sans-serif;letter-spacing:0;color:#f3e6c4;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 7px #000}
+  body.v8con #hx :is(.mt,.sl,.alm){background:#000}
+  /* ---- vida e fôlego: canto de baixo, na linha dos atalhos (escolha de Felipe em 31/12, entre três). Sem ícone, textura nem sombra: só cor lisa e fio fino.
+     A largura cresce com nível e item (tick), e para antes da barra de atalhos ---- */
+  /* canto de baixo, à esquerda: estados, vida, fôlego e armadura, de pé na mesma linha das casas (prévia aprovada em 01/01/2027) */
+  #hx .vit{position:absolute;left:calc(var(--u)*5.1);bottom:calc(var(--u)*5.1);width:calc(50vw - var(--u)*43)}
+  #hx .vit .b{position:relative;max-width:100%;margin-top:calc(var(--u)*.67);transition:width .7s;background:rgba(8,6,5,.66);box-shadow:0 0 0 1px rgba(0,0,0,.65),inset 0 0 0 1px rgba(226,205,160,.2)}
+  #hx .vit .hp{height:calc(var(--u)*1.22);--c1:#a3302a;--c2:#b5382f;--c3:#7c1f1a}#hx .vit .st{height:calc(var(--u)*.89);--c1:#7f8b4c;--c2:#8f9a58;--c3:#5c6634}#hx .vit .am{height:calc(var(--u)*.67);--c1:#8f8c84;--c2:#a6a39a;--c3:#66635c}
+  #hx .est{display:flex;gap:calc(var(--u)*.78);margin-bottom:calc(var(--u)*1.1)}#hx .est div{flex:none;width:calc(var(--u)*3.55);height:calc(var(--u)*3.55)}#hx .est img{display:block;width:100%;height:100%;border-radius:50%;filter:brightness(1.35) contrast(1.05);box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 2px rgba(206,178,126,.45)}#hx .est .g img{box-shadow:0 0 0 1px #000,0 0 0 2px #c2574a,0 0 calc(var(--u)*1.3) rgba(200,70,50,.6)}
+  #hx .vit .ca{position:absolute;inset:1px;overflow:hidden;background:rgba(6,5,4,.5)}#hx .vit :is(.st,.am) .ca{inset:1px}
+  #hx .vit .ca :is(i,u){position:absolute;inset:0;transform-origin:0 50%}#hx .vit .ca u{background:rgba(217,189,132,.5)}
+  #hx .vit .ca i{background:linear-gradient(var(--c2),var(--c1) 30%,var(--c3));border-right:1px solid rgba(255,232,200,.6);box-sizing:border-box}
+  body.v8con #hx .vit .b{background:#000;box-shadow:0 0 0 1px #000,0 0 0 2px #d9cba8}
   `;document.head.appendChild(css);
 
   /* pictogramas desenhados a traço: nada de emoji */
@@ -129,18 +154,17 @@
 
   /* losango pintado: aro de latão gasto e a pintura dentro, sem a moldura oval dela */
   const los=(k,cor,c)=>'<div class="lz '+(c||'')+'" style="--g:'+cor+'"><b><b><b style="background-image:url(@DADOS@hud/'+k+'.jpg)"></b></b></b></div>';
-  const EST={molhado:['molhado','90,150,220'],gelando:['frio','130,190,235'],sangrando:['sangue','200,40,30'],faminto:['fome','205,150,80'],sede:['sede','90,150,220'],doente:['doente','150,170,70'],furtivo:['furtivo','190,190,190']};
+  const EST={molhado:['molhado','90,150,220'],gelando:['frio','130,190,235'],sangrando:['sangue','200,40,30'],faminto:['fome','205,150,80'],sede:['sede','90,150,220'],doente:['doente','150,170,70'],furtivo:['furtivo','190,190,190'],envenenado:['envenenado','120,190,70'],imundo:['imundo','150,115,70'],calor:['calor','235,150,60'],quebrado:['quebrado','205,195,170'],exausto:['exausto','170,140,90']};
   const hx=document.createElement('div');hx.id='hx';
-  hx.innerHTML='<div class="vit rec">'+los('vida','190,50,40','cor')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura'],['to off','Chama da tocha']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'<div class="est"></div></div>'+
+  hx.innerHTML='<div class="vit rec"><div class="est"></div>'+[['hp','Vida'],['st','Fôlego'],['am','Armadura']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i></i></div></div>').join('')+'</div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
-    '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="prox"><div class="in"></div></div>'+
-    '<div class="nome"><div class="it"></div><div class="ar"></div></div>'+
-    '<div class="alm" aria-label="Lume">'+los('lume','240,180,90')+'<b class="n"><span>0</span></b><span class="fio"></span><small>Lume</small></div>';
+    '<div class="cruz"><div class="mao" aria-label="Mão esquerda"><div class="sl e"></div><kbd></kbd></div><div class="mao" aria-label="Mão direita"><div class="sl d"></div><kbd></kbd></div><div class="mao" aria-label="Munição"><div class="sl mu"></div></div></div><div class="c2"><div class="cx" aria-label="Luz"><div class="sl c"></div><svg class="arde" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M50 1H99V99H1V1H50"/></svg><kbd></kbd></div><div class="cx" aria-label="Cura"><div class="sl b"></div><kbd></kbd></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div><div class="mt" aria-label="Montaria"></div>'+
+    '<div class="alm" aria-label="Lume"><img src="@DADOS@hud/saco.png" alt="" draggable="false"><b class="n"><span>0</span></b><small>Lume</small></div>';
   document.body.appendChild(hx);
-  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),it:$('.nome .it'),ar:$('.nome .ar'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
-  const SL={c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b')};
+  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),am:$('.vit .am'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],mt:$('.mt'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
+  const SL={mu:$('.sl.mu'),ar:$('.arde'),arp:$('.arde path'),c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b')},KB=[...hx.querySelectorAll('.cruz kbd,.c2 kbd')],KI=['escudo','arma','tocha','curar'];
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
-  const hp=barra(B.hp),st=barra(B.st),to=barra(B.to),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
+  const hp=barra(B.hp),st=barra(B.st),am=barra(B.am);let estV='',estT=0;
   const larg=(o,w)=>{w=Math.round(w);if(o.w!==w){o.el.style.width=w+'px';o.w=w;}};
   const enche=(o,f,dt)=>{f=Math.max(0,Math.min(1,f));if(f<o.f-.002)o.t=.6;o.f=f;o.v.style.transform='translateX('+(f*100-100).toFixed(2)+'%)';
     if(!o.r)return;if(o.rv<f)o.rv=f;else if((o.t-=dt)<=0)o.rv=Math.max(f,o.rv-dt*.45);o.r.style.transform='translateX('+(o.rv*100-100).toFixed(2)+'%)';};
@@ -150,44 +174,44 @@
     el.innerHTML='<div class="in">'+(k.img&&V8.img?V8.img(k.img):svg(k.ic))+(k.n!=null?'<em>'+k.n+'</em>':'')+(k.kbd?'<kbd>'+k.kbd+'</kbd>':'')+'</div>'+(k.du!=null?'<div class="du'+(k.du<.25?' fim':k.du<.5?' meio':'')+'"><i style="transform:scaleX('+k.du+')"></i></div>':'');
     el.classList.toggle('vz',!!k.vz);el.classList.toggle('aceso',!!k.aceso);};
   const ESC={pequeno:'Escudo pequeno',broquel:'Broquel',grande:'Escudo grande',torre:'Pavês'};
-  let almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0;
-  let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.prox,.nome,.alm')];for(const e of MAOS)e.classList.add('rec');
-  const estados=new Map();
+  let arV='',mtV='',c4V=[],almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,objAnt='',objT=0,armaAnt='',armaT=0;
+  let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.c2,.c4,.mt,.alm')];for(const e of MAOS)e.classList.add('rec');
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
     /* vitais: crescem com o corpo */
-    const U=innerHeight/900*(settings.uiScale||1);larg(hp,U*Math.min(340,190+p.maxHp*.85));larg(st,U*Math.min(290,138+p.maxSt*.75));
-    const af=typeof armorDur!=='undefined'&&ARMORS[p.armor]?(armorDur[p.armor]??armorMaxDur(p.armor))/armorMaxDur(p.armor):1;larg(arm,U*150);enche(arm,af,dt);gasto(B.am,af);
+    const U=innerHeight/900*(settings.uiScale||1);/* 100% é o corpo com que a pessoa nasceu: a vida começa em 23 u e o fôlego em 18,4 u, e só nível e item esticam cada uma */const c0=CLASSES[p.classe]&&CLASSES[p.classe].at,A0=c0&&V8.prog?V8.prog.doze(c0):null,cem=(L,v,b)=>U*L*Math.max(.7,Math.min(1.9,v/(b||v)));larg(hp,cem(207,p.maxHp,A0?V8.prog.vida(A0):110));larg(st,cem(166,p.maxSt,A0?V8.prog.folego(A0):100));
     const f=p.hp/p.maxHp;if(f<hpA-.004){bateT=.3;B.hp.classList.remove('bate');void B.hp.offsetWidth;B.hp.classList.add('bate');}hpA=f;enche(hp,f,dt);B.hp.classList.toggle('pouco',f<.25&&!p.dead);
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
-    const acesa=p.torchOn||(V8.armaD||p.weapon)==='tochaArma';B.to.classList.toggle('off',!acesa);if(acesa){larg(to,U*118);enche(to,(p.torch||0)/240,dt);}
-    /* estados: pictograma sempre, palavra só quando acabou de aparecer */
-    const L=[];if(p.wet>40)L.push('molhado');if(p.cold>60)L.push('gelando');if(p.bleed>0)L.push('sangrando');if(p.hunger<25)L.push('faminto');if(p.thirst<25)L.push('sede');if(p.diseases&&p.diseases.length)L.push('doente');if(V8.agachado)L.push('furtivo');const grave=k=>k==='sangrando'||k==='gelando'&&p.cold>80||k==='faminto'&&p.hunger<10||k==='sede'&&p.thirst<10;
-    const now=performance.now();for(const k of L)if(!estados.has(k))estados.set(k,now);for(const k of[...estados.keys()])if(!L.includes(k))estados.delete(k);
-    const chave=L.map(k=>k+(now-estados.get(k)<2600?'+':'')+(grave(k)?'!':'')).join();if(chave!==estAnt){estAnt=chave;
-      B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<2600?'novo':'')+(grave(k)?' grave':'')+'" aria-label="'+k+'">'+los(...EST[k])+'<em>'+({sede:'com sede'}[k]||k)+'</em></span>').join('');}
+    /* armadura: só aparece quando o que se veste protege */{const a=ARMORS[p.armor],t=a&&a.prot>0,q=t?armorMaxDur(p.armor):1;B.am.style.display=t?'':'none';if(t){larg(am,U*Math.max(110,Math.min(230,150*Math.sqrt(q/150))));enche(am,(armorDur[p.armor]??q)/q,dt);}}
+    /* estados do corpo: a lista e a gravidade vêm de 89zzz-estados; só o que já pesa (fase 2 em diante, ou sem fase) ganha sinal */
+    if((estT-=dt)<=0&&V8.estados){estT=.3;const L=[],vi=new Set();for(const e of V8.estados.agora()){if(e.fase===1||!EST[e.k]||vi.has(e.k))continue;vi.add(e.k);L.push(e);}L.sort((a,b)=>b.grave-a.grave);const q=L.map(e=>e.k+(e.grave?'!':'')).join();if(q!==estV){estV=q;B.est.innerHTML=L.slice(0,7).map(e=>'<div'+(e.grave?' class="g"':'')+' role="img" aria-label="'+e.nome+'"><img src="@DADOS@hud/'+EST[e.k][0]+'.jpg" alt="" draggable="false"></div>').join('');}}
+    const acesa=p.torchOn||(V8.armaD||p.weapon)==='tochaArma';
     /* fora de luta e inteiro, as barras se recolhem */
     const luta=(typeof lockTarget!=='undefined'&&lockTarget&&!lockTarget.dead)||p.atkT>0||p.blocking||(V8.perigo&&V8.perigo>0);
-    if(luta||f<.999||sf<.98||acesa||L.length)calmoT=0;else calmoT+=dt;const md=settings.hudMode||'padrao';B.vit.classList.toggle('fora',calmoT>({imersivo:2,expandido:1/0}[md]||5));
+    if(luta||f<.999||sf<.98||acesa||estV)calmoT=0;else calmoT+=dt;const md=settings.hudMode||'padrao';B.vit.classList.toggle('fora',calmoT>({imersivo:2,expandido:1/0}[md]||5));
     /* imersivo: as mãos também se recolhem; voltam na luta, no perigo e quando o que se leva muda */
-    const mao=(V8.armaD||p.weapon)+(V8.cintoI|0)+(p.shieldType||'')+(p.torchOn?1:0);if(mao!==maoAnt){maoAnt=mao;maoT=4;}else maoT-=dt;const fm=md==='imersivo'&&maoT<=0&&calmoT>2;if(fm!==maoF){maoF=fm;for(const e of MAOS)e.classList.toggle('fora',fm);}
+    const m4=V8.maos4,lz=m4&&m4.luz(),cu=m4&&m4.cura();const mao=(V8.armaD||p.weapon)+(V8.cintoI|0)+(p.shieldType||'')+(V8.maoE||'')+(lz?lz.k+lz.on:'')+(cu?cu.k:'');if(mao!==maoAnt){maoAnt=mao;maoT=4;}else maoT-=dt;const fm=md==='imersivo'&&maoT<=0&&calmoT>2;if(fm!==maoF){maoF=fm;for(const e of MAOS)e.classList.toggle('fora',fm);}
     /* objetivo: acende quando muda, esmaece depois */
     const qt=document.getElementById('questTxt'),ot=(qt&&qt.textContent||'').trim();if(ot!==objAnt){objAnt=ot;objT=5;B.obp.textContent=ot;}/* o objetivo é o último da fila: espera a tela calar */const vez=!V8.fila||V8.fila.livre;if(vez)objT-=dt;B.ob.classList.toggle('vazio',!ot);B.ob.classList.toggle('calmo',objT<=0||!vez);
-    /* losango: ↑ arma · ← escudo · → munição · ↓ cinto (a tocha é uma coisa do cinto) */
-    const w=WEAPONS[(V8.armaD||p.weapon)]||{},am=w.ammo?(p[w.ammo]|0):null;
-    SL.d.classList.toggle('nada',!w.ammo);if(w.ammo)slot(SL.d,{key:'c'+w.ammo+am+tec('municao'),ic:'vazio',img:w.ammo==='bolts'?'c:bolts':w.ammo==='arrows'?'c:arrows':'c:stones',n:am,vz:am===0,kbd:tec('municao')});
-    const sh=p.shieldType||'pequeno';slot(SL.e,{key:'e'+sh+tec('escudo'),ic:'vazio',img:sh==='nenhum'?null:'s:'+sh,kbd:tec('escudo')});
-    const du=typeof durability!=='undefined'&&durability[(V8.armaD||p.weapon)]!=null&&typeof weaponMaxDur==='function'?Math.max(0,Math.min(1,durability[(V8.armaD||p.weapon)]/weaponMaxDur((V8.armaD||p.weapon)))).toFixed(2):null;
-    slot(SL.c,{key:'d'+(V8.armaD||p.weapon)+du+tec('arma'),ic:'vazio',img:'w:'+(V8.armaD||p.weapon),kbd:tec('arma'),du});
-    const CT=V8.cinto,ci=CT&&CT[V8.cintoI|0];
-    if(ci){const n=ci.n(),nome=typeof ci.nome==='function'?ci.nome():ci.nome;const toc=ci.k==='w:tochaArma';slot(SL.b,{key:'b'+(ci.k||ci.id)+n+tec('usar')+(toc&&p.torchOn?1:0),ic:'vazio',img:ci.k,n:null/* a quantidade já está no nome, embaixo */,vz:n<=0,aceso:toc&&p.torchOn,kbd:tec('usar'),du:toc?Math.min(1,(p.torch||0)/240).toFixed(2):null});
-      const px=CT[((V8.cintoI|0)+1)%CT.length],pk=px&&px!==ci?px.k:'';const PX_=document.querySelector('#hx .prox .in');if(PX_.k!==pk){PX_.k=pk;PX_.innerHTML=pk&&V8.img?V8.img(pk):'';}
-      const t=nome+(toc?'':'<small>×'+n+'</small>');if(B.it.t!==t)B.it.innerHTML=B.it.t=t;}
-    /* o nome da arma aparece ao trocar, depois some */
-    const an=(w.name||'')+(ESC[sh]?' · '+ESC[sh]:'');if(an!==armaAnt){armaAnt=an;armaT=5;B.ar.textContent=an;}armaT-=dt;B.ar.classList.toggle('calmo',armaT<=0&&!luta);
+    /* losangos por função; o gasto só aparece quando preocupa */
+    const wd=V8.armaD||p.weapon,w=WEAPONS[wd]||{},mun=w.ammo?(p[w.ammo]|0):null,gas=id=>{if(typeof durability==='undefined'||durability[id]==null||typeof weaponMaxDur!=='function')return null;const f=Math.max(0,Math.min(1,durability[id]/weaponMaxDur(id)));return f<.5?f.toFixed(2):null;};
+    const du=gas(wd);slot(SL.d,{key:'d'+wd+du,ic:'vazio',img:'w:'+wd,du});
+    /* munição: só tem o que mostrar com arma que atira */const mk=w.ammo&&{arrows:'c:arrows',bolts:'c:bolts',stones:'c:stones'}[w.ammo]||null;SL.mu.classList.toggle('nada',!mk);slot(SL.mu,{key:'m'+mk+mun,ic:'vazio',img:mk,n:mk?mun:null,vz:!!mk&&mun<=0});
+    const re=V8.eq&&V8.eq.reserva,mE=V8.maoEsq?V8.maoEsq():{};{const k=re&&re!==wd&&ownedWeapons.has(re)?'w:'+re:'',el=B.rv||(B.rv=hx.querySelector('.rv'));if(el&&el.rk!==k){el.rk=k;el.classList.toggle('nada',!k);el.innerHTML=k?V8.img(k):'';}}
+    /* arma de duas mãos: a esquerda mostra a mesma arma, apagada, porque está ocupada */
+    const sh=p.shieldType||'pequeno',me=V8.maoE,cede=!!mE.duas,de=me&&!cede?gas(me):null;SL.e.classList.toggle('nada',!me&&!cede&&sh==='nenhum');slot(SL.e,{key:'e'+(cede?'2'+wd:me||sh)+de,ic:'vazio',img:cede?'w:'+wd:me?'w:'+me:sh==='nenhum'?null:V8.escudos?'k:esc_'+sh:'s:'+sh,du:de});SL.e.classList.toggle('cede',cede);
+    KB.forEach((b,i)=>{const t=tec(KI[i]);if(b.t!==t){b.textContent=b.t=t;b.classList.toggle('seta',/^[↑↓←→]$/.test(t));}});
+    if(lz)slot(SL.c,{key:'l'+lz.k+lz.n+lz.on,ic:'tocha',img:lz.k,vz:lz.n<=0&&!lz.on,aceso:lz.on});
+    {const cl=V8.consumo&&V8.consumo.luz,on=!!(lz&&lz.on)||wd==='tochaArma'&&p.torch>0,t=on?lz&&lz.k!=='w:tochaArma'&&cl&&V8.consumo.luzOn&&cl.s>0&&!p.torchOn?(cl.m0=Math.max(cl.m0||0,cl.s),cl.s/cl.m0):Math.min(1,(p.torch||0)/240):0,q=on?t.toFixed(3):'';if(arV!==q){arV=q;SL.ar.classList.toggle('on',on);SL.ar.classList.toggle('fim',on&&t<.15);if(on)SL.arp.style.strokeDashoffset=(100-t*100).toFixed(1);}}
+    if(cu)slot(SL.b,{key:'c'+cu.k+cu.n,ic:'vazio',img:cu.k,n:cu.n,vz:cu.n<=0});
+    const CT=V8.cinto;if(CT)B.c4.forEach((el,i)=>{const c=CT[i],n=c&&c.k?c.n():0,on=(V8.cintoT||0)>0&&(V8.cintoI|0)===i,q=(c&&c.k||'')+'|'+n+'|'+on;if(c4V[i]===q)return;c4V[i]=q;
+      el.className=(c&&c.k?n>0?'':'fim':'nada')+(on?' on':'');el.innerHTML=(c&&c.k&&V8.img?V8.img(c.k)+'<em>'+n+'</em>':'')+'<kbd>'+(i+1)+'</kbd>';});
+    /* montaria: apagada sem cavalo, metros quando ele está longe, acesa na sela */
+    const M=V8.montaria,tem=M&&M.ok&&M.tipo&&!M.morto,dm=tem&&!M.montado?Math.round(Math.hypot(M.x-p.pos.x,M.z-p.pos.z)/5)*5:0,mv=(tem?1:0)+'|'+(tem&&M.montado?1:0)+'|'+(dm>10?dm:0);if(mv!==mtV){mtV=mv;B.mt.className='mt rec'+(tem?M.montado?' on':'':' nada')+(maoF?' fora':'');B.mt.innerHTML='<i></i>'+(dm>10?'<em>'+(dm>995?'longe':dm+' m')+'</em>':'')+'<kbd>O</kbd>';}
     /* almas */
     if(p.souls!==almas){if(almas>=0&&p.souls>almas){B.al.classList.remove('ganha');void B.al.offsetWidth;B.al.classList.add('ganha');}almas=p.souls;B.alb.textContent=(p.souls|0).toLocaleString('pt-BR');}
     }
   let t0=performance.now();const loop=()=>{const n=performance.now();try{tick(Math.min(.1,(n-t0)/1000));}catch(e){if(!V8.hxErr){V8.hxErr=e;console.error('hud',e);}}t0=n;requestAnimationFrame(loop);};requestAnimationFrame(loop);
-  V8.hud={tick};
+  /* a armadura gasta usa o retrato dela mesma, o do inventário */
+  V8.hud={tick,los:(k,c)=>{if(k==='armadura'){const u=V8.icone&&V8.icone('a:'+player.armor);return los('vida','170,110,70',c).replace(/background-image:url\([^)]*\)/,u?'background-image:url('+u+');background-size:92% 92%;background-position:50%;background-repeat:no-repeat;filter:brightness(1.35)':'');}return EST[k]?los(...EST[k],c):'';}};
 }

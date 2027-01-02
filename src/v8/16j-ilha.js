@@ -126,7 +126,7 @@
     /* o vento do mar varre a bruma fina; névoa, neve e tempestade continuam fechando o ar. 0 a 1 */
     limpo:(x,z)=>{const a=V8.ilha.abertoK(x,z),w=weather.cur;return a<=0?0:a*(1-ss(.0085,.013,(w.fog||0)*(1-.6*(w.clear||0))))*(1-V8.ilha.fimK(x,z));},
     /* os bosques das terras novas: manchas com clareira; na terra seca do sudeste, ralos. 0 a 1 */
-    bosque:(x,z)=>{const w=tn(x,z);if(w<.15)return 0;return ss(.15,.6,w)*ss(.47,.59,fbm(x*.0016+20,z*.0016+4,3)+.13*Math.min(1,MP.peso('pinho',x,z)+MP.peso('mata',x,z))-.09*MP.peso('capim',x,z)-.06*MP.peso('brejo',x,z))*ss(.30,.52,fbm(x*.011+7,z*.011+1,2)+.06)*ss(45,150,costa(x,z))*(1-ss(.15,.6,MP.peso('cinza',x,z)+MP.peso('areia',x,z)))*(1-.75*MP.peso('gelo',x,z))*(1-.5*MP.peso('seco',x,z));},
+    bosque:(x,z)=>{const w=tn(x,z);if(w<.15)return 0;return ss(.15,.6,w)*ss(.47,.59,fbm(x*.0016+20,z*.0016+4,3)+.13*Math.min(1,MP.peso('pinho',x,z)+MP.peso('mata',x,z))-.09*MP.peso('capim',x,z)-.06*MP.peso('brejo',x,z))*ss(.30,.52,fbm(x*.011+7,z*.011+1,2)+.06)*ss(45,150,costa(x,z))*(1-ss(.15,.6,MP.peso('cinza',x,z)+MP.peso('areia',x,z)))*(1-.75*MP.peso('gelo',x,z))*(1-ss(.25,.7,MP.peso('seco',x,z)*ss(800,1180,Math.hypot(x-5930,z+230))));},/* no deserto rochoso não há mata; em volta de Anathelion, sim */
     /* quanto a terra é seca: areia, capim seco e cinza */
     secoK:(x,z)=>Math.min(1,MP.peso('areia',x,z)+.65*MP.peso('seco',x,z)+.45*MP.peso('cinza',x,z)),
     /* a pele do chão na orla: sem capim nem lama, o seixo vem no shader do chão (aMix.z de 1 a 2) */

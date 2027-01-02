@@ -5,8 +5,8 @@
    No portal da mina velha não soa nada: é isso que incomoda. */
 {
   const {ss}=V8,C=V8.ferrugal,{mundo,LUG}=C,hyp=Math.hypot,A=Math.random,PI=Math.PI,E=C.som={laco:{},n:{},log:[]},LA={};
-  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;s.playbackRate.value=rate;
-      L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g,rate);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.5);};
   /* na tela de passagem o mundo para, e com ele este relógio: quem cala os laços é o temporizador */
   const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');};setInterval(()=>{if(passando())for(const n in LA)if(E.laco[n])laco(n,0);},250);

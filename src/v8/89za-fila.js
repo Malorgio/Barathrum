@@ -34,8 +34,8 @@
     else if(Q.length&&!fala){at=Q.shift();FE.textContent=at;FE.classList.add('on');t=Math.min(4.2,1.7+at.length*.035);}
     if(luNo){luT-=dt;if(luT<=0){luNo=false;LE.classList.remove('on');luT=-.95;}}
     else if(luT<0)luT=Math.min(0,luT+dt);
-    else if(lug&&!cena&&V8.destino&&player.zone==='vila'&&CIDS.has(lug[0])&&currentArea().name!==lug[0])lug=null;/* nome de cidade só vale dentro dela */
-    else if(lug&&!cena){esp+=dt;if(!fala&&!at&&!Q.length){LE.querySelector('b').textContent=lug[0];LE.querySelector('span').textContent=lug[1];LE.classList.add('on');luNo=true;luT=4;lug=null;}else if(esp>14)lug=null;}
+    else if(lug&&!cena&&V8.destino&&(player.zone==='vila'||player.zone==='lumia')&&CIDS.has(lug[0])&&currentArea().name!==lug[0])lug=null;/* nome de cidade só vale dentro dela */
+    else if(lug&&!cena){esp+=dt;if(!fala&&!at&&!Q.length){LE.querySelector('b').textContent=lug[0];LE.querySelector('span').textContent=lug[1];LE.classList.add('on');luNo=true;luT=4;if(!lug[1]&&V8.descoberta&&V8.descoberta.entra)V8.descoberta.entra(lug[0]);/* o som da terra nova (89zz3e) nasce com o nome; quem tem título embaixo é gente */lug=null;}else if(esp>14)lug=null;}
     document.body.classList.toggle('v8msg',fala||!!at||luNo);
     /* o chefe já tem o nome na barra: a fala dele não repete */{const b=fala&&document.querySelector('#dialogue b'),n=document.getElementById('bossName');document.body.classList.toggle('v8eco',!!(b&&n&&document.body.classList.contains('v8chefe')&&b.textContent.trim()===n.textContent.trim()));}};
   /* quem pergunta se há texto na tela: o objetivo, que é o último da fila */

@@ -10,7 +10,7 @@
   {const st=28,NQ=16,TL=st*NQ,ret=(x,z,a,b,c,d)=>x>a&&x<b&&z>c&&z<d;
    const dono=(x,z)=>ret(x,z,-3200,40,-2950,-118)&&!V8.oeste.noW(x,z)||ret(x,z,-300,2940,-2750,82)||ret(x,z,-4300,-1060,-480,144)&&V8.oeste.noW(x,z)||ret(x,z,100,3508,-300,3108)&&V8.sudeste.noU(x,z)&&!(x<=1087&&z>=215)||ret(x,z,-1505,1087,215,3095);
    const LG=V8.longeCosta=new THREE.Group();LG.userData.keep=true;raiz.add(LG);const QL=new Map(),mat=V8.serraMat(1);mat.side=THREE.FrontSide;let fila=[],ger=null,ox=1e9,oz=1e9;
-   /* em volta do fiorde de Hrafnvik a malha é quatro vezes mais fina: a de 28 m deixava buraco e pedra solta no paredão */const NQ0=NQ,st0=st;function* faz(a,b){const X=a*TL,Z=b*TL,fi=X<2360&&X+TL>920&&Z<-2380&&Z+TL>-3820,NQ=fi?NQ0*4:NQ0,st=fi?st0/4:st0,W=NQ+3,H=new Float32Array(W*W);
+   /* em volta do fiorde de Hrafnvik a malha é quatro vezes mais fina: a de 28 m deixava buraco e pedra solta no paredão */const NQ0=NQ,st0=st;function* faz(a,b){const X=a*TL,Z=b*TL,fi=(X<2360&&X+TL>920&&Z<-2380&&Z+TL>-3820||X<650&&X+TL>370&&Z<3340&&Z+TL>2800/* o Canal do Sal */||V8.MORV&&X<6700&&X+TL>5380&&Z<160&&Z+TL>-560||V8.frio&&V8.frio.quadro(X,Z,TL)/* a Serra da Geada Velha: vale e passo se leem de longe */||V8.alagado&&V8.alagado.quadro(X,Z,TL)/* charco e mata afogada: canal e ilha também */),NQ=fi?NQ0*4:NQ0,st=fi?st0/4:st0,W=NQ+3,H=new Float32Array(W*W);
      for(let j=0;j<W;j++){for(let i=0;i<W;i++)H[j*W+i]=I.chaoDe(X+(i-1)*st,Z+(j-1)*st,st,1);if(j%3===2)yield;}
      const g=new V8Geo();g.x.aNeve={a:[],n:1};const meu=[];
      for(let j=0;j<=NQ;j++){for(let i=0;i<=NQ;i++){const x=X+i*st,z=Z+j*st,k=(j+1)*W+i+1,h=H[k],s=I.costa(x,z),nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),gg=hyp(nx,nz),rr=.72+fbm(x*.02,z*.02,3)*.5;
@@ -54,9 +54,11 @@
       ${ON.map(o=>`h+=${f(o[3])}*cr(sin(${f(o[0])}*w.x+${f(o[1])}*w.z-${f(o[2])}*t));`).join('')}
       vC=h;h*=smoothstep(.4,5.,d)*(.75+.6*smoothstep(-60.,-500.,q.x));h+=.30*cr(sin(${f(KP)}*q.x-${f(WP)}*t))*smoothstep(.15,1.1,d)*smoothstep(-95.,-20.,q.x);
       w.y+=h*fr*smoothstep(900.,300.,length(position.xz));gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-    fragmentShader:comum+`uniform sampler2D wn,nz,hT;uniform vec4 gJ;uniform vec3 hor,ceu,luz,sol,solC,nev;uniform float ak,dens;varying vec3 w;varying float vC;
-     void main(){vec2 u=w.xz,q=costa(u);if(q.x>70.)discard;vec3 E=w-cameraPosition;float d=length(E);E/=d;
-      float f=fundo(q);vec2 hu=(u-gJ.xy)/gJ.z+.5;vec2 hb=min(hu,1.-hu);float kh=smoothstep(0.,.08,min(hb.x,hb.y));if(kh>0.&&gJ.z<400.)f=mix(f,${f(MAR)}-texture2D(hT,hu).r,kh);
+    fragmentShader:comum+`/* a placa interpola textura em degraus de 1/256: a 35 m por ponto, a espuma saía em faixas. Aqui a conta é feita inteira */
+     vec4 liso(sampler2D s,vec2 u){vec2 n=vec2(textureSize(s,0)),q=u*n-.5,i=floor(q),k=q-i;ivec2 a=ivec2(i),m=ivec2(n)-1;return mix(mix(texelFetch(s,clamp(a,ivec2(0),m),0),texelFetch(s,clamp(a+ivec2(1,0),ivec2(0),m),0),k.x),mix(texelFetch(s,clamp(a+ivec2(0,1),ivec2(0),m),0),texelFetch(s,clamp(a+ivec2(1,1),ivec2(0),m),0),k.x),k.y);}
+     uniform sampler2D wn,nz,hT;uniform vec4 gJ;uniform vec3 hor,ceu,luz,sol,solC,nev;uniform float ak,dens;varying vec3 w;varying float vC;
+     void main(){vec2 u=w.xz,q=liso(sT,u/${f(LT)}+.5).rg;if(q.x>70.)discard;vec3 E=w-cameraPosition;float d=length(E);E/=d;
+      float f=fundo(q);vec2 hu=(u-gJ.xy)/gJ.z+.5;vec2 hb=min(hu,1.-hu);float kh=smoothstep(0.,.08,min(hb.x,hb.y));if(kh>0.&&gJ.z<400.)f=mix(f,${f(MAR)}-liso(hT,hu).r,kh);
       f+=w.y-(${f(MAR)});if(f<-.05&&kh>.9)discard;
       float n1=texture2D(nz,u*.013+t*.0012).r,n2=texture2D(nz,u*.071-t*.004).r,n3=texture2D(nz,u*.29+t*.011).r;
       /* a inclinação da onda, a mesma conta do vértice, e o miúdo por cima */
@@ -76,14 +78,17 @@
       /* corpo da água: verde de fundo de seixo no raso, chumbo no fundo */
       vec3 raso=vec3(.105,.150,.128),fundoC=vec3(.018,.036,.042);vec3 co=mix(raso,fundoC,1.-exp(-max(f,0.)*.42))*luz;
       co+=vec3(.03,.075,.062)*luz*smoothstep(.15,.6,vC)*max(0.,1.-abs(E.y)*2.)*smoothstep(1.,6.,f);
+      ${V8.MORV?`/* o Braço de Anathelion: água de ardósia com ferro em suspensão, barrenta no raso; clareia para o mar comum lá fora */{float mv=1.-smoothstep(760.,1180.,length(u-vec2(5930.,-230.)));if(mv>0.){vec3 cm=mix(vec3(.185,.132,.078),vec3(.026,.050,.042),1.-exp(-max(f,0.)*.30))*(.86+.28*n1)*luz+vec3(.050,.074,.050)*luz*smoothstep(.15,.6,vC)*max(0.,1.-abs(E.y)*2.)*smoothstep(1.,6.,f);co=mix(co,cm,mv);cr_=mix(cr_,mix(vec3(dot(cr_,vec3(.3,.5,.2))),cr_,.62)*vec3(.90,.95,.84),mv);}}`:''}
       vec3 c=mix(co,cr_,F);
       c+=solC*(pow(max(dot(r,sol),0.),220.)*2.2+pow(max(dot(r,sol),0.),24.)*.10);
       /* espuma: a língua que sobe o seixo, a crista que quebra, carneiros com vento */
       float fd=smoothstep(260.,40.,d),n4=texture2D(nz,u*.93-t*.017).r,ph=sin(${f(KP)}*q.x-${f(WP)}*t+(n1-.5)*2.2),ren=n2*.30+n3*.38+n4*.32,fio=smoothstep(.10,.0,abs(n3-.5))*.6+smoothstep(.08,.0,abs(n4-.5))*.5;
-      float e1=smoothstep(.62,.0,f+(ren-.5)*.8-.12*ph)*smoothstep(-.05,.03,f);
+      /* a língua é renda: cheia na ponta, em fios para trás, com vãos onde a onda ainda não chegou. Em barranca a água só lambe */
+      float lg=smoothstep(.30,.62,texture2D(nz,u*.031+vec2(t*.006,0.)).r+.16*ph),n5=texture2D(nz,u*2.3+t*.03).r,fr_=max(0.,f+(ren-.5)*.55-.10*ph);
+      float e1=(smoothstep(.20,.0,fr_)*(.30+.55*smoothstep(.34,.60,n5*.5+n4*.5))+smoothstep(.95,.10,fr_)*fio*.75)*(.25+.75*lg)*smoothstep(-.03,.05,f);
       float e2=(smoothstep(.72,.98,ph+(n2-.5)*.5)+smoothstep(-.4,.8,ph)*fio*.55)*smoothstep(2.6,1.2,f)*smoothstep(.1,.5,f)*mix(.55,smoothstep(.38,.58,ren),fd);
       float e3=smoothstep(.40,.62,vC*fr+(n1-.5)*.25)*smoothstep(.54,.62,ren)*smoothstep(3.,8.,f)*smoothstep(420.,90.,d)*fr;
-      float e=clamp(max(max(e1*(.35+.8*ren),e2*.9),e3*.7),0.,1.);
+      float e=clamp(max(max(e1,e2*.8),e3*.7),0.,.86);
       c=mix(c,vec3(.66,.69,.68)*luz,e);
       float al=max(max(mix(.30,.99,smoothstep(0.,2.6,f)),F),e)*smoothstep(-.05,.10,f);
       float af=1.-exp(-max(d-90.,0.)*ak*.62);af=max(af,smoothstep(1250.,1840.,d));c=mix(c,hor,af);
@@ -95,18 +100,18 @@
    const o=V8.mar=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=1;o.userData.keep=true;o.userData.tag='agua';o.visible=false;raiz.add(o);}
   /* ================= SEIXO E ROCHEDO, em quadros de 96 m em volta de quem anda ================= */
   const TQ=96,QU=new Map(),SOL=V8.solidosOrla=new Map(),Q=new THREE.Quaternion(),EU=new THREE.Euler();
-  const seixoG=[0,1].map(q=>{const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*(q?1.25:1),p.getY(i)*(q?.42:.55),p.getZ(i)*(q?.8:.95));const c=[];for(let i=0;i<p.count;i++)c.push(1,1,1);g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));{const n=g.attributes.normal,ax=q?1.25:1,ay=q?.42:.55,az=q?.8:.95,v=V(0,0,0);for(let i=0;i<p.count;i++){v.set(p.getX(i)/ax/ax,p.getY(i)/ay/ay,p.getZ(i)/az/az).normalize();n.setXYZ(i,v.x,v.y,v.z);}}return g;});
-  const seixoM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.82,metalness:0});seixoM.userData.v8a=true;
+  const seixoG=[0,1].map(q=>{const g=new THREE.IcosahedronGeometry(1,3),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*(q?1.25:1),p.getY(i)*(q?.42:.55),p.getZ(i)*(q?.8:.95));const c=[];for(let i=0;i<p.count;i++){/* pedra rolada: torta, pintada e escura embaixo */const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i),b=.90+.24*V8.fbm(X*1.3+q*7,Y*1.7+Z*1.4,2);p.setXYZ(i,X*b,Y*b,Z*b);const k=(.55+.75*V8.fbm(X*4+q*5,Z*4+Y*5,3))*(Y<-.12?.6:1);c.push(k,k*.98,k*.94);}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));{const n=g.attributes.normal,ax=q?1.25:1,ay=q?.42:.55,az=q?.8:.95,v=V(0,0,0);for(let i=0;i<p.count;i++){v.set(p.getX(i)/ax/ax,p.getY(i)/ay/ay,p.getZ(i)/az/az).normalize();n.setXYZ(i,v.x,v.y,v.z);}}return g;});
+  const seixoM=new THREE.MeshStandardMaterial({color:0xb0aaa0,roughness:.82,metalness:0,vertexColors:true});seixoM.userData.v8a=true;V8.graoPerto(seixoM);
   const inst=(geo,mat,L,sombra,cor)=>{const m=new THREE.InstancedMesh(geo,mat,L.length);const c=C(0);L.forEach((q,i)=>{m.setMatrixAt(i,q[0]);if(cor)m.setColorAt(i,c.setRGB(...q[1]));});m.castShadow=sombra;m.receiveShadow=true;m.userData.keep=true;m.userData.tag='rocha';m.computeBoundingSphere();raiz.add(m);return m;};
   const mt=(x,y,z,s,sy,r)=>new THREE.Matrix4().compose(V(x,y,z),Q.setFromEuler(EU.set((r()-.5)*.5,r()*6.28,(r()-.5)*.5)).clone(),V(s,s*sy,s));
   const perto_=(a,b)=>{const cx=(a+.5)*TQ,cz=(b+.5)*TQ,s=I.costa(cx,cz);return s<170&&s>-130||I.ILH.some(q=>hyp(q.x-cx,q.z-cz)<q.r+90);};
   const fazPedra=(a,b)=>{const r=rnd((a+90)*733+(b+90)*131+5),L=[],ob=[],x0=a*TQ,z0=b*TQ,ks=I.sulK(x0+TQ/2,z0+TQ/2);
     for(let i=0;i<mix(64,20,ks);i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks),q=r();if(s<-34||s>W+34||I.trilha(x,z)[0]<6||I.cidade&&I.cidade(x,z))continue;
-      /* rochedo se junta: grupos de pedra, com vão para passar entre eles */if(noise(x*.045+3,z*.045)<mix(.50,.66,ks))continue;
+      /* rochedo se junta: grupos de pedra, com vão para passar entre eles */if(noise(x*.045+3,z*.045)<mix(.50,.66,ks)||V8.morviel&&V8.morviel.semPedra(x,z))continue;
       const k=.45+q*q*q*mix(3.4,1.5,ks),y=groundH(x,z);{const t=.85+r()*.35;L.push([mt(x,y-.22*k,z,k,.7+r()*.4,r),[1.35*t,1.52*t,1.72*t]]);}if(k>.65)ob.push({x,z,r:k*.84});}
-    return{m:L.length?inst(V8.boulder,V8.rockM,L,true,true):null,ob};};
+    return{m:L.length?inst(V8.boulder,V8.rochaM,L,true,true):null,ob};};
   const fazSeixo=(a,b)=>{const r=rnd((a+90)*419+(b+90)*83+9),L=[[],[]],x0=a*TQ,z0=b*TQ,ks=I.sulK(x0+TQ/2,z0+TQ/2),n=mix(420,1050,ks);
-    for(let i=0;i<n;i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks);if(s<-7||s>W+4)continue;if(noise(x*.13,z*.13)<.32&&r()<.7)continue;
+    for(let i=0;i<n;i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks);if(s<-7||s>W+4||V8.morviel&&V8.morviel.semPedra(x,z))continue;if(noise(x*.13,z*.13)<.32&&r()<.7)continue;
       const q=r(),k=.07+q*q*q*.30,v=.10+r()*.15,ton=r(),mo=ss(3,-1,s)*.45;/* cinza, ardósia, ocre e uns brancos de quartzo */
       const c=ton>.95?[.46,.45,.42]:ton>.72?[v*1.18,v*.98,v*.80]:ton>.4?[v*.88,v*.95,v*1.02]:[v,v*.98,v*.93];L[r()<.5?0:1].push([mt(x,groundH(x,z)+k*.18,z,k,1,r),c.map(e=>e*(1-mo))]);}
     return L.map((q,i)=>q.length?inst(seixoG[i],seixoM,q,false,true):null).filter(Boolean);};
@@ -119,8 +124,8 @@
       else if(c.v&&n<2&&!c.s){c.s=fazSeixo(a,b);feito=1;}}};
   /* ================= SONS: gravações do Freesound (CC0), cada uma no seu lugar ================= */
   const LA={praia:{},rochedo:{},maraberto:{},gaivota:{}};I.som=LA;
-  const laco=(n,alvo)=>{const L=LA[n];L.alvo=alvo;if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers[n+'1']);s.loop=true;
-      L.g=ac.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||ac.destination);s.start(0,Math.random()*s.buffer.duration*.8);}
+  const laco=(n,alvo)=>{const L=LA[n];L.alvo=alvo;if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,b=realAudio.buffers[n+'1'];
+      L.g=ac.createGain();L.g.gain.value=0;L.g.connect(ambMaster||ac.destination);V8.fio(b,L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.8);};
   const sons=(on,s,p)=>{const k=I.sulK(p.x,p.z),beira=on?ss(230,12,s)*ss(-150,-15,s):0,v=.7+.5*forca,dia=1-ss(.25,.7,dayCycle.darkness||0);
     laco('praia',beira*k*.50*v);laco('rochedo',beira*(1-k)*.50*v);laco('maraberto',on?(ss(-25,-170,s)*.42+ss(460,140,s)*ss(10,90,s)*.12)*v:0);
@@ -140,5 +145,5 @@
     if(s<-850&&!(V8.trapaca&&V8.trapaca.fly)){const k=Math.pow(clamp((-s-850)/150,0,1.15),1.4)*3.4*dt,v=I.paraTerra(p.x,p.z);p.x+=v[0]*k;p.z+=v[1]*k;}
     if(s<-760){if((aviso-=dt)<=0){aviso=38;if(s>-850)flashPrompt('A névoa fecha na frente. Para lá, a ilha some.');}}else aviso=Math.min(aviso,4);};
   /* a câmera não afunda na onda */
-  const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);if(!started||player.zone!=='vila'||V8.foto)return;const c=camera.position;if(c.x*c.x+c.z*c.z<4e6||!I.noMar(c.x,c.z))return;const y=onda(c.x,c.z)+.42;if(c.y<y){c.y=y;camera.updateMatrixWorld();}};
+  const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);if(!started||player.zone!=='vila'||V8.foto||V8.nado&&V8.nado.on&&V8.nado.emb)return;const c=camera.position;if(c.x*c.x+c.z*c.z<4e6||!I.noMar(c.x,c.z))return;const y=onda(c.x,c.z)+.42;if(c.y<y){c.y=y;camera.updateMatrixWorld();}};
 }

@@ -38,7 +38,7 @@ label{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px;cur
 <canvas id="chao"></canvas><canvas id="cima" tabindex="0" role="img" aria-label="Mapa da ilha. Arraste para mover, use a roda ou as teclas mais e menos para o zoom, setas para andar."></canvas>
 <div id="espera">Abrindo o relevo…</div>
 <button id="abre" aria-label="Abrir lista de lugares" aria-expanded="false">☰</button>
-<aside id="lado"><h1>Barathrum</h1><p>Relevo, estradas e biomas lidos do jogo em 24/12/2026</p>
+<aside id="lado"><h1>Barathrum</h1><p>Relevo, estradas e biomas lidos do jogo em 27/12/2026</p>
 <input id="busca" type="search" placeholder="Buscar lugar" aria-label="Buscar lugar"><nav id="lista"></nav><div id="camadas"></div></aside>
 <div id="bot"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="toda" aria-label="Ver a ilha inteira"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button><button id="medir" aria-label="Medir distância" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 15 15 2l5 5L7 20zM6 11l2.500 2.500M9 8l1.500 1.500M12 5l2.500 2.500"/></svg></button></div>
 <section id="ficha" hidden aria-live="polite"><button id="fecha" aria-label="Fechar">×</button><h3></h3><small></small><p></p></section>
@@ -56,6 +56,12 @@ const LUG=[
 ['salmoura','Salmoura',-300,2280,'cidade','A do Sal. Ruas sobre estacas, na margem norte do lago.'],
 ['hrafnvik','Hrafnvik',1640,-3100,'cidade','A dos Corvos. Casas de madeira e turfa em degraus sobre o fiorde, com cais e barcos.'],
 ['vila-do-nevoeiro','Vila do Nevoeiro',-4000,320,'cidade','Vila de passagem no encontro das estradas de Aldermere, Derradeira, Salmoura e Ferrugal, com o mosteiro dos escribas de Cuthbert no morro ao sul.'],
+['teropolitata','Leonathar',3800,-900,'cidade','Sem muro, entre um fosso raso e doze marcos, na planície seca perto da praia. Praça da Formatura vazia no centro, casa de banhos, pórtico e casernas. Já está no jogo; falta gente e som.'],
+['elysum','Morkberath',-2160,3090,'cidade','Vila murada no planalto do sudoeste, com o castelo no morro, a igreja de tijolo de torre solta e a liça fora do muro. Já está no jogo; falta gente e som.'],
+['morviel','Anathelion',6140,-160,'cidade','Ao pé do vulcão adormecido, sobre o Braço, com muralha, cais, ponte de sete arcos e a basílica no alto. Em prévia: ainda desligada no jogo.'],
+['vulcao','O Vulcão',5500,-10,'marco','Adormecido. Uma brecha na borda, um cone menor na encosta e um rio de pedra fria que desce até a água. Em prévia, com Anathelion.'],
+['garganta','Garganta do Braço',6620,-262,'marco','Paredões de basalto em colunas, com o farol de Anathelion ao sul. É por onde o barco entra no Braço. Em prévia, com Anathelion.'],
+['canal-do-sal','Canal do Sal',500,3065,'marco','Liga o lago de Salmoura ao mar por duzentos metros de terra baixa. Tem cais, caminho de sirga, ponte de um arco e comporta de maré.'],
 ['farol','O Farol',6646,3829,'ruina','Ruína na ponta sudeste, no fim da trilha que sai de Ukhumar.'],
 ['capela','A Capela',1892,3837,'ruina','Capela em ruína sobre o mar, com cemitério virado para a água.'],
 ['aldeia','A Aldeia',-5181,2027,'ruina','Aldeia abandonada na beira do Vale Afogado.'],
@@ -63,18 +69,19 @@ const LUG=[
 ['antas','As Antas',-3149,3506,'ruina','Três câmaras de pedra grande e a fila de pedras em pé que leva a elas.'],
 ['aqueduto','O Aqueduto',5921,2031,'ruina','Aqueduto quebrado, na terra seca a leste de Ukhumar.'],
 ['circulo-ancestral','Círculo Ancestral',92,30,'marco','Pedras em pé, ao lado de Aldermere.'],
-['lagoa','Lagoa da Revelação',-3690,660,'previsto','Onde a história começa: a praia, o píer e a ruína da tela de abertura, no alto do Vale Afogado. A trilha sobe 385 m até a portaria do mosteiro e desce ao largo da Vila do Nevoeiro. No jogo a lagoa ainda está no lugar antigo, ao sul de Aldermere.'],
+['lagoa','Lagoa da Revelação',-3690,660,'marco','Onde a história começa: a praia, o píer e a ruína da tela de abertura, no alto do Vale Afogado. A trilha sobe 385 m até a portaria do mosteiro e desce ao largo da Vila do Nevoeiro.'],
 ['ponte','Ponte da Caldeira',4770,-830,'marco','714 m de alvenaria sobre o estreito, em dezoito arcos.'],
 ...D.passos.map(a=>['passo-'+a[0],a[1],a[2],a[3],'marco','Passo de serra na estrada.']),
 ...D.jogo.map(l=>[l[0],l[1],l[2],l[3],'lugar',l[4]]),
+...(D.pousos||[]).map((a,i)=>['pouso-'+(i+1),a[0],a[1],a[2],'abrigo','Pouso de estrada: telhado, camas e fogueira para quem vem depois.']),
 ...D.abrigos.map((a,i)=>['abrigo-'+(i+1),a[0],a[1],a[2],'abrigo','Telhado, banco e uma faca presa à parede por corrente.'])];
 /* planejado, em outras frentes do projeto */
 const MASM=[['Cripta de St. Cuthbert',16,-75],['Fumeiro dos Três',-1700,1050],['O Sumidouro',1650,1510],['Mina do Degelo',-2250,-2430],['Forte do Passo Branco',-3864,-4166],['Catacumba dos Aûre',4435,-2494],['Porão do Anfiteatro',4615,-2613],['Igreja de Baixo',-3500,1750],['Casa das Comportas',-4300,2900],['Templo da Décima Terceira Hora',4900,2780],['Túmulo do Medidor de Dunas',6300,2600],['Garganta do Seixo',1140,3520],['Barco sob o Monte',840,-3640],['Casa do Nome Riscado',-6500,1240],['A Casa de Baixo',-6736,682]];
 MASM.forEach((m,i)=>LUG.push(['masmorra-'+(i+1),m[0],m[1],m[2],'masmorra','Masmorra prevista. Ainda não está no jogo.']));
 D.arr.forEach((c,i)=>c.l.forEach((l,k)=>LUG.push(['arredor-'+(i+1)+'-'+(k+1),l[0],l[1],l[2],'arredor','Arredores de '+c.n+', previsto: '+l[3]+'.'])));
 D.europa.forEach(l=>LUG.push(['e-'+l[0],l[1],l[2],l[3],'previsto',l[4]]));
-const REG=[['Dentes Brancos',-1300,-4950,30],['Mata sem Fundo',-3500,-1750,24],['Mata do Meio',-1650,900,22],['Planície da Cinza',4100,-1750,24],['Vale Afogado',-3300,1500,22],['Brejo dos Devolvidos',-4500,2700,24],['Terra das Pedras em Pé',3150,2300,22],['Dunas',6500,1750,22],['Ilha da Caldeira',6250,-250,22]],
-MARES=[['Baía de Hrafnvik',-300,-3960,22],['Baía de Seixo',650,4150,22],['Lago de Salmoura',-300,2700,17]];
+const REG=[['Dentes Brancos',-1300,-4950,30],['Mata sem Fundo',-3500,-1750,24],['Mata do Meio',-1650,900,22],['Planície da Cinza',4100,-1750,24],['Vale Afogado',-3300,1500,22],['Brejo dos Devolvidos',-4500,2700,24],['Terra das Pedras em Pé',3150,2300,22],['Dunas',6500,1750,22],['Ilha da Caldeira',5750,560,22]],
+MARES=[['O Braço',6330,-330,15],['Baía de Hrafnvik',-300,-3960,22],['Baía de Seixo',650,4150,22],['Lago de Salmoura',-300,2700,17]];
 const TIPO={cidade:'Cidade ou vila',ruina:'Ruína',marco:'Marco',lugar:'Lugar no jogo',abrigo:'Abrigo',previsto:'Lugar previsto, ainda fora do jogo',masmorra:'Masmorra prevista',arredor:'Arredores, previsto'};
 const CAM=[['curvas','Curvas',1],['mata','Mata',1],['estradas','Estradas',1],['grade','Grade',1],['nomes','Regiões',1],['planta','Construções',1],['previsto','Previstos',1],['arredor','Arredores',1],['masmorra','Masmorras',1]],L={};
 $('camadas').innerHTML=CAM.map(([k,n,v])=>`<label><input type="checkbox" id="c-${k}" ${v?'checked':''}>${n}</label>`).join('');
@@ -174,6 +181,8 @@ const pinta=()=>{if(!pronto)return;
  for(const r of D.rios){linha(r.p);traco('#4f86a3',clamp(9/m,1.6,40));if(m<6){linha(r.p);traco('#a9cfdd',clamp(7/m,.6,36));}}
  {const l=D.lagoa;g.beginPath();for(const c of l.c){c.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));g.closePath();}g.fillStyle='#a9cfdd';g.fill('evenodd');traco('#4f86a3',1.4);if(m<4){linha(l.trilha);traco('#fffef4',clamp(4/m,3,14));g.setLineDash([7,5]);linha(l.trilha);traco('#2f6fb0',clamp(2/m,1.6,8));g.setLineDash([]);const u=l.ruina;g.fillStyle='#3b3a36';const q=clamp(9/m,3,26);g.fillRect(X(u[0])-q/2,Y(u[1])-q/2,q,q);}}
  g.fillStyle='#a9cfdd';g.beginPath();g.arc(X(34),Y(40),13/m,0,7);g.fill();if(m<3)traco('#4f86a3',1.2);
+ if(D.canal){linha(D.canal);traco('#4f86a3',Math.max(20/m,2.6));if(m<8){linha(D.canal);traco('#a9cfdd',Math.max(17/m,1.2));}}
+ if(L.estradas&&m<5)for(const r of D.ruas||[]){linha(r.p);traco('#dcae8c',clamp(r.w/m,.8,60));}
  if(L.estradas){const V=D.vila,pr=[[V.ferro,1],[V.ladeira,0]];const lar=clamp(6.5/m,2.2,60);
   for(const t of D.trilhas)if(t.t){linha(t.p);traco('#6d4a2a',clamp(3/m,1.5,20),m>1?[6,4]:[14,8]);}
   g.lineCap='butt';for(const t of[...D.estradas,...D.trilhas.filter(t=>!t.t)]){linha(t.p);traco('#5e2418',lar+1.8);}for(const t of[...D.estradas,...D.trilhas.filter(t=>!t.t)]){linha(t.p);traco(m<.8?'#dcae8c':'#c8472f',lar);}

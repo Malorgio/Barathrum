@@ -1,0 +1,32 @@
+{
+"antes": 1500,
+"passos": [
+{
+"n": "ini",
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(11);\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<90000)await w2(100);await w2(1500);};1"
+},
+{
+"n": "es-ferrugal",
+"t": 300,
+"js": "const E=V8.leito.eixos.find(q=>q.nome==='Ferrugal');const i=Math.round(520/1.5),x=E.P[i*2],z=E.P[i*2+1],X=E.P[i*2+16],Z=E.P[i*2+17];await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(X-x,Z-z);camPitch=.30;for(let k=0;k<60&&(V8.faltaChao()>0||V8.leito.fila()>0);k++)await w2(250);await w2(2500);window.__r=[x|0,z|0,V8.leito.conta,+V8.leito.de(x,z)[3].toFixed(2),V8.leito.fila(),renderer.info.render.triangles];",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "es-ferrugal-meio",
+"t": 300,
+"js": "const E=V8.leito.eixos.find(q=>q.nome==='Ferrugal');const i=Math.round(2200/1.5),x=E.P[i*2],z=E.P[i*2+1],X=E.P[i*2+16],Z=E.P[i*2+17];await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(X-x,Z-z);camPitch=.30;for(let k=0;k<60&&(V8.faltaChao()>0||V8.leito.fila()>0);k++)await w2(250);await w2(2500);window.__r=[x|0,z|0,V8.leito.conta,+V8.leito.de(x,z)[3].toFixed(2),V8.leito.fila(),renderer.info.render.triangles];",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "es-salmoura",
+"t": 300,
+"js": "const E=V8.leito.eixos.find(q=>q.nome==='Salmoura');const i=Math.round(1980/1.5),x=E.P[i*2],z=E.P[i*2+1],X=E.P[i*2+16],Z=E.P[i*2+17];await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(X-x,Z-z);camPitch=.30;for(let k=0;k<60&&(V8.faltaChao()>0||V8.leito.fila()>0);k++)await w2(250);await w2(2500);window.__r=[x|0,z|0,V8.leito.conta,+V8.leito.de(x,z)[3].toFixed(2),V8.leito.fila(),renderer.info.render.triangles];",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "fim",
+"js": "",
+"v": "return __er"
+}
+]
+}

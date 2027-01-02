@@ -1,9 +1,9 @@
 /* ---------- V8.16d — O NORDESTE: CHÃO E TRAÇADO DA ESTRADA DE AURELIA ----------
-   A rua de Aurelia sai do portão nordeste, sobe em zigue-zague a Garganta dos Credores,
+   A rua de Aurelia sai do portão nordeste, sobe em curvas largas a Garganta dos Credores,
    corta a crista no Passo do Selo e desce um vale que se abre em pasto até a planície onde
    ficam as duas torres de ardósia. Mesmo molde do noroeste (16b): aqui só as contas; o que
    se vê e se toca fica em 84c. A estrada fica a oeste da faixa dos interiores (x 240 a 1140,
-   z −256): o zigue-zague só se abre para o lado de lá. */
+   z −256): a subida só se abre para o lado de lá. */
 {
   const {mix,ss,clamp,fbm}=V8,hyp=Math.hypot,R2D=180/Math.PI;
   const _den=V8.dentes,_gl=groundH;
@@ -18,12 +18,10 @@
   const AX=K.x-A.x,AZ=K.z-A.z,AL=hyp(AX,AZ),ex=AX/AL,ez=AZ/AL,nx=-ez,nz=ex;/* n: lateral, + para o lado dos interiores */
   const eixo=(x,z)=>{const dx=x-A.x,dz=z-A.z;return[dx*ex+dz*ez,dx*nx+dz*nz];};
   const doEixo=(t,l)=>[A.x+ex*t+nx*l,A.z+ez*t+nz*l];
-  const LE=48,LO=-104,RV=12;/* lances vão de LO (lado do Covil) a LE (lado do Ferreiro); curva de raio RV */
-  const ALVO=[0,LE,LO,LE,LO,0],nT=ALVO.length-2,span=[];let sp=0;for(let i=1;i<ALVO.length;i++){span.push(Math.abs(ALVO[i]-ALVO[i-1]));sp+=span[i-1];}
-  const TL=AL-nT*2*RV;/* o eixo que sobra para os lances */
-  const zig=[];{let t=0;for(let i=0;i<span.length;i++){const D=TL*span[i]/sp,l0=ALVO[i],l1=ALVO[i+1],L=hyp(D,l1-l0),n=Math.max(2,Math.round(L/2));
-      for(let k=i?1:0;k<=n;k++){const u=k/n;zig.push(doEixo(t+D*u,l0+(l1-l0)*u));}t+=D;
-      if(i<span.length-1){const s=Math.sign(l1-l0),n2=Math.round(Math.PI*RV/2);for(let k=1;k<=n2;k++){const a=k/n2*Math.PI;zig.push(doEixo(t+RV-RV*Math.cos(a),l1+s*RV*Math.sin(a)));}t+=2*RV;}}}
+  const LE=48,LO=-104,RV=12;/* até onde o morro foi alisado para a subida, dos dois lados do eixo */
+  /* 27/12, Felipe: "ruas em zigzag". Eram cinco lances retos com cotovelo de régua, que de longe riscavam um Z no morro.
+     Agora são três curvas largas e desiguais, pela mesma encosta: a altura vem do eixo, então o chão não muda. [fração do eixo, lateral] */
+  const zig=spline([[0,0],[.04,-6],[.17,-82],[.30,-36],[.45,36],[.58,-8],[.73,-76],[.87,-42],[.965,-5],[1,0]].map(([f,l])=>doEixo(AL*f,l)),2);
   /* ---- o Vale do Pasto: do Passo a Aurelia ---- */
   const F0={x:2000,z:-1680};/* praça dos Selos */
   const UX=.848/Math.hypot(.848,.53),UZ=-.53/Math.hypot(.848,.53);/* rumo do vale, de quem chega */
@@ -33,7 +31,7 @@
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
   const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
-  const chegada=spline([[67,-68],[73,-82],[80,-110],[88,-150],[95,-190],[A.x,A.z],doEixo(6,-6)],2);
+  const chegada=spline([...(V8.ALDRIO?[[141,-167],[138,-182],[121,-202]]:[[67,-68],[73,-82],[80,-110],[88,-150],[95,-190]]),[A.x,A.z],doEixo(6,-6)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
   const descida=EZ.desce(spline([K,[455,-738],[545,-805],[680,-885],[840,-985],[1010,-1095],[1190,-1200],[1370,-1320],[1550,-1430],[1730,-1540],[1870,-1615],[F0.x,F0.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2));
   const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];
@@ -90,7 +88,8 @@
   groundH=function(x,z){if(!noNE(x,z))return _gl(x,z);const r=hyp(x,z);
     if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
       const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
-    if(setor(rumo(x,z))<=0&&r<1050)return _gl(x,z);
+    /* 31/12: na beira do setor a conta de cá caía no anel cru e a de lá era o chão de base: paredão de até 15 m numa linha só. Agora as duas se misturam pelo peso do setor */
+    if(r<1050){const s=setor(rumo(x,z));if(s<=0)return _gl(x,z);if(s<1)return mix(_gl(x,z),fora(x,z),s);}
     return fora(x,z);};
   /* o anel do horizonte lê V8.dentes: no setor ele passa a desenhar a rampa, o passo e o vale */
   V8.dentes=function(x,z){const D=_den(x,z),r=hyp(x,z),b=rumo(x,z);if(setor(b)<=0||r<120)return D;const q=qR(r);

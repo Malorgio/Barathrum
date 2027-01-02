@@ -20,7 +20,7 @@ agua:{
   const D=V8.derradeira;if(D&&D.K&&D.mundo&&D.K.POCO){const[x,z]=D.mundo(D.K.POCO.u,D.K.POCO.v);addInteract('vila',x,z,2.8,'Tirar água do poço',()=>poco());}else console.warn('poço de Derradeira sem lugar');
   /* a corrente e o fogo oferecem quando não há outra coisa mais perto */
   const I1={label:'',fn:null},perto=()=>V8.fogoDe&&player.zone==='vila'&&V8.fogoDe(player.pos.x,player.pos.z,-1.5);
-  const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(b||!started||player.dead||V8.fazendo())return b;
+  const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(b||!started||player.dead||V8.fazendo()||player.swimming)return b;
     if(crua&&player.water>0&&perto()){I1.label='Ferver a água';I1.fn=()=>V8.faz('fervendo a água',(player.kit[CAN]||0)>0?3:6,()=>{if(!perto())return fe('O fogo ficou para trás.');crua=0;fe((player.kit[CAN]||0)>0?'Ferveu na caneca, gole por gole.':'Pedra quente dentro do couro, até borbulhar. Agora presta.');});return I1;}
     for(const f of V8.agua.fontes){const q=f();if(q)return q;}
     const c=aqui();if(!c)return b;const cheio=player.water>=cabe();if(cheio&&player.thirst>=95)return b;

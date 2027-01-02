@@ -4,7 +4,7 @@
    e se põem. Uma nuvem de pontos, um domo com a Via Láctea assada uma vez, a lua com fase, as nuvens da noite e a estrela cadente.
    Não depende do jogo: quem liga é o 89zk. Eixos: leste +x, norte -z. Ano de 72 dias (12 meses de 6), lua de 12 dias. */
 V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
-  const R=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z),LAT=38*R,ANO=72,LUA=12;
+  const R=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z),LAT=38*R,CICLO90=!/[?&]ciclo=antes/.test(location.search),ANO=CICLO90?12:72,LUA=CICLO90?4:12;/* com o dia de 90 minutos (05b, 31/12): mês de 1 dia e lua de 4, perto do ritmo de antes */
   let sm=20261225;const rnd=()=>{sm=sm+0x6D2B79F5|0;let t=Math.imul(sm^sm>>>15,1|sm);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   /* giro do céu: polo ao norte, a 38 graus de altura */
   const INC=new THREE.Quaternion().setFromAxisAngle(V(1,0,0),LAT-Math.PI/2),Y=V(0,1,0),qa=new THREE.Quaternion();
@@ -54,13 +54,13 @@ V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
       float vivo=ex.z==1.?0.:1.,ci=1.+vivo*(.07+.42*ar)*(sin(t*(5.+ex.y)+ex.y*9.)*.6+sin(t*11.3+ex.y*31.)*.4);
       float f=pow(10.,-.128*(m-2.2));if(ex.z==2.)ve*=falta;
       vG=clamp((2.9-m)*.36,0.,1.);gl_PointSize=px*(1.55+1.9*min(f,1.2)*min(f,1.2)+vG*vG*9.);
-      vC=mix(cor*tinta,cor*tinta*vec3(1.,.84,.70),ar*.6)*min(f*1.25,1.)*ve*ci*.92;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);if(ve<.004)gl_Position=vec4(2.,2.,2.,1.);}`,
+      vC=mix(cor*tinta,cor*tinta*vec3(1.,.84,.70),ar*.6)*min(f*1.25,1.)*ve*ci*.92;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;if(ve<.004)gl_Position=vec4(2.,2.,2.,1.);}`,
     fragmentShader:`varying vec3 vC;varying float vG;void main(){float d=length(gl_PointCoord-.5)*2.;float miolo=smoothstep(mix(1.,.42,vG),mix(.20,.06,vG),d),halo=(pow(max(0.,1.-d),5.)*.22+pow(max(0.,1.-d),2.2)*.05)*vG;gl_FragColor=vec4(vC*(miolo+halo),1.);}`}));
   estrelas.frustumCulled=false;estrelas.renderOrder=-7;
 
   /* ---- Via Láctea: assada uma vez na placa (3072x1536), com braço, bojo, fenda de poeira e nuvens de estrela miúda ---- */
   const alvo=new THREE.WebGLRenderTarget(3072,1536,{minFilter:THREE.LinearMipmapLinearFilter,generateMipmaps:true,depthBuffer:false,wrapS:THREE.RepeatWrapping,anisotropy:4});
-  {const c=new THREE.Scene(),k=new THREE.OrthographicCamera(-1,1,1,-1,0,1),m=new THREE.ShaderMaterial({toneMapped:false,depthTest:false,uniforms:{A:{value:GAL},B:{value:GC},D:{value:GN}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  const assaVia=()=>{const c=new THREE.Scene(),k=new THREE.OrthographicCamera(-1,1,1,-1,0,1),m=new THREE.ShaderMaterial({toneMapped:false,depthTest:false,uniforms:{A:{value:GAL},B:{value:GC},D:{value:GN}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader:`varying vec2 v;uniform vec3 A,B,D;
     float ha(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
     float no(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(ha(i),ha(i+vec3(1,0,0)),f.x),mix(ha(i+vec3(0,1,0)),ha(i+vec3(1,1,0)),f.x),f.y),mix(mix(ha(i+vec3(0,0,1)),ha(i+vec3(1,0,1)),f.x),mix(ha(i+vec3(0,1,1)),ha(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -79,7 +79,7 @@ V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
       /* véu de poeira neutro, só para o vazio não ser chapado */
       c+=vec3(.20,.22,.25)*pow(smoothstep(.42,.88,fb(d*2.6+vec3(50.))),1.6)*.22;
       gl_FragColor=vec4(sqrt(max(c,0.)*.55),1.);}`});
-   c.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));const a=rr.getRenderTarget(),sh=rr.shadowMap.needsUpdate,cp=rr.clippingPlanes;rr.clippingPlanes=[];rr.setRenderTarget(alvo);rr.render(c,k);rr.setRenderTarget(a);rr.clippingPlanes=cp;rr.shadowMap.needsUpdate=sh;m.dispose();}
+   c.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));const a=rr.getRenderTarget(),sh=rr.shadowMap.needsUpdate,cp=rr.clippingPlanes;rr.clippingPlanes=[];rr.setRenderTarget(alvo);rr.render(c,k);rr.setRenderTarget(a);rr.clippingPlanes=cp;rr.shadowMap.needsUpdate=sh;m.dispose();};assaVia();
   const UV={m:{value:alvo.texture},esc:U.esc,luar:U.luar,lua:{value:V(0,1,0)},tinta:U.tinta};
   const via=new THREE.Mesh(new THREE.SphereGeometry(raio*1.01,64,40),new THREE.ShaderMaterial({...adit,side:THREE.BackSide,uniforms:UV,vertexShader:'varying vec3 e,w;void main(){e=position;w=mat3(modelMatrix)*position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`uniform sampler2D m;uniform float esc,luar;uniform vec3 lua,tinta;varying vec3 e,w;float ru(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -90,7 +90,7 @@ V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
 
   /* ---- lua: relevo assado uma vez (cor e altura), aceso pela fase; no escuro, luz cinzenta ---- */
   const chao=new THREE.WebGLRenderTarget(1024,1024,{type:THREE.HalfFloatType,minFilter:THREE.LinearMipmapLinearFilter,generateMipmaps:true,depthBuffer:false,anisotropy:4});
-  {const c=new THREE.Scene(),k=new THREE.OrthographicCamera(-1,1,1,-1,0,1),m=new THREE.ShaderMaterial({toneMapped:false,depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 v;
+  const assaLua=()=>{const c=new THREE.Scene(),k=new THREE.OrthographicCamera(-1,1,1,-1,0,1),m=new THREE.ShaderMaterial({toneMapped:false,depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 v;
     vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
     float no(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i).x,h3(i+vec3(1,0,0)).x,f.x),mix(h3(i+vec3(0,1,0)).x,h3(i+vec3(1,1,0)).x,f.x),f.y),mix(mix(h3(i+vec3(0,0,1)).x,h3(i+vec3(1,0,1)).x,f.x),mix(h3(i+vec3(0,1,1)).x,h3(i+vec3(1,1,1)).x,f.x),f.y),f.z);}
     float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*no(p);p=p*2.07+5.3;a*=.5;}return s;}
@@ -101,19 +101,19 @@ V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
       float k=1.-mar*.72,h=(a.x*.42+b.x*.26)*k+c.x*.13*k+e.x*.06+(fb(n*9.)-.5)*.10*k-mar*.05;
       float al=mix(.86+(fb(n*6.)-.5)*.34,.56+(fb(n*8.+3.)-.5)*.26,mar)+(a.y+b.y*.7)*.16*(1.-mar*.4)+c.y*.05;
       gl_FragColor=vec4(al*mix(vec3(1.,.975,.93),vec3(.88,.94,1.),mar),h);}`});
-   c.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));const a=rr.getRenderTarget(),cp=rr.clippingPlanes,sh=rr.shadowMap.needsUpdate;rr.clippingPlanes=[];rr.setRenderTarget(chao);rr.render(c,k);rr.setRenderTarget(a);rr.clippingPlanes=cp;rr.shadowMap.needsUpdate=sh;m.dispose();}
-  const UL={anda:{value:V(1,0,0)},fase:{value:new THREE.Vector2(0,1)},op:{value:1},m:{value:chao.texture},baixo:{value:0}},disco=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,toneMapped:false,uniforms:UL,vertexShader:`uniform vec3 anda;uniform vec2 fase;varying vec2 v;varying vec3 vL;varying float vg;
+   c.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));const a=rr.getRenderTarget(),cp=rr.clippingPlanes,sh=rr.shadowMap.needsUpdate;rr.clippingPlanes=[];rr.setRenderTarget(chao);rr.render(c,k);rr.setRenderTarget(a);rr.clippingPlanes=cp;rr.shadowMap.needsUpdate=sh;m.dispose();};assaLua();
+  const UL={anda:{value:V(1,0,0)},fase:{value:new THREE.Vector2(0,1)},op:{value:1},m:{value:chao.texture},baixo:{value:0},claro:{value:0}},disco=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,toneMapped:false,uniforms:UL,vertexShader:`uniform vec3 anda;uniform vec2 fase;varying vec2 v;varying vec3 vL;varying float vg;
     /* vira para o plano da tela aqui, com a câmera que está desenhando: redonda também na borda e nunca de lado */
     void main(){v=uv*2.-1.;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);float t=length(modelMatrix[0].xyz);vec2 a=normalize((viewMatrix*vec4(anda,0.)).xy+1e-5);
-      vL=normalize(vec3(a*fase.x,fase.y));vg=3.14159265-atan(a.y,a.x);c.xy+=position.xy*t*max(.2,-c.z/length(c.xyz));gl_Position=projectionMatrix*c;}`,
-    fragmentShader:`uniform float op,baixo;uniform sampler2D m;varying vec2 v;varying vec3 vL;varying float vg;
+      vL=normalize(vec3(a*fase.x,fase.y));vg=3.14159265-atan(a.y,a.x);c.xy+=position.xy*t*max(.2,-c.z/length(c.xyz));gl_Position=projectionMatrix*c;gl_Position.z=gl_Position.w*.999999;/* no fundo do céu: a serra além de 1.600 m também passa na frente dela */}`,
+    fragmentShader:`uniform float op,baixo,claro;uniform sampler2D m;varying vec2 v;varying vec3 vL;varying float vg;
     void main(){float r=length(v),bo=1.-smoothstep(.985,1.,r);if(bo<=0.)discard;vec3 L=normalize(vL);float c=cos(vg),s=sin(vg);mat2 M=mat2(c,s,-s,c);vec2 p=M*v*.995,u=p*.5+.5;const float e=1./900.;vec4 k=texture2D(m,u);
       float hx=texture2D(m,u+vec2(e,0.)).a-texture2D(m,u-vec2(e,0.)).a,hy=texture2D(m,u+vec2(0.,e)).a-texture2D(m,u-vec2(0.,e)).a;vec3 n=vec3(v,sqrt(max(0.,1.-r*r)));vec2 g=vec2(hx,hy)*M;float bd=smoothstep(1.,.80,r);n=normalize(n-vec3(g*8.*bd,0.));
       float l=dot(n,L),b=dot(vec3(v,sqrt(max(0.,1.-r*r))),L),cheia=smoothstep(-.2,-.95,-L.z),dia=smoothstep(-.02,mix(.42,.16,cheia),l)*smoothstep(-.10,.05,b)*mix(1.,.86+.14*bd,cheia);k.rgb*=1.-clamp((hx-hy)*5.5,-.22,.22)*cheia;
-      vec3 q=mix(vec3(dot(k.rgb,vec3(.33))),k.rgb,.6)*dia*.94*vec3(.97,.98,1.)+k.rgb*vec3(.045,.055,.070)*(1.-dia);q*=mix(vec3(1.),vec3(1.,.83,.66),baixo);gl_FragColor=vec4(q,op*bo*mix(.05,1.,smoothstep(0.,.10,dia)));}`}));
-  disco.frustumCulled=false;disco.renderOrder=-5;const tam=raio*.034;disco.scale.set(tam*2,tam*2,1);
+      vec3 q=mix(vec3(dot(k.rgb,vec3(.33))),k.rgb,.6)*dia*.94*vec3(.97,.98,1.)+k.rgb*vec3(.045,.055,.070)*(1.-dia);q*=mix(vec3(1.),vec3(1.,.83,.66),baixo);/* com o céu ainda claro só a parte acesa aparece, pálida, sem aro escuro */gl_FragColor=vec4(mix(q,q*.35+.62,claro*.55),op*bo*mix(mix(.05,1.,smoothstep(0.,.10,dia)),smoothstep(.05,.9,dia)*.55,claro));}`}));
+  disco.frustumCulled=false;disco.renderOrder=-5;const tam=raio*.021;disco.scale.set(tam*2,tam*2,1);
   /* noite de luar é a regra. A lua sobe ao anoitecer e se põe ao amanhecer, como no jogo de hoje; a fase vai e volta em doze dias, com uma única noite escura */
-  const luaDe=(dia,h)=>{const a=((dia-1+(h<12?-1:0)+.5)/LUA+.46+1)%1,luz=Math.pow((1-Math.cos(2*Math.PI*a))/2,.55),H=Math.PI*((((h-18.4)%24+24)%24)/11.6-.5),dc=-7*R,S=V(0,Math.cos(LAT),Math.sin(LAT)),pl=V(0,Math.sin(LAT),-Math.cos(LAT));
+  const luaDe=(dia,h)=>{const a=((dia-1+(h<12?-1:0)+.5)/LUA+.46+1)%1,luz=Math.pow((1-Math.cos(2*Math.PI*a))/2,.55),x=((h-18.4)%24+24)%24,H=Math.PI*(x<11.6?x/11.6-.5:.5+(x-11.6)/12.4)/* de dia ela volta por baixo do horizonte até o ponto em que nasce: antes aparecia no leste ao pôr do sol e sumia de repente às 18h24 */,dc=-7*R,S=V(0,Math.cos(LAT),Math.sin(LAT)),pl=V(0,Math.sin(LAT),-Math.cos(LAT));
     return{idade:a,luz,cresce:a<.5,dir:S.multiplyScalar(Math.cos(H)*Math.cos(dc)).add(V(-Math.sin(H)*Math.cos(dc),0,0)).addScaledVector(pl,Math.sin(dc)).normalize()};};
 
   /* ---- nuvens da noite: passam na frente das estrelas e da lua, com a cor do horizonte; a lua só acende a borda perto dela ---- */
@@ -121,7 +121,7 @@ V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
   for(let j=0;j<TN;j++)for(let i=0;i<TN;i++){const x=i/TN,y=j/TN;let v=0,w=0,a=.5;for(let o=0;o<6;o++){v+=a*gr(x,y,4<<o,o+1);w+=a*gr(x,y,3<<o,o+11);a*=.5;}const k=(j*TN+i)*4;dn[k]=v*259;dn[k+1]=w*259;dn[k+3]=255;}
   const tn=new THREE.DataTexture(dn,TN,TN);tn.wrapS=tn.wrapT=THREE.RepeatWrapping;tn.minFilter=THREE.LinearMipmapLinearFilter;tn.magFilter=THREE.LinearFilter;tn.generateMipmaps=true;tn.needsUpdate=true;
   const UN={m:{value:tn},cob:{value:.5},op:{value:0},an:{value:0},luar:U.luar,lua:UV.lua,base:{value:V(.02,.03,.04)}};
-  const nuvem=new THREE.Mesh(new THREE.SphereGeometry(raio*.95,48,24,0,Math.PI*2,0,Math.PI*.52),new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,side:THREE.BackSide,uniforms:UN,vertexShader:'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  const nuvem=new THREE.Mesh(new THREE.SphereGeometry(raio*.95,48,24,0,Math.PI*2,0,Math.PI*.52),new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,side:THREE.BackSide,uniforms:UN,vertexShader:'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;}',
     fragmentShader:`uniform sampler2D m;uniform float cob,op,an,luar;uniform vec3 lua,base;varying vec3 w;
     float den(vec2 p){vec2 q=texture2D(m,p*.55+an*.00012).rg-.5;return texture2D(m,p+q*.16+vec2(an*.00035,an*.0001)).r*.62+texture2D(m,p*2.3-q*.2+vec2(an*.0006,0.)).g*.38;}
     void main(){vec3 d=normalize(w);if(d.y<.0)discard;vec2 p=d.xz/(d.y+.16)*.17;float n=den(p),li=mix(.66,.36,cob),a=smoothstep(li,li+.20,n);if(a<.004)discard;
@@ -152,11 +152,11 @@ V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
     luz=luaDe(dia,hora);ld.copy(luz.dir);const sobe=Math.min(1,Math.max(0,(ld.y+.02)/.14));U.luar.value=Math.pow(luz.luz,1.9)*sobe*op;/* lua fina quase não clareia o ar em volta */
     disco.position.copy(ld).multiplyScalar(raio*.98);disco.up.set(0,1,0);UL.op.value=op*Math.min(1,Math.max(0,(ld.y+.03)/.05));disco.visible=UL.op.value>.01;
     /* o lado aceso olha para o sol, que vai adiante dela no mesmo caminho */
-    const cw=1-2*luz.luz,s=Math.sqrt(Math.max(0,1-cw*cw))*(luz.cresce?1:-1);t1.copy(luaDe(dia,hora+.05).dir).sub(ld).normalize();UL.anda.value.copy(t1);UL.fase.value.set(s,-cw);UV.lua.value.copy(ld);const bx=1-Math.min(1,Math.max(0,(ld.y-.04)/.34));UL.baixo.value=bx*.8;disco.scale.setScalar(tam*2*(1+.10*bx));
+    UL.claro.value=1-Math.min(1,esc*1.6);const cheio=Math.min(1,Math.max(0,(luz.luz-.62)/.2)),cw=1-2*(luz.luz+(1-luz.luz)*cheio)/* quase cheia lia como ovo: ou é cheia, ou é fase que se reconhece */,s=Math.sqrt(Math.max(0,1-cw*cw))*(luz.cresce?1:-1);t1.copy(luaDe(dia,hora+.05).dir).sub(ld).normalize();UL.anda.value.copy(t1);UL.fase.value.set(s,-cw);UV.lua.value.copy(ld);const bx=1-Math.min(1,Math.max(0,(ld.y-.04)/.34));UL.baixo.value=bx*.8;disco.scale.setScalar(tam*2*(1+.10*bx));
     if(ca){ca.t+=dt/ca.dur;const k=ca.t;if(k>=1.25){ca=null;risco.visible=false;}else{risco.visible=true;const c=Math.min(1,k)*.40,r0=Math.max(0,c-.15);t1.copy(ca.a).addScaledVector(ca.d,c).normalize();t2.copy(ca.a).addScaledVector(ca.d,r0).normalize();t3.crossVectors(t1,ca.d).normalize().multiplyScalar(.0021);
       const A=cg.attributes.position;[[t2,-1],[t2,1],[t1,-1],[t1,1]].forEach(([p,l],i)=>A.setXYZ(i,(p.x+t3.x*l)*raio*.97,(p.y+t3.y*l)*raio*.97,(p.z+t3.z*l)*raio*.97));A.needsUpdate=true;UC.k.value=esc*Math.min(1,k*6)*Math.min(1,(1.25-k)*3);}}
     return luz;}
   /* onde está cada constelação agora: rumo e altura em graus */
   const onde=(dia,hora)=>{const q=giro(dia,hora);return C.map(c=>{const d=c.c.clone().applyQuaternion(q);return{id:c.id,nome:c.nome,az:Math.round((Math.atan2(d.x,-d.z)/R+360)%360),alt:Math.round(Math.asin(d.y)/R)};});};
-  return{raiz,anda,onde,luaDe,cadente,tracos,via,estrelas,disco,C,n,giro};
+  return{raiz,anda,onde,luaDe,cadente,assa:()=>{assaVia();assaLua();},tracos,via,estrelas,disco,C,n,giro};
 };

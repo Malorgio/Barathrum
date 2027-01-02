@@ -369,7 +369,7 @@ if(V8.ilha&&V8.oficina&&V8.ambiente&&V8.rockM){
    const poeira=new THREE.Points(pg,pm);poeira.frustumCulled=false;poeira.userData.keep=true;poeira.position.x=OX;scene.add(poeira);
    /* ---- som: eco de nave, silêncio de pedra, o sino da torre e o canto do coro ---- */
    let laco=null,lacoG=null,cantoT=40,cantoDia=-1;
-   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=ac.createBufferSource();laco.buffer=V8.semEmenda(realAudio.buffers.naveSilencio);laco.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;laco.connect(f);f.connect(lacoG);lacoG.connect(ac.destination);laco.start();};
+   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=1;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;f.connect(lacoG);lacoG.connect(ambMaster||ac.destination);V8.fio(realAudio.buffers.naveSilencio,f,1,lacoG.gain);};
    V8.naNave=()=>V8.naIgreja(player.pos.x,player.pos.z)&&player.zone==='vila';
    let t=0,eraD=false;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);t+=dt;if(t<.1)return;const dd=t;t=0;
      const den=dentroCam(),pt=den||perto(),n=uLuz.value,dia=dayCycle.daylight||0;halos.visible=pt;feixes.visible=den&&dia>.3;poeira.visible=den;
@@ -378,7 +378,7 @@ if(V8.ilha&&V8.oficina&&V8.ambiente&&V8.rockM){
      pm.uniforms.uOp.value=den?.22+.35*fm.uniforms.uOp.value:0;
      /* luz indireta: de dia meia, à noite quase nada; a vela manda */uIn.value=den?1.25-.55*n:1;
      for(const l of LZ)l.intensity=l.userData.b*(.55+.45*n);
-     const na=V8.naNave();if(na)liga();if(lacoG){const alvo=na?.10*settings.volume:0;lacoG.gain.value+=(alvo-lacoG.gain.value)*Math.min(1,dd*1.5);}
+     const na=V8.naNave();if(na)liga();if(lacoG){const alvo=na?.10:0;lacoG.gain.value+=(alvo-lacoG.gain.value)*Math.min(1,dd*1.5);}
      /* o canto: o coro do ofício. Ao entrar pela primeira vez no dia, nas Vésperas (18h) e nas Completas (21h) */
      if(na){const h=dayCycle.hour,dn=dayCycle.day??Math.floor((performance.now()/1000)/600);cantoT-=dd;const hora=(Math.abs(h-18)<.08||Math.abs(h-21)<.08);
        if(!eraD&&cantoDia!==dn||hora&&cantoT<=0||cantoT<-150){cantoDia=dn;cantoT=60;V8.som('canto',OX,Zv(42),{v:.7,ref:14,max:60,prio:1});}}

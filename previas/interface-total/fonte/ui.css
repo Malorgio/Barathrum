@@ -1,0 +1,47 @@
+@import url(fontes.css);
+*{box-sizing:border-box;margin:0;padding:0;font-feature-settings:'lnum' 1!important;font-variant-numeric:lining-nums!important}
+:root{--osso:#ece3d0;--t2:#c9bea8;--t3:#a0957f;--off:#6b6255;--ouro:#c69a5b;--ouro2:#e5c98f;--mau:#c2574a;--bom:#8fb57e;--fio:rgba(206,178,126,.34)}
+body{width:1440px;height:900px;overflow:hidden;position:relative;background:#080706;color:var(--osso);font:400 17px/24px Alegreya;font-feature-settings:"lnum"}
+.num{font-family:"Alegreya Sans";font-feature-settings:"lnum","tnum"}
+.fundo{position:absolute;inset:-20px;background-size:cover;background-position:center}
+.veu{position:absolute;inset:0}
+.pag .fundo{filter:blur(9px) brightness(.3) saturate(.65)}
+.pag .veu{background:radial-gradient(120% 90% at 50% 42%,rgba(9,7,5,.35),rgba(6,5,4,.86))}
+h1{position:absolute;left:131px;top:54px;font:400 38px/44px Alegreya;color:#f2ead9}
+.ab{position:absolute;right:131px;top:66px;font-size:17px;color:var(--t3)}
+.casa{position:relative;width:92px;height:92px;background:linear-gradient(160deg,rgba(30,25,20,.72),rgba(9,8,7,.82) 55%);box-shadow:inset 0 0 0 1px rgba(206,178,126,.16),inset 0 2px 7px rgba(0,0,0,.75),0 1px 0 rgba(255,235,200,.04)}
+.casa.v{background:rgba(8,7,6,.34);box-shadow:inset 0 0 0 1px rgba(206,178,126,.08),inset 0 2px 6px rgba(0,0,0,.45)}
+.casa img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:brightness(1.18) drop-shadow(0 3px 4px rgba(0,0,0,.75))}
+.casa em{position:absolute;right:8px;bottom:5px;font:600 16px/18px "Alegreya Sans";font-style:normal;color:#f3ead6;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000}
+.casa.s{background:radial-gradient(circle at 50% 45%,rgba(120,92,56,.55),rgba(24,18,12,.9) 78%);box-shadow:inset 0 0 0 2px #f0dfb9,0 0 24px rgba(224,178,104,.24)}
+.casa .d,.casa .e,.casa .c,.casa .w{position:absolute;background:linear-gradient(#e9c98a,#a8783c);box-shadow:0 0 6px rgba(224,170,90,.45)}
+.casa .d{right:0;top:14px;bottom:14px;width:3px}.casa .e{left:0;top:14px;bottom:14px;width:3px}.casa .c{bottom:0;left:14px;right:14px;height:3px}.casa .w{top:0;left:14px;right:14px;height:3px}
+.grade{position:absolute;left:131px;top:125px;display:grid;grid-template-columns:repeat(6,92px);gap:9px}
+.cinto{position:absolute;left:131px;top:755px;display:flex;gap:9px}
+.rot{position:absolute;font-size:15px;line-height:20px;color:var(--t3)}
+.ficha{position:absolute;left:783px;top:125px;width:526px;height:722px;background:linear-gradient(180deg,rgba(25,20,15,.62),rgba(9,8,7,.72) 46%);box-shadow:inset 0 0 0 1px rgba(206,178,126,.1),0 18px 50px rgba(0,0,0,.4);text-align:center}
+.ficha .arte{position:absolute;left:0;right:0;top:0;height:300px;background:radial-gradient(52% 62% at 50% 50%,rgba(150,108,62,.34),transparent)}
+.ficha .arte img{height:280px;margin-top:10px;filter:brightness(1.12) drop-shadow(0 16px 18px rgba(0,0,0,.7))}
+.ficha h2{position:absolute;left:30px;right:30px;top:306px;font:400 40px/46px Alegreya;color:#f4ecdb}
+.ficha .tipo{position:absolute;left:30px;right:30px;top:355px;color:var(--t2)}
+.fio{position:absolute;left:44px;right:44px;height:1px;background:linear-gradient(90deg,transparent,var(--fio) 15%,var(--fio) 85%,transparent)}
+.tres{position:absolute;left:44px;right:44px;display:flex}.tres div{flex:1;color:var(--t3);font-size:15px;line-height:20px}.tres b{display:block;font:400 32px/38px Alegreya;color:#f4ecdb}.tres b{height:38px;overflow:visible;white-space:nowrap}.tres b small{line-height:1;font-size:16px;color:var(--t3)}.tres i{font:600 15px/18px "Alegreya Sans";font-style:normal;display:block;height:18px}
+.bom{color:var(--bom)!important}.mau{color:var(--mau)!important}
+.hist{position:absolute;left:58px;right:58px;font:italic 400 18px/26px Alegreya;color:var(--t2);text-wrap:balance}
+.acao{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;min-width:236px;height:46px;font:400 20px/46px Alegreya;color:#f8efdb;background:linear-gradient(90deg,transparent,rgba(190,140,74,.3) 22%,rgba(190,140,74,.3) 78%,transparent);border:solid;border-width:1px 0;border-image:linear-gradient(90deg,transparent,rgba(229,201,143,.75) 25%,rgba(229,201,143,.75) 75%,transparent) 1}
+
+.casa img[src*='montaria']{mix-blend-mode:screen;filter:brightness(2.1) contrast(1.05)}
+.hud{text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8)}
+.barra{position:absolute;left:50%;transform:translateX(-50%);bottom:46px;display:flex;gap:5px}
+.barra .casa{width:48px;height:48px;background:rgba(9,8,7,.62);box-shadow:inset 0 0 0 1px rgba(226,205,160,.34),0 2px 8px rgba(0,0,0,.45)}
+.barra .casa.v{background:rgba(9,8,7,.3);box-shadow:inset 0 0 0 1px rgba(226,205,160,.2)}
+.barra .casa em{right:4px;bottom:1px;font-size:13px;line-height:16px}
+.barra .casa kbd{position:absolute;left:0;right:0;top:52px;text-align:center;font:500 12px/16px 'Alegreya Sans';color:rgba(236,227,208,.66)}
+.barra .casa.on{box-shadow:inset 0 0 0 1.5px #f0dfb9,0 0 14px rgba(226,160,80,.35)}
+.vit{position:absolute;left:46px;bottom:46px;width:250px}
+.bv{height:11px;position:relative;background:rgba(8,6,5,.66);box-shadow:0 0 0 1px rgba(0,0,0,.65),inset 0 0 0 1px rgba(226,205,160,.2);margin-top:6px}
+.bv i{position:absolute;left:1px;top:1px;bottom:1px;display:block}
+.est{display:flex;gap:7px;margin-bottom:10px}.est div{width:32px;height:32px;position:relative}.est img{width:32px;height:32px;border-radius:50%;filter:brightness(1.35) contrast(1.05);box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 0 2px rgba(206,178,126,.45)}
+.est .g img{box-shadow:0 0 0 1px #000,0 0 0 2px #c2574a,0 0 12px rgba(200,70,50,.6)}
+.mm{position:absolute;right:46px;top:40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(20,18,15,.58),rgba(10,9,8,.78));box-shadow:0 0 0 1px rgba(226,205,160,.4),0 0 0 3px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.4)}
+.pr{position:absolute;left:0;right:0;text-align:center;font-size:20px;line-height:28px}.pr b{display:inline-block;min-width:26px;height:26px;margin-right:9px;font:600 15px/24px 'Alegreya Sans';border:1px solid rgba(236,227,208,.7);background:rgba(8,7,6,.5)}

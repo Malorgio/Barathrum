@@ -3,7 +3,7 @@
    A mancha tem número: colhida, fica o talo cortado e volta em dias. Colher correndo estraga.
    Uma InstancedMesh por espécie: até 12 chamadas de desenho, só as que estão perto. */
 {
-  const V=(x,y,z)=>new THREE.Vector3(x,y,z),hyp=Math.hypot,R=V8.rnd(7171),r_=(a,b)=>a+(b-a)*R(),hoje=()=>gameDay+dayCycle.hour/24;
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z),hyp=Math.hypot,R=V8.rnd(7171),r_=(a,b)=>a+(b-a)*R(),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */;
   const est=()=>season().id,hora=()=>dayCycle.hour,noite=(a,b)=>{const h=hora();return a<b?h>=a&&h<b:h>=a||h<b;};
   let chuvaDia=-9;/* último dia com chuva de verdade: os fungos nascem depois dela */
   const depoisChuva=()=>hoje()-chuvaDia<1.6;
@@ -71,6 +71,9 @@
     for(const[x,z]of pts){const m={e,x,z,k:por,dia:-99,ix:[],cut:[],pos:[]};
       for(let i=0;i<por;i++){const a=R()*6.28,d=i?r_(.25,.9):0,px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d;m.pos.push([px,groundH(px,pz),pz,R()*6.28,r_(.8,1.25)]);m.ix.push(MANCHAS.length*0+e.ms.length*por+i);}
       e.ms.push(m);MANCHAS.push(m);}}
+  /* as mesmas ervas nos alagados (16zo), no fim da lista: o save guarda cada mancha pelo número */
+  if(V8.alagado)for(const P of V8.alagado.LUG)for(const[id,LS]of P.ervas||[]){const s=SP.find(s=>s[0]===id),o=ESP.find(e=>e.id===id);if(!s||!o)continue;const por=s[5],im=new THREE.InstancedMesh(o.im.geometry,o.im.material,LS.length*por);im.receiveShadow=true;im.userData.keep=true;im.frustumCulled=false;scene.add(im);const e={s,id,nome:s[1],es:s[3],ab:s[4],por,im,ms:[]};ESP.push(e);
+    for(const[x0,z0]of LS){let x=x0,z=z0;/* o ponto seco mais perto */for(let k=0;k<400;k++){const a=k*2.4,d=k*.045,u=x0+Math.cos(a)*d,v=z0+Math.sin(a)*d,h=V8.alagado.alto(u,v);if(h>.04&&h<.35){x=u;z=v;break;}}const m={e,x,z,k:por,dia:-99,ix:[],cut:[],pos:[]};for(let i=0;i<por;i++){const a=i*2.4+x,d=i?.35+.2*i:0,px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d;m.pos.push([px,groundH(px,pz),pz,a,1+.1*(i%3)]);m.ix.push(e.ms.length*por+i);}e.ms.push(m);MANCHAS.push(m);}}
   const pinta=e=>{const tem=!e.es||e.es.includes(est());for(const m of e.ms)m.pos.forEach((p,i)=>{const cort=i>=m.k,s=tem?(cort?.18:p[4]):0;q.position.set(p[0],p[1],p[2]);q.rotation.set(0,p[3],0);q.scale.set(s,cort?s*.6:s,s);if(e.id==='resina'){q.scale.setScalar(tem&&!cort?1:0);}q.updateMatrix();e.im.setMatrixAt(m.ix[i],q.matrix);});e.im.instanceMatrix.needsUpdate=true;};
   /* a resina mora no tronco: cada mancha ganha um pinho velho de casca escura */
   {const e=ESP.find(e=>e.id==='resina'),L=[];for(const m of e.ms){const h=r_(4.5,6.5);L.push([cor(new THREE.CylinderGeometry(.14,.22,h,7).translate(0,h/2,0),0x3a2c20),M4(m.x,groundH(m.x,m.z)-.1,m.z,0,R()*6,0),1]);m.pos.forEach(p=>{p[0]=m.x;p[2]=m.z;p[3]=R()*6.28;});}
@@ -81,7 +84,7 @@
   for(const e of ESP)pinta(e);
   /* ---- colher: gesto, cuidado, e o que a mão leva ---- */
   let cd=0;const colhe=m=>{const e=m.e,s=e.s;if(performance.now()<cd)return flashPrompt('Devagar. A mão ainda está suja da última.');
-    const corre=Math.hypot(player.vel.x,player.vel.z)>4.2;cd=performance.now()+1700;player.fatigue=Math.min(100,player.fatigue+2.5);
+    const corre=V8.ritmo()>4.2;cd=performance.now()+1700;player.fatigue=Math.min(100,player.fatigue+2.5);
     if(corre){m.k--;m.dia=hoje();pinta(e);return flashPrompt('Você arrancou correndo. Ficou só lama e talo quebrado.');}
     m.k--;m.dia=hoje();const n=player.classe==='druida'&&R()<.4?2:1;V8.dar('g:'+e.id,n,hoje());pinta(e);gainXp(e.id==='palida'?40:4);
     V8.som&&V8.som('passo',m.x,m.z,{v:.25,rate:1.6,ref:3});

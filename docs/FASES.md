@@ -1,8 +1,10 @@
 # Todas as fases que faltam
 
+> **Aberto, 01/01/2027:** câmera presa no corpo na versão instalada; reproduzido, sem conserto. Ver o topo de [CONTINUAR.md](CONTINUAR.md).
+
 **25/12: Felipe tirou itens da lista** (recriação total, céu e noite estrelada, entre outros) **e decidiu que não haverá missões, para sempre**. A lista que vale está em [CONTINUAR.md](CONTINUAR.md), "Lista de trabalho decidida por Felipe".
 
-Atualizado em 23/12/2026, 23h10. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
+Atualizado em 01/01/2027. **O status que vale é o quadro abaixo;** as tabelas por frente guardam o histórico, e algumas linhas são de 23/12. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
 
 **Como ler o estado**
 - **Aprovada:** Felipe aprovou.
@@ -14,29 +16,113 @@ Atualizado em 23/12/2026, 23h10. Tudo o que está pronto fica na `main` (regra e
 
 Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer que entrou no jogo: a coluna "Onde está" diz isso.
 
+
+## Status em 01/01/2027
+
+App instalado: `71dd5e04`, do branch `interface/redesenho`, em 01/01/2027, 19h29. A `main` ainda não tem a interface nova nem o rosto novo.
+
+### O que entrou desde o app de 29/12 (`5851a786`)
+
+- **Interface:** HUD de dez casas sem massa; vida, fôlego e armadura no canto de baixo; minimapa com botões e ícones próprios; loja igual ao inventário; ficha com 13 casas de equipamento no lugar do boneco; tela de morte só com a frase e a névoa.
+- **Combate:** três animações por golpe, em ordem sorteada; golpe furtivo sem indicador na tela; inimigos rápidos sem câmera lenta; Javali Atroz volta a atacar longe de onde nasceu; aviso de golpe em todas as lutas (#33, com mudança em obra: ver "Em obra").
+- **Corpo:** cinco estados em três fases na tela; cabelo por sexo na criação.
+- **Mundo:** ciclo de dia e noite de 90 minutos em oito fases; sol e lua dentro do céu; Aldermere do rio é a única; relevo sem paredão na beira dos setores; Portão das Pedras em morro baixo; chão de Aldermere sem manchas da vila velha.
+- **Som:** trilha por lugar e hora, música de luta em quatro degraus com tema de chefe, som de descoberta de terra nova.
+- **Fluidez:** teto de 30 quadros, para a placa esquentar menos (falta medir no M1).
+- **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. A da capela ficou sem espada, por ordem dele. No app instalado desde 01/01. Falta medir o FPS no M1.
+- **Masmorras colossais (01/01, pedido de Felipe com dezesseis imagens; na main pelo #66):** seis no jogo: Casa das Comportas, Mina do Degelo, Catacumba dos Aûre, Casa do Nome Riscado, Igreja de Baixo e O Sumidouro, cada uma com chefe, saída própria e planta. Falta medir a fluidez no Mac dele. Detalhe em [MASMORRAS.md](MASMORRAS.md#as-seis-colossais-01012027).
+- **Gráficos, fase 1 (01/01, auditoria pedida por Felipe):** o campo de visão sai igual ao escolhido (um dono só, `V8.tickCam`; a mira do arco fecha mais, 38 em vez de 45); a resolução é refeita quando a janela muda de tamanho; a queda da placa de vídeo guarda o progresso, para o mundo e avisa (`00h-placa-caiu.js`). Falta conferir no Mac.
+- **Consertos de 01/01:** as construções da Vila do Nevoeiro voltaram a aparecer; `V8.casas`, a lista de casas da cidade, tinha sido coberta pela ficha nova e quebrava o minimapa e a checagem de casa em Aldermere (`89zt2`; a tabela da ficha agora é `V8.casasFicha`).
+
+### Em obra, em rascunho no GitHub (não pegar; fora da `main`)
+
+| Pedido | O que traz | Falta |
+|---|---|---|
+| `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): todas as telas, com I e C numa só, pelos protótipos aprovados por ele. Já contém `muse-revisao` (#31) e o que estava no Barathrum-novo | Provas em foto e teclas; controle de verdade e FPS no Mac; entrega em [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md); só vai à `main` por ordem dele |
+| `teste/esqueleto`, sem pull request | Esqueleto, postura e movimento dos corpos (pedido de 01/01) | em andamento, em outra conversa |
+| `teste/rosto`, sem pull request | Rosto da criação com as cabeças dos modelos de Felipe, cor de cabelo e de barba | em andamento, em outra conversa |
+| `teste/itens-raros`, sem pull request | Modelo 3D de armas, escudos e joias raras igual ao ícone; catálogo | em andamento, em outra conversa |
+| `teste/armaduras`, sem pull request | Modelo 3D de armaduras e roupas | em andamento; três pilotos esperam o sim de Felipe |
+| #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
+| #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
+| #48 `visual/anti-pisca` | chão miúdo e árvores que crescem em vez de pipocar | olhar no Mac |
+| #34 `europa/cavalo-e-previas` | 27 lugares da Europa esquecida e o cavalo do Anel | terminar a visita aos lugares; FPS |
+| #32 `auditoria/chao-da-ilha` | chão sem régua, serras sem parede rasgada, saque por raridade e Sorte | olhar no Mac |
+| #31 `muse-revisao` | ordem de carga dos módulos, textos dos itens e venda ao Profeta | olhar no Mac; duas divergências com `PROGRESSAO.md` a decidir |
+| `consertos/derradeira-igreja` | sai o muro de dentro de Derradeira | prova |
+| `combate/golpe-sem-aviso` | tira o aviso visual de golpe | prova |
+
+### O que falta, por ordem de prioridade (gráfico e fluidez primeiro)
+
+1. **Fluidez no M1, na tomada:** sessão longa com o teto de 30, noite, luta, Lumia, praça cheia e Aldermere do rio; aliviar Hrafnvik; tranco ao chegar no gelo; primeira entrada.
+2. **Gráfico:** modelos pobres e emendas; sobrancelha serrilhada de perto; pano com caimento; cabelo que molha e balança; barranco de textura esticada e poças; barranco acima da horta no Nevoeiro; borda da lama em Salmoura.
+3. **Itens:** modelo 3D de cada raro igual ao ícone; catálogo em PDF atualizado.
+4. **Inimigos:** pantera, aves, bestas abissais e andarilho; afogados de margem e enforcados de estrada; os lovecraftianos e dragões que faltam; Dragão Negro a 30 FPS na luta à noite.
+5. **Chefes:** os três paladinos e a jura de vingança; os nove reis com mausoléu; Gundar à espera de Felipe jogar; os doze antigos, cada um com prévia e o sim dele.
+6. **Maldições** do Penitente e do Aceso; tirar a regra de prisão, que depende da jura.
+7. **Gente:** reconstruir os moradores, tirados do jogo em 27/12; depois rotina, falas e as lojas com dono.
+8. **Cidades:** sons e vida em Leonathar, Morkberath e Anathelion; cripta de Aldermere; rampa de carroça de Hrafnvik; auditoria de Derradeira e Ukhumar; móveis de Derradeira.
+9. **Som:** mata que range, queixo batendo de frio, som próprio das montarias voadoras e do bioma frio; Felipe ouvir as trilhas e acertar volumes.
+10. **Começo do jogo:** Lagoa da Revelação com geografia e textos readequados.
+11. **Conferir:** queda na água e golpe do Ogro com a regra de queda; controle de verdade; tempos de espera, velocidade de andar e mergulho com Felipe jogando.
+
+### Espera Felipe
+
+- Ligar o Mac na tomada, com o jogo fechado, para medir.
+- Jogar contra Gundar; ouvir as trilhas; ver a escotilha de Lumia.
+- Salmoura: farol baixo ou alto, uma capela ou duas.
+- Recantos da mata nas terras novas: ligar ou não.
+
+
+## Próxima frente, por ordem de Felipe (28/12): revisão gráfica e fluidez
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Limite de resolução do M1, que os saves desligavam | Feito em 28/12: de 11 a 15 para 23 a 26 FPS no campo |
+| 2 | Medir cidades, campo e litoral na tomada; achar o que mais pesa | Feito em 29/12: as doze cidades, menos Lumia, o campo e dois pontos do litoral, de dia; noite só em Salmoura |
+| 3 | Chegar a 30 FPS no M1 | Em parte. De dia, em 29/12: 29 a 43 FPS nas cidades, no campo e no litoral, sem as paradas longas de chegada; com a máquina quente cai para 21 a 26. Falta folga para sessão longa, e medir noite, luta e Lumia . **31/12:** teto de 30 quadros para a placa esquentar menos (`00d-teto.js`) e roteiros de sessão longa e de noite, luta e Lumia, todos à espera da medida no M1 ([FLUIDEZ](FLUIDEZ.md)) |
+| 4 | Revisão gráfica: folhagem serrilhada ao longe, modelos pobres, emendas | Em parte: folhagem ao longe feita em 29/12; faltam modelos pobres e emendas . **31/12, visual etapa 1 ([VISUAL](VISUAL.md)):** miúdo cresce em vez de pipocar; sem z-fighting nem ponto branco medidos |
+| Experiência | Rosto vivo na tela, reagindo aos estados | Guardada e fora do jogo, por ordem de Felipe; as barras e os estados de antes ficam |
+
 ## Resumo
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
+| Telas | 2 a 5, 7 e 8 feitas; 6 em parte; 28/12: título sem emblema e gestor de saves, aprovado por Felipe. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | gente nas terras novas; medir andando (nomes, bichos, barco, mapa e estrada Aurelia–Hrafnvik em 25/12) |
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; câmera que salta quando ele passa por cima do jogador; sons e trilha; os outros doze, um por vez, cada um com prévia |
+| Corpos, cabelo, rosto e escudos | 26/12: onze cortes de barba, cabelo em fios, corpos atléticos, poses de guarda e de repouso, idade e cicatriz no rosto e na criação, escudos em tamanho real na mão, funda nova, salto com queda e dano por altura, carga e atributos; 28/12: arma na mão direita, tocha na esquerda com a chama na ponta, braços próprios em primeira pessoa, andar, correr, parar e golpear refeitos | medir o FPS do cabelo e da pele na tomada |
 | Roupa dos povos | 1 feita (sete pranchas); 2 feita: os sete povos vestidos no jogo, na `main` (24/12); 3 feita, menos montar e nadar (24/12) | fase 4 quase fechada (24/12): falta medir o peso em Hrafnvik, montar e nadar |
-| Aldermere | 2 feita; fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`); **desde 25/12 é ela que abre; a vila antiga saiu do jogo** | abre no jogo em teste (na `main` desde 24/12, `?aldermere=nova`); praça da catedral feita, as 20 casas abrem, calçamento e missões acertados; boca da mina aberta; faltam cripta e FPS; moradores, interações e missões mudam de lugar |
-| Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12; onze moradores, som, placas e mapa em 24/12, testados em 25/12 | controle de verdade; FPS com os moradores |
+| Aldermere | **trocada em 26/12 pela Aldermere do rio**, no jogo normal: rio, ilha, seis pontes, porto, muralha e 431 casas ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md)) | FPS na tomada; cripta; estradas e canais até as outras cidades |
+| Leonathar e Morkberath | 1, plantas cotadas, feita em 27/12 ([LEIA](../previas/cidades-novas/LEIA.md)); 2, Leonathar: arquitetura, paisagem, terreno e colisão, feita em 27/12 ([LEIA](../previas/teropolitata/LEIA.md)); 2, Morkberath: arquitetura, terreno e colisão, feita em 27/12 ([LEIA](../previas/elysum/LEIA.md)); muralhas e moinhos refeitos em 27/12 | Nas duas: gente, sons, FPS |
+| Anathelion | 1, planta cotada, e 2, prévia no jogo (relevo, porto, vulcão, casas, vegetação, água e colisão), feitas em 27/12; **ligada no jogo em 28/12** (`?morviel=0` desliga) ([ficha](ANATHELION.md)) | aliviar a vista do alto ([medidas](ANATHELION.md); o peso da Rua Coberta era o corpo do jogador, aliviado em 28/12); gente, sons, interiores, ponto de descanso |
+| Lumia | 1 a 7, todos os ambientes: **aprovados** (28/12); 8, integração: `tp lumia`, fogueira azul, vento, queda, tecla E e loja do Profeta **no jogo** (28/12) ([LUMIA-NO-JOGO](LUMIA-NO-JOGO.md)) | FPS no M1 na tomada; Felipe ver as fotos da escotilha do nível -1 e decidir o acesso à câmara da haste |
+| Ligações da ilha | calçamento próprio, onze pousos e Canal do Sal escritos em 27/12 | FPS na tomada; estradas das cidades novas |
+| Partida de 28/12 | defeitos apontados por Felipe: estados com efeito na ficha, calor, inimigos onze vezes mais frequentes, minimapa com inimigos e recursos, textos numa coluna só, ícone na ação, HUD de três casas, andar, nadar, punho na arma, ossos e terra, lua, litoral com alga e tronco, pedra com foto natural, Lume à direita da montaria, prova da câmera de cima (item 21 do [CONTINUAR](CONTINUAR.md)) | barranco e poças do litoral; medir de novo os inimigos no sudeste; medir o FPS; Felipe jogar e dizer o que sentiu |
+| Montarias voadoras | drake, quimera e cavalo de chama azul: corpos, sela, cavaleiro, chamado, voo, pouso, três apitos e comando de teste, em 28/12 ([ficha](MONTARIAS-VOADORAS.md)) | FPS; som próprio; Felipe voar com as mãos |
+| Andar e correr | andar a 6,4 m/s, correr a 8,4 com animação própria; escudo às costas de quem monta, em 28/12 | Felipe jogar; rever a velocidade dos inimigos e dos cavalos |
+| Bioma frio | serra ao norte de Aldermere, Dentes Brancos e arredores de Hrafnvik refeitos e no jogo em 27/12 ([ficha](SERRA-DA-GEADA-VELHA.md)) | FPS correndo e em tela cheia; som próprio |
+| Mata sem Fundo | floresta antiga e trilhas aprovadas por Felipe e ligadas no jogo em 27/12 ([ficha](MATA-SEM-FUNDO.md)) | chão branco com neve; riacho e mirantes; som e bichos |
+| Fundo do Seixo, o mergulho | no jogo em 27/12: baía inteira, sete baús, ar preso, câmera e colisão; caráter próprio nas outras águas ([ficha](SUBMERSO.md)) | o olhar de Felipe; Felipe mergulhar com as mãos; ruína própria na Lagoa e em Hrafnvik, se ele quiser |
+| Charco das Vigias e Mata Afogada | no jogo em 27/12, provados a pé: chão, água, plantas, caminhos, fogos, nave afundada, fachos e sobrevivência por fundura ([ficha](CHARCO-E-MATA-AFOGADA.md)) | Felipe ver as fotos; sons próprios; quadro com o Mac livre |
+| Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12; som, placas e mapa em 24/12; muros, portões, arrimo da horta e estrada do lago refeitos em 28/12 | controle de verdade; barranco acima da horta; FPS com os moradores, quando voltarem |
+| Moradores | tirados do jogo em 27/12 por ordem de Felipe; lojas viraram caixa | reconstruir o elenco, depois das cidades |
+| Deserto de areia e rochoso | no jogo em 27/12 ([notas](DESERTO.md)) | medir FPS junto com os outros testes; decidir sobre os recantos da mata |
+| Capela da Espera, a ruína da lagoa | refeita e no jogo em 27/12 ([ficha](../previas/capela-da-espera/LEIA.md)) | medir FPS junto com os outros testes |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 5 feita: auditoria e sons em 23/12. 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | ouvir os sons; olhar o pátio, no limite dos 30 FPS |
 | Ukhumar | 3, no jogo desde 22/12 | seis casas de pátio abertas em 26/12, com o sim de Felipe; falta mais vida na rua à noite |
 | Derradeira | 4 no jogo desde 25/12: estalagem por dentro, padre e noite de portão fechado; catedral que lembra Notre Dame em teste (`itens/ambiente`) | ver a catedral no jogo e medir FPS no pátio; móveis próprios |
-| Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
-| Hrafnvik | 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
+| Salmoura | no jogo, com maré; portas fechadas com carregamento (27/12); imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
+| Hrafnvik | portas fechadas com carregamento (27/12); paredões e arredores refeitos (28/12, [medidas e sobras](VISTA-DE-LONGE.md)); 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | aliviar o peso: 38 a 49 ms por quadro, 2 a 6 a mais que antes dos paredões; prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); a vinha de Aurelia no jogo desde 25/12; Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; gente na vinha; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Europa esquecida | primeira leva, dez lugares, no jogo desde 25/12 ([EUROPA-ESQUECIDA.md](EUROPA-ESQUECIDA.md#no-jogo)) | gente e as recompensas que dependem dela; ouvir o som; prévia dos outros 33 |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
-| Som | sons gravados e trilha adaptada no jogo em 26/12; 1, mapa sonoro | Felipe aprovar o mapa e o download |
+| Som | direção nova de 28/12 ([DIRECAO-DE-AUDIO.md](DIRECAO-DE-AUDIO.md)): motor no jogo (canais, paredes, trechos longos, respiração ligada ao fôlego), música rara, vozes, respiração, tosse, frio e passo por chão; voz de robô, trilha de orquestra e passos dobrados fora | todos os trechos aprovados por Felipe em 28/12; faltam mata que range e queixo batendo de frio |
 | Lago da Revelação | 1 a 4 em prévia; próxima, 5, auditoria e encaixe | `LAGO-DA-REVELACAO.md`, `previas/lago-da-revelacao/` |
-| Itens | catálogo, 201 ícones, bolsa em grade e chão no jogo desde 26/12 ([CATALOGO-ITENS.md](CATALOGO-ITENS.md)) | cinco ícones que faltam; modelo 3D de cada raro igual ao ícone |
+| Itens | catálogo, os 291 itens com ícone pintado, bolsa em grade e chão no jogo desde 26/12 ([CATALOGO-ITENS.md](CATALOGO-ITENS.md)) | modelo 3D de cada raro igual ao ícone |
+| Status, tecla E e cinto | receitas, venenos, sujeira, espera por atributo, lojas e saque no jogo desde 27/12 ([STATUS-E-CINTO.md](STATUS-E-CINTO.md)) | Felipe jogar e ajustar os tempos; animação própria de lavar-se |
 | Corpo, roupa e rosto | postura de guarda, ombreira, cicatriz e corpo ferido, 26/12 | pano com caimento, cabelo que molha e balança |
 | Distância e carga | cidade à frente carrega antes, 26/12 | travadas ao carregar; silhueta de longe; orçamento medido na tomada |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
@@ -54,7 +140,9 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 3 | HUD: ordem nova do losango, estado abaixo das barras, uma fila só de mensagens, conta de dados da luta fora da tela | No jogo desde 22/12; falta conferir em luta de chefe e com controle |
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12, com criação e origem; o que falta testar está em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
-| 6 | Mochila nova, topo do HUD pintado, ficha, fogueira azul e montaria | Mochila, HUD e peso das armaduras no jogo em 26/12; ficha, fogueira azul e montaria em imagem, esperando Felipe ([PROGRESSAO.md](PROGRESSAO.md)) |
+| 6 | Mochila nova, topo do HUD pintado, ficha, fogueira azul e montaria | No jogo em 26/12, com classes, níveis e perigo por região ([PROGRESSAO.md](PROGRESSAO.md)); falta ajustar os números em luta |
+| 7 | HUD de 28/12: três barras finas e iguais, minimapa, duas mãos com segunda arma, tocha e cura antes do cinto, montaria e Lume | No jogo em 28/12; barras aprovadas por Felipe em 28/12; falta conferir na luta de chefe |
+| 8 | Mapa M a tinta e pena: Ilha, Região e Local, com as cidades como estão no jogo; Lumia sobre as nuvens na carta da Ilha; Anathelion, Leonathar e Morkberath com as estradas; folha regional e planta baixa das doze cidades | No jogo em 28/12, estendido a pedido de Felipe |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
 | 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |
@@ -64,7 +152,7 @@ O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos d
 
 ## 2. A ilha
 
-Mapa com zoom, fora do jogo: `previas/ilha-zoom/mapa.html`, feito em 23/12. Refazer os dados quando o relevo ou as estradas mudarem.
+Mapa com zoom, fora do jogo: `previas/ilha-zoom/mapa.html`, feito em 23/12 e refeito em 27/12 com as cidades novas. Refazer os dados quando o relevo ou as estradas mudarem.
 
 Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COLOSSAL.md](MAPA-COLOSSAL.md).
 
@@ -83,6 +171,8 @@ Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das c
 Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. cidade completa; 4. interior, gente, rotina e noite; 5. auditoria. A cidade velha só sai do jogo quando a nova estiver pronta, para nenhuma missão ficar sem dono.
 
 ### Aldermere, a das Torres
+
+**Substituída em 26/12 pela Aldermere do rio.** O que segue é o histórico da cidade de antes, que só abre com `?aldermere=torres`.
 [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md) · `previas/vila-nevoeiro/` · nada no jogo
 
 | Fase | O que entra | Estado |
@@ -306,16 +396,19 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 
 ## 16b. Criaturas e inimigos ([CRIATURAS.md](CRIATURAS.md))
 
-Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
+Estado em 28/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
 | 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
-| 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
-| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
+| 3 | Carmesim, o primeiro dragão | Pronto e **desligado em 28/12 por ordem de Felipe** (dragões fora desta etapa); `?dragoes` liga |
+| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?dragoes&negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
 | 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
+| 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12; falta medir a pé as paradas isoladas |
+| 7b | Fantasmas, Mãe do Charco e guardas das ruínas pela ilha; **O Conta-Olhos**, **O Que Puxa** e **O de Fora, preso** recriados do zero; areia das dunas sem xadrez | No jogo e na `main` desde 28/12 |
+| 8 | Visual próprio das variações por bioma, além da cor | Por fazer, se Felipe achar preciso ao ver as fotos |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
 

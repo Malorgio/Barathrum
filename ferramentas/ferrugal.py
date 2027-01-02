@@ -59,7 +59,7 @@ m = m.replace('uniform float uT,uNoite,uRel;', 'uniform float uT,uNoite,uRel,uLu
 m = t(m, '*vL.x*mix(.4,11.,uNoite)', '*vL.x*mix(.4,11.*uLuz,uNoite)'); m = t(m, 'tr*mix(1.2,10.,uNoite)', 'tr*mix(1.2,10.*uLuz,uNoite)'); m = t(m, 'vec3(1.,.56,.24)*vL.x', 'vec3(1.,.46,.15)*vL.x'); m = t(m, 'vec3(2.1,.92,.30)', 'vec3(1.5,.48,.09)')
 i, j = m.index('const veste='), m.index('const carrega=async'); antes, corpo, fim = m[:i], m[i:j], m[j:]
 k = fim.index('  const st='); fotos, usa = fim[:k], fim[k:]
-fotos = t(t(fotos, 'const carrega=async()=>{', 'const fotos=async A=>{if(T.pronto)return;T.pronto=1;'), "'tex/'+a+'-'+b+'.jpg'", "A[a+'-'+b]") + '};\n'
+fotos = t(t(fotos, 'const carrega=async()=>{', 'const fotos=A=>T.pronto||(T.pronto=(async()=>{'), "'tex/'+a+'-'+b+'.jpg'", "A[a+'-'+b]") + '})().catch(e=>{T.pronto=null;throw e;}));/* Ferrugal e a Vila do Nevoeiro usam as mesmas fotos: quem chega depois espera por elas; antes voltava na hora, o material nascia sem foto e a peça não aparecia */\n'
 usa = usa.rstrip(); assert usa.endswith('};'); usa = usa[:-2]
 usa = re.sub(r"customProgramCacheKey=\(\)=>k\+q", "customProgramCacheKey=()=>'ferrugal'+eR+'f'+FL.length+k+q", usa)
 corpo = t(corpo, 'customProgramCacheKey=()=>k+JSON', "customProgramCacheKey=()=>'ferrugal'+eR+'f'+FL.length+k+JSON"); corpo = t(corpo, "customProgramCacheKey=()=>k;", "customProgramCacheKey=()=>'ferrugal'+eR+'f'+FL.length+k;"); corpo = t(corpo, "()=>'ag'+k", "()=>'ferrugal-ag'+k")

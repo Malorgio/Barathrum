@@ -2,7 +2,7 @@
    Abre e fecha com a crase (` — a tecla à esquerda do 1), como o do Skyrim. Fica antes de
    70-comandos para ouvir a tecla primeiro; enquanto está aberto, o jogo não recebe teclas.
    ↑↓ percorrem o histórico, Tab completa o comando, Esc fecha.
-   Comandos: help · additem · teleport (tp) · god · fly · hora · pos · lugares · clear */
+   Aqui ficam a janela e os comandos de base; os do jogo inteiro estão em 89zza-console.js */
 {
   const cru=V8.teclasCru={};/* teclas como estão, antes de qualquer mapa: o voo lê daqui */
   const css=document.createElement('style');css.textContent=`
@@ -20,7 +20,7 @@
   const log=el.querySelector('.log'),inp=el.querySelector('input');
   const diz=(t,c='')=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;};
   const S=V8.trapaca={god:false,fly:false,alt:0};
-  const marca=()=>{ind.textContent=[S.god&&'GOD',S.fly&&'FLY'].filter(Boolean).join(' · ');};
+  const marca=()=>{ind.textContent=[S.god&&'GOD',S.fly&&'FLY',S.leve&&'LEVE'].filter(Boolean).join(' · ');};
 
   /* ---- itens ---- */
   const CONT={coins:['moedas','cobres','moeda','cobre','dinheiro'],food:['pao','pão','comida'],water:['agua','água','cantil'],bandage:['curativo','curativos','bandagem'],herb:['erva','ervas'],
@@ -40,7 +40,7 @@
 
   /* ---- lugares ---- */
   const lugares=()=>{const L=[];const add=(id,n,x,z)=>{if(isFinite(x)&&isFinite(z))L.push({id:sem(id||n),n,x,z});};
-    for(const id of['aldermere','vila'])add(id,'a praça de Aldermere',0,7);for(const[id,n,b,s]of[['praia','a praia do sul',187,30],['costa-norte','a costa do norte, ao pé da cordilheira',2,14],['costa-leste','a costa do leste',93,14],['costa-oeste','a costa do oeste',269,14],['mar-sul','o mar, 300 m ao sul',187,-300],['mar-fim','onde o mar acaba',187,-900]]){const q=V8.ilha.ponto(b,s);add(id,n,q[0],q[1]);}for(const[id,R]of[['ferrugal',V8.noroeste],['aurelia',V8.nordeste],['derradeira',V8.oeste],['ukhumar',V8.sudeste]])add('chegada-'+id,'a chegada de '+id,R.PX[R.N-150],R.PZ[R.N-150]);
+    {const c=V8.chegadaAldermere;for(const id of['aldermere','vila']){add(id,c?c.n:'a praça de Aldermere',c?c.x:0,c?c.z:7);if(c)L[L.length-1].yaw=c.yaw;}}for(const[id,n,b,s]of[['praia','a praia do sul',187,30],['costa-norte','a costa do norte, ao pé da cordilheira',2,14],['costa-leste','a costa do leste',93,14],['costa-oeste','a costa do oeste',269,14],['mar-sul','o mar, 300 m ao sul',187,-300],['mar-fim','onde o mar acaba',187,-900]]){const q=V8.ilha.ponto(b,s);add(id,n,q[0],q[1]);}for(const[id,R]of[['ferrugal',V8.noroeste],['aurelia',V8.nordeste],['derradeira',V8.oeste],['ukhumar',V8.sudeste]])add('chegada-'+id,'a chegada de '+id,R.PX[R.N-150],R.PZ[R.N-150]);
     for(const p of(typeof PLACES!=='undefined'?PLACES:[]))add(p.id,p.name,p.x,p.z);
     for(const p of(typeof PORTOES!=='undefined'?PORTOES:[]))add('portao-'+p.id,'portão '+p.id,p.x+Math.sin(p.ry)*4,p.z+Math.cos(p.ry)*4);
     for(const b of(typeof BONFIRES!=='undefined'?BONFIRES:[]))add('fogueira-'+sem(b.name).replace(/\s+/g,'-'),b.name,b.x+1.5,b.z+1.5);return L;};
@@ -53,8 +53,8 @@
       else if(t==='conta'){player[id]=(player[id]||0)+n*(id==='torch'?60:1);diz('+'+n+' '+id);}else if(t==='bem'){player.goods[id]=(player.goods[id]||0)+n;diz('+'+n+' '+GOODS[id].name);}else{player.kit[id]=(player.kit[id]||0)+n;diz('+'+n+' '+id);}
       }},
     teleport:{d:'leva a um lugar ou a x z',u:'teleport <lugar> | teleport <x> <z>',f:a=>{if(!a.length){diz('Uso: teleport <lugar> ou teleport <x> <z>. "lugares" lista os nomes.','e');return;}
-      let x,z,n;if(a.length>=2&&a.every(v=>isFinite(+v))){x=+a[0];z=+a[1];n=x+' '+z;}else{const q=sem(a.join(' ')),L=lugares(),p=L.find(l=>l.id===q)||L.find(l=>l.id.includes(q)||sem(l.n).includes(q));if(!p){diz('Nenhum lugar com "'+a.join(' ')+'".','e');return;}x=p.x;z=p.z;n=p.n;}
-      {const s=V8.ilha.costa(x,z);if(s<-990){const v=V8.ilha.paraTerra(x,z),k=-990-s;x+=v[0]*k;z+=v[1]*k;}}/* a ilha inteira e o mar até 1 km */fecha();teleport('vila',x,z,camYaw,true);diz('→ '+n);}},
+      let x,z,n,yw=camYaw;if(a.length>=2&&a.every(v=>isFinite(+v))){x=+a[0];z=+a[1];n=x+' '+z;}else{const q=sem(a.join(' ')),L=lugares(),p=L.find(l=>l.id===q)||L.find(l=>l.id.includes(q)||sem(l.n).includes(q));if(!p){diz('Nenhum lugar com "'+a.join(' ')+'".','e');return;}x=p.x;z=p.z;n=p.n;if(p.yaw!=null)yw=p.yaw;}
+      {const s=V8.ilha.costa(x,z);if(s<-990){const v=V8.ilha.paraTerra(x,z),k=-990-s;x+=v[0]*k;z+=v[1]*k;}}/* a ilha inteira e o mar até 1 km */fecha();teleport('vila',x,z,yw,true);diz('→ '+n);}},
     god:{d:'liga ou desliga a imortalidade',f:a=>{S.god=a[0]==='0'||a[0]==='off'?false:a[0]==='1'||a[0]==='on'?true:!S.god;diz('god '+(S.god?'ligado':'desligado'));marca();}},
     fly:{d:'voo livre: WASD, Espaço sobe, C desce, Shift acelera',f:a=>{S.fly=a[0]==='0'||a[0]==='off'?false:a[0]==='1'||a[0]==='on'?true:!S.fly;if(!S.fly){S.alt=0;V8.pulo=0;}else S.alt=Math.max(S.alt,V8.pulo||0);diz('fly '+(S.fly?'ligado':'desligado'));marca();}},
     hora:{d:'muda a hora do dia',u:'hora <0-24>',f:a=>{const h=+a[0];if(!isFinite(h)){diz('Uso: hora 14','e');return;}setDayHour(((h%24)+24)%24);diz('hora '+h);}},
@@ -69,7 +69,7 @@
   const aberto=()=>el.classList.contains('open');
   const abre=()=>{if(!started)return;el.classList.add('open');if(document.pointerLockElement)document.exitPointerLock();for(const k in keys)keys[k]=false;hi=H.length;setTimeout(()=>inp.focus(),0);if(!log.childElementCount)diz('Console de testes. help lista os comandos. Crase ou Esc fecha.','m');};
   const fecha=()=>{el.classList.remove('open');inp.blur();};
-  V8.console={abre,fecha,roda};
+  V8.console={abre,fecha,roda,diz,sem,C,S,lugares,marca:()=>marca()};/* os comandos do jogo inteiro entram em 89zza */
   /* esta escuta nasce antes da de 70-comandos: pega a crase e as teclas do console primeiro */
   addEventListener('keydown',e=>{cru[e.code]=true;
     if(e.code==='Backquote'||e.code==='IntlBackslash'){if(!started)return;e.preventDefault();e.stopImmediatePropagation();aberto()?fecha():abre();return;}
@@ -77,7 +77,7 @@
     if(e.code==='Escape'){e.preventDefault();fecha();return;}
     if(e.code==='Enter'){e.preventDefault();const t=inp.value;inp.value='';if(t.trim()){H.push(t);hi=H.length;}roda(t);return;}
     if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();if(!H.length)return;hi=Math.max(0,Math.min(H.length,hi+(e.code==='ArrowUp'?-1:1)));inp.value=H[hi]||'';return;}
-    if(e.code==='Tab'){e.preventDefault();const v=inp.value.trim();if(!v.includes(' ')){const m=Object.keys(C).filter(k=>k.startsWith(v.toLowerCase()));if(m.length===1)inp.value=m[0]+' ';else if(m.length)diz(m.join('  '),'m');}}},true);
+    if(e.code==='Tab'){e.preventDefault();const v=inp.value.trimStart(),[m,f]=V8.console.completa?V8.console.completa(v):[[],x=>x];if(m.length===1)inp.value=f(m[0]);else if(m.length){let c=m[0];for(const x of m)while(!sem(x).startsWith(sem(c)))c=c.slice(0,-1);if(f(c).trim().length>v.length)inp.value=f(c).trimEnd();diz(m.slice(0,40).join('  ·  ')+(m.length>40?'  …':''),'m');}}},true);
   addEventListener('keyup',e=>{cru[e.code]=false;if(aberto())e.stopImmediatePropagation();},true);
   addEventListener('blur',()=>{for(const k in cru)cru[k]=false;});
   el.addEventListener('pointerdown',e=>e.stopPropagation());

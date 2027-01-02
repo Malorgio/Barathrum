@@ -5,8 +5,8 @@
 nevoeiroSom:{
   const {ss}=V8,S=V8.nevoeiro;if(!S||!S.gente){console.warn('som sem vila');break nevoeiroSom;}
   const [OX,,OZ]=S.O,PL=S.P,hyp=Math.hypot,A=Math.random,E=S.som={laco:{},n:{}},LA={},casa=id=>PL.CASAS.find(c=>c.id===id).c;
-  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;s.playbackRate.value=rate;
-      L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g,rate);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.5);};
   const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');},cala=()=>{for(const n in LA)if(E.laco[n])laco(n,0);};setInterval(()=>{if(passando())cala();},250);
   const toca=(n,x,z,o)=>{const ok=V8.som(n,OX+x,OZ+z,o);if(ok)E.n[n]=(E.n[n]||0)+1;return ok;};
@@ -22,7 +22,7 @@ nevoeiroSom:{
   let ac=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((ac+=dt)<.2||passando())return;const q=ac;ac=0;const p=player.pos,u=p.x-OX,v=p.z-OZ,d=hyp(u,v-30);
     if(player.zone!=='vila'||d>=340){ha=null;bat.length=0;cala();return;}relogio(q);
     const L=(c,longe,perto)=>ss(longe,perto,hyp(u-c[0],v-c[1])),h=dayCycle.hour,noite=h>=17.5&&h<22?1:h>=12&&h<14?.5:.18;
-    laco('fonte',.24*L(LAV,30,4));laco('fornalha',S.gente.some(w=>w.p==='nvdamiao'&&!w.dentro&&!w.gelo)?.2*L(FER,18,3):0);laco('vozesCantina',.1*noite*L(EST,24,7));if(d>200)return;
+    laco('fonte',.24*L(LAV,30,4));laco('fornalha',S.gente.some(w=>w.p==='nvdamiao'&&!w.dentro&&!w.gelo)?.2*L(FER,18,3):0);laco('vozesCantina',V8.semGente?0:.1*noite*L(EST,24,7));if(d>200)return;
     for(const w of S.gente){const o=OF[w.p];if(!o||w.dead||w.dentro||w.gelo)continue;const x=w.pos.x,z=w.pos.z;if(hyp(x-p.x,z-p.z)>(o[2].max||45))continue;const s=w.sc;
       if(!s||s.mode!=='trabalho'||hyp(s.x-x,s.z-z)>1.6||V8.conversando===w&&dlgOpen){ESP[w.p]=.6+A();continue;}
       if((ESP[w.p]=(ESP[w.p]??A()*2)-q)<=0){ESP[w.p]=o[1]*(.75+A()*.5);toca(o[0],x-OX,z-OZ,{ref:5,max:45,...o[2]});}}

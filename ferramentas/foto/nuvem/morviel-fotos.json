@@ -1,0 +1,126 @@
+{
+ "antes": 500,
+ "passos": [
+  {
+   "js": "window.w=ms=>new Promise(r=>setTimeout(r,ms));window.vai=async(a,t)=>{setDayHour(15);Object.assign(V8.foto,a);{const l=Math.hypot(a[3]-a[0],a[5]-a[2]);player.pos.x=a[0]-(a[3]-a[0])/l*5;player.pos.z=a[2]-(a[5]-a[2])/l*5;}await w(t||4000);};for(let i=0;i<60&&!V8.obras.every(o=>!o.perto(6120,-460)||(o.zona||'vila')!=='vila'||o.pronta());i++)await w(500);await vai([6490,95,-560,6090,20,-140],5000);await w(25000);",
+   "t": 30,
+   "n": "alto",
+   "v": "const M=V8.morviel;return [M.erro||'ok',M.tri,M.desenhos,M.ms,renderer.info.render.calls,renderer.info.render.triangles]"
+  },
+  {
+   "js": "await vai([6300,60,-50,6000,75,30]);",
+   "t": 30,
+   "n": "basilica",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([5860,75,-250,5500,220,-10]);",
+   "t": 30,
+   "n": "vulcao-porta",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([5640,420,-200,5500,275,-10]);",
+   "t": 30,
+   "n": "cratera",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([6780,14,-275,6500,2,-290]);",
+   "t": 30,
+   "n": "canal-boca",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([5900,40,-500,6200,-6,-370]);",
+   "t": 30,
+   "n": "canal-fundo",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([6114,7.6,-462,6119,13,-300]);",
+   "t": 30,
+   "n": "ponte",
+   "v": "return groundH(6116,-452)"
+  },
+  {
+   "js": "await vai([5926,22.8,-206.5,6130,12,-190]);",
+   "t": 30,
+   "n": "coberta",
+   "v": "return groundH(5930,-211)"
+  },
+  {
+   "js": "await vai([6126,11,-262,6112,60,0]);",
+   "t": 30,
+   "n": "praca",
+   "v": "return groundH(6126,-262)"
+  },
+  {
+   "js": "await vai([6300,-1.9,-287,6120,8,-350]);",
+   "t": 30,
+   "n": "cais",
+   "v": "return groundH(6300,-287)"
+  },
+  {
+   "js": "await vai([6085,73.2,20,5990,86,34]);await w(7000);",
+   "t": 30,
+   "n": "adro",
+   "v": "return groundH(6085,20)"
+  },
+  {
+   "js": "{const h=groundH(6146,-226)+1.75;await vai([6146,h,-226,6160,h,-236]);}",
+   "t": 30,
+   "n": "casa-pe",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[5896,31,-150,5888,33,-90];const h=groundH(a[0],a[2])+1.75;const e=groundH(a[3],a[5])+2.5;await vai([a[0],h,a[2],a[3],e,a[5]]);}await w(7000);",
+   "t": 30,
+   "n": "muro-pe",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[6300,24,-48,6240,34,0];const h=groundH(a[0],a[2])+1.75;const e=groundH(a[3],a[5])+2.5;await vai([a[0],h,a[2],a[3],e,a[5]]);}",
+   "t": 30,
+   "n": "ladeira",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[5925,-482,5990,-468];await vai([a[0],groundH(a[0],a[1])+1.75,a[1],a[2],groundH(a[2],a[3])+1.2,a[3]]);}await w(7000);",
+   "t": 30,
+   "n": "estrada",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[6086,-470,6114,-440];await vai([a[0],groundH(a[0],a[1])+1.75,a[1],a[2],groundH(a[2],a[3])+1.2,a[3]]);}",
+   "t": 30,
+   "n": "chegada",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([6170,4,-425,6112,1,-395]);",
+   "t": 30,
+   "n": "ponte-lado",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[5890,-520,5840,-560];await vai([a[0],groundH(a[0],a[1])+1.75,a[1],a[2],groundH(a[2],a[3])+2,a[3]]);await w(5000);}",
+   "t": 30,
+   "n": "mata",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[6010,-478,6040,-520];await vai([a[0],groundH(a[0],a[1])+1.75,a[1],a[2],groundH(a[2],a[3])+2,a[3]]);await w(5000);}",
+   "t": 30,
+   "n": "campo",
+   "v": "return 1"
+  },
+  {
+   "js": "",
+   "t": 30,
+   "n": "fim",
+   "v": "return 1"
+  }
+ ],
+ "busca": "morviel=1&cena=6120,-460&hora=15&foto=6490,95,-560,6090,20,-140"
+}

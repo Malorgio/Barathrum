@@ -15,7 +15,7 @@
   const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);const on=player.zone===Z;
     if(on!==dentro){dentro=on;if(on){longe=camera.far;camera.far=K.longe;K.d=K.s=K.e=alvoD=alvoS=0;K.dist=6.2;}else{camera.far=longe;K.giro=0;}camera.updateProjectionMatrix();}
     ap+=((V8.aponta?1:0)-ap)*Math.min(1,dt*8);if(!on||!started||V8.foto||!K.ligada||V8.fp>0){K.giro=0;return;}
-    const p=player.pos,y0=P.g.position.y,al=lockTarget&&!lockTarget.dead,om=mix(.34,.62,ap),teto=chao(p.x,p.z)+6.8,D=V8.camDist[Z]*mix(1,.52,ap)*(al?1.08:1),quer=Math.min(D,K.perto);
+    const p=player.pos,y0=P.g.position.y,al=lockTarget&&!lockTarget.dead,om=mix(.34,.70,ap),teto=chao(p.x,p.z)+6.8,D=V8.camDist[Z]*mix(1,.36,ap)*(al?1.08:1),quer=Math.min(D,K.perto);
     ta.set(p.x-Math.cos(camYaw)*om,y0+1.62-V8.agacha*.5,p.z+Math.sin(camYaw)*om);if(A.bate(ta.x-cx,ta.z-cz,.2)){ta.x=p.x;ta.z=p.z;}
     /* a saída mais barata: pouco desvio, pouca subida, e sem trocar de lado à toa */
     if((conta-=dt)<=0){conta=.06;let melhor=1e9;for(const s of SS){const pt=Math.min(1.2,camPitch+s);for(const d of DS){let c=Math.abs(d)*K.lado+s*K.sobe+Math.abs(d-alvoD)*K.muda+Math.abs(s-alvoS)*K.muda;if(c>=melhor)continue;rumo(camYaw+d,pt);c+=Math.max(0,quer-vao(quer,teto))*2.6;if(c<melhor){melhor=c;K.nd=d;K.ns=s;}}}alvoD=K.nd;alvoS=K.ns;}

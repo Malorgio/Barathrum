@@ -7,6 +7,9 @@ if(V8.BIOMAS&&V8.fumoTelhado){
   if(F)Object.assign(B.ferrugal,{x:F.F.x,z:F.F.z,r:360});
   if(S)Object.assign(B.salmoura,{x:S.OX,z:S.OZ+30,r:300});
   if(K&&K.P&&K.P.O)Object.assign(B.hrafnvik,{x:K.P.O[0],z:K.P.O[1],r:330});
+  /* bolsões de névoa nos canais de Salmoura: só onde é água aberta, a mais de 34 m um do outro. O jogo acende os seis que mais importam */
+  if(S&&S.piso&&V8.bolsoesAr){const J=[];for(let u=-120;u<=90;u+=15)for(let v=-10;v<=140;v+=15){const x=S.OX+u,z=S.OZ+v;let a=1;for(const[i,j]of[[0,0],[5,0],[-5,0],[0,5],[0,-5]])if(S.piso(x+i,z+j)!==null||!terrainAt('vila',x+i,z+j).water){a=0;break;}
+    if(a&&J.every(q=>H(q[0]-x,q[1]-z)>34)){J.push([x,z]);V8.bolsoesAr.push([x,z,13+(J.length%3)*3,.62+.13*(J.length%4),'sal']);}}S.bolsoes=J;}
   /* cada telhado: x e z a partir do centro, altura da cumeeira no mundo, força */
   const casa=(P,x,z,alto,f)=>P.S.push([x-P.x,groundH(x,z)+alto,z-P.z,f]);
   const poe=(id,x,z,enche)=>L.push({id,x,z,S:[],enche});

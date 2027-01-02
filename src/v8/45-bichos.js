@@ -38,8 +38,12 @@
     ball(c,r,bn,col,sa=8,sb=6){const f=this.count,R=Array.isArray(r)?r:[r,r,r];for(let i=0;i<=sb;i++)for(let j=0;j<=sa;j++){const u=i/sb*Math.PI,q=j/sa*6.2832,x=Math.sin(u)*Math.sin(q),y=Math.cos(u),z=Math.sin(u)*Math.cos(q);this.v(c[0]+x*R[0],c[1]+y*R[1],c[2]+z*R[2],x,y,z,j/sa,i/sb,col);this.bone(bn);}
       for(let i=0;i<sb;i++)for(let j=0;j<sa;j++){const a=f+i*(sa+1)+j,b=a+sa+1;this.i.push(a,b,b+1,a,b+1,a+1);}}
     horn(a,b,r,bn,col,r1=0.15){const f=this.count,d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize(),u=new THREE.Vector3(0.31,0.2,0.93).cross(d).normalize(),w=d.clone().cross(u);
-      for(const [p,k] of[[a,1],[b,r1]])for(let j=0;j<=5;j++){const q=j/5*6.2832,n=u.clone().multiplyScalar(Math.cos(q)).addScaledVector(w,Math.sin(q));this.v(p[0]+n.x*r*k,p[1]+n.y*r*k,p[2]+n.z*r*k,n.x,n.y,n.z,j/5,k,col);this.bone(bn);}
-      for(let j=0;j<5;j++){const x=f+j;this.i.push(x,x+1,x+7,x,x+7,x+6);}}
+      for(const [p,k] of[[a,1],[b,r1]])for(let j=0;j<=8;j++){const q=j/8*6.2832,n=u.clone().multiplyScalar(Math.cos(q)).addScaledVector(w,Math.sin(q));this.v(p[0]+n.x*r*k,p[1]+n.y*r*k,p[2]+n.z*r*k,n.x,n.y,n.z,j/8,k,col);this.bone(bn);}
+      for(let j=0;j<8;j++){const x=f+j;this.i.push(x,x+1,x+10,x,x+10,x+9);}}
+    /* orelha: folha em concha, da base a à ponta b; por dentro clara, por fora da cor do pelo */
+    concha(a,b,w,bn,fora,dentro,vira){const d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),l=d.length();d.divideScalar(l);const fr=new THREE.Vector3(vira*.55,-.15,1).normalize(),x=new THREE.Vector3().crossVectors(d,fr).normalize(),n=new THREE.Vector3().crossVectors(x,d);
+      for(const lado of[0,1]){const f=this.count;for(let i=0;i<=7;i++)for(let j=0;j<=6;j++){const u=i/7,v=j/3-1,W=w*(.42+1.0*Math.sin(Math.min(1,u*1.12)*2.75))*(u>.97?.12:1),c=w*(.75*(1-v*v)*(1-u*.6)+(lado?0:.10)),p=[0,1,2].map(k=>a[k]+d.getComponent(k)*l*u+x.getComponent(k)*v*W-n.getComponent(k)*(c-.10*l*u*u));this.v(p[0],p[1],p[2],0,1,0,j/6*.4,u*.6,lado?dentro:fora);this.bone(bn);}
+        for(let i=0;i<7;i++)for(let j=0;j<6;j++){const q=f+i*7+j;lado?this.i.push(q,q+1,q+8,q,q+8,q+7):this.i.push(q,q+8,q+1,q,q+7,q+8);}}}
     done(){const g=this.build();g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(this.si,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(this.sw,4));return g;}
   }
   const cache={};
@@ -49,17 +53,24 @@
     const S=K.sp,nk=S.findIndex(q=>q[4]===1),hd=S.findIndex(q=>q[4]===2);
     /* subdivide a coluna com Catmull-Rom: silhueta sem degrau */
     const R=[];const at=(i,k)=>S[V8.clamp(i,0,S.length-1)][k],cr=(a,b,c,d,t)=>0.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
-    for(let i=0;i<S.length-1;i++)for(let s=0;s<3;s++){const t=s/3,q=[0,1,2,3].map(k=>cr(at(i-1,k),at(i,k),at(i+1,k),at(i+2,k),t)),u=i+t;
+    for(let i=0;i<S.length-1;i++)for(let s=0;s<6;s++){const t=s/6,q=[0,1,2,3].map(k=>cr(at(i-1,k),at(i,k),at(i+1,k),at(i+2,k),t)),u=i+t;
       const b=u<nk-1?[0]:u<nk+1?[0,1,(u-nk+1)/2]:u<hd-1?[1]:u<hd?[1,2,u-hd+1]:[2];R.push({p:[0,q[1]*H,q[0]*H],rx:q[2]*H,ry:q[3]*H,b});}
     const e=S[S.length-1];R.push({p:[0,e[1]*H,e[0]*H],rx:e[2]*H,ry:e[3]*H,b:[2]});
-    g.loft(R,14,(c,u,q)=>sh(u>0.965?drk:mix(top,c<-0.35?bel:c>0.75?mix(top,drk,0.45):top,V8.ss(0.3,0.9,Math.abs(c)))));
+    /* carne sob o pelo: espádua e coxa cheias, flanco cavado, linha do lombo */if(!K.wool)for(const q of R){const z=q.p[2]/H;if(q.b[0]!==0)continue;q.rx*=1+.10*Math.exp(-Math.pow((z-.20)/.10,2))+.09*Math.exp(-Math.pow((z+.38)/.11,2))-.07*Math.exp(-Math.pow((z+.20)/.09,2));}
+    /* espádua e anca têm a cor da pata; o claro da barriga fica só entre elas */const zF=(S[4][0]-.02)*H,zT=(S[1][0]+.06)*H,junto=u=>{const z=R[Math.min(R.length-1,Math.round(u*(R.length-1)))].p[2];return Math.max(1-V8.ss(.09,.17,Math.abs(z-zF)/H),1-V8.ss(.11,.19,Math.abs(z-zT)/H));};
+    g.loft(R,24,(c,u,q)=>sh(u>0.965?drk:mix(top,c<-0.35?mix(bel,top,.92*junto(u)):c>0.75?mix(top,drk,0.45):top,V8.ss(0.3,0.9,Math.abs(c)))));
     /* patas: frente reta com carpo; trás com joelho e jarrete */
     const sx=S[3][2]*0.62,J=[];const legs=[[-1,1],[1,1],[-1,0],[1,0]];
     legs.forEach(([s,fr],i)=>{const b=3+i*2,x=s*(fr?sx:S[1][2]*0.72)*H,z0=(fr?S[4][0]-0.02:S[1][0]+0.06)*H,[a,t]=K.leg,w=a*H,n=t*H;
       const P=fr?[[.80,0,1.25,2.1],[.62,-.01,1.35,1.9],[.46,-.03,.95,1.15],[.33,0,.78,.82],[.22,0,.60,.62],[.08,0,.62,.66],[.035,.03,.95,1.3],[.0,.045,.90,1.35]]
         :[[.86,-.03,1.35,2.5],[.66,.05,1.45,2.3],[.50,.05,1.0,1.45],[.36,-.07,.66,.95],[.26,-.13,.62,.78],[.14,-.10,.56,.60],[.035,-.05,.95,1.3],[.0,-.03,.90,1.35]];
+      /* largura do corpo na altura y, medida nos anéis do próprio corpo: a pata nasce por dentro dela e só aflora como músculo */
+      const larg=(y,z,m)=>{let r=1e9;for(const o of[-m,0,m]){let q=null,d=1e9;for(const e of R)if(e.b[0]===0&&Math.abs(e.p[2]-z-o)<d){d=Math.abs(e.p[2]-z-o);q=e;}const v=(y-q.p[1])/q.ry;r=Math.min(r,Math.abs(v)<1?q.rx*Math.sqrt(1-v*v):0);}return r;},baixo=(()=>{let q=null,d=1e9;for(const e of R)if(e.b[0]===0&&Math.abs(e.p[2]-z0)<d){d=Math.abs(e.p[2]-z0);q=e;}return q.p[1]-q.ry;})();
+      const perna=([y,z,rx,ry],j)=>{let X=Math.abs(x)*(1-(1-y)*.10);const yy=y*H,k=V8.ss(baixo-.02*H,baixo+.10*H,yy);if(k>0){const lw=larg(Math.max(yy,baixo+.05*H),z0+z*H,ry*.75),fora=lw*(j<1?.70:j<2?.90:1.0);X=V8.mix(X,Math.min(X,fora-rx),k);}return s*X;};
       const hk=fr?.33:.26,hz=fr?0:-.13;J.push([[x,(fr?.66:.74)*H,z0],[x,hk*H,z0+hz*H]]);
-      g.loft(P.map(([y,z,rx,ry],k)=>({p:[x*(1-(1-y)*0.10),y*H+0.004,z0+z*H],rx:k<3?w*rx*0.72:n*rx*1.25,ry:k<3?w*ry*0.80:n*ry*1.25,b:y>hk+0.08?[b]:y<hk-0.05?[b+1]:[b,b+1,0.5]})),9,(c,u)=>sh(mix(mix(top,bel,0.42*(1-V8.ss(0.2,0.5,u))),drk,V8.ss(0.45,1,u)*0.75)));});
+      /* pata sem degrau: a mesma medida, com curva entre as juntas */const Pm=P.map(([y,z,rx,ry],k)=>[y,z,k<3?w*rx*.72:n*rx*1.25,k<3?w*ry*.80:n*ry*1.25]),PP=[];for(let k=0;k<Pm.length-1;k++)for(let t=0;t<3;t++){const e=k>=Pm.length-3,a=Pm[Math.max(0,k-1)],b_=Pm[k],c=Pm[k+1],d=Pm[Math.min(Pm.length-1,k+2)];PP.push([0,1,2,3].map(j=>e?b_[j]+(c[j]-b_[j])*t/3:cr(a[j],b_[j],c[j],d[j],t/3)));}PP.push(Pm[Pm.length-1]);
+      /* o alto da pata morre dentro do corpo: a boca aberta do tubo aparecia na coxa e na espádua */for(let j=0;j<4;j++){const f=[.30,.66,.88,1][j];PP[j]=[PP[j][0]-(3-j)*.006,PP[j][1],PP[j][2]*f,PP[j][3]*f];}
+      g.loft(PP.map(([y,z,rx,ry],j)=>({p:[perna([y,z,rx,ry],j),y*H+0.004,z0+z*H],rx,ry,b:y>hk+0.08?[b]:y<hk-0.05?[b+1]:[b,b+1,V8.clamp((hk+.08-y)/.13,0,1)]})),14,(c,u)=>sh(mix(mix(top,bel,0.22*V8.ss(.12,.30,u)*(1-V8.ss(0.2,0.5,u))),drk,V8.ss(0.45,1,u)*0.75)));});
     /* cauda */
     const [tl,tr,ta]=K.tail,tb=[0,S[0][1]*H,S[0][0]*H],T=[],dir=k=>ta-k*0.25;let ty=tb[1]+0.02*H,tz=tb[2]+0.05*H;
     for(let k=0;k<=6;k++){const u=k/6;T.push({p:[0,ty,tz],rx:tr*H*(0.55+Math.sin(Math.min(1,u*1.15)*Math.PI*0.85)*0.6)*(u>0.95?0.3:1),ry:tr*H*(0.55+Math.sin(Math.min(1,u*1.15)*Math.PI*0.85)*0.6)*(u>0.95?0.3:1),b:u<0.4?[11]:u<0.6?[11,12,0.5]:[12]});
@@ -68,9 +79,9 @@
     /* orelhas, olhos, galhada, presas, crina */
     const h0=S[hd],hx=h0[2]*H,hy=h0[1]*H,hz=h0[0]*H,hr=h0[3]*H,br=S[hd+1];
     for(const s of[-1,1]){const [er,el]=K.ear,a=[s*hx*0.62,hy+hr*0.62,hz-hr*0.1];
-      g.horn(a,K.side?[s*(hx*0.6+el*H*0.85),hy+hr*0.7+el*H*0.4,hz-el*H*0.3]:K.flop?[s*(hx*1.35),hy-el*H*0.35,hz+er*H*0.3]:[s*hx*0.85,hy+hr*0.6+el*H,hz-hr*0.2-(el>0.3?el*H*0.35:0)],er*H,2,mix(top,drk,0.4),el>0.3?0.45:0.12);
-      if(!K.blind)g.ball([s*br[2]*H*0.86,(br[1]+br[3]*0.32)*H,(br[0]+0.01)*H],0.017*H+0.003,2,[0.012,0.010,0.009],8,5);
-      if(!K.blind)g.ball([s*br[2]*H*0.97,(br[1]+br[3]*0.36)*H,(br[0]+0.016)*H],0.008*H+0.0015,2,C(K.eye),6,4);
+      g.concha(a,K.side?[s*(hx*0.6+el*H*0.85),hy+hr*0.7+el*H*0.4,hz-el*H*0.3]:K.flop?[s*(hx*1.35),hy-el*H*0.35,hz+er*H*0.3]:[s*hx*0.85,hy+hr*0.6+el*H,hz-hr*0.2-(el>0.3?el*H*0.35:0)],er*H*(K.side?.62:.80),2,mix(top,drk,.25),mix(bel,drk,.30),s);
+      if(!K.blind)g.ball([s*br[2]*H*0.86,(br[1]+br[3]*0.32)*H,(br[0]+0.01)*H],[.007*H+.002,.0145*H+.0025,.017*H+.003],2,[0.012,0.010,0.009],12,8);
+      /* um olho só: a segunda bola lia como olho dobrado. A pálpebra é uma dobra do pelo por cima */if(!K.blind)g.ball([s*br[2]*H*0.84,(br[1]+br[3]*0.32+.0125)*H,(br[0]+0.008)*H],[.008*H+.002,.008*H+.002,.022*H+.003],2,mix(top,drk,.45),10,6);
       if(K.antler){const k=H,c=C(0x6a5840),b0=[s*hx*0.4,hy+hr*0.8,hz-0.01*k],b1=[s*0.15*k,hy+0.20*k,hz-0.12*k],b2=[s*0.27*k,hy+0.42*k,hz-0.06*k],b3=[s*0.22*k,hy+0.60*k,hz+0.04*k];
         g.horn(b0,b1,.020*k,2,c,.8);g.horn(b1,b2,.016*k,2,c,.75);g.horn(b2,b3,.012*k,2,c);g.horn(b0.map((v,i)=>V8.mix(v,b1[i],.35)),[s*0.12*k,hy+0.19*k,hz+0.12*k],.012*k,2,c);g.horn(b1,[s*0.22*k,hy+0.30*k,hz+0.07*k],.012*k,2,c);g.horn(b2,[s*0.36*k,hy+0.52*k,hz-0.12*k],.011*k,2,c);}
       if(K.horns){const a=[s*hx*.45,hy+hr*.75,hz-.01*H],b=[s*hx*.8,hy+.20*H,hz-.10*H],c=[s*hx*1.2,hy+.24*H,hz-.27*H],k=C(0x5a5044);g.horn(a,b,.026*H,2,k,.75);g.horn(b,c,.019*H,2,k);}
@@ -107,7 +118,7 @@
     const geo=g.done();geo.computeVertexNormals();geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.2,0),.5);
     return cache.corvo={geo,H:.2,J:[[[-.03,.185,.02],[-.155,.185,.02]],[[.03,.185,.02],[.155,.185,.02]]],neck:[0,.19,.07],head:[0,.22,.11],tail:[0,.15,-.12],tail2:[0,.15,-.18],leg:.15,bird:2};}
   V8.Pele=Pele;V8.peloMat=mat;V8.beasts=[];
-  V8.beast=function(kind,o={}){
+  V8.beast=function(kind,o={}){if(V8.fauna.tem(kind))return V8.fauna.novo(kind,o);/* corpo esculpido: 44-fauna */
     const D=kind==='galinha'?chick(o.tone||0):kind==='corvo'?crow():quad(kind,o.tone||0),g=new THREE.Group(),bn=[];const mk=(p,par)=>{const b=new THREE.Bone();const q=par?par.userData.o:[0,0,0];b.userData.o=p;b.position.set(p[0]-q[0],p[1]-q[1],p[2]-q[2]);(par||g).add(b);bn.push(b);return b;};
     const root=mk([0,D.leg,0]),nk=mk(D.neck,root),hd=mk(D.head,nk);
     for(let i=0;i<4;i++){const j=D.J[i]||[[0,D.leg,0],[0,D.leg,0]],a=mk(j[0],root);mk(j[1],a);}
@@ -116,7 +127,7 @@
     const sk=new THREE.Skeleton(bn);m.bind(sk,new THREE.Matrix4());m.boundingSphere=D.geo.boundingSphere.clone();
     const rig={g,m,bn,D,kind,ph:Math.random(),v:0,lx:undefined,graze:0,gt:Math.random()*5,seed:Math.random()*9,by:root.position.y};return rig;};
   const D2=6.2832;
-  function pose(R,vel,dt,o){if(R.kind==='urso'&&V8.pardo&&V8.pardo.pose(R,vel,dt,o))return;/* corpo esculpido: 88yu2 */if(R.kind==='corvo')return crowPose(R,vel,dt,o);gaitQ(R,vel,dt,o);stance(R,o,dt);}
+  function pose(R,vel,dt,o){if(R.x)return V8.fauna.pose(R,vel,dt,o);if(R.kind==='urso'&&V8.pardo&&V8.pardo.pose(R,vel,dt,o))return;/* corpo esculpido: 88yu2 */if(R.kind==='corvo')return crowPose(R,vel,dt,o);gaitQ(R,vel,dt,o);stance(R,o,dt);}
   V8.poseBeast=pose;
   function gaitQ(R,vel,dt,o){const b=R.bn,D=R.D,H=D.H;R.v+=(vel-R.v)*(1-Math.exp(-dt*9));const v=R.v,fr=v/(H*4.2),mv=V8.ss(0.05,0.35,v/H),run=D.bird?0:V8.ss(3.2,5.6,v/H);
     const st=V8.mix(0.62,0.36,run),freq=D.bird?v/0.26:Math.max(0.001,v)/(H*V8.mix(1.25,2.5,run)),SL=Math.min(H*0.95,v/Math.max(freq,0.01)*st);R.ph=(R.ph+freq*dt)%1;
@@ -149,7 +160,7 @@
     if(o.manca){const l=Math.max(0,Math.sin(R.ph*D2));b[0].rotation.z+=l*.10*o.manca;b[0].position.y-=l*.04*H*o.manca;b[3].rotation.x*=1-.6*o.manca;b[4].rotation.x+=.5*o.manca;b[1].rotation.x+=l*.2*o.manca;}
     if(o.orelha)b[2].rotation.y+=o.orelha;}
   /* queda: pernas cedem, o corpo tomba de lado, um último espasmo, e fica */
-  V8.fall=function(R,dt){if(R.kind==='urso'&&V8.pardo&&V8.pardo.cai(R,dt))return;const D=R.D,b=R.bn,H=D.H;R.dt=(R.dt||0)+dt;const k=V8.ss(0,.45,R.dt),r=V8.ss(.25,.95,R.dt),s=R.seed%2<1?1:-1,tw=R.dt<2.6?Math.sin(R.dt*23)*Math.exp(-Math.max(0,R.dt-1)*2.2)*(R.dt>1?.16:0):0;
+  V8.fall=function(R,dt){if(R.x)return V8.fauna.cai(R,dt);if(R.kind==='urso'&&V8.pardo&&V8.pardo.cai(R,dt))return;const D=R.D,b=R.bn,H=D.H;R.dt=(R.dt||0)+dt;const k=V8.ss(0,.45,R.dt),r=V8.ss(.25,.95,R.dt),s=R.seed%2<1?1:-1,tw=R.dt<2.6?Math.sin(R.dt*23)*Math.exp(-Math.max(0,R.dt-1)*2.2)*(R.dt>1?.16:0):0;
     if(R.dt>4&&R.down)return;R.down=R.dt>4;
     if(D.bird){b[0].rotation.set(0,0,r*1.5*s);b[0].position.y=V8.mix(R.by,D.bird===2?.05:.10,r);b[1].rotation.x=r*.9+tw;return;}
     const rest=D.side||(D.side=H*.20);b[0].rotation.set(k*(1-r)*.25,0,r*1.50*s);b[0].position.y=V8.mix(R.by-k*(1-r)*D.leg*.45,rest,r);
@@ -167,7 +178,7 @@
   for(const e of enemies)if(e.animal&&e.k)wear(e.k,e.animal);
   V8.tickBeasts=function(dt){const px=player.pos.x,pz=player.pos.z;
     for(let i=V8.beasts.length-1;i>=0;i--){const B=V8.beasts[i],h=B.host,R=B.R;if(!h.parent){if((B.gone=(B.gone||0)+dt)>20)V8.beasts.splice(i,1);continue;}B.gone=0;
-      const d=Math.hypot(h.position.x-px,h.position.z-pz);R.m.visible=d<120&&!R.C;if(R.C){R.C.g.visible=d<120;R.longe=d>20;}if(d>90)continue;
+      const d=Math.hypot(h.position.x-px,h.position.z-pz);R.m.visible=d<120&&!R.C;if(R.F){R.F.g.visible=d<140;V8.fauna.dist(R,camera.position.distanceTo(h.position));R.esc=h.scale.x*R.g.scale.x;}if(R.C){R.C.g.visible=d<120;R.longe=d>20;}if(d>90)continue;
       const x=h.position.x,z=h.position.z,vv=R.lx===undefined?0:Math.hypot(x-R.lx,z-R.lz)/dt;R.lx=x;R.lz=z;if(vv>16)continue;
       if(B.k&&!B.e)B.e=enemies.find(e=>e.k===B.k);const e=B.e;if(e&&e.dead||h.userData.morto){V8.fall(R,dt);continue;}
       const yaw=h.rotation.y+R.g.rotation.y,q=0.35*R.D.H+0.1,s=Math.sin(yaw)*q,c=Math.cos(yaw)*q,sl=Math.atan2(groundH(x-s,z-c)-groundH(x+s,z+c),2*q);

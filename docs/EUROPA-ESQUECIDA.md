@@ -1,6 +1,6 @@
 # Europa esquecida: lugares entre as cidades
 
-**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). Os outros 33 lugares ainda não têm prévia e continuam exigindo o sim dele antes de entrar.
+**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). **Segunda e terceira levas (31/12):** os 33 lugares que faltavam têm prévia em 3D, fora do jogo, esperando o sim dele ([Segunda leva](#segunda-leva), [Terceira leva](#terceira-leva)).
 
 São lugares pequenos, inspirados na Europa medieval pouco conhecida, que dão dono, trabalho e perigo ao caminho entre as sete cidades. Não há oitava cidade.
 
@@ -27,9 +27,101 @@ As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. 
 
 **Bichos e fogo (25/12):** ovelhas que pastam e fogem, corvos que levantam voo e voltam, lareira na casa de turfa, velas e fumaça nas chaminés (`89c-europa-bichos.js`).
 
-**Falta:** gente e o cavalo do Anel; Felipe ouvir os volumes do som (`89lp-som-lugares.js`, só gravações que o jogo já tinha); as recompensas que pedem gente (cama, sopa, trabalho, encaixe); FPS na tomada.
+**Cavalo do Anel (31/12):** sem dono, pasta dentro do anel, levanta a cabeça quando alguém chega, se afasta a passo se a pessoa chega perto demais ou corre, e nunca sai do anel. Ninguém consegue pegar. Perto dele, "Olhar o cavalo" (`89lq-europa-cavalo.js`, usa o corpo e os gestos da montaria).
+
+**Falta:** gente (a ordem de 27/12 tirou todos os moradores do jogo; volta quando eles voltarem); Felipe ouvir os volumes do som (`89lp-som-lugares.js`, só gravações que o jogo já tinha); as recompensas que pedem gente (cama, sopa, trabalho, encaixe); FPS na tomada.
 
 **Escolhas (25/12):** uma vez só, guardadas no save: o âmbar do morto na Estrada de Tábua, o barquinho da Capela, o saco de grão dos Celeiros e os pregos do Anel (`89lo-europa-achados.js`).
+
+## Segunda leva
+
+Prévias de 31/12/2026. Abrir: `index.html?l=<id>` (como em [`LEIA.md`](../previas/europa-esquecida/LEIA.md)). Fotos em [`fotos/`](../previas/europa-esquecida/fotos/), com o id na frente do nome.
+
+| Nº | Lugar | id |
+|---|---|---|
+| 1b | Torre Partida | `torrep` |
+| 4a | Anel dos Garran | `garran` |
+| 4b | Ilha dos Banidos | `banidos` |
+| 5 | A Laje | `laje` |
+| 11 | Pátio dos Mortos | `patio` |
+| 14 | Parede do Juízo | `juizo` |
+| 16 | Salina do Fundo | `salina` |
+| 18 | Degraus do Desertor | `desertor` |
+| 21 | Celas do Vale da Sede | `sede` |
+| 22 | O Cavaleiro | `cavaleiro` |
+| 25 | Mosteiro da Horta Fria | `hortafria` |
+| 26 | Cidade Cavada | `cavada` |
+| 27 | As Cinco Torres | `cincotorres` |
+| 29 | Aldeia da Tora | `tora` |
+| 36 | Igreja do Gado Fora | `gadofora` |
+| 37 | Praça do Imposto | `imposto` |
+| 38 | Aldeia que Cai | `cai` |
+| 39 | Fazenda dos Cones | `cones` |
+
+Peças novas em [`kit2.js`](../previas/europa-esquecida/kit2.js): luz e chão por bioma, casa redonda de colmo, paredão de rocha contínuo com vãos cavados, paredes em fiadas, torres de pedra bruta, pintura de parede gasta pela chuva.
+
+**No jogo (31/12/2026):** Felipe aprovou todos menos a Fazenda dos Cones, a Aldeia que Cai e a Horta Fria, que voltam para ajuste. Os 15 entraram como homenagem própria do Barathrum, sem copiar o lugar real. Mudanças de forma: o Cavaleiro ergue um galho de três pontas, com o cão na frente e um corvo em cima (sem lança e sem leão); a Parede do Juízo é pintada sobre ocre vermelho, com a árvore que julga no alto; as Cinco Torres têm um andar de vigia de tábua em balanço. Os outros só perderam a linha de referência a um lugar real. No jogo o chão de cada lugar volta ao chão da ilha antes da beira; os cinco de paredão ficam onde o chão da ilha já sobe atrás e a frente é plana. O poço da Ilha dos Banidos tem água (disco até a margem, como o brejo da Estrada de Tábua). As pinturas da prévia (a fachada e as faces da Parede do Juízo, o teto da sala caída do Vale da Sede) passam para o jogo como foto própria: `pintMat` em `kit2.js` dá nome ao material, `assar.html` grava a tela em `ferramentas/assados/pint-<nome>.jpg` e `ferramentas/europa.py` a leva para as fotos, com relevo liso.
+
+| Lugar (id) | Posição no jogo |
+|---|---|
+| Torre Partida (`torrep`) | −5800, 170 |
+| Anel dos Garran (`garran`) | −3584, 22 |
+| Ilha dos Banidos (`banidos`) | −3056, 2180 |
+| A Laje (`laje`) | −3014, 406 |
+| Pátio dos Mortos (`patio`) | −322, 1420 |
+| Parede do Juízo (`juizo`) | 3432, −1482 |
+| Salina do Fundo (`salina`) | 570, 2318 |
+| Degraus do Desertor (`desertor`) | −2622, −1120 |
+| Celas do Vale da Sede (`sede`) | 2074, 2918 |
+| O Cavaleiro (`cavaleiro`) | 1456, 726 |
+| Cidade Cavada (`cavada`) | 4182, 2152 |
+| As Cinco Torres (`cincotorres`) | 1514, −1816 |
+| Aldeia da Tora (`tora`) | −1436, −1026 |
+| Igreja do Gado Fora (`gadofora`) | 1948, −1076 |
+| Praça do Imposto (`imposto`) | 3392, −2094 |
+
+Assar (`G`/`raio`): 40/60 na Torre Partida; 44/60 no Pátio, Juízo e Tora; 48/64 nas Cinco Torres; 52/66 no Anel, Banidos, Laje e Gado Fora; 56/72 na Praça do Imposto e na Cisterna; 64/80 nos cinco de paredão.
+
+## Terceira leva
+
+Prévias de 31/12/2026, fora do jogo, como as da segunda leva. Abrir com `index.html?l=<id>`.
+
+| Nº | Lugar | id |
+|---|---|---|
+| 1c | Torre dos Corvos | `torrec` |
+| 2 | Celas da Ilhota | `celas` |
+| 7 | Cruz das Três Estradas | `cruz` |
+| 8 | Torre Sem Porta | `broch` |
+| 10 | Pedra do Espelho | `espelho` |
+| 12 | As Filas e o Corredor | `filas` |
+| 15 | Igreja das Colunas Emprestadas | `colunas` |
+| 17 | Aldeia dos Treze Ferrolhos | `ferrolhos` |
+| 23 | Aldeia da Cisterna | `cisterna` |
+| 24 | Encosta das Janelas | `janelas` |
+| 28 | Morro da Estaca | `estaca` |
+| 32 | Pavilhão do Rei Nenhum | `pavilhao` |
+| 34 | Aldeia Debaixo da Pedra | `debaixo` |
+| 35 | Ermida dos Dois Lados | `ermida` |
+| 40 | A Rocha do Império | `rocha` |
+
+Nos lugares de costa (1c, 2, 8, 10, 40) e no 24, o mar ou o lago foram desenhados à mão para a prévia; a costa do jogo é outra e precisa ser conferida quando o lugar entrar.
+
+**No jogo (31/12/2026):** Felipe aprovou todos menos 17, 24 e 40, que voltam para ajuste. Os 12 entraram no jogo como homenagem própria do Barathrum, sem copiar o lugar real (Felipe, 31/12: "Tome a liberdade para reinterpretar essas construções"). Mudanças de forma: a cruz virou pedra alta de três braços, um por povo, com a quarta face lisa; o cone de pedra da Torre dos Corvos virou uma coroa de postes e poleiros; as espirais do corredor viraram a árvore deitada e riscos de conta; a porta da ermida é metade em ferradura, metade em ogiva; a Pedra do Espelho tem a árvore de raiz para cima; as Celas ganharam a parede dos nomes; a torre da igreja das colunas fica ao lado; o pavilhão termina num arco só com varandas de tábua; a cisterna ganhou a tábua da água. O mar e o lago desenhados para a prévia saíram: no jogo o chão do lugar volta ao chão da ilha na beira.
+
+| Lugar (id) | Posição no jogo | Motivo da mudança |
+|---|---|---|
+| Torre dos Corvos (`torrec`) | −682, −5380 | encosta de mais de 100 m na aprovada |
+| Celas da Ilhota (`celas`) | 700, −4000 | |
+| Cruz das Três Estradas (`cruz`) | −4406, 402 | caía dentro de outro lugar com nome |
+| Torre Sem Porta (`broch`) | 2356, −4000 | |
+| Pedra do Espelho (`espelho`) | −1472, −3544 | |
+| As Filas e o Corredor (`filas`) | 1890, −1708 | |
+| Igreja das Colunas Emprestadas (`colunas`) | 3594, 66 | |
+| Aldeia da Cisterna (`cisterna`) | 2264, 1928 | desnível de 22 m |
+| Morro da Estaca (`estaca`) | −2080, 1518 | encosta |
+| Pavilhão do Rei Nenhum (`pavilhao`) | 948, −948 | encosta |
+| Aldeia Debaixo da Pedra (`debaixo`) | 2140, 572 | desnível de 43 m |
+| Ermida dos Dois Lados (`ermida`) | 2974, 2938 | desnível de 36 m |
 
 ## Ver
 
@@ -108,6 +200,24 @@ Contra os sete critérios de reprovação: 1 cartão-postal; 2 aldeia genérica;
 
 As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e comparadas. **As de Maramureș, kulla, hórreo, casa de turfa, crannog e Trelleborg não carregaram**: esses seis seguiram só o texto e as medidas das páginas lidas. Falta comparar material e luz deles com foto.
 
+
+**Os seis ajustados (01/01/2027):** Felipe pediu para ajustar os seis fracos antes do merge ("Ajustar os seis antes"). Todos entram como forma própria do Barathrum.
+- Encosta das Janelas: quatro feitios de casa (cal com fileira de janelas, pedra nua com andar de tábua em balanço, alta de três andares, baixa com alpendre), cal em três tons, portadas, chaminés. Cada casa tem uma janela fechada com cal virada para o lago, a dos afogados. O lago fica numa bacia fechada (água do jogo por disco, E.POCA janelas -14, raio 55).
+- Rocha do Império: a rampa virou escada de 74 degraus com parapeito; o corte tem paredes de rocha em camadas dos dois lados (sem chão esticado). O rochedo fica numa baía fechada (E.POCA rocha 0, raio 66), com a passagem mais curta.
+- Treze Ferrolhos: o reboco do muro ganhou coordenadas de textura (antes saía chapado e escuro) e a pedra ficou mais clara.
+- Fazenda dos Cones: folha de oliveira pontuda nas duas pontas, com foto (antes a folha não ia para o jogo), e menos oliveiras para caber no peso.
+- Aldeia que Cai: barrancos irregulares no pé do paredão, praça de lajes, a fenda do próximo inverno marcada com estacas e corda, telhas de dois tons; paredão mais curto, que volta nas pontas.
+- Horta Fria: a trilha virou lajes meio enterradas na neve, sem a mancha escura.
+
+| Lugar (id) | Posição no jogo | G / raio |
+|---|---|---|
+| Encosta das Janelas (janelas) | -1788, 2430 | 72 / 88 |
+| Rocha do Império (rocha) | 6590, 3624 | 84 / 100 |
+| Treze Ferrolhos (ferrolhos) | -4716, 480 | 60 / 76 |
+| Fazenda dos Cones (cones) | 5684, 3358 | 56 / 72 |
+| Aldeia que Cai (cai) | 4572, 1412 | 72 / 90 |
+| Mosteiro da Horta Fria (hortafria) | -1222, -2008 | 56 / 72 |
+
 ### O que não foi testado, em nenhum lugar
 
 - **FPS.** Não foi medido. As prévias desenham de 4 a 13 milhões de triângulos por quadro, sombra incluída, porque cada pedra é uma peça. Isso é demais para o alvo de 30 FPS no MacBook Air M1: para o jogo, cada lugar precisa de versão leve e medição.
@@ -139,7 +249,8 @@ As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e compar
 ## Levas
 
 1. **Primeira:** 1a, 3, 6, 9, 13, 19, 20, 30, 31, 33. É a que tem prévia.
-2. **Segunda e terceira:** na tabela acima. Só começam depois da aprovação da primeira.
+2. **Segunda:** prévias prontas em 31/12/2026 ([Segunda leva](#segunda-leva)), esperando aprovação.
+3. **Terceira:** prévias prontas em 31/12/2026 ([Terceira leva](#terceira-leva)), esperando aprovação.
 
 ## Fichas
 

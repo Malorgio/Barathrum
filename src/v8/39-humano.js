@@ -32,14 +32,19 @@
   const nor=(P,T,o)=>{const N=o||new Float32Array(P.length);for(let i=0;i<T.length;i+=3){const a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const q of[a,b,c]){N[q]+=x;N[q+1]+=y;N[q+2]+=z;}}
     for(let i=0;i<N.length;i+=3){const l=Math.hypot(N[i],N[i+1],N[i+2])||1;N[i]/=l;N[i+1]/=l;N[i+2]/=l;}return N;};
   {const T=cr('triC'),N0=nor(base,T);H.ex.forEach((n,e)=>{const P=new Float32Array(base);soma(P,'e:'+n,1);const N=nor(P,T);for(let i=0;i<NC;i++)for(let a=0;a<3;a++){tx[(e*WT+i)*4+a]=P[i*3+a]-base[i*3+a];tx[((e+NE)*WT+i)*4+a]=N[i*3+a]-N0[i*3+a];}});
-   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('maoC'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
+   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('maoC'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];
+   /* o polegar do molde fica esticado para a frente: dobra em duas juntas e deita sobre os dedos. A distância é medida pela pele, a partir da ponta */
+   {let tip=0;for(let i=0;i<NM;i++)if(m[i*3+1]<0&&(m[tip*3+1]>=0||m[i*3]<m[tip*3]))tip=i;const D=new Float32Array(NM).fill(9);D[tip]=0;for(let muda=1,n=0;muda&&n<60;n++){muda=0;for(let t=0;t<TM.length;t+=3)for(let e=0;e<3;e++){const a=TM[t+e],b=TM[t+(e+1)%3],l=Math.hypot(m[a*3]-m[b*3],m[a*3+1]-m[b*3+1],m[a*3+2]-m[b*3+2]);if(D[a]+l<D[b]-1e-6){D[b]=D[a]+l;muda=1;}if(D[b]+l<D[a]-1e-6){D[a]=D[b]+l;muda=1;}}}
+    const v=new THREE.Vector3(),q=new THREE.Quaternion(),q0=new THREE.Quaternion(),jun=(c,a,b,x0,x1)=>{const C=new THREE.Vector3(...c),Q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...a).normalize(),new THREE.Vector3(...b).normalize());for(let i=0;i<NM;i++){const w=ss(x0,x1,D[i]);if(w<=0)continue;v.fromArray(P,i*3).sub(C).applyQuaternion(q.copy(q0).slerp(Q,w)).add(C).toArray(P,i*3);}};
+    jun([-.073,-.086,.038],[-.029,-.003,-.020],[-.017,-.028,-.022],.054,.034);jun([-.044,-.072,.043],[-.029,-.014,-.005],[-.018,-.025,-.008],.096,.070);for(let i=0;i<P.length;i++)d[i]=P[i]-m[i];}
+   const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
   const exT=new THREE.DataTexture(tx,WT,ht,THREE.RGBAFormat,THREE.FloatType);exT.minFilter=exT.magFilter=THREE.NearestFilter;exT.generateMipmaps=false;exT.needsUpdate=true;
   V8.H.GLSL=`attribute float aId;uniform sampler2D uExT;uniform vec4 uExI,uExW;uniform vec2 uPu,uOl;uniform float uExK;
     void v8rosto(out vec3 dp,out vec3 dn){dp=vec3(0.0);dn=vec3(0.0);if(aId<0.5)return;float id=aId-1.0,sx=1.0;
       if(id>=20000.0){dp.xy=uOl*(id-20000.0)*0.01;return;}
       if(id>=${NC}.0){float g=uPu.y;if(id>=${NC+NM}.0){id-=${NM}.0;sx=-1.0;g=uPu.x;}if(g<0.01)return;dp=texelFetch(uExT,ivec2(int(id),0),0).xyz*g;dn=texelFetch(uExT,ivec2(int(id),${NE}),0).xyz*g;dp.x*=sx;dn.x*=sx;dp*=uExK;return;}
       for(int i=0;i<4;i++){float w=uExW[i];if(w>0.004){int r=int(uExI[i]+0.5);dp+=texelFetch(uExT,ivec2(int(id),r),0).xyz*w;dn+=texelFetch(uExT,ivec2(int(id),r+${NE}),0).xyz*w;}}dp*=uExK;}`;
-  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1},uAnd:{value:0},uPele:{value:V8.H.pele.h},uPm:{value:V8.H.pele.hm},uFios:{value:V8.H.fios}});
+  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1},uAnd:{value:0},uRo:{value:new THREE.Vector4(.027,.03,0,.5)},uCic:{value:[0,1,2].map(()=>new THREE.Vector4(9,9,9.1,9))},uCiw:{value:[0,1,2].map(()=>new THREE.Vector2())},uPele:{value:V8.H.pele.h},uPm:{value:V8.H.pele.hm},uFios:{value:V8.H.fios}});
 
   /* ---- regiões do rosto, lidas uma vez na forma base ---- */
   const ol=H.med.HJ.olho,reg=new Uint8Array(NC),RG=V8.H.RG={lab:1,sob:2,pal:3,bar:4,dente:5,ore:6};
@@ -51,13 +56,18 @@
   const NAR=['nose-hump-incr','nose-base-down','nose-base-up','nose-width1-incr','nose-width1-decr','nose-width2-incr','nose-width2-decr','nose-width3-incr','nose-width3-decr','nose-volume-incr','nose-volume-decr','nose-greek-incr','nose-scale-vert-incr','nose-scale-vert-decr','nose-scale-depth-incr','nose-scale-depth-decr','nose-point-down','nose-point-up','nose-flaring-incr'];
   const FOR=['oval','round','square','triangular','invertedtriangular','diamond','rectangular'],tem=n=>!!BL['t:'+n];V8.H.tem=tem;
   V8.H.pessoa=function(sp){
-    const r=rnd(Math.floor((sp.seed??.5)*99991)+77),fem=!!sp.fem,kid=!!sp.kid,g=sp.girth??1,bel=sp.belly??0,old=kid?0:ss(.35,1,sp.old??0),W={};
+    const r=rnd(Math.floor((sp.seed??.5)*99991)+77),fem=!!sp.fem,kid=!!sp.kid,g=sp.girth??1,bel=sp.belly??0,old=kid?0:ss(.22,1,sp.old??0),W={};
     const pe=(n,k)=>{if(k)W[n]=(W[n]||0)+k;};
-    const gordo=kid?0:clamp((g-1)*2.6+bel*.42,0,1),magro=kid?0:clamp((1-g)*4.5+(sp.deadSkin?.5:0),0,1.15),mus=fem||kid?0:clamp(sp.mus??(.15+.5*r()),0,1);
+    const gordo=kid?0:clamp((g-1)*2.6+bel*.42,0,1),magro=kid?0:clamp((1-g)*4.5+(sp.deadSkin?.5:0),0,1.15),rm=fem||kid?0:r(),mus=fem||kid?0:clamp((sp.mus??(.30+.55*rm))*(1-.45*old),0,1);
     const B=kid?(fem?'CF':'CM'):fem?'MJ':'HJ';pe(B,1);if(!kid){const V=fem?'MV':'HV';pe(V,old);pe(B,-old);if(!old||1){pe(fem?'MJg':'HJg',gordo);pe(B,-gordo);pe(fem?'MJm':'HJm',magro);pe(B,-magro);if(!fem){pe('HJf',mus);pe('HJ',-mus);}}}
     const junta=(pref,n)=>{let o=null;for(const k in W){const nm=BL[pref+k]?pref+k:pref+(fem?'MJ':kid?'CM':'HJ');const a=n?vet(nm):TB[k][pref];o=o||new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]+=a[i]*W[k];}return o;};
     const cab=junta('cab:',1),mao=junta('mao:',1),pes=junta('pe:',1),lv=junta('lv'),tr=junta('tr'),br=junta('br'),pn=junta('pn'),cs=junta('cs'),m={};
     for(const k in W)for(const q in H.med[k]){const v=H.med[k][q];if(Array.isArray(v)){m[q]=m[q]||v.map(()=>0);v.forEach((x,i)=>m[q][i]+=x*W[k]);}else m[q]=(m[q]||0)+v*W[k];}m.elbow*=1.06;m.wrist*=1.05;
+    /* porte atlético: peito e costas abertos, cintura firme, ombro e braço cheios. Entra na medida, então roupa e armadura acompanham */
+    {const at=kid||sp.deadSkin||sp.mus===0?0:(fem?.42*(1-old):mus)*(1-.75*gordo)*(1-.6*clamp(magro,0,1)),ht=m.hips+m.waist+m.torso,g2=(d,w)=>Math.exp(-d*d/(w*w));
+     if(at>0){for(let j=0;j<lv.length;j++){const y=lv[j],pe_=g2(y-ht-m.arm[1]*.35,.135),ci=g2(y-m.hips-m.waist*.75,.105);for(let k=0;k<17;k++){const a=k/16*Math.PI,la=Math.sin(a),fr=Math.max(0,Math.cos(a)),co=Math.max(0,-Math.cos(a));tr[j*17+k]*=1+at*(pe_*(.050*la+(fem?0:.070)*fr+.040*co)-ci*(.055*la+.050*fr));}}
+      for(let i=0;i<6;i++){const f=[.03,.07,.07,.10,.08,.04][i]*at*(fem?.4:1);for(let k=0;k<16;k++)br[i*16+k]*=1+f;}for(let i=6;i<9;i++)for(let k=0;k<16;k++)br[i*16+k]*=1+.055*at*(fem?.4:1);
+      m.arm[0]*=1+.022*at;}}
     /* traços: cada um com o seu osso */
     const T=Object.assign({},sp.tracos),t=(n,k)=>{if(tem(n))T[n]=T[n]??k;};
     if(!sp.tracos||sp.sorteia){const s=r()*2-1,par=(a,b,k)=>{const q=(r()*2-1);t(q>0?a:b,Math.abs(q)*k);};

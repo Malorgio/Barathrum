@@ -1,7 +1,7 @@
 /* Vila do Nevoeiro: 23 casas, mercado, largo e miudezas. Lugares e medidas em ../planta.js */
 import {THREE,R,r_,semente,V3,mt,vn,fb,ss,mix,clamp,PI,hyp} from '../../ferrugal/trecho/kit.js';
 import {enxaimel,janela,chamine,lanterna,barril,bigorna,lareira,bancada,painel,cocho,lenha} from '../../ferrugal/trecho/casa.js';
-import * as P from './pecas.js';import * as Q from '../planta.js';import {muroLinha,cachorrada} from './mosteiro.js';
+import * as P from './pecas.js';import * as Q from '../planta.js';import {cachorrada} from './mosteiro.js';
 const{mv,LZ,casaV}=P,abs=Math.abs,max=Math.max,min=Math.min,C=id=>Q.CASAS.find(c=>c.id===id);
 const eB=(O,c,f)=>O.em(O.leve?4:0,()=>O.com(mt(c.c[0],c.y,c.c[1],0,c.g*PI/180,0),f));
 /* placa de ofício pendurada em ferro; desenho em bronze feito pela função */
@@ -71,5 +71,5 @@ export const largo=O=>{const y=(x,z)=>Q.chao(x,z);O.em(O.leve?4:0,()=>{for(const
   for(const[x,z]of[[-19.6,-25.6],[-18.7,-25.2],[8,-34],[19.6,-26.6],[20,-9]])barril(O,x,y(x,z),z,r_(.8,1));
   /* bastidor de placas de caminho na boca da Descida do Ferro */O.com(mt(-50,y(-50,-24),-24,0,.3,0),()=>{O.viga([0,-.4,0],[0,3.3,0],.16,.16,{tom:.85});for(const[h,g,l]of[[2.95,1.9,1.3],[2.6,.0,1.4],[2.25,2.9,1.2],[1.9,-.9,1.2]])O.com(mv(0,h,0,g),()=>{O.caixa('tabua',l/2,0,.0,l,.24,.05,{c:0,tom:1.1});});});
   /* barreira da estrada */O.com(mt(79.5,y(79.5,-108),-108,0,42*PI/180,0),()=>{for(const s of[-3.4,3.4])O.viga([s,-.3,0],[s,1.25,0],.2,.2,{tom:.8});O.com(mt(-3.4,1.1,.2,0,0,1.15),()=>{O.viga([-1.2,0,0],[6.6,0,0],.13,.13,{tom:1});O.caixa('pedra',-1.0,-.1,0,.45,.5,.4,{b:.05});});});});
- for(const m of Q.MUROS)muroLinha(O,m,1.25,.5,(x,z)=>Q.chao(x,z),{fundo:.6});
- O.em(O.leve?4:0,()=>{/* muretas da ladeira e pilha de lenha */for(const s of[-1,1]){const L=Q.LADEIRA.slice(2).map(([x,z],i,A)=>{const n=A[min(i+1,A.length-1)],p=A[max(i-1,0)],dx=n[0]-p[0],dz=n[1]-p[1],l=hyp(dx,dz);return[x-dz/l*3*s,z+dx/l*3*s];});if(s>0)L.splice(0,1);muroLinha(O,L,.75,.45,(x,z)=>Q.chao(x,z),{fundo:.6});}const c=C('ferrador');O.com(mt(c.c[0],c.y,c.c[1],0,c.g*PI/180,0),()=>lenha(O,c.w/2+.4,0,3));const d=C('padaria');O.com(mt(d.c[0],d.y,d.c[1],0,d.g*PI/180,0),()=>lenha(O,d.w/2+.4,0,2.6));});};
+ /* os muros de quintal, as muretas da ladeira e a cerca do mosteiro não se assam: são de src/v8/89zzr-nevoeiro-muros.js */
+ O.em(O.leve?4:0,()=>{/* pilha de lenha */const c=C('ferrador');O.com(mt(c.c[0],c.y,c.c[1],0,c.g*PI/180,0),()=>lenha(O,c.w/2+.4,0,3));const d=C('padaria');O.com(mt(d.c[0],d.y,d.c[1],0,d.g*PI/180,0),()=>lenha(O,d.w/2+.4,0,2.6));});};

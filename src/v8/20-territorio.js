@@ -129,10 +129,12 @@ class V8Geo{
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vWP=position;vWN=normal;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
       varying vec3 vMix;varying vec3 vWP;varying vec3 vWN;
-      uniform sampler2D sp,mD,mN,gD,cD,cN,rD,rN,nz;uniform float uWet;vec3 tN;float tR;float roL=0.0;`)
+      uniform sampler2D sp,mD,mN,gD,cD,cN,rD,rN,nz;uniform float uWet;vec3 tN;float tR;float roL=0.0;
+      /* a foto do ruído se repete a cada 15 m no curto e 91 m no largo, e a grade de manchas aparecia no morro inteiro. Lida duas vezes, em giro e escala que não casam, e torcida pelo ruído lento, o período some */
+      float ruF(sampler2D t,vec2 w,float f,float o){vec2 g=vec2(texture2D(t,w*.0017+.1).r,texture2D(t,w*.0017+.6).r)-.5;float a=texture2D(t,w*f+o+g*1.7).r,b=texture2D(t,mat2(.8,.6,-.6,.8)*w*f*.618+.41-g).r;return clamp((a+b-1.)*.72+.5,0.,1.);}`)
     .replace('#include <map_fragment>',`
       vec2 w=vWP.xz;vec4 s=texture2D(sp,w/${WORLD.toFixed(1)}+0.5);
-      float n1=texture2D(nz,w*0.011).r,n2=texture2D(nz,w*0.067+0.3).r;
+      float n1=ruF(nz,w,.011,0.),n2=ruF(nz,w,.067,.3);
       /* sob calçada fechada o barro usa uma leitura só; capim só é lido onde pode aparecer */
       vec2 gx=dFdx(w),gy=dFdy(w);vec3 md=texture2D(mD,w*0.23).rgb,gd=vec3(0.1);if(s.g<0.92)md=mix(md,textureGrad(mD,w*0.071+0.37,gx*0.071,gy*0.071).rgb,0.42);
       if(s.b+(n2-0.5)*0.5>0.17&&s.g<0.92)gd=mix(textureGrad(gD,w*0.19,gx*0.19,gy*0.19).rgb,textureGrad(gD,w*0.053+0.11,gx*0.053,gy*0.053).rgb,0.45);
@@ -187,9 +189,11 @@ class V8Geo{
       let dR=9;if(x*x+z*z>84*84)for(const R of[V8.sul,V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste])if(R)dR=Math.min(dR,R.em(x,z)[0]);
       g.v(x,h-.17*V8.ss(4.4,2.9,dR),z,nx/l,1/l,nz/l);
       const slope=1-1/l,md=Math.hypot(x+132,z+112);
-      const rock=V8.clamp(slope*3.6+V8.ss(178,206,Math.hypot(x,z))*0.7*(z>120?V8.ss(16,80,V8.sul.d(x,z)):1),0,1);
-      const snow=V8.clamp(V8.ss(7,15,h)*V8.ss(96,62,md)+V8.ss(60,30,Math.hypot(x+126,z+104))*0.6,0,1);
-      const ashen=V8.ss(92,34,Math.hypot(x-112,z-108));
+      /* 31/12: na cidade do rio não valem as manchas pintadas para a vila velha: o anel de pedra da borda dela (r 178 a 206), a neve da
+         "montanha" em (-126, -104) e a cinza em (112, 108). Elas punham neve no calçamento do portão de Ferrugal e pedra fora de encosta. Fica a pedra da encosta */
+      const RIO=V8.ALDRIO,rock=V8.clamp(slope*3.6+(RIO?0:V8.ss(178,206,Math.hypot(x,z))*0.7*(z>120?V8.ss(16,80,V8.sul.d(x,z)):1)),0,1);
+      const snow=RIO?0:V8.clamp(V8.ss(7,15,h)*V8.ss(96,62,md)+V8.ss(60,30,Math.hypot(x+126,z+104))*0.6,0,1);
+      const ashen=RIO?0:V8.ss(92,34,Math.hypot(x-112,z-108));
       g.x.aMix.a.push(rock,snow,ashen);}
     for(let j=0;j<cs;j++)for(let i=0;i<cs;i++){const a=j*(cs+1)+i;g.q(a,a+cs+1,a+cs+2,a+1);}
     const m=new THREE.Mesh(g.build(),tMat);m.receiveShadow=true;m.castShadow=false;m.matrixAutoUpdate=false;m.userData.keep=true;m.userData.tag='chao';
@@ -403,10 +407,32 @@ class V8Geo{
      const r=V8.rnd(8);for(let y=0;y<5;y++){const of=y%2?S/4:0;for(let x=-1;x<3;x++){g.fillStyle=r()<.5?'rgba(20,17,14,'+r()*.22+')':'rgba(190,180,160,'+r()*.12+')';g.fillRect(x*S/2+of,y*bh,S/2,bh);
        g.strokeStyle='rgba(16,13,11,.62)';g.lineWidth=3.2;g.strokeRect(x*S/2+of,y*bh,S/2,bh);}}
      texStone.needsUpdate=true;scene.traverse(o=>{const m=o.isMesh&&o.material&&o.material.map;if(m&&m!==texStone&&m.source===texStone.source)m.needsUpdate=true;});};im.src=V8_TEX['rock_wall_08_diff'];}
-  const boulder=(()=>{const g=new THREE.IcosahedronGeometry(1.15,3),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-      const n=V8.fbm(x*1.3+7+z*0.5,y*1.3+z*1.3+3,3),k=0.68+Math.floor(n*7)/7*0.62;p.setXYZ(i,x*k,y*k,z*k);const s=0.7+n*0.6;c.push(s,s,s);}
-    g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g;})();
-  gather(g=>g.type==='DodecahedronGeometry',o=>{o.geometry=V8.boulder=boulder;o.userData.tag='rocha';o.material=rockM;o.userData.keep=true;
+  const boulder=(()=>{const g=new THREE.IcosahedronGeometry(1.15,5),p=g.attributes.position,c=[];/* seis cortes chatos, como pedra partida; a normal é lisa e a quina vem da forma */const cR=V8.rnd(61),CT=Array.from({length:7},()=>[new THREE.Vector3(cR()-.5,(cR()-.4)*.9,cR()-.5).normalize(),.66+cR()*.20]),cv_=new THREE.Vector3();for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      const n=V8.fbm(x*1.3+7+z*0.5,y*1.3+z*1.3+3,3),k=0.68+Math.floor(n*7)/7*0.62;cv_.set(x*k,y*k,z*k);for(const[q,d]of CT){const e=cv_.dot(q)-d;if(e>0)cv_.addScaledVector(q,-e*.86);}{const m=(V8.fbm(x*4.2+1,y*4.2+z*3.9,3)-.5)*.13;cv_.multiplyScalar(1+m);}p.setXYZ(i,cv_.x,cv_.y,cv_.z);const s=0.7+n*0.6;c.push(s,s,s);}
+    g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+    /* malha de vértice solto: sem somar as faces vizinhas a pedra saía facetada */{const N=new Map(),ch=i=>Math.round(p.getX(i)*2e3)+','+Math.round(p.getY(i)*2e3)+','+Math.round(p.getZ(i)*2e3),A=new THREE.Vector3(),B=new THREE.Vector3(),D=new THREE.Vector3(),n=new Float32Array(p.count*3);for(let i=0;i<p.count;i+=3){A.fromBufferAttribute(p,i);B.fromBufferAttribute(p,i+1).sub(A);D.fromBufferAttribute(p,i+2).sub(A);B.cross(D);for(let j=0;j<3;j++){const q=ch(i+j),v=N.get(q);v?v.add(B):N.set(q,B.clone());}}for(let i=0;i<p.count;i++){A.copy(N.get(ch(i))).normalize();n.set([A.x,A.y,A.z],i*3);}g.setAttribute('normal',new THREE.BufferAttribute(n,3));}return g;})();
+  /* pedra solta: a mesma foto da rocha, lida pelos três lados em escala de mundo. Com a da parede ela esticava na pedra grande */
+  const rochaM=V8.rochaM=rockM.clone();rochaM.userData.v8a=true;
+  /* a rocha de verdade é a camada 4 da pilha de fotos do chão (89x). A foto rock_wall_08 é muro de alvenaria: em pedra solta aparecia fileira de tijolo */
+  const AR3=(sh)=>{const u=V8.chaoU;sh.uniforms.arR={value:u?u.ar.value:null};sh.uniforms.gR=u?{get value(){return u.gn.value[4];}}:{value:new THREE.Vector3(1,1,1)};if(u)sh.uniforms.arR=u.ar;},VP3=v=>v.replace('#include <project_vertex>',`{vec4 w3=vec4(transformed,1.);vec3 n3=normal;
+      #ifdef USE_INSTANCING
+      w3=instanceMatrix*w3;n3=mat3(instanceMatrix)*n3;
+      #endif
+      vP3=(modelMatrix*w3).xyz;vN3=mat3(modelMatrix)*n3;}\n#include <project_vertex>`),
+    GL3=`varying vec3 vP3,vN3;uniform highp sampler2DArray arR;uniform vec3 gR;vec3 b3,q3;vec3 rT(vec2 u){vec3 c=texture(arR,vec3(u,4.)).rgb;return min(c*c*gR,vec3(3.));}vec3 r3(vec3 q){return rT(q.zy)*b3.x+rT(q.xz)*b3.y+rT(q.xy)*b3.z;}vec3 rN(vec2 u){return vec3(texture(arR,vec3(u,12.)).xy*2.-1.,0.);}\n`;
+  V8.tresLados=(M,base,id)=>{M.onBeforeCompile=function(sh,r){base&&base.call(this,sh,r);AR3(sh);sh.vertexShader='varying vec3 vP3,vN3;\n'+VP3(sh.vertexShader);
+    sh.fragmentShader=GL3+sh.fragmentShader.replace('#include <map_fragment>',`b3=pow(abs(normalize(vN3)),vec3(4.));b3/=b3.x+b3.y+b3.z;q3=vP3*.30;
+      {vec3 t3=r3(q3);float l3=dot(rT(q3.zx*.23+.4),vec3(.333)),d3p=distance(cameraPosition,vP3);diffuseColor.rgb*=t3*vec3(.122,.114,.103)*(.62+.38*l3);
+       if(d3p<14.)diffuseColor.rgb*=mix(1.,.50+.50*dot(r3(q3*4.7),vec3(.333)),1.-smoothstep(5.,14.,d3p));
+       /* limo e poeira no que olha para cima */float u3=smoothstep(.45,.95,normalize(vN3).y)*smoothstep(.75,1.35,l3);diffuseColor.rgb=mix(diffuseColor.rgb,dot(diffuseColor.rgb,vec3(.333))*vec3(.86,.96,.62),u3*.45);}`)
+     .replace('#include <normal_fragment_maps>',`{vec3 nx=rN(q3.zy),ny=rN(q3.xz),nz=rN(q3.xy);vec3 d3=vec3(0.,nx.y,nx.x)*b3.x+vec3(ny.x,0.,ny.y)*b3.y+vec3(nz.x,nz.y,0.)*b3.z;normal=normalize(normal+(viewMatrix*vec4(d3*1.1,0.)).xyz);}`);};M.customProgramCacheKey=()=>'rocha4'+id;};
+  /* rocha escaneada posta em tamanho de casa: a foto dela não chega. De perto, soma o grão da rocha do jogo, pelos três lados */
+  V8.graoPerto=M=>{if(M.userData.grao)return;M.userData.grao=1;const o=M.onBeforeCompile,k=M.customProgramCacheKey();M.onBeforeCompile=function(sh,r){o.call(this,sh,r);AR3(sh);sh.vertexShader='varying vec3 vP3,vN3;\n'+VP3(sh.vertexShader);
+    sh.fragmentShader=GL3+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      {float dG=distance(cameraPosition,vP3);if(dG<16.){b3=pow(abs(normalize(vN3)),vec3(4.));b3/=b3.x+b3.y+b3.z;q3=vP3*1.1;diffuseColor.rgb*=mix(1.,(.45+.55*dot(r3(q3),vec3(.333)))*(.62+.38*dot(r3(q3.yzx*3.7),vec3(.333))),1.-smoothstep(6.,16.,dG));}}`);};
+    M.customProgramCacheKey=()=>k+'|grao2';M.needsUpdate=true;};
+V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
+  gather(g=>g.type==='DodecahedronGeometry',o=>{o.geometry=V8.boulder=boulder;o.userData.tag='rocha';o.material=rochaM;o.userData.keep=true;
     /* rocha grande não invade estrada nem rua: recua pelo lado em que já está */
     if(!o.isInstancedMesh)return;const m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),E=(x,z)=>Math.min(ruaD(x,z)+1.2,casaNovaD(x,z)+1.6);let mexeu=false;
     for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,s);const r=Math.max(s.x,s.z)*1.2;if(r<.5||!(p.x>-112&&p.x<84&&p.z>-84&&p.z<190)||E(p.x,p.z)>r+1.7)continue;
@@ -496,9 +522,14 @@ class V8Geo{
       float dt=smoothstep(0.80,0.93,pn.y+(n2-0.5)*0.12);
       pd=mix(pd,mix(vc*(0.75+n3*0.5),vec3(0.105,0.100,0.090)*gr,smoothstep(110.0,190.0,vWp.y+n1*60.0)),dt);
       /* mata de longe: massa escura, com copa que se adivinha */
-      pd=mix(pd,vec3(0.026,0.037,0.024)*(0.45+n3*1.15)*(0.8+n2*0.5),ve.b*smoothstep(0.25,0.60,ve.b+(n3-0.5)*0.7));
+      /* em chão deitado o ruído miúdo virava disco escuro visto de lado (27/12): ali a mata é uma mancha larga e mais clara */
+      pd=mix(pd,mix(vec3(0.026,0.037,0.024)*(0.45+n3*1.15),vec3(0.070,0.076,0.044)*(0.80+n3*0.4),dt)*(0.8+n2*0.5),ve.b*smoothstep(0.25,0.60,ve.b+(n3-0.5)*mix(0.7,0.10,dt)+(n1-0.5)*0.4*dt)*mix(1.0,0.60,dt));
       pd=mix(pd,${V8.PALETA.g('neve')}*(0.84+clamp(rl/0.085,0.6,1.4)*0.13)*mix(0.80,1.06,ve.g),smoothstep(0.28,0.62,pe.b+(n2-0.5)*0.34+(n3-0.5)*0.16));
-      diffuseColor.rgb=mix(cv,pd,pk);}`;
+      vec3 fim=mix(cv,pd,pk);
+      /* onde o rio de Aldermere cortou a malha, a escultura ainda diz que o chão é deitado e o capim escorria na parede: quem manda ali é a face de verdade */
+      {vec3 fx=dFdx(vWp),fy=dFdy(vWp),fn=cross(fx,fy);float ql=smoothstep(.60,.38,abs(fn.y)/max(1e-6,length(fn)))*max(dt,1.0-pk)*step(.93,wn.y)*smoothstep(-150.0,-230.0,vWp.x);/* só o chão (a normal guardada dele aponta para cima; a da árvore não) e só a oeste, onde está o corte */
+       if(ql>.01){float rp=dot(texture2D(tR,vec2((vWp.x*.8+vWp.z*.6)*.72+vWp.y*.55,vWp.y*.80-(vWp.x*.8+vWp.z*.6)*.31)/97.0).rgb,vec3(.333));fim=mix(fim,mix(vec3(.082,.077,.069),vec3(.128,.120,.107),smoothstep(.35,.65,texture2D(nzS,vec2(vWp.y*.021+n1*.3,.3)).r))*clamp(pow(rp/.085,1.2),.45,1.6),ql);}}
+      diffuseColor.rgb=fim;}`;
    const REL_N=SERRA_REL.replace('normal=normalize(normal+','{vec2 pu=(vWp.xz+1100.0)/2200.0;float k1=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x),abs(vWp.z))),k2=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x+300.0),abs(vWp.z-1700.0)));k1*=1.0-k2*smoothstep(1000.0,1060.0,length(vWp.xz));float pk=serOk*max(k1,k2);vec2 pv=(vWp.xz-vec2(-1400.0,600.0))/2200.0;if(pk>0.0){vec2 pe=mix(texture2D(tPele2,pv).rg,texture2D(tPele,pu).rg,k1)*2.0-1.0;normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,pk));}}\n      normal=normalize(normal+');
    V8.serraDet=DET_N;/* 89zl leva a mesma cor ao chão das células, de 150 m em diante */
    const faz=longe=>{const m=new THREE.MeshLambertMaterial({vertexColors:true,fog:true,side:THREE.DoubleSide});m.customProgramCacheKey=()=>'v8serra2'+longe;

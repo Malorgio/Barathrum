@@ -1,0 +1,7 @@
+window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');window.w2=ms=>new Promise(r=>setTimeout(r,ms));
+window.vai2=async(x,z)=>{teleport('vila',x,z,0,true);await w2(700);const p=document.getElementById('pas');for(let i=0;i<60&&p&&p.classList.contains('on');i++){p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w2(250);}player.pos.x=x;player.pos.z=z;await w2(500);};
+window.olha=(x,z,h,ax,az,ah)=>{const y=groundH(x,z)+h,b=groundH(ax,az)+ah;V8.fotoCam=c=>{c.position.set(x,y,z);c.lookAt(ax,b,az);};};
+if(!window.__sh){__sh=1;const s=document.createElement('style');s.textContent='body *:not(canvas):not(:has(canvas)){visibility:hidden!important}';document.head.appendChild(s);for(const c of document.querySelectorAll('canvas'))if(c!==renderer.domElement)c.style.visibility='hidden';}
+const cli=k=>{const w=WEATHERS.find(w=>w.kind===k);setWeather(w,true);weather.timer=9999;for(const q of['dark','cold','wind','fog','rainAmt','snow','storm','limpo'])weather.cur[q]=weather[q]||0;};window.clima=(k,h)=>{cli(k);setDayHour(h);};
+/* espera a mata e o chao de longe assentarem */
+window.esp=async()=>{let u='',g=0;for(let i=0;i<200;i++){await w2(120);const A=V8.ambiente.conta,c=(A?A.longe+'/'+A.quadros:'')+'/'+V8.faltaLonge()+'/'+(V8.frioM?V8.frioM.conta&&JSON.stringify(V8.frioM.conta):'');g=c===u&&V8.faltaLonge()===0?g+1:0;u=c;if(g>10&&(!V8.frioM||V8.frioM.pronto))break;}};

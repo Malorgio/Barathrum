@@ -3,11 +3,11 @@
    O veneno no próprio corpo tira vida até quase o fim, nunca mata sozinho. A corda amarrada fica no lugar e serve para subir. */
 apuro:{
   if(!V8.con){console.warn('apuro sem consumíveis');break apuro;}
-  const hyp=Math.hypot,fe=t=>flashPrompt(t),hoje=()=>gameDay+dayCycle.hour/24,E={osso:0,tala:0,ven:0,curto:0,no:null};
+  const hyp=Math.hypot,fe=t=>flashPrompt(t),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,E={osso:0,tala:0,ven:0,tipo:'comum',curto:0,no:null};
   const quebrado=()=>E.osso>hoje();
   /* ---- osso ---- */
   const quebra=()=>{if(quebrado())return;E.osso=hoje()+8;E.tala=0;player.pain=Math.max(player.pain||0,60);fe('Alguma coisa estalou por dentro. A perna não responde direito.');};
-  const _dp=damagePlayer;damagePlayer=function(...a){const h=player.hp,r=_dp.apply(this,a),d=h-player.hp;if(!player.dead&&player.hp>0&&d>=player.maxHp*.36&&Math.random()<.4)quebra();return r;};
+  const _dp=damagePlayer;damagePlayer=function(...a){const h=player.hp,r=_dp.apply(this,a),d=h-player.hp;if(!player.dead&&player.hp>0&&d>=player.maxHp*.36&&Math.random()<.22)quebra();return r;};
   const _sm=survivalMul;survivalMul=function(){let m=_sm();if(quebrado()){const corre=(keys.ShiftLeft||keys.ShiftRight)&&player.st>1;m*=(E.tala?.82:.5)*(corre?.615:1);}return m;};
   /* ---- a corda no mundo ---- */
   let malha=null;const cord=new THREE.MeshStandardMaterial({color:0x8a7450,roughness:1}),its=[];
@@ -29,8 +29,8 @@ apuro:{
     for(let d=1.5;d<=5;d+=.25){const X=x+sx*d,Z=z+sz*d,q=y-groundH(X,Z);if(q>=2.2&&q<=10){const u=groundH(X+sx*.8,Z+sz*.8);if(Math.abs(u-(y-q))>1.1)continue;const p=new THREE.Vector3(X,y-q,Z),a=p.x,b=p.z;collide(p,.42,'vila');if(hyp(p.x-a,p.z-b)<.5)return[x,z,X,Z];}}return null;};
   V8.apuro={E,quebrado,quebra,borda,prende,solta,
     tala(){if(!quebrado()){fe('Nenhum osso pede isso. Ainda.');return false;}if(E.tala){fe('Já está amarrado. Agora é tempo.');return false;}E.tala=1;E.osso=Math.min(E.osso,hoje()+3);player.pain=Math.max(0,(player.pain||0)-25);fe('Apertado com os dentes. Dá para andar. Correr, não.');return true;},
-    pega(s,txt){E.ven=Math.max(E.ven,s);if(txt)fe(txt);},
-    antidoto(){const t=E.ven>0;E.ven=0;E.curto=hoje()+2;fe(t?'Amargo até o osso. O formigamento para, e o fôlego vai junto.':'Sem veneno para cortar, corta você. O fôlego encurta.');return true;},
+    pega(s,txt,tipo){if(!(E.ven>0)||tipo)E.tipo=tipo||'comum';E.ven=Math.max(E.ven,s);if(txt)fe(txt);},
+    antidoto(){const t=E.ven>0;if(t&&E.tipo!=='comum'){/* o certo corta; o amargo só segura */E.ven*=.5;E.curto=hoje()+1;fe('Segura, mas não corta. Esse veneno pede outro frasco.');return true;}E.ven=0;E.curto=hoje()+2;fe(t?'Amargo até o osso. O formigamento para, e o fôlego vai junto.':'Sem veneno para cortar, corta você. O fôlego encurta.');return true;},
     isca(){if(player.food<1){fe('Precisa de comida para misturar.');return false;}let a=null,m=14;for(const e of enemies){if(e.dead||e.zone!==player.zone||e.boss||(e.alert||0)>.6)continue;const d=hyp(e.pos.x-player.pos.x,e.pos.z-player.pos.z);if(d<m){m=d;a=e;}}
       if(!a){fe('Ninguém por perto que vá comer isso.');return false;}player.food--;V8.envenena(a,22,Math.max(2,a.maxHp/26));fe('Pão no chão, pó por cima. Agora é esperar longe.');return true;},
     corda(){const b=borda();if(!b){fe('Aqui não há borda para descer.');return false;}prende(...b);vai(b[2],b[3]);if(malha)fe('A corda fica. Segurando correr, lá em cima, você a recolhe.');return true;}};
@@ -41,6 +41,6 @@ apuro:{
     if(E.curto>t)player.st=Math.min(player.st,player.maxSt*.75);
     const n=player.kit.con_venenoRato||0;if(n>teve){const v=villagers.find(q=>q.p==='marta'&&!q.dead);if(v&&V8.lembra&&hyp(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<8)V8.lembra('marta','comprou veneno de rato comigo',-.5);}teve=n;};
   /* ---- guardar: a corda amarrada fica onde está ---- */
-  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),apuro:{osso:+E.osso.toFixed(3),tala:E.tala,ven:+E.ven.toFixed(1),curto:+E.curto.toFixed(3),no:E.no&&E.no.map(v=>+v.toFixed(2))}});
-  const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);const a=v.apuro||{},n=x=>Number.isFinite(x)?Math.max(0,x):0;solta();E.osso=n(a.osso);E.tala=a.tala?1:0;E.ven=Math.min(60,n(a.ven));E.curto=n(a.curto);teve=player.kit.con_venenoRato||0;if(Array.isArray(a.no)&&a.no.length===4&&a.no.every(Number.isFinite))prende(...a.no);};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),apuro:{osso:+E.osso.toFixed(3),tala:E.tala,ven:+E.ven.toFixed(1),tipo:E.tipo,curto:+E.curto.toFixed(3),no:E.no&&E.no.map(v=>+v.toFixed(2))}});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);const a=v.apuro||{},n=x=>Number.isFinite(x)?Math.max(0,x):0;solta();E.osso=n(a.osso);E.tala=a.tala?1:0;E.ven=Math.min(60,n(a.ven));E.tipo=/^(lamina|cova|fera)$/.test(a.tipo)?a.tipo:'comum';E.curto=n(a.curto);teve=player.kit.con_venenoRato||0;if(Array.isArray(a.no)&&a.no.length===4&&a.no.every(Number.isFinite))prende(...a.no);};
 }

@@ -4,8 +4,8 @@
    tamareiras e o silêncio de dentro do mausoléu. O resto é som solto, no ponto de onde sai. */
 {
   const {ss,mix}=V8,AR=V8.arredU,F=V8.ukhumar.F,LU=AR.LU,hyp=Math.hypot,A=Math.random,E=AR.som={laco:{},n:{}},LA={};
-  const laco=(n,alvo)=>{E.laco[n]=alvo;const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;
-      L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+  const laco=(n,alvo)=>{E.laco[n]=alvo;const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);};
   const noite=()=>dayCycle.hour>19.5||dayCycle.hour<5.5,sol=()=>1-ss(.3,.75,dayCycle.darkness||0),vento=()=>Math.min(1.4,.5+(weather.cur.wind||.4));
   /* som solto: [nome, x, z, alcance, espera de dia, espera à noite, opções]. Espera 0: não toca nessa hora */

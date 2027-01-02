@@ -14,7 +14,7 @@
   const spline=(P,passo=2)=>{const C=new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=Math.max(200,P.length*60);C.updateArcLengths();
     const L=C.getLength(),n=Math.max(2,Math.round(L/passo)),o=[];for(let i=0;i<=n;i++){const p=C.getPointAt(i/n);o.push([p.x,p.z]);}return o;};
   /* ---- a subida da Boca: eixo da rampa, de A (pé) a K (sela) ---- */
-  const A={x:208,z:120},K={x:594,z:371};
+  const A=V8.ALDRIO?{x:246,z:145}:{x:208,z:120},K={x:594,z:371};
   const AX=K.x-A.x,AZ=K.z-A.z,AL=hyp(AX,AZ),ex=AX/AL,ez=AZ/AL,nx=-ez,nz=ex;
   const eixo=(x,z)=>{const dx=x-A.x,dz=z-A.z;return[dx*ex+dz*ez,dx*nx+dz*nz];};
   const doEixo=(t,l)=>[A.x+ex*t+nx*l,A.z+ez*t+nz*l];
@@ -30,7 +30,7 @@
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
   const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
-  const chegada=spline([[80,40],[98,52],[124,70],[152,88],[180,104],[A.x,A.z],doEixo(6,0)],2);
+  const chegada=spline([...(V8.ALDRIO?[[158,165],[166,180],[186,184],[214,172]]:[[80,40],[98,52],[124,70],[152,88],[180,104]]),[A.x,A.z],doEixo(6,0)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
   const descida=EZ.desce(spline([K,[718, 457],[920, 604],[1078, 806],[1284, 949],[1512, 1065],[1681, 1253],[1853, 1438],[2083, 1551],[2253, 1739],[2447, 1896],[F0.x,F0.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2));
   const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];
@@ -87,7 +87,8 @@
   groundH=function(x,z){if(!noU(x,z))return _gl(x,z);const r=hyp(x,z);
     if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
       const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
-    if(setor(rumo(x,z))<=0&&r<1050)return _gl(x,z);
+    /* 31/12: na beira do setor a conta de cá caía no anel cru e a de lá era o chão de base: paredão de até 15 m numa linha só. Agora as duas se misturam pelo peso do setor */
+    if(r<1050){const s=setor(rumo(x,z));if(s<=0)return _gl(x,z);if(s<1)return mix(_gl(x,z),fora(x,z),s);}
     return fora(x,z);};
   /* o anel do horizonte lê V8.dentes: no setor ele passa a desenhar a rampa, o passo e o vale */
   V8.dentes=function(x,z){const D=_den(x,z),r=hyp(x,z),b=rumo(x,z);if(setor(b)<=0||r<120)return D;const q=qR(r);

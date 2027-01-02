@@ -297,6 +297,23 @@ Janela de 1920×1080, resolução interna no piso de 0,6, personagem parada, uma
 - Na casa do jarl eles ficam de pé, não sentam.
 - Emenda da cidade com a ilha em toda a volta.
 
+### Portas fechadas, com carregamento (27/12/2026)
+Vale sobre a seção seguinte. As 15 casas e a igreja ficam fechadas de dia e de noite; `E` entra com a tela de carregamento e "Sair" devolve à soleira. Os armazéns do cais são passagem e seguem abertos.
+Medido no M1, 1440 × 900 a 0,67, em pares, com o Mac na bateria e outras conversas trabalhando:
+
+| Lugar | Antes | Porta fechada | Diferença no quadro |
+|---|---|---|---|
+| Cais | 42 a 45 ms | igual | nenhuma: os interiores já estavam fora da vista |
+| Porta de uma casa | 2,46 M triângulos, 347 desenhos | 2,11 M, 269 | cerca de 0,7 ms |
+| Salão do jarl | 28,6 ms; 1,92 M, 333 | 27,2 ms; 1,71 M, 263 | 1,4 ms |
+
+O peso do cais está na cidade por fora: cerca de 25 dos 43 ms.
+
+### Paredões refeitos (28/12/2026)
+Pedido de Felipe de 27/12: estavam monótonos e com "texturas magnéticas". Aprovados por ele em 28/12, em fotos de antes e depois.
+A rocha é uma função só (`V8.paredaoGL`), igual na cidade e na ilha em volta, para a pedra continuar quando uma fura a outra. A cidade lê o ruído de uma tabela de 4 KB; o chão da ilha faz a conta, porque não tem lugar para mais uma textura.
+De longe, a cidade usa a mesma névoa do terreno (`V8.arLonge`, em `88v`). Medidas e o que sobrou: [VISTA-DE-LONGE.md](VISTA-DE-LONGE.md).
+
 ### Portas que abrem e fecham (23/12/2026)
 - As 15 folhas giram na dobradiça, na mesma peça já assada: `S.folha` na obra (`ferramentas/hrafnvik-obra.js`), regras em `88v2-hrafnvik-gente.js`.
 - De dia, abertas. Fecham uma a uma às 20h e abrem às 5h24; na Boca fecham depois do aviso. Nenhuma tranca.
@@ -308,6 +325,6 @@ Janela de 1920×1080, resolução interna no piso de 0,6, personagem parada, uma
 ## Próximo passo
 
 Decisões de Felipe em 23/12/2026, repassadas pela conversa principal ("Baixe o sino, barcos por canal, rapa de carroça sim"):
-- **Barcos até Salmoura:** por canal, não sobre toras. Prévia antes do jogo. O corte passa por terreno da sessão da ilha e chega à água de Salmoura.
+- **Barcos até Salmoura:** por canal, não sobre toras. **Escrito em 27/12: o Canal do Sal** (`16zh`, `89zzj`). A terra entre o lago e o mar tem 200 m ali, e não mais de 1 km. Prévia antes do jogo. O corte passa por terreno da sessão da ilha e chega à água de Salmoura.
 - **Rampa de carroça entre o primeiro e o segundo terraço:** entra. Prévia antes do jogo. **Traçado proposto, medido na planta, ainda sem desenho:** sai da ponta leste do primeiro terraço em (X 131, recuo 42), a 6,9 m; passa por (141, 40), (155, 36,5), (169, 37) e (176, 38), a 13,2 m; encontra a estrada perto de (184, 40), a cerca de 15 m, e ela já leva ao segundo terraço. Sobe uns 14%, segue a encosta acima do estaleiro e quase não corta o morro. Molde: `rampa` e `RAMPA` em `concept/planta.js`, `naRampa` em `colisao.js`. Falta conferir a serraria e o canal do moinho, que terminam em X 132.
 - **Sino:** "Semantron at Mount Athos", de vas_mous, Freesound 669805, CC0 conferida na página em 23/12, mp3 de 1,1 MB e 73 s. Ainda não baixado. Os outros sons pedem novo sim.

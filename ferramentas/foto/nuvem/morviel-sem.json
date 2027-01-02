@@ -1,0 +1,24 @@
+{
+ "antes": 500,
+ "busca": "cena=6120,-460&hora=15&foto=6490,95,-560,6090,20,-140",
+ "passos": [
+  {
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));window.w=ms=>new Promise(r=>setTimeout(r,ms));window.vai=async(a,t)=>{setDayHour(15);Object.assign(V8.foto,a);{const l=Math.hypot(a[3]-a[0],a[5]-a[2]);player.pos.x=a[0]-(a[3]-a[0])/l*5;player.pos.z=a[2]-(a[5]-a[2])/l*5;}await w(t||4000);};for(let i=0;i<60&&!V8.obras.every(o=>!o.perto(6120,-460)||(o.zona||'vila')!=='vila'||o.pronta());i++)await w(500);await vai([6490,95,-560,6090,20,-140],5000);await w(3000);",
+   "t": 70,
+   "n": "longe",
+   "v": "return JSON.stringify([V8.MORV,!!V8.morviel,__er,V8.renderer?0:renderer.getContext().isContextLost()])"
+  },
+  {
+   "js": "{const a=[5925,-482,5990,-468];await vai([a[0],groundH(a[0],a[1])+1.75,a[1],a[2],groundH(a[2],a[3])+1.2,a[3]],7000);}",
+   "t": 30,
+   "n": "campo",
+   "v": "return JSON.stringify([groundH(6117,-400),__er])"
+  },
+  {
+   "js": "",
+   "t": 10,
+   "n": "fim",
+   "v": "return 1"
+  }
+ ]
+}
