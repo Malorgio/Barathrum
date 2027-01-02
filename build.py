@@ -48,6 +48,13 @@ dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/
 m = re.search(r'<script type="module">(.*?)</script>', html, re.S)
 partes = [('base', m.group(1).replace("import * as THREE from 'three';", ''))]
 partes += [(p.split('/')[-1][:-3], open(p, encoding='utf8').read()) for p in sorted(glob.glob('src/v8/*.js'))]
+# As contas de 00-base (V8.mix, V8.clamp...) são de todos os módulos. Um módulo que reusou o nome V8.mix para o volume (01/01/2027)
+# fez toda mistura devolver 1, e a câmera grudou no corpo olhando para o chão. Nome de conta não se reusa.
+contas = re.findall(r'^  (clamp|mix|ss|rnd|noise|lum)\b', dict(partes)['00-base'], re.M)
+assert 'mix' in contas
+for nome, txt in partes:
+    usa = nome != '00-base' and re.search(r'(?<![\w.])V8\.(' + '|'.join(contas) + r')\s*=(?![=>])', txt)
+    assert not usa, f'{nome}: {usa.group(0)} troca uma conta de 00-base que outros módulos usam; escolha outro nome'
 # Lumia: os arquivos da prévia viram uma função só dentro do pacote; o que muda em previas/lumia muda no jogo.
 def lumia():
     s = ''
