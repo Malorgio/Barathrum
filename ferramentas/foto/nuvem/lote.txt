@@ -1,4 +1,3 @@
 vestes-avulsas
 vestes-couros
-vestes-capas
 vestes-raras
