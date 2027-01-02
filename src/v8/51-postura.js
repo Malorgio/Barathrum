@@ -18,7 +18,7 @@
    bruxo:{tronco:.060,cabeca:.06,braco:.85,cotov:.10,larg:.88,mE:[-.22,.88,-.02,-1.50],mD:[-.22,-.80,.02,-1.38]},/* uma mão dentro da outra, junto do peito */
    bardo:{tronco:-.040,quad:1.12,braco:1.12,apoio:1.1,frente:.07,mE:[.50,.82,-.60,-1.55]}},/* mão na cintura, peso numa perna só */
   MULHER={quad:1.28,larg:.90,fora:-.012,cotov:.05,passo:.98},VELHO={tronco:.110,cabeca:-.05,joelho:.020,passo:.86,braco:.80,larg:1.06,ombro:.04},
-  ESTADO={peso:{tronco:.110,joelho:.020,larg:1.07,braco:.80,ombro:-.05,cabeca:-.04},doente:{tronco:.075,cabeca:.09,passo:.90,braco:.75,ombro:.05},molhado:{ombro:.13,tronco:.045,fora:-.040,cotov:.14,cabeca:.05},morre:{tronco:.150,cabeca:.12,joelho:.034,passo:.78,larg:1.12,braco:.60}};
+  ESTADO={peso:{tronco:.110,joelho:.020,larg:1.07,braco:.80,ombro:-.05,cabeca:-.04},doente:{tronco:.130,cabeca:.17,passo:.90,braco:.75,ombro:.09,joelho:.014},molhado:{ombro:.17,tronco:.075,fora:-.050,cotov:.26,cabeca:.10},fraco:{tronco:.015,cabeca:.08,ombro:-.04,braco:.80},cansa:{tronco:.020,cabeca:.04,ombro:-.05,joelho:.026,larg:1.08},morre:{tronco:.150,cabeca:.12,joelho:.034,passo:.78,larg:1.12,braco:.60}};
   const novo=()=>({passo:1,larg:1,quad:1,braco:1,fora:0,tronco:0,cabeca:0,joelho:0,cotov:0,ombro:0,frente:0,apoio:0}),poe=(E,q,k=1)=>{if(q&&k>0)for(const n in q)if(n==='mE'||n==='mD')E[n]=q[n];else if(M.includes(n))E[n]*=1+(q[n]-1)*k;else E[n]+=q[n]*k;return E;};
   const base=k=>{const s=k.spec8||{},E=novo();if(s.kid||s.deadSkin||s.dwarf)return E;poe(E,POVO[s.povo||s.terra&&s.terra.povo||s.traje&&s.traje.povo]);if(s.fem)poe(E,MULHER);poe(E,VELHO,ss(.45,1,s.old||0));if(k===P)poe(E,OFICIO[player.classe]);return E;};
   const E=novo();
