@@ -40,11 +40,31 @@
   const quadro=(K,t,o)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],A0=K[Math.max(0,i-1)],B1=K[Math.min(K.length-1,i+2)],d=B[0]-A[0],u=Math.max(0,Math.min(1,(t-A[0])/d)),u2=u*u,u3=u2*u;
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*d:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*d:0;o[j-1]=(2*u3-3*u2+1)*A[j]+(u3-2*u2+u)*m0+(3*u2-2*u3)*B[j]+(u3-u2)*m1;}return o;},qd=[0,0,0,0,0,0];
   /* o corpo e o braço no golpe desenhado; devolve para onde vão a ponta e o fio */
-  const dg=V(),ug=V(),golpeia=(k,em,at,tronco)=>{const t=at?em.fase:1;
+  const dg=V(),ug=V(),gd0=V(),gu0=V(),golpeia=(k,em,at,tronco)=>{const t=at?em.fase:1;
     if(tronco){const A=TRONCO[em.jeito||0],ab=s_(0,.24,t),so=s_(.25,.43,t),vo=s_(.55,1,t),y=(A[0]*ab*(1-so)+A[1]*so)*(1-vo),x=(A[2]*ab*(1-so)+A[3]*so)*(1-vo);
       k.waist.quaternion.slerp(q1.setFromEuler(e.set(x*.35,y*.38,0)),em.gol);k.torso.quaternion.slerp(q1.setFromEuler(e.set(x*.65,y*.62,0)),em.gol);if(k.neck)k.neck.quaternion.slerp(q1.setFromEuler(e.set(-x*.6,-y*.7,0)),em.gol);k.g.updateMatrixWorld(true);}
     const g=GOLPE[em.jeito||0],o=quadro(g.k,t,qd);S.setFromMatrixPosition(k.armR.matrixWorld);T.setFromMatrixPosition(k.armL.matrixWorld);const L=k.J.elbowR.position.length()+k.J.wristR.position.length()+.085;k.g.getWorldScale(F);
     k.g.getWorldQuaternion(q2);const al=V().copy(S).add(T).multiplyScalar(.5).add(V().set(o[0],o[1],o[2]).multiplyScalar(L*F.y).applyQuaternion(q2));dg.set(o[3],o[4],o[5]).normalize();ug.set(...g.w).cross(dg).applyQuaternion(q2);dg.applyQuaternion(q2);alcanca(k,0,al,em.gol);};
+  /* GUARDA de cada família, na mesma medida dos golpes: mão direita (do meio dos ombros, em comprimentos de braço) e para onde vai a ponta.
+     [mão x,y,z, ponta x,y,z, quanto o passo balança, punho em descanso] */
+  const GUARDA={
+    curta:[.20,-.46,.58,-.12,.42,.90,.030,-.80],/* adaga: à frente e perto da linha do corpo */
+    espada:[.34,-.52,.48,-.16,.58,.80,.022,-.62],
+    cabeca:[.46,-.40,.24,-.10,.96,.22,.016,-.42],/* machado e maça de uma mão: cabo em pé junto do ombro, a cabeça pesa em cima do punho */
+    longa:[.12,-.60,.50,-.14,.66,.74,.018,-.55],/* duas mãos no cabo, à frente do ventre */
+    montante:[.26,-.26,.30,.10,.94,-.30,.012,-.5],/* ao lado da cabeça, apoiado nas duas mãos */
+    duplo:[.30,-.66,.28,-.58,.72,.36,.012,-.40],/* machado e martelo de duas mãos: atravessado diante do peito */
+    haste:[.34,-.60,-.02,-.24,.14,.96,.014,-.62]};/* lança: a de trás no quadril, a ponta à frente */
+  const familia=id=>{const M=V8.ARMAS[id];if(!M)return'espada';const f=M[4],d=!!M[2];return f==='dagger'?'curta':f==='polearm'?'haste':f==='sword'?(M[3]==='alto'?'montante':d?'longa':'espada'):f==='axe'||f==='flail'?(d&&V8.duasMaos(id)?'duplo':'cabeca'):'espada';};
+  const gA=V(),pesoDe=k=>{if(k===P){const a=ARMORS[player.armor]||{};return a.weight==='pesado'?1:a.weight==='médio'?.5:0;}return k.spec8&&k.spec8.armor?.6:0;};
+  const emGuarda=(k,id,w,lume)=>{let n=familia(id);if(lume&&(n==='longa'||n==='duplo'))n=n==='longa'?'espada':'cabeca';const o=GUARDA[n],pe=pesoDe(k),gs=k.gs||{},b=Math.sin((gs.ph||0)*Math.PI*2)*o[6]*Math.min(1,(gs.v||0)/1.2),re=Math.sin((gs.t||0)*1.9)*.010;
+    S.setFromMatrixPosition(k.armR.matrixWorld);T.setFromMatrixPosition(k.armL.matrixWorld);const L=k.J.elbowR.position.length()+k.J.wristR.position.length()+.085;k.g.getWorldScale(F);k.g.getWorldQuaternion(q2);
+    const al=V().copy(S).add(T).multiplyScalar(.5).add(gA.set(o[0]+.05*pe,o[1]-.04*pe+re+Math.abs(b)*.6,o[2]+b).multiplyScalar(L*Math.abs(F.y)).applyQuaternion(q2));
+    dg.set(o[3],o[4]+re*1.5,o[5]).normalize();ug.set(1,0,0).cross(dg).applyQuaternion(q2);dg.applyQuaternion(q2);alcanca(k,0,al,w);return o;};
+  V8.guardas={GUARDA,familia};
+  /* quanto a mão fecha: o vão do punho foi medido na malha (raio de 27 mm a .9, 21 a 1, 16 a 1,1, 12 a 1,2); o cabo vem de V8.armaCabo, em meia-largura, vezes a escala da peça */
+  const CABO={curta:.011,espada:.012,cabeca:.015,longa:.013,montante:.015,duplo:.017,haste:.016};
+  V8.fecho=(id,G)=>{if(!V8.ARMAS[id])return 1;const c=V8.armaCabo&&V8.armaCabo(id),m=G&&G.children.find(x=>x.isMesh),r=(c?(c.x+c.z)/2:CABO[familia(id)])*(m?m.scale.x:1);return Math.max(.8,Math.min(1.2,1+(.020-r)*18));};
   /* arma sem ficha na armaria (garrafa, pedra, tocha, corrente): fora do golpe quem manda é o esqueleto antigo */
   const semFicha=(k,G,at,dt,fase,jeito)=>{const em=k.em||(k.em={}),usa=at&&!player.dead&&V8.golpes.nua&&V8.golpes.nua(player.weapon,jeito);if(!(em.gol>.01)){if(em.q0v){G.quaternion.copy(em.q0);em.q0v=0;}else(em.q0||(em.q0=Q())).copy(G.quaternion);}else if(em.q0)em.q0v=1;/* sem q0, o golpe que está acabando é da arma de antes */
     vai(em,'gol',usa?1:0,dt,usa?28:9);if(at)em.fase=fase,em.jeito=jeito;if(!(em.gol>.01)||!k.J||!G.visible)return;k.g.updateMatrixWorld(true);golpeia(k,em,at,true);G.parent.updateWorldMatrix(true,false);G.quaternion.copy(em.q0||q1.identity()).slerp(mira(G,dg,ug,q1),em.gol);G.updateMatrixWorld(true);};
@@ -60,16 +80,20 @@
     else if(em.ap>.01&&modo==='besta'){S.setFromMatrixPosition(k.armR.matrixWorld);const d=V().set(f.z,0,-f.x);alcanca(k,0,V().copy(S).addScaledVector(f,.22).addScaledVector(d,-.06).setY(S.y-.06),em.ap);}
     /* o mangual gira pelo esqueleto antigo; as variações dele (mg) são desenhadas */
     const pesado=(modo!=='mangual'||EU&&!!GOLPE[jeito].mg)&&!tiro&&(EU||!haste&&V8.duasMaos(id));vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;
+    /* guarda da família; em primeira pessoa quem enquadra os braços é 89zzq */const gq=k.gs?Math.min(1,Math.max(0,k.gs.gu||0)):0;vai(em,'gua',!tiro&&modo!=='gancho'&&!morto&&!at&&!bl&&gq>.05&&k.gs.v<4.4&&!(EU&&V8.agacha>.5)?gq*(EU?1-(V8.fp||0):1):0,dt,at?24:8);
+    if(em.gua>.01){emGuarda(k,id,em.gua,lume);gd0.copy(dg);gu0.copy(ug);}
     if(em.gol>.01)golpeia(k,em,at,EU);
     pai.updateWorldMatrix(true,false);
     /* para onde aponta */
-    const b0=modo==='arco'?-.25:modo==='baixo'&&V8.armaGeo(id,k===P?.42:.24).boundingBox.min.y<-.78?-.95:modo==='besta'?-1.05:-.62;qB.setFromEuler(e.set(b0,0,0));
+    const b0=modo==='arco'?-.25:modo==='baixo'&&V8.armaGeo(id,k===P?.42:.24).boundingBox.min.y<-.78?-.95:modo==='besta'?-1.05:GUARDA[familia(id)][7];qB.setFromEuler(e.set(b0,0,0));
     if(em.alto>.01)qB.slerp(mira(G,V().copy(Y).addScaledVector(f,.10),f,q1),em.alto);
     if(em.ap>.01)qB.slerp(mira(G,V().copy(f).addScaledVector(Y,haste?-.06:0),Y,q1),em.ap);
+    if(em.gua>.01)qB.slerp(mira(G,gd0,gu0,q1),em.gua);
     if(em.gol>.01)qB.slerp(mira(G,dg,ug,q1),em.gol);
     G.quaternion.copy(qB);G.updateMatrixWorld(true);
     /* haste que corta em vez de estocar: a esquerda chega perto da direita, senão ela soltava o cabo e ficava no ar */if(em.duas>.01)pega(k,G,id,em.duas,em.gol>.3&&(!haste||!GOLPE[em.jeito||0].est));
     const co=G.userData.corda;if(co){if(em.ap>.5&&em.mao&&k===P){F.copy(em.mao);G.worldToLocal(F);co.poe([F.x,F.y,F.z]);co.f.visible=player.arrows>0&&!(player.atkT>0);co.f.position.copy(F);co.f.rotation.set(0,0,0);}else{co.poe(co.R0);co.f.visible=false;}}};
+  V8.posaArma=poe;
   /* o golpe do inimigo chega à frente no instante em que o dano dele conta (faltando .34 s) */
   const bate=(o,k)=>{if(!(o.atkT>0))return 1;const M=k.atM||o.atkT,f=1-o.atkT/M,h=Math.max(.2,1-.34/M);return f<h?f/h*.42:.42+(f-h)/(1-h)*.58;};
   const _p=V8.poseAll;

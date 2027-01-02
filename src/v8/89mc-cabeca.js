@@ -6,7 +6,7 @@
    cobertura sob elmo, coifa, gorro ou capuz o cabelo assenta no volume do crânio
    O corpo só perde a cabeça antiga quando a nova já chegou: nunca se vê gente sem cabeça. */
 V8.cabeca=(()=>{
-  const{ss,clamp,mix}=V8,BARRA=(y,z,b)=>y+b-Math.min(.075,Math.max(0,-z)*.68);/* altura acima do corte inclinado: baixo na garganta, alto na nuca */
+  const{ss,clamp}=V8,mix=(a,b,k)=>a+(b-a)*k,/* V8.mix já é o volume do som quando este arquivo carrega (60b-mesa) */BARRA=(y,z,b)=>y+b-Math.min(.075,Math.max(0,-z)*.68);/* altura acima do corte inclinado: baixo na garganta, alto na nuca */
   /* onde a malha do pescoço acaba, em cada cabeça: só conta pele perto do eixo */
   const barra=(p,fio,c)=>{const L=[];for(let i=0;i<fio.length;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2];if(fio[i]>.2||y>-.10||Math.hypot(x-c[0],z-c[2])>.085)continue;L.push(y-Math.min(.075,Math.max(0,-z)*.68));}L.sort((a,b)=>a-b);return L.length?-L[Math.floor(L.length*.02)]:.205;};
   const ALT=1.85;const ZO=(oz,olho,hk,e)=>oz+(olho[2]+.010)*hk-.105*e;
