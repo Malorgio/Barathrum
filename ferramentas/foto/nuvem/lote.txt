@@ -1,9 +1,7 @@
-esq-cabeca
+esq-joias
+esq-luta
+esq-move
+ant-luta
+ant-move
 esq-corpo
 esq-dobra
-esq-move
-esq-luta
-esq-joias
-ant-corpo
-ant-move
-ant-luta
