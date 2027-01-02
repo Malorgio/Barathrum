@@ -68,8 +68,9 @@ estados:{
   /* ================= SENTIR ================= a beira da vista muda: âmbar no calor, verde no veneno. O centro fica livre. O frio saiu daqui em 31/12: agora é gelo de verdade, em 89zzzz-corpo-na-tela.js */
   const css=document.createElement('style');css.textContent=`
   .v8sente{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity 1.4s}
-  #v8sCalor{background:radial-gradient(ellipse 60% 64% at 50% 48%,transparent 56%,rgba(214,150,70,.16) 86%,rgba(226,140,50,.34) 112%);animation:v8calor 3.4s ease-in-out infinite}@keyframes v8calor{50%{transform:scale(1.035)}}
-  #v8sVen{background:radial-gradient(ellipse 60% 64% at 50% 48%,transparent 58%,rgba(80,112,40,.22) 88%,rgba(60,92,26,.46) 112%);animation:v8calor 1.7s ease-in-out infinite}
+  #v8sCalor{background:radial-gradient(ellipse 64% 68% at 50% 50%,transparent 62%,rgba(214,150,70,.07) 88%,rgba(226,140,50,.17) 112%)}
+  #v8sVen{background:radial-gradient(ellipse 64% 68% at 50% 50%,transparent 62%,rgba(80,112,40,.13) 88%,rgba(60,92,26,.30) 112%);animation:v8ven 3.6s ease-in-out infinite}@keyframes v8ven{50%{transform:scale(1.02)}}
+  #painV{background:radial-gradient(ellipse at center,transparent 58%,rgba(90,4,10,.52) 100%)!important}/* a dor dura minutos: sinal na beira, não moldura */
   body.v8tela .v8sente,body:not(.playing) .v8sente{opacity:0!important}
   .fc.es .lt{height:56px}.fc.es .lt b{top:2px;font-size:19px}.fc.es .lt small{top:26px;font-size:14px}.fc.es .lt .ba{top:22px}.fc.es .lt .v{top:7px;font-size:30px}
   .fc .eb{left:0;width:384px}.fc .eb>div{position:absolute;left:0;right:0}.fc .lz{--q:44px;position:absolute;left:0;top:0;width:var(--q);height:var(--q)}.fc .lz b{position:absolute;display:block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.fc .lz>b{inset:0;background:linear-gradient(135deg,#f0d9a0,#8c6d3a 35%,#4d3a1f 60%,#c9a562)}.fc .lz>b>b{inset:1.5px;background:#0b0a09}.fc .lz>b>b>b{inset:1px;background-size:100% 100%;filter:brightness(1.55) contrast(1.05) saturate(1.12)}.fc .eb b.n{position:absolute;left:56px;top:0;font-weight:400;font-size:17px;line-height:20px;color:#e4d9c0;white-space:nowrap}.fc .eb .gr b.n{color:#e8a184}

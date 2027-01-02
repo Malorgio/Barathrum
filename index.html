@@ -104872,8 +104872,9 @@ estados:{
   /* ================= SENTIR ================= a beira da vista muda: âmbar no calor, verde no veneno. O centro fica livre. O frio saiu daqui em 31/12: agora é gelo de verdade, em 89zzzz-corpo-na-tela.js */
   const css=document.createElement('style');css.textContent=`
   .v8sente{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity 1.4s}
-  #v8sCalor{background:radial-gradient(ellipse 60% 64% at 50% 48%,transparent 56%,rgba(214,150,70,.16) 86%,rgba(226,140,50,.34) 112%);animation:v8calor 3.4s ease-in-out infinite}@keyframes v8calor{50%{transform:scale(1.035)}}
-  #v8sVen{background:radial-gradient(ellipse 60% 64% at 50% 48%,transparent 58%,rgba(80,112,40,.22) 88%,rgba(60,92,26,.46) 112%);animation:v8calor 1.7s ease-in-out infinite}
+  #v8sCalor{background:radial-gradient(ellipse 64% 68% at 50% 50%,transparent 62%,rgba(214,150,70,.07) 88%,rgba(226,140,50,.17) 112%)}
+  #v8sVen{background:radial-gradient(ellipse 64% 68% at 50% 50%,transparent 62%,rgba(80,112,40,.13) 88%,rgba(60,92,26,.30) 112%);animation:v8ven 3.6s ease-in-out infinite}@keyframes v8ven{50%{transform:scale(1.02)}}
+  #painV{background:radial-gradient(ellipse at center,transparent 58%,rgba(90,4,10,.52) 100%)!important}/* a dor dura minutos: sinal na beira, não moldura */
   body.v8tela .v8sente,body:not(.playing) .v8sente{opacity:0!important}
   .fc.es .lt{height:56px}.fc.es .lt b{top:2px;font-size:19px}.fc.es .lt small{top:26px;font-size:14px}.fc.es .lt .ba{top:22px}.fc.es .lt .v{top:7px;font-size:30px}
   .fc .eb{left:0;width:384px}.fc .eb>div{position:absolute;left:0;right:0}.fc .lz{--q:44px;position:absolute;left:0;top:0;width:var(--q);height:var(--q)}.fc .lz b{position:absolute;display:block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.fc .lz>b{inset:0;background:linear-gradient(135deg,#f0d9a0,#8c6d3a 35%,#4d3a1f 60%,#c9a562)}.fc .lz>b>b{inset:1.5px;background:#0b0a09}.fc .lz>b>b>b{inset:1px;background-size:100% 100%;filter:brightness(1.55) contrast(1.05) saturate(1.12)}.fc .eb b.n{position:absolute;left:56px;top:0;font-weight:400;font-size:17px;line-height:20px;color:#e4d9c0;white-space:nowrap}.fc .eb .gr b.n{color:#e8a184}
@@ -117482,12 +117483,15 @@ html body #dlgTree .dpe{position:absolute!important;bottom:calc(14px*var(--b-esc
 </script>
 <script type="text/plain" data-p="89zzzz-corpo-na-tela">/* ---------- V8.89zzzz — O CORPO NA TELA ----------
    Pedido de Felipe em 31/12/2026, com prancha: frio, água e sujeira, fome, sede e doença aparecem no próprio olhar e no som,
-   cada um em três fases (inicial, moderada, crítica). A HUD não mostra ícone de estado: severidade e efeito ficam na ficha (C).
+   cada um em três fases (inicial, moderada, crítica). Da fase 2 em diante a HUD mostra o ícone; severidade e efeito ficam na ficha (C).
    Quem diz a fase é V8.estados.corpo() (89zzz-estados.js); aqui só se desenha e se toca. Documento: docs/EFEITOS-DO-CORPO.md.
 
    Custo: nada enquanto o corpo está inteiro. Com algum estado, uma cópia do quadro e um desenho de tela cheia, um só para todos.
    As contas de cada estado ficam atrás de um "if" do seu valor: estado que não existe não é calculado.
-   "Reduzir movimento" para a onda de calor, a pulsação e a visão dupla; a cor e a beira continuam. */
+   "Reduzir movimento" para a onda de calor, a pulsação e o fio de água; a cor e a beira continuam.
+
+   02/01/2027, Felipe: os efeitos estavam "muito protagonistas" e tiravam a imersão. Desde então o miolo da tela é intocado (só 30% da cor),
+   a beira avisa sem emoldurar e quase nada se mexe, em qualquer fase, sozinho ou somado. Quem for mexer no desenho respeita isso. */
 corpoNaTela:{
   const E=V8.estados;if(!E||!E.corpo){console.warn('corpo na tela sem estados');break corpoNaTela;}
   const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0,ferro:0},junto:0,dono:null,quadros:0,erro:null,pronto:false};
@@ -117511,70 +117515,65 @@ corpoNaTela:{
     vec2 nn=vec2(x*8.,0.)*m;nn=mix(nn,g*.8,c);return vec3(nn,max(m*.75,c));}
   void main(){
     vec2 p=u*2.-1.;float b=pow(pow(abs(p.x),2.6)+pow(abs(p.y),2.6),.3846);      /* 0 no meio, 1 na beira, 1,3 no canto */
-    vec2 d=vec2(0.),ca=vec2(0.),dv=vec2(0.);float bl=0.,kdv=0.;
+    float e=smoothstep(.52,1.22,b),me=mix(.30,1.,e);      /* e: só a beira, 0 no miolo. me: o que tinge a tela inteira entra a 30% no miolo */
+    vec2 d=vec2(0.),ca=vec2(0.);float bl=0.;
     /* ---- o que entorta e borra o quadro ---- */
-    float gl=0.,fl=0.,br=0.;vec2 gn=vec2(0.);
-    if(uF>.01){vec2 e=vec2(1./1280.,1./720.);vec3 g=texture2D(tG,u).rgb;float q=K(uF,.25,.56,.90);
+    float gl=0.,fl=0.;vec2 gn=vec2(0.);
+    if(uF>.01){vec2 t=vec2(1./1280.,1./720.);vec3 g=texture2D(tG,u).rgb;float q=K(uF,.15,.27,.40);
       gl=smoothstep(q,q-.08,g.r)*g.g;
-      float fr=ru(u*vec2(uAsp,1.)*34.)*.55+ru(u*vec2(uAsp,1.)*11.+7.)*.45;fl=smoothstep(q+.05,q-.34,g.b)*(.35+.65*fr);br=smoothstep(q-.10,q-.42,g.b+.10*fr)*K(uF,0.,.45,1.);
-      gn=vec2(texture2D(tG,u+vec2(e.x,0.)).g-texture2D(tG,u-vec2(e.x,0.)).g,texture2D(tG,u+vec2(0.,e.y)).g-texture2D(tG,u-vec2(0.,e.y)).g)*smoothstep(q,q-.10,g.r);
-      d-=gn*.012;bl+=fl*K(uF,2.,4.5,7.)+smoothstep(.55,1.2,b)*K(uF,0.,2.2,3.);}
-    float li=1.-uC*clamp(gl*1.3+br*.6+fl*.5,0.,1.);                     /* onde há gelo, as outras marcas não entram: cada uma no seu canto */
+      float fr=ru(u*vec2(uAsp,1.)*34.)*.55+ru(u*vec2(uAsp,1.)*11.+7.)*.45;fl=smoothstep(q+.16,q-.24,g.b)*(.35+.65*fr)*e;
+      gn=vec2(texture2D(tG,u+vec2(t.x,0.)).g-texture2D(tG,u-vec2(t.x,0.)).g,texture2D(tG,u+vec2(0.,t.y)).g-texture2D(tG,u-vec2(0.,t.y)).g)*smoothstep(q,q-.10,g.r);
+      d-=gn*.006;bl+=fl*K(uF,.8,1.5,2.4);}
+    float li=1.-uC*clamp(gl*1.3+fl*.5,0.,1.);                     /* onde há gelo, as outras marcas não entram: cada uma no seu canto */
     float ag=0.;vec2 an=vec2(0.);
-    if(uA>.01){vec3 a=texture2D(tA,u).rgb;float q=K(uA,.34,.66,1.);ag=smoothstep(.06,.11,a.b)*smoothstep(q+.02,q-.02,a.b);an=(a.rg*2.-1.)*ag;
-      if(uA>1.02){float w=min(1.,uA-1.);vec3 f=fio(u,9.,uT*uMov,.55*w);vec3 f2=fio(u+vec2(.37,.2),15.,uT*uMov*1.25,.42*w);if(f2.z>f.z)f=f2;f.z*=smoothstep(.22,.55,b)*.6+.4;if(f.z>ag){an=f.xy;ag=max(ag,f.z);}}float la=li*(1.-uC*.75*(1.-smoothstep(.30,.80,b)));ag*=la;an*=la;
-      d-=an*vec2(1./uAsp,1.)*.060;bl+=(1.-ag)*smoothstep(.45,1.15,b)*K(uA,0.,1.8,4.5);}
+    if(uA>.01){vec3 a=texture2D(tA,u).rgb;float q=K(uA,.22,.38,.55);ag=smoothstep(.06,.11,a.b)*smoothstep(q+.02,q-.02,a.b);an=(a.rg*2.-1.)*ag;
+      if(uA>1.02){float w=min(1.,uA-1.);vec3 f=fio(u,9.,uT*uMov*.55,.30*w);if(f.z>ag){an=f.xy;ag=max(ag,f.z);}}float la=li*smoothstep(.46,.88,b)*.78;ag*=la;an*=la;
+      d-=an*vec2(1./uAsp,1.)*.040;}
     vec3 cs=vec3(0.);if(uL+uS+uD>.01)cs=texture2D(tC,u).rgb;
-    float mL=0.;if(uL>.01){float q=K(uL,.86,.50,.17);mL=smoothstep(q,q+.16,cs.r)*K(uL,.62,.88,.97)*li;li*=1.-uC*mL;}
-    if(uS>.01){float w=smoothstep(.10,1.,b)*.75+.25*smoothstep(.30,-.6,p.y);
-      float o=sin(u.y*74.-uT*3.1+sin(u.x*13.+uT*.9)*2.2)+.6*sin(u.y*131.-uT*4.7+u.x*21.);d+=vec2(o,.35*o)*.00135*K(uS,.55,1.5,2.1)*w*uMov;
-      bl+=smoothstep(.62,1.2,b)*K(uS,0.,1.4,3.4);kdv=K(uS,0.,.10,.34)*uMov;dv=vec2(.0085+.003*sin(uT*.7),.0025*sin(uT*.53));}
-    float pu=.5+.5*sin(uT*2.1)*uMov;
-    if(uD>.01){float w=smoothstep(.15,1.1,b);d+=vec2(sin(u.y*7.+uT*.83)+.5*sin(u.y*15.-uT*1.3),cos(u.x*6.+uT*.71))*.0040*K(uD,.10,.75,1.9)*uMov*(.35+.65*w);
-      ca=(p*vec2(1.,.55)+vec2(.35,-.12))*.0052*K(uD,.34,.95,2.5)*(.25+w);bl+=w*w*K(uD,0.,2.6,5.);}
+    float mL=0.;if(uL>.01){float q=K(uL,.88,.66,.46);mL=smoothstep(q,q+.22,cs.r)*K(uL,.28,.42,.56)*li*smoothstep(.50,.95,b)*smoothstep(.15,-.35,p.y);li*=1.-uC*mL;}
+    if(uS>1.){
+      float o=sin(u.y*74.-uT*3.1+sin(u.x*13.+uT*.9)*2.2)+.6*sin(u.y*131.-uT*4.7+u.x*21.);d+=vec2(o,.35*o)*.00135*K(uS,0.,.30,.60)*e*uMov;}
+    float pu=.5+.5*sin(uT*1.1)*uMov;
+    if(uD>1.){d+=vec2(sin(u.y*7.+uT*.83)+.5*sin(u.y*15.-uT*1.3),cos(u.x*6.+uT*.71))*.0040*K(uD,0.,.16,.40)*uMov*e;
+      ca=(p*vec2(1.,.55)+vec2(.35,-.12))*.0052*K(uD,0.,.22,.50)*e;bl+=e*K(uD,0.,.8,1.8);}
     /* ---- o quadro ---- */
     vec2 q0=clamp(u+d,.001,.999);vec3 c=texture2D(tQ,q0).rgb;
     if(bl>.35){vec2 r=vec2(1./uAsp,1.)*bl/900.;float g=h2(gl_FragCoord.xy)*6.283;mat2 M=mat2(cos(g),sin(g),-sin(g),cos(g));vec3 s=c;
       s+=texture2D(tQ,q0+M*vec2(.35,.0)*r).rgb+texture2D(tQ,q0+M*vec2(-.25,.55)*r).rgb+texture2D(tQ,q0+M*vec2(-.40,-.62)*r).rgb+texture2D(tQ,q0+M*vec2(.52,-.70)*r).rgb+texture2D(tQ,q0+M*vec2(.86,.45)*r).rgb+texture2D(tQ,q0+M*vec2(-.95,.10)*r).rgb;c=s/7.;}
     vec3 c0=c;
-    if(kdv>.01)c=mix(c,max(c*.55,.5*texture2D(tQ,q0+dv).rgb+.5*texture2D(tQ,q0-dv*.8).rgb),kdv);
-    if(uD>.01){c.r=mix(c.r,texture2D(tQ,q0+ca).r,.85);c.b=mix(c.b,texture2D(tQ,q0-ca*.8).b,.85);}
-    float gr=h2(gl_FragCoord.xy+floor(uT*uMov*18.)*17.3)-.5;
+    if(uD>1.){c.r=mix(c.r,texture2D(tQ,q0+ca).r,.85);c.b=mix(c.b,texture2D(tQ,q0-ca*.8).b,.85);}
     /* ---- fome: a cor vai embora, o canto fecha ---- */
-    if(uH>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(1.01,1.,.975),K(uH,.42,.78,.95));
-      float t=K(uH,.0,.16,.62)*(1.-smoothstep(.0,.72,b));c=mix(c,c*.78+.150,t);                         /* centro lavado, de olho cansado */
-      float a=K(uH,.72,.50,.20),z=K(uH,1.42,1.22,.98),pl=1.+.045*uMov*K(uH,0.,.5,1.)*sin(uT*5.2)*smoothstep(-.2,1.,sin(uT*1.3));
-      c*=mix(1.,smoothstep(z*pl,a,b),K(uH,.55,.86,.985));c+=gr*K(uH,.012,.040,.062)*(1.-.5*b);}
+    if(uH>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(1.01,1.,.975),K(uH,.30,.48,.66)*me);
+      c*=1.-e*K(uH,.15,.27,.40)*(1.-.06*uMov*K(uH,0.,0.,1.)*sin(uT*2.6));}                              /* o canto fecha de leve; só a fase 3 respira */
     /* ---- sede: âmbar, claro que queima, beira de barro seco ---- */
-    if(uS>.01){float l=dot(c,vec3(.27,.60,.13));float k=K(uS,.30,.62,.86);c=mix(c,mix(c,vec3(l),.45)*vec3(1.17,1.,.735)+vec3(.030,.014,0.),k);
-      float g=K(uS,.12,.32,.78);c+=g*smoothstep(mix(.34,.20,clamp(uS-2.,0.,1.)),.80,l)*vec3(.46,.37,.22);c=mix(c,c*.86+.10*vec3(1.,.83,.56),k*.6);
-      float w=smoothstep(.55,1.18,b);c=mix(c,c*vec3(.70,.50,.30),w*K(uS,.18,.55,.72));
-      float ra=cs.b*smoothstep(.66,1.12,b)*K(uS,0.,.20,1.)*li;c*=1.-.80*ra;li*=1.-uC*min(1.,ra*1.5);
-      if(uS>2.){float s=(uS-2.)*(.85+.15*sin(uT*1.7)*uMov);c+=s*.30*exp(-3.2*length(vec2(p.x*uAsp*.6,p.y-.62)))*vec3(1.,.9,.68);}}
+    if(uS>.01){float l=dot(c,vec3(.27,.60,.13));float k=K(uS,.20,.34,.50)*me;c=mix(c,mix(c,vec3(l),.45)*vec3(1.17,1.,.735)+vec3(.030,.014,0.),k);
+      float g=K(uS,0.,.05,.14)*me;c+=g*smoothstep(mix(.34,.20,clamp(uS-2.,0.,1.)),.80,l)*vec3(.46,.37,.22);
+      c=mix(c,c*vec3(.72,.54,.34),e*K(uS,.16,.29,.40));
+      float ra=cs.b*smoothstep(.66,1.12,b)*K(uS,0.,0.,.28)*li;c*=1.-.80*ra;li*=1.-uC*min(1.,ra*1.5);}
     /* ---- doença: verde de bile, veia no canto, mancha que pulsa ---- */
-    if(uD>.01){float l=dot(c,vec3(.27,.60,.13)),w=smoothstep(.22,1.12,b);c=mix(c,l*vec3(.90,.98,.56)*1.02,K(uD,.12,.24,.40)+w*K(uD,.38,.42,.42));
+    if(uD>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.90,.98,.56)*1.02,K(uD,.24,.37,.48)*me);
       float m=ru(p*vec2(uAsp,1.)*2.6+vec2(uT*.05*uMov,3.))*.6+ru(p*vec2(uAsp,1.)*6.1+9.)*.4,v=smoothstep(K(uD,1.02,.74,.50),1.26,b+(m-.5)*K(uD,.12,.42,.62)+.05*pu*K(uD,.3,1.,1.));
-      c=mix(c,c*vec3(.22,.21,.10),v*K(uD,.42,.72,.90));
-      float ve=cs.g*smoothstep(.50,1.02,b+.06*pu)*K(uD,0.,.70,1.)*li;c=mix(c,vec3(.150,.040,.045)+c*.12,ve*(.72+.28*pu));c+=gr*K(uD,.0,.030,.045);}
+      c=mix(c,c*vec3(.22,.21,.10),v*e*K(uD,.14,.25,.36));
+      float ve=cs.g*smoothstep(.50,1.02,b+.06*pu)*K(uD,0.,.14,.36)*li;c=mix(c,vec3(.150,.040,.045)+c*.12,ve*(.86+.14*pu));}
     /* ---- água na lente ---- */
-    if(uA>.01){float n2=dot(an,an);c=mix(c,c*1.22+.035,ag);c*=1.-ag*.42*smoothstep(.30,1.,n2)*smoothstep(-.2,.7,an.y);c+=ag*vec3(.93,.98,1.)*(.55*pow(max(0.,dot(normalize(vec3(an,.45)),normalize(vec3(-.42,.72,.42)))),26.)+.16*smoothstep(.35,.95,n2)*smoothstep(.1,-.8,an.y));
-      float l=dot(c,vec3(.27,.60,.13));c=mix(c,vec3(l)*vec3(.94,1.,1.02),.05*uA);c*=1.-smoothstep(.55,1.25,b)*K(uA,.04,.14,.26);}
+    if(uA>.01){float n2=dot(an,an);c=mix(c,c*1.16+.024,ag);c*=1.-ag*.42*smoothstep(.30,1.,n2)*smoothstep(-.2,.7,an.y);c+=ag*vec3(.93,.98,1.)*(.42*pow(max(0.,dot(normalize(vec3(an,.45)),normalize(vec3(-.42,.72,.42)))),26.)+.08*smoothstep(.35,.95,n2)*smoothstep(.1,-.8,an.y));
+      float l=dot(c,vec3(.27,.60,.13));c=mix(c,vec3(l)*vec3(.94,1.,1.02),.03*uA*me);c*=1.-e*K(uA,.03,.07,.12);}
     /* ---- lama ---- */
     if(uL>.01){float m=mL,x=.75+.5*ru(u*vec2(uAsp,1.)*46.);
       vec3 co=mix(vec3(.122,.108,.078),vec3(.315,.280,.205),clamp(cs.r*x,0.,1.));c=mix(c,co*(.55+.75*clamp(dot(c,vec3(.33))*1.6,0.,1.)),m);
-      float po=smoothstep(.72,.98,h2(floor(u*vec2(uAsp,1.)*210.)))*smoothstep(.25,.95,b)*K(uL,.16,.16,.12);c=mix(c,vec3(.34,.31,.25),po*.8);
-      c=mix(c,c*vec3(.66,.61,.52),smoothstep(.45,1.2,b)*K(uL,.06,.24,.52));}
+      float po=smoothstep(.72,.98,h2(floor(u*vec2(uAsp,1.)*210.)))*smoothstep(.25,.95,b)*K(uL,.06,.08,.08)*e;c=mix(c,vec3(.34,.31,.25),po*.8);
+      c=mix(c,c*vec3(.66,.61,.52),e*K(uL,.08,.16,.28));}
     /* ---- armadura danificada: ferrugem apagada, só nos cantos e na luz da cena. Escolha de Felipe em 31/12, depois de recusar a moldura forte e a trinca ---- */
     if(uR>.01){vec2 f=texture2D(tR,u).rg;float l=dot(c,vec3(.27,.60,.13)),ct=clamp((abs(p.x*p.y)-.42)/.5,0.,1.),q=K(uR,.17,.26,.33),v=f.r+(1.-smoothstep(0.,.35,ct))*.5;
       if(v<q+.35){vec2 r=vec2(.021,.033);float lb=.25*dot(texture2D(tQ,q0+r).rgb+texture2D(tQ,q0-r).rgb+texture2D(tQ,q0+vec2(r.x,-r.y)).rgb+texture2D(tQ,q0+vec2(-r.x,r.y)).rgb,vec3(.27,.60,.13)),lu=l*.55+lb*.45;lu=1.3*lu/(1.+1.7*lu)+.02;      /* a luz em volta, freada: a mancha não brilha no escuro nem clareia no sol */
-        c=mix(c,l*vec3(1.03,.94,.84),smoothstep(q+.30,q,v)*K(uR,.22,.32,.42)*li);
-        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*lu*1.10,smoothstep(q+.07,q-.07,v)*K(uR,.46,.58,.68)*li);}
-      c*=1.-smoothstep(.6,1.3,b)*K(uR,.05,.12,.20);}
+        c=mix(c,l*vec3(1.03,.94,.84),smoothstep(q+.30,q,v)*K(uR,.12,.18,.24)*li);
+        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*lu*1.10,smoothstep(q+.07,q-.07,v)*K(uR,.28,.36,.44)*li);}
+      c*=1.-e*K(uR,.02,.05,.09);}
     /* ---- gelo, por cima de tudo ---- */
-    if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
+    if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.16,.28,.42)*me);
       /* película leitosa, depois a pena de gelo, que brilha na nervura e deixa ver por trás */float lu=.50+.62*smoothstep(0.,.55,l);
-      c=mix(c,vec3(.62,.735,.835)*lu,fl*K(uF,.26,.40,.50)*(1.-.30*uC));c=mix(c,vec3(.66,.775,.87)*lu,br*.55*(1.-.35*uC));
-      float lz=clamp(dot(gn,vec2(-.7,1.)),-1.,1.);c=mix(c,vec3(.86,.935,1.)*(lu+.14),clamp(pow(gl,.8)*K(uF,.72,.86,.92),0.,.95)*(1.-.40*uC));c*=1.+lz*.34;c+=pow(gl,4.)*.12;}
+      c=mix(c,vec3(.62,.735,.835)*lu,fl*K(uF,.14,.20,.25)*(1.-.30*uC));
+      float lz=clamp(dot(gn,vec2(-.7,1.)),-1.,1.);c=mix(c,vec3(.86,.935,1.)*(lu+.14),pow(gl,.8)*K(uF,.34,.44,.54)*(1.-.40*uC));c*=1.+lz*.16;c+=pow(gl,4.)*.05;}
     /* ---- mais de um estado: o meio volta a ser o mundo e a beira não fecha em preto ---- */
     if(uC>.01){c=mix(c,c0,uC*.55*(1.-smoothstep(.30,1.,b)));vec3 y=vec3(.27,.60,.13);c+=c0*max(0.,.42*uC-dot(c,y)/(dot(c0,y)+.002));}
     gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
