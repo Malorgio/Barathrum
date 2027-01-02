@@ -99,6 +99,7 @@
         if(gC>6.5){if(fd>0.01&&gC<8.5){vec2 a=dFdx(vFt),b=dFdy(vFt);float hx,hy,k=gC>7.5?.00055*mix(.55,1.25,uRo.z):.0022;if(gC>7.5){vec3 w=vec3(.3,.59,.11)/uPm;hx=dot(texture2D(uPele,vFt+a).rgb,w)-gH;hy=dot(texture2D(uPele,vFt+b).rgb,w)-gH;}else{hx=texture2D(uFios,vFt+a).r-gH;hy=texture2D(uFios,vFt+b).r-gH;}
           hx*=k*fd;hy*=k*fd;if(gVd>.01){vec2 da=dFdx(vDu)*vec2(.2,.3333),db=dFdy(vDu)*vec2(.2,.3333);if(abs(da.x)+abs(db.x)<.02){hx+=(rug(pR+da)+cicf(pR+da).x-gV)*.00105*gVd;hy+=(rug(pR+db)+cicf(pR+db).x-gV)*.00105*gVd;}}vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}
         else if(fd>0.01){vec2 dux=dFdx(vDu),duy=dFdy(vDu);float hx=(dH(vDu+dux)-gH)*st*fd,hy=(dH(vDu+duy)-gH)*st*fd;if(gC<3.6){float mk=(gC<.5?.030:gC<1.6?.018:.006)*(1.-smoothstep(12.,26.,length(vViewPosition)));hx+=(mH(vDu+dux)-gM)*mk;hy+=(mH(vDu+duy)-gM)*mk;}if(gC>.2&&gC<.3){float q0=gQ(vFt);hx+=clamp(gQ(vFt+dFdx(vFt))-q0,-.5,.5)*.009*fd;hy+=clamp(gQ(vFt+dFdy(vFt))-q0,-.5,.5)*.009*fd;}
+          /* trama esticada de um lado só (emenda do pano) vira risca: ali o relevo some */{float ee=dot(dux,dux)+dot(duy,duy),iso=smoothstep(.14,.42,2.*abs(dux.x*duy.y-dux.y*duy.x)/max(ee,1e-12));hx*=iso;hy*=iso;}
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;
           vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}`);};
     if(pre){/* só a profundidade: a mesma conta de vértice e os mesmos recortes, sem pintar nada */const f=m.onBeforeCompile,g='float roughnessFactor=gR';m.onBeforeCompile=sh=>{f(sh);if(sh.fragmentShader.split(g).length!==2)throw new Error('corpo: gancho da profundidade');sh.fragmentShader=sh.fragmentShader.replace(g,'gl_FragColor=vec4(0.);return;'+g);};m.colorWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=2;m.name='corpoPre';}
@@ -464,7 +465,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
       b.tube([[-0.118,0.092,0.120],[-0.16,0.096,0.108],[-0.205,0.130,0.122],[-0.25,0.205,0.150],[-0.30,0.262,0.168]].map((T,i)=>({y:hc[1]+T[0]*K,z:hc[2]-0.012,rx:T[1]*(i>2?wd*dw:K),rz:T[2],c:mul(c,0.9),s:S_.malha})),SG(26),{w:(x,y)=>y>yN+0.06?[[B.head,0.6],[B.neck,0.4]]:wT(x,y)});};
 
     /* armadura da forja (41b): a parte mole é roupa modelada, a dura é chapa medida sobre ela */
-    const FJ=hu&&V8.roupa&&V8.batechapa?1:0,AR_=FJ&&sp.armor&&V8.ARMADURAS[sp.armor]||null,TA=AR_?AR_.traje({sp,C_,S_,c1,c2,mul,lerpC,col}):null,A=AR_?'':sp.armor||'',TJ=!A&&hu&&V8.roupa&&(TA||sp.traje)||null;
+    const FJ=hu&&V8.roupa&&V8.batechapa?1:0,AR_=FJ&&sp.armor&&V8.ARMADURAS[sp.armor]||null,TA=AR_?AR_.traje({sp,C_,S_,c1,c2,mul,lerpC,col}):null,_te=TA&&sp.terra&&Object.assign(TA,{calca:sp.terra.calca},TA.S?{}:{manga:sp.terra.manga}),A=AR_?'':sp.armor||'',TJ=!A&&hu&&V8.roupa&&(TA||sp.traje)||null;
     /* peça de pano modelada: soma as formas da pessoa e prende cada ponto aos ossos dela */
     const homem=()=>V8.H.homem||(V8.H.homem=V8.H.pessoa({seed:.5,girth:1,mus:0}).m);
     const veste=(n,cor,S,o={})=>{const Q=V8.roupa.peca(n),P=V8.roupa.pos(n,hu.W),T=Q.t[CH_?0:sp.lo>1?2:1],M=new Map(),axm=hu.m.arm[0],ff=o.fora||0;

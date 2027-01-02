@@ -1,0 +1,51 @@
+/* As plantas das seis masmorras colossais. Paredes, pilares e chão saem da própria obra do jogo (ferramentas/masmorras/planta.mjs);
+   aqui moram só os números, a legenda e o desenho. p: onde fica o número; em: ponto pisável mais perto, quando o número não está num. */
+export const LUGARES={
+comportas:{nome:'Casa das Comportas',sub:'Brejo dos Devolvidos',alto:'34 m da água ao teto',entra:[0,0],sai:[[-85,1,'túnel']],
+ pontos:[['1','Escadaria',[0,13],'Entrada pelo arco na encosta. Desce 12 m em dois lances.'],['2','Sala dos ossos',[0,58.6],'Redonda, com nichos de crânio até o teto.'],['3','Mirante',[0,77],'Primeira vista da cisterna inteira. Daqui parte a escada.'],['4','Passadiço e largo',[0,126],'Cruza a cisterna sobre a água. No meio, a régua e a estátua do guardião.'],['5','Última comporta',[0,163],'Escada da parede, 10 m acima da água.'],['6','Casa das rodas',[72,146],'O chefe: o Neto. Vencido, a manivela baixa a água.',1],['7','Fornalha',[77,108],'Forno aceso e a escada que sobe para as rodas.'],['8','Câmara do lodo',[-72.6,108],'Galeria em volta do poço de lodo.'],['9','Cela escondida',[-108.5,121],'Aqui está a ordem escrita.'],['10','Túnel de fuga',[-85,45],'A grade cai quando a água desce. Sai ao lado da entrada.']],
+ rota:[['1','2','3','4','5','6'],['4','7','6'],['4','8','9'],['8','10']]},
+degelo:{nome:'Mina do Degelo',sub:'serra gelada',alto:'uns 60 m do fundo ao teto',entra:[0,-1],sai:[[109,246,'esgoto']],
+ pontos:[['1','Galeria escorada',[0,28],'Entrada pela serra, em madeira e rocha.'],['2','Mirante',[0,64],'A gruta de gelo azul se abre de uma vez.'],['3','Ponte',[0,104],'Um de cada vez, sobre o vazio.'],['4','Ilha da roda',[6,152],'O chefe: o Capataz da Roda, e o contador.',1],['5','Gaiolas dos presos',[-108,125],'Vazias. A lista com trinta e um riscos está na parede.'],['6','Veio de prata',[69,131],'A prata da primeira moeda.'],['7','Lago de gelo',[0,222],'Dá para andar em cima. No fundo, a cascata parada e o cunho.'],['8','Esgoto',[72,247],'Saída estreita, de volta à serra.']],
+ rota:[['1','2','3','4','7','8'],['2','5'],['2','6','4']]},
+aures:{nome:'Catacumba dos Aûre',sub:'vinha de Aurelia',alto:'40 m de altura na nave',entra:[0,-1],sai:[[108,201.4,'aqueduto']],
+ pontos:[['1','Descida',[0,26],'Escada de mármore sob o mausoléu da vinha.'],['2','Nave dos túmulos',[-10,84],'Túmulos em andares dos dois lados e quatro bacias de água.'],['3','Estátuas de dez metros',[9.5,133],'Oito antepassados em fila. Um perdeu a cabeça.'],['4','Altar',[0,208],'A caixa de chumbo com o contrato original.'],['5','Sala dos bustos',[50,121],'O chefe: o Herdeiro sem Nicho, esculpindo o próprio rosto.',1],['6','Ossário e covas novas',[-50,121],'Dezesseis covas abertas, com o ano deste ano.'],['7','Aqueduto',[72,201.4],'Saída pela galeria de água.']],
+ rota:[['1','2','3','4','7'],['3','5'],['3','6']]},
+riscado:{nome:'Casa do Nome Riscado',sub:'falésia do oeste',alto:'60 m de fundo, 106 m de boca',entra:[0,-1],sai:[[23.4,99,'mar']],
+ pontos:[['1','Pátio',[0,20],'Portão de carroça. O livro de entrada ainda está na mesa.'],['2','Beira do poço',[0,46],'Daqui se veem as três voltas de celas e a torre.'],['3','Primeira volta',[-47,99],'A rampa desce 20 m por volta, com celas do lado de fora.'],['4','Segunda volta',[37.5,104],'Mais celas, e os condenados soltos rondando.'],['5','Terceira volta',[-30,104],'A última antes do fundo, 60 m abaixo da boca.'],['6','Torre',[0,99],'O fogo aceso no alto. Ninguém sobe há muito tempo.'],['7','Fundo',[-9,86],'O chefe: o Capitão que Ficou.',1],['8','Calha dos mortos',[21,99],'Abre com o capitão vencido. Sai no pé da falésia.']],
+ rota:[['1','2','3','4','5','7','8']]},
+'igreja-de-baixo':{nome:'Igreja de Baixo',sub:'vale alagado',alto:'40 m de altura na nave',entra:[3.4,24.2],entraT:'corda do sino',sai:[[0,-16.5,'porta grande']],
+ pontos:[['1','Pé da corda',[3.4,24.5],'Entra-se pelo telhado e desce-se pela corda.'],['2','Nave alagada',[0,52],'Água verde na canela, bancos soltos e raiz em todo pilar.'],['3','Torre',[0,-7],'As três cordas. Com a água das Comportas baixada, a porta grande abre.'],['4','Braço norte',[-32,94],'O túmulo do bispo e a gente doente.'],['5','Braço sul',[32,92],'A receita da febre, pregada na parede.'],['6','Cruzeiro',[0,90],'O teto caiu aqui. É de onde vem a luz.'],['7','Altar',[0,122],'O chefe: a Coisa do Altar.',1]],
+ rota:[['1','2','6','7'],['2','3'],['6','4'],['6','5']]},
+sumidouro:{nome:'O Sumidouro',sub:'fim do Rio do Maciço',alto:'uns 70 m da água ao céu',entra:[5.4,-1],sai:[[-83.4,138,'calha']],
+ pontos:[['1','Boca do rio',[5.4,18],'Caminho estreito ao lado da correnteza.'],['2','Acampamento',[34,54],'Nove tigelas, sopa quente e ninguém à vista.'],['3','Arco de pedra',[0,110],'Ponte natural, 11 m sobre o lago, entre as quedas.'],['4','Moinho escondido',[-42,108],'Roda de água. Dá para deixar dinheiro e levar pão.'],['5','Oco atrás da queda',[0,150],'O livro de nomes. Riscar um chama o Cobrador do Fórum.',1],['6','Calha',[-76,125],'Saída do moinho, para o lado de fora.']],
+ rota:[['1','2','3','4','6'],['4','5'],['1','4']]}};
+const INK='#33241a',VER='#8a2a1a';
+const N2=(x,y)=>{const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);},i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return(h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v;};
+const M={noise:N2,fbm:(x,y,n)=>{let s=0,a=.5;for(let i=0;i<n;i++){s+=a*N2(x,y);x*=2.03;y*=2.03;a*=.5;}return s;},ss:(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}};
+const le=(s,T)=>{const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new T(b.buffer);};
+const cor=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+export const desenha=(id,D,{papel,escreve})=>{
+  const LU=LUGARES[id],{x0,z0,h,nx,nz}=D,Y=le(D.Y,Int16Array),V=le(D.V,Uint8Array),S=le(D.S,Int16Array),W=(nx-1)*h,Hh=(nz-1)*h,AL=2200,TOPO=330,MH=AL-TOPO-210,esc=Math.min(MH/Hh,2100/W),MW=Math.max(W*esc,1120),LX=150+MW+110,L=Math.round(LX+900),[c,g]=papel(L,AL,M);
+  const ox=150+(MW-W*esc)/2,oy=TOPO+(MH-Hh*esc)/2,X=x=>ox+(x0+W-x)*esc,Z=z=>oy+(z0+Hh-z)*esc;
+  g.fillStyle=INK;g.textAlign='left';g.font='600 84px Cinzel';g.fillText(LU.nome.toUpperCase(),130,160);g.font='italic 500 44px Alegreya';g.fillText(`planta vista de cima, entrada embaixo; ${LU.sub}; ${LU.alto}`,134,226);
+  /* chão por altura, vazio e água */
+  let a=1e9,b=-1e9;for(const y of Y)if(y>-32000){a=Math.min(a,y);b=Math.max(b,y);}const t=document.createElement('canvas');t.width=nx;t.height=nz;const q=t.getContext('2d'),I=q.createImageData(nx,nz),p=I.data;
+  const A=[238,216,170],B=[158,104,84],AG=[96,140,148];
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const k=j*nx+i,o=((nz-1-j)*nx+(nx-1-i))*4,y=Y[k];let C,al=255;const x=x0+i*h,z=z0+j*h,w=D.aguas.find(w=>x>w[1]&&x<w[2]&&z>w[3]&&z<w[4]);
+    if(y>-32000){C=cor(A,B,b-a<30?0:(b-y)/(b-a));if(w&&w[0]*100>y+(w[5]?-30:5))C=w[5]?[190,214,222]:cor(AG,A,.28);const v=Y[k+1],u=Y[k+nx];for(const s of[v,u])if(s>-32000&&Math.abs(s-y)<60&&Math.floor(s/100)!==Math.floor(y/100))C=cor(C,[70,45,30],.42);}
+    else if(V[k]){C=w&&V[k]&2?(w[5]?[176,202,212]:cor(AG,[60,90,100],.15)):[112,92,74];al=w&&V[k]&2?215:120;}else continue;
+    p[o]=C[0];p[o+1]=C[1];p[o+2]=C[2];p[o+3]=al;}
+  q.putImageData(I,0,0);g.imageSmoothingEnabled=true;g.drawImage(t,X(x0+W)-h*esc/2,Z(z0+Hh)-h*esc/2,nx*h*esc,nz*h*esc);
+  /* paredes: corte na altura do peito */g.strokeStyle=INK;g.lineCap='round';g.lineWidth=Math.max(2.2,esc*.32);g.beginPath();for(let i=0;i<S.length;i+=4){g.moveTo(X(S[i]/50),Z(S[i+1]/50));g.lineTo(X(S[i+2]/50),Z(S[i+3]/50));}g.stroke();
+  /* quedas de água */g.strokeStyle='#dfeef0';g.lineWidth=Math.max(8,esc*1.1);for(const[x,z,l,r]of D.quedas){const dx=Math.cos(r)*l/2,dz=Math.sin(r)*l/2;g.beginPath();g.moveTo(X(x-dx),Z(z-dz));g.lineTo(X(x+dx),Z(z+dz));g.stroke();}
+  /* caminhos */g.strokeStyle=VER;g.lineWidth=6;g.setLineDash([1,17]);for(const r of D.rotas){g.beginPath();r.forEach(([x,z],i)=>i?g.lineTo(X(x),Z(z)):g.moveTo(X(x),Z(z)));g.stroke();}g.setLineDash([]);
+  /* entrada e saídas */const seta=(x,z,txt,ent)=>{const px=X(x),py=Z(z);g.font='600 38px Alegreya';g.lineJoin='round';g.lineWidth=10;g.strokeStyle='#efdcb2';const w=g.measureText(txt).width;let tx=Math.min(Math.max(px-w/2,120),150+MW-w+40),ty=py+(LU.pontos.some(p=>Math.hypot(X(p[2][0])-px,Z(p[2][1])-py)<46)?76:52);if(!ent&&py>AL-160)ty=py-34;g.textAlign='left';g.strokeText(txt,tx,ty);g.fillStyle=ent?INK:VER;g.fillText(txt,tx,ty);g.beginPath();g.arc(px,py,11,0,7);g.fill();};
+  const bola=(x,y,n,ch)=>{g.beginPath();g.arc(x,y,30,0,7);g.fillStyle=ch?'#3a1210':VER;g.fill();g.lineWidth=ch?6:3;g.strokeStyle=ch?'#d9a441':'#f1e3c2';g.stroke();g.fillStyle='#f6ead0';g.font='600 34px Cinzel';g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y+2);g.textBaseline='alphabetic';};
+  seta(LU.entra[0],LU.entra[1],LU.entraT?'Entrada: '+LU.entraT:'Entrada',1);for(const[x,z,s]of LU.sai)seta(x,z,'Saída: '+s);
+  for(const[n,,[x,z],,ch]of LU.pontos)bola(X(x),Z(z),n,ch);
+  /* legenda */let y=TOPO+30;for(const[n,nm,,d,ch]of LU.pontos){bola(LX+30,y-14,n,ch);g.textAlign='left';g.fillStyle=VER;g.font='600 46px Alegreya';g.fillText(nm,LX+84,y);g.fillStyle=INK;g.font='400 38px "Alegreya Sans"';y+=48;y+=escreve(g,d,LX+84,y,700,46)*46+34;}
+  /* escala e cores */const ey=AL-118,pa=W>150?50:20,ex=150;g.fillStyle=INK;g.font='700 30px "Alegreya Sans"';for(let i=0;i<2;i++){g.fillStyle=i?'#f0e2c0':INK;g.fillRect(ex+i*pa/2*esc,ey,pa/2*esc,12);}g.strokeStyle=INK;g.lineWidth=2;g.strokeRect(ex,ey,pa*esc,12);g.fillStyle=INK;g.textAlign='left';g.fillText('0',ex-6,ey-12);g.fillText(pa+' m',ex+pa*esc-30,ey-12);
+  let kx=ex+pa*esc+110;const ch=(C,s)=>{g.fillStyle=`rgb(${C.map(Math.round)})`;g.fillRect(kx,ey-20,46,34);g.strokeStyle=INK;g.strokeRect(kx,ey-20,46,34);g.fillStyle=INK;g.font='400 34px "Alegreya Sans"';g.fillText(s,kx+60,ey+8);kx+=60+g.measureText(s).width+50;};
+  const m=v=>String(Math.round(v/100)||0).replace('-','−')+' m';if(b-a>30){ch(A,'piso a '+m(b));ch(B,'piso a '+m(a));}else ch(A,'piso');ch([176,156,128],'fundo ou vazio');if(D.aguas.length)ch(D.aguas.some(w=>w[5])?[186,208,214]:[106,143,150],D.aguas.some(w=>w[5])?'gelo e água':'água');
+  bola(LX+30,AL-190,'',1);g.textAlign='left';g.fillStyle=INK;g.font='400 36px "Alegreya Sans"';g.fillText('luta do chefe',LX+84,AL-178);
+  return c;};

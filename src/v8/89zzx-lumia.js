@@ -123,7 +123,7 @@ lumia:{
      O preço é o da ficha: sem estação, sem pechincha, igual para todos. Dois pisos: o da raridade e o que a ilha paga pelo mesmo item, para ninguém enriquecer revendendo */
   if(V8.LOJAS&&V8.catalogo&&V8.abreLoja){const LO=V8.LOJAS,FALA='O que você deve, e a quem, e desde quando?',PISO={incomum:28,raro:90,epico:300,unico:700,lendario:700};
     LO.profeta=['O Profeta',FALA,()=>false,[],0,[0,24]];let na=false,cat='w',praca=null;
-    const A=k=>k.split(':')[0],rar=k=>V8.raridadeItem?V8.raridadeItem(k):'comum',GR=[['w','Armas',k=>A(k)==='w'],['a','Armaduras',k=>A(k)==='a'],['p','Vestes e joias',k=>A(k)==='p'],['e','Escudos',k=>/^k:esc_/.test(k)],['m','Comida, cura e munição',k=>/^[cm]:|^k:(con_|prep_|st_|carne|sopa|racao|remedio|armadilha|sec_)/.test(k)],['d','Mercadoria e achados',()=>true]],grupo=k=>GR.find(g=>g[2](k))[0];
+    const A=k=>k.split(':')[0],rar=k=>V8.raridadeItem?V8.raridadeItem(String(k).split('#')[0]):'comum'/* no lado vender a chave traz '#estado': sem cortar, a raridade da arma quebrava */,GR=[['w','Armas',k=>A(k)==='w'],['a','Armaduras',k=>A(k)==='a'],['p','Vestes e joias',k=>A(k)==='p'],['e','Escudos',k=>/^k:esc_/.test(k)],['m','Comida, cura e munição',k=>/^[cm]:|^k:(con_|prep_|st_|carne|sopa|racao|remedio|armadilha|sec_)/.test(k)],['d','Mercadoria e achados',()=>true]],grupo=k=>GR.find(g=>g[2](k))[0];
     const revenda=k=>{let m=0;for(const id in LO){if(id==='profeta')continue;let ok=false;try{ok=LO[id][2](k);}catch(e){}if(!ok)continue;let f=id==='nevoa'?1.2:id==='receptador'?.7:1;for(const[re,x]of LO[id][6]||[])if(re.test(k)){f*=x;break;}m=Math.max(m,f);}return m?_pr(k,true).p*m*1.25:0;};
     const _pr=V8.preco,justo=k=>{const r=rar(k),v=V8.valor(k);return Math.max(1,Math.round(v),/^[wap]:/.test(k)?PISO[r]||1:1,Math.ceil(revenda(k)));};
     V8.preco=function(k,vende,e){return na&&!vende?{p:justo(k),why:'',t:0}:_pr(k,vende,e);};
@@ -131,16 +131,8 @@ lumia:{
     const _al=V8.abreLoja;V8.abreLoja=function(id){na=id==='profeta';if(na){praca={...market.prices};V8.loja('profeta');enche();}return _al.apply(this,arguments);};
     const _tm=toggleMarket;toggleMarket=function(){const r=_tm.apply(this,arguments);if(!marketOpen&&na){na=false;delete V8.lojas.profeta;}return r;};
     /* quem pergunta não afirma */const DIZ=[[/^Falta Lume/,'E com que Lume você ia pagar?'],[/^É seu/,'É seu. De quem era?'],[/^Levou (\d+)/,'Levou $1. Vai fazer falta a quem?'],[/^Você já tem/,'Você já tem uma igual. Para que duas?'],[/^Não cabe/,'Não cabe. O que você larga?']];
-    const _rm=renderMarket;renderMarket=function(){if(na&&marketOpen){enche();/* comprar aqui não mexe no preço da praça da ilha */Object.assign(market.prices,praca);}_rm.apply(this,arguments);if(!na||!marketOpen)return;const el=document.getElementById('marketBox'),ab=el&&el.querySelector('.ab'),f=el&&el.querySelector('.ca p');if(!ab)return;
-      if(f)for(const[re,s]of DIZ){const m=f.textContent.match(re);if(m){f.textContent=s.replace('$1',m[1]||'');break;}}
-      for(const s of el.querySelectorAll('.v8l'))s.querySelectorAll('small').forEach((q,i)=>{q.textContent=i?'':NOMR[rar(s.dataset.k)]||'';});
-      /* preserva as abas Na banca / Vender do seu (nos com handler do
-         renderMarket); categorias entram depois, so no lado comprar */
-      ab.style.flexWrap='wrap';const vendendo=!!ab.querySelector('[data-l="v"].on');
-      if(!vendendo&&!ab.querySelector('[data-g]')){const sep=document.createElement('span');sep.textContent='·';sep.style.opacity='.5';ab.appendChild(sep);
-        for(const g of GR){const b=document.createElement('button');b.className='v8f'+(g[0]===cat?' on':'');b.dataset.g=g[0];b.textContent=g[1];
-          b.onclick=()=>{cat=g[0];renderMarket();const l=el.querySelector('.v8li');if(l)l.scrollTop=0;};ab.appendChild(b);}}};
-    const NOMR={comum:'comum',incomum:'incomum',raro:'raro',epico:'épico',unico:'único',lendario:'único'};
+    const _rm=renderMarket;renderMarket=function(){if(na&&marketOpen){enche();/* comprar aqui não mexe no preço da praça da ilha */Object.assign(market.prices,praca);}_rm.apply(this,arguments);if(!na||!marketOpen)return;const f=document.querySelector('#marketBox .av');if(f)for(const[re,x]of DIZ){const m=f.textContent.match(re);if(m){f.textContent=x.replace('$1',m[1]||'');break;}}};
+    V8.lojaCats=()=>na?{L:[['w','Armas'],['a','Armaduras'],['p','Vestes'],['e','Escudos'],['m','Mantimentos'],['d','Achados']],cat,poe:c=>{cat=c;}}:null;
     LU.loja={justo,grupo,GR,poe:c=>{cat=c;renderMarket();},revenda};
     E(0,37.1,2.8,'Ver o que o Profeta tem',()=>V8.abreLoja('profeta'),noAlto);}
   /* a escotilha: só se mexe com o vão livre; por baixo também abre, para ninguém ficar preso */

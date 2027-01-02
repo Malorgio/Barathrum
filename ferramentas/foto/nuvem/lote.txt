@@ -1,5 +1,5 @@
-ficha-montaria
-funda
-cabelos
-mira
-comeco
+ui-unica
+ui-mundo
+ui-pausa
+ui-nova
+rosto

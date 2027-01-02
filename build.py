@@ -1,6 +1,6 @@
 """Gera index.html e mac/app/index.html (código) e mac/app/dados/*.js (texturas, modelos, sons) a partir de
 game-source.html + src/telas + src/v8/*.js + assets/ + three.module.js."""
-import base64, filecmp, glob, json, os, re, shutil
+import base64, filecmp, glob, gzip, json, os, re, shutil
 
 html = open('game-source.html', encoding='utf8').read()
 three = open('three.module.js', encoding='utf8').read()
@@ -48,6 +48,17 @@ dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/
 m = re.search(r'<script type="module">(.*?)</script>', html, re.S)
 partes = [('base', m.group(1).replace("import * as THREE from 'three';", ''))]
 partes += [(p.split('/')[-1][:-3], open(p, encoding='utf8').read()) for p in sorted(glob.glob('src/v8/*.js'))]
+# As contas de 00-base (V8.mix, V8.clamp...) são de todos os módulos. Um módulo que reusou o nome V8.mix para o volume (01/01/2027)
+# fez toda mistura devolver 1, e a câmera grudou no corpo olhando para o chão. Nome de conta não se reusa.
+contas = re.findall(r'^  (clamp|mix|ss|rnd|noise|lum)\b', dict(partes)['00-base'], re.M)
+assert 'mix' in contas
+for nome, txt in partes:
+    usa = nome != '00-base' and re.search(r'(?<![\w.])V8\.(' + '|'.join(contas) + r')\s*=(?![=>])', txt)
+    assert not usa, f'{nome}: {usa.group(0)} troca uma conta de 00-base que outros módulos usam; escolha outro nome'
+# Os módulos entram em ordem alfabética: 89zzz5 entrava depois de 89zzz30 e desfazia o que os mais novos trocaram
+# (flavour humano, espera entre golpes). Número de módulo com zero à esquerda, até 99: a ordem do número é a da carga.
+_num = [int(m.group(1)) for n, _ in partes for m in [re.match(r'89zzz(\d+)-', n)] if m]
+assert _num == sorted(_num) and all(len(re.match(r'89zzz(\d+)', n).group(1)) >= 2 for n, _ in partes if re.match(r'89zzz\d', n)), 'módulo 89zzzN fora de ordem: use dois dígitos (89zzz05, não 89zzz5)'
 # Lumia: os arquivos da prévia viram uma função só dentro do pacote; o que muda em previas/lumia muda no jogo.
 def lumia():
     s = ''
@@ -82,6 +93,7 @@ dados['ferrugal'] = pacote('ferrugal', {'obra': _f.pop('obra')})
 dados['ferrugal-fotos'] = pacote('ferrugal-fotos', _f)
 dados['nevoeiro'] = pacote('nevoeiro', arquivos('assets/nevoeiro-nova'))
 if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermere', arquivos('assets/aldermere-nova'))  # em montagem, só com ?aldermere=nova
+if os.path.isdir('assets/aldermere-casas'): dados['aldermere-casas'] = pacote('aldermere-casas', arquivos('assets/aldermere-casas'))  # as treze fotos das casas com dono (89zh2)
 if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # píer, barco e ruína da Lagoa da Revelação
 if os.path.isdir('assets/serras'): dados['serras'] = pacote('serras', arquivos('assets/serras'))  # escultura das montanhas
 for _t in sorted(glob.glob('assets/trilha/*.m4a')): dados['trilha-' + _t.split('/')[-1][:-4]] = pacote('trilha-' + _t.split('/')[-1][:-4], {_t.split('/')[-1][:-4]: b64(_t)})  # trilha do mundo e da luta: uma peça por pacote
@@ -92,6 +104,9 @@ dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))
 dados['vazios'] = pacote('vazios', arquivos('assets/vazios'))
+dados['criacao'] = pacote('criacao', {p.split('/')[-1][:-5]: b64(p) for p in sorted(glob.glob('assets/criacao/*.webp'))})  # pinturas da criação de personagem: só abrem no Novo Jogo
+_r = json.load(open('assets/rostos/rostos.json'))  # cabeças da criação: um pacote por rosto, docs/ROSTOS.md
+for _n in _r: dados['rosto-' + _n] = pacote('rosto-' + _n, {'dados': _r[_n], _n: b64('assets/rostos/' + _n + '.bin'), **{_n + _k: 'data:image/jpeg;base64,' + b64('assets/rostos/' + _n + _k + '.jpg') for _k in ('-cor', '-nor', '-mas')}})
 dados['guardas'] = pacote('guardas', arquivos('assets/guardas'))
 dados['cacador'] = pacote('cacador', arquivos('assets/cacador'))
 dados['emboscada'] = pacote('emboscada', arquivos('assets/emboscada'))
@@ -108,11 +123,23 @@ dados['negro'] = pacote('negro', arquivos('assets/negro'))  # o Dragão Negro
 dados['ogro'] = pacote('ogro', arquivos('assets/ogro'))  # o Ogro e as peças da pedreira
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados
 dados['fantasmas'] = pacote('fantasmas', arquivos('assets/fantasmas'))  # Memória, Eco e Remorso, e as peças dos três lugares
+for _b in sorted(glob.glob('assets/fauna/*.bin')): dados['fauna-' + _b.split('/')[-1][:-4]] = pacote('fauna-' + _b.split('/')[-1][:-4], {'corpo': b64(_b)})  # um bicho por pacote: abre quando o primeiro aparece
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 _lu = ['aurelia-nova/sandstone_blocks_05_', 'aurelia-nova/sandstone_blocks_08_', 'aurelia-nova/weathered_brown_planks_', 'ferrugal-nova/rocha-', 'ferrugal-nova/pedra-', 'ferrugal-nova/terra-', 'ferrugal-nova/ferro-']
 dados['lumia'] = pacote('lumia', {**{(p + k).split('/')[-1]: jpg('assets/' + p + k + '.jpg') for p in _lu for k in 'cn'}, 'ceu': jpg('previas/lumia/dados/ceu.jpg'), 'manto': b64('previas/lumia/dados/manto.bin')}) + 'window.__PAC.lumia.fabrica=' + lum + ';\n'  # a cidade do Profeta: abre em 'tp lumia'
+_cp = {'pedra': ('teropolitata/pedra-c', 'teropolitata/pedra-n'), 'lisa': ('ferrugal-nova/pedra-c', 'ferrugal-nova/pedra-n'), 'laje': ('leito/laje-c', 'leito/laje-n'), 'tijolo': ('ferrugal-nova/tijolo-c', 'ferrugal-nova/tijolo-n'), 'ferro': ('ferrugal-nova/ferro-c', 'ferrugal-nova/ferro-n')}
+_cd = {'tijoloc': ('teropolitata/barro-c', 'teropolitata/barro-n'), 'rocha': ('ferrugal-nova/rocha-c', 'ferrugal-nova/rocha-n'), 'lodo': ('salmoura-nova/brown_mud_03_c', 'salmoura-nova/brown_mud_03_n'), 'madeira': ('leito/prancha-c', 'leito/prancha-n')}
+_ft = lambda d: {k + s: jpg('assets/' + a[i] + '.jpg') for k, a in d.items() for i, s in enumerate(('-c', '-n'))}
+dados['comportas-fotos'] = pacote('comportas-fotos', _ft(_cp))  # Casa das Comportas: fotos que a porta e o fundo dividem
+# A obra de cada masmorra grande vai comprimida: o jogo abre com DecompressionStream (89zzy4-masmorra-zona.js)
+gz = lambda p: base64.b64encode(gzip.compress(open(p, 'rb').read(), 9, mtime=0)).decode()
+dados['masmorra-fotos'] = pacote('masmorra-fotos', _ft(_cd))  # o resto das fotos, que só o lado de dentro usa
+for _m in ('comportas', 'degelo', 'aures', 'riscado', 'igreja-de-baixo', 'sumidouro'):
+    if os.path.exists(f'assets/{_m}/obra.bin'):
+        dados[_m + '-porta'] = pacote(_m + '-porta', {'porta': gz(f'assets/{_m}-porta/porta.bin')})
+        dados[_m + '-fundo'] = pacote(_m + '-fundo', {'obra': gz(f'assets/{_m}/obra.bin')})
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
 dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
     'marca': b64('assets/telas/logo/marca.png'), 'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'

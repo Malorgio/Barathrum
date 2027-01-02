@@ -5,7 +5,7 @@
 {
   const {clamp,mix,ss}=V8,G=13.5,S=V8.salto={ar:0,vy:0,dobra:0,mao:0,solta:0,prep:0,am:0,ult:null};
   let voa=false,pico=0,fy0=null,x0=0,z0=0,zona='',imp=0,A=0,t=9,D=.3,tar=0;
-  const folga=()=>{return player.dead||player.swimming||V8.montado&&V8.montado()||V8.cena||V8.capturado&&V8.capturado()||(V8.trapaca&&V8.trapaca.fly);};
+  const folga=()=>{return player.dead||player.swimming||V8.montado&&V8.montado()||V8.cena||V8.escala&&V8.escala.on||V8.capturado&&V8.capturado()||(V8.trapaca&&V8.trapaca.fly);};
   const carga=()=>clamp(V8.peso?V8.peso.kg()/V8.peso.cap():.4,0,1.3);
   const at=k=>V8.prog&&player.at?V8.prog.ef(player.at[k]||10):10;
   /* altura que não machuca, em metros, e o dano em vida */
@@ -28,7 +28,7 @@
       if(S.prep>0&&(S.prep-=dt)<=0){S.prep=0;voa=true;S.vy=imp;V8.pulo=Math.max(.01,V8.pulo);pico=fy+V8.pulo;fy0=fy;}
       else if(voa){if(pulou){voa=false;V8.pulo=0;S.vy=0;}else{V8.pulo+=df;S.vy-=G*dt;V8.pulo+=S.vy*dt;tar+=dt;pico=Math.max(pico,fy+V8.pulo);if(V8.pulo<=0)pousa(Math.max(0,pico-fy),Math.max(0,-S.vy));}}
       /* o chão fugiu mais depressa do que uma pessoa desce andando: é queda */
-      else if(!pulou&&!(V8.pulo>.01)/* no alto por outra mão: o Ogro */&&mv>.004&&df>mv*1.25&&(df>.42||df/dt>7.5&&df>.06)&&fundo(p,z,mv)){voa=true;player.rollT=0;V8.pulo=df;S.vy=0;pico=fy0;tar=0;V8.agachado=false;}}
+      else if(!pulou&&!(V8.degrau&&V8.degrau.w>.3&&df<.62)/* descer escada depressa é descer, não cair */&&!(V8.pulo>.01)/* no alto por outra mão: o Ogro */&&mv>.004&&df>mv*1.25&&(df>.42||df/dt>7.5&&df>.06)&&fundo(p,z,mv)){voa=true;player.rollT=0;V8.pulo=df;S.vy=0;pico=fy0;tar=0;V8.agachado=false;}}
     /* o corpo já foi posto neste quadro com a altura de antes: acerta aqui, senão pisca lá embaixo */
     if(P.g&&V8.pulo!==pu0)P.g.position.y+=V8.pulo-pu0;
     fy0=fy;x0=p.x;z0=p.z;zona=z;

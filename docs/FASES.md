@@ -1,5 +1,7 @@
 # Todas as fases que faltam
 
+> **Aberto, 01/01/2027:** câmera presa no corpo na versão instalada; reproduzido, sem conserto. Ver o topo de [CONTINUAR.md](CONTINUAR.md).
+
 **25/12: Felipe tirou itens da lista** (recriação total, céu e noite estrelada, entre outros) **e decidiu que não haverá missões, para sempre**. A lista que vale está em [CONTINUAR.md](CONTINUAR.md), "Lista de trabalho decidida por Felipe".
 
 Atualizado em 01/01/2027. **O status que vale é o quadro abaixo;** as tabelas por frente guardam o histórico, e algumas linhas são de 23/12. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
@@ -17,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 ## Status em 01/01/2027
 
-App instalado: `3171a7fc`, em 01/01/2027.
+App instalado: `71dd5e04`, do branch `interface/redesenho`, em 01/01/2027, 19h29. A `main` ainda não tem a interface nova nem o rosto novo.
 
 ### O que entrou desde o app de 29/12 (`5851a786`)
 
@@ -27,13 +29,20 @@ App instalado: `3171a7fc`, em 01/01/2027.
 - **Mundo:** ciclo de dia e noite de 90 minutos em oito fases; sol e lua dentro do céu; Aldermere do rio é a única; relevo sem paredão na beira dos setores; Portão das Pedras em morro baixo; chão de Aldermere sem manchas da vila velha.
 - **Som:** trilha por lugar e hora, música de luta em quatro degraus com tema de chefe, som de descoberta de terra nova.
 - **Fluidez:** teto de 30 quadros, para a placa esquentar menos (falta medir no M1).
-- **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. Falta medir o FPS no M1. Ainda não está no app instalado.
+- **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. A da capela ficou sem espada, por ordem dele. No app instalado desde 01/01. Falta medir o FPS no M1.
+- **Masmorras colossais (01/01, pedido de Felipe com dezesseis imagens; na main pelo #66):** seis no jogo: Casa das Comportas, Mina do Degelo, Catacumba dos Aûre, Casa do Nome Riscado, Igreja de Baixo e O Sumidouro, cada uma com chefe, saída própria e planta. Falta medir a fluidez no Mac dele. Detalhe em [MASMORRAS.md](MASMORRAS.md#as-seis-colossais-01012027).
+- **Gráficos, fase 1 (01/01, auditoria pedida por Felipe):** o campo de visão sai igual ao escolhido (um dono só, `V8.tickCam`; a mira do arco fecha mais, 38 em vez de 45); a resolução é refeita quando a janela muda de tamanho; a queda da placa de vídeo guarda o progresso, para o mundo e avisa (`00h-placa-caiu.js`). Falta conferir no Mac.
 - **Consertos de 01/01:** as construções da Vila do Nevoeiro voltaram a aparecer; `V8.casas`, a lista de casas da cidade, tinha sido coberta pela ficha nova e quebrava o minimapa e a checagem de casa em Aldermere (`89zt2`; a tabela da ficha agora é `V8.casasFicha`).
 
 ### Em obra, em rascunho no GitHub (não pegar; fora da `main`)
 
 | Pedido | O que traz | Falta |
 |---|---|---|
+| `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): todas as telas, com I e C numa só, pelos protótipos aprovados por ele. Já contém `muse-revisao` (#31) e o que estava no Barathrum-novo | Provas em foto e teclas; controle de verdade e FPS no Mac; entrega em [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md); só vai à `main` por ordem dele |
+| `teste/esqueleto`, sem pull request | Esqueleto, postura e movimento dos corpos (pedido de 01/01) | em andamento, em outra conversa |
+| `teste/rosto`, sem pull request | Rosto da criação com as cabeças dos modelos de Felipe, cor de cabelo e de barba | em andamento, em outra conversa |
+| `teste/itens-raros`, sem pull request | Modelo 3D de armas, escudos e joias raras igual ao ícone; catálogo | em andamento, em outra conversa |
+| `teste/armaduras`, sem pull request | Modelo 3D de armaduras e roupas | em andamento; três pilotos esperam o sim de Felipe |
 | #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
 | #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
 | #48 `visual/anti-pisca` | chão miúdo e árvores que crescem em vez de pipocar | olhar no Mac |

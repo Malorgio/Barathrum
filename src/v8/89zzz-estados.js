@@ -96,6 +96,6 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
   const ficha=()=>{const f=document.querySelector('#specialBox .fc');if(!f||f.classList.contains('az'))return;const co=f.querySelector('.co');if(!co||co.querySelector('.eb'))return;f.classList.add('es');const av=f.querySelector('.av');if(av)av.remove();
     const ap=agora().length>4;f.classList.toggle('ap',ap);co.querySelectorAll('.lt').forEach((e,i)=>{e.style.top=(ap?34+i*40:34+i*58)+'px';});
     co.insertAdjacentHTML('beforeend',ap?bloco(372,370):bloco(512,232));};
-  const cx=document.getElementById('specialBox');if(cx)new MutationObserver(ficha).observe(cx,{childList:true});
+  
   V8.estados={agora,corpo,beira,volta,forca,bloco,ficha,LIM,FASE};
 }

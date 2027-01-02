@@ -1,0 +1,61 @@
+{
+"busca": "teste=1",
+"antes": 1500,
+"passos": [
+{
+"n": null,
+"t": 300,
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.__er=[];addEventListener('error',e=>__er.push(e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno));window.tec=(c,k)=>{for(const t of['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{code:c,key:k||c,bubbles:true,cancelable:true}));};window.cl=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(!e)throw Error('sem '+q);e.click();return e;};await w2(2500);['w:gladio','w:maca','w:arco','w:machado','a:camisaMalha','a:placaEnferrujada','a:couro','p:nasal','p:capuz','p:luvasCouro','p:botasMato','p:capaLa','p:anMula','p:anGuarda','p:gorjal','k:esc_redondo'].forEach(k=>{try{V8.dar(k,1)}catch(e){__er.push(k+e.message)}});for(const[k,n]of[['c:bandage',3],['k:con_curMel',2],['g:lenha',4],['g:minerio',3],['k:carne',2],['c:food',2]])V8.dar(k,n);gainAmmo('arrows','comum',20);gainAmmo('arrows','incendiaria',5);equipWeapon('machado');V8.eq.reserva='arco';equipArmor('camisaMalha');for(const p of['nasal','luvasCouro','botasMato','capaLa','anMula'])if(!V8.emUso(p))V8.vestePeca(p);player.souls=1840;toggleEquip(true);await w2(900);return{corpo:V8.mochila.CORPO().map(c=>c[0]+'='+c[2]).join(' '),mochila:V8.naMochila().length,tudo:V8.bolsa().length,er:__er}"
+},
+{
+"n": null,
+"t": 350,
+"js": "window.pronto=async()=>{const q=document.getElementById('pas');let n=0;for(let i=0;i<220&&(i<6||q&&q.classList.contains('on')||V8.cena||narration.active);i++){n=i;if(q)q.dispatchEvent(new Event('click'));V8.cena=null;await w2(150);}return n};toggleEquip(false);const es=await pronto();chest.food=3;chest.goods.lenha=2;chest.weapons=['punhal'].filter(w=>WEAPONS[w]);return{es,z:player.zone,er:__er}"
+},
+{
+"n": "bau",
+"t": 350,
+"js": "toggleChest(true);await w2(600);return{b:V8.bau.L.map(c=>c.k+'x'+c.n),velho:[chest.food,chest.goods.lenha,chest.weapons.length],t:document.querySelector('#chestBox .fai').innerText,inf:[...document.querySelectorAll('#chestBox .inf')].map(e=>e.innerText),er:__er}"
+},
+{
+"n": "bau2",
+"t": 350,
+"js": "const q=k=>document.querySelector('#chestBox [data-l=\"'+(k[1]||'m')+'\"] [data-k'+(k[2]||'')+'^=\"'+k[0]+'\"]');const r={};const n0=V8.naMochila().length,l0=conta0('g:lenha');function conta0(k){return V8.conta(k)}cl(q(['g:lenha']));await w2(200);cl('#chestBox [data-a=\"1\"]');await w2(200);r.um=[l0,conta0('g:lenha')];cl('#chestBox [data-a=\"t\"]');await w2(200);r.tudo=[conta0('g:lenha'),V8.bau.L.filter(c=>c.k==='g:lenha').map(c=>c.n)];durability.maca=weaponMaxDur('maca')*.4;renderChest();cl(q(['w:maca']));await w2(150);cl('#chestBox [data-a=\"t\"]');await w2(200);r.maca=[ownedWeapons.has('maca'),V8.bau.L.find(c=>c.k==='w:maca')];cl([...document.querySelectorAll('#chestBox [data-l=b] [data-k]')].find(e=>/w:maca/.test(e.dataset.k)));await w2(150);cl('#chestBox [data-a=\"t\"]');await w2(200);r.volta=[ownedWeapons.has('maca'),+(durability.maca/weaponMaxDur('maca')).toFixed(2)];r.er=__er;return r"
+},
+{
+"n": "bau3",
+"t": 350,
+"js": "const r={};document.querySelector('#chestBox .ca.s,#chestBox .gr [data-k]').focus();tec('KeyR','r');await w2(400);r.of=V8.naMochila().filter(i=>i.cat==='ofício'||i.cat==='mercadoria').map(i=>i.k);r.b=V8.bau.L.length;const e=V8.saveExtra();r.save=Array.isArray(e.bau)&&e.bau.length;tec('Escape');await w2(300);r.ab=document.getElementById('chest').classList.contains('open');r.er=__er;return r"
+},
+{
+"n": "oficio",
+"t": 350,
+"js": "for(const[k,n]of[['g:lenha',6],['k:con_curMel',1],['c:herb',6],['c:food',3],['c:bandage',2],['g:couro',3],['g:minerio',3],['m:stones',6]])try{V8.dar(k,n)}catch(e){__er.push(k+e.message)}toggleRecipes(true);await w2(600);return{n:V8.prontas(),L:[...document.querySelectorAll('#recipesBox .ln')].map(e=>e.innerText.replace(/\\n/g,' | ')),f:document.querySelector('#recipesBox .fi').innerText,er:__er}"
+},
+{
+"n": "oficio2",
+"t": 350,
+"js": "const r={};const b=document.querySelector('#recipesBox [data-a=\"1\"]');r.antes=V8.prontas();if(b){b.click();await w2(500);r.fez=document.querySelector('#recipesBox .fi').innerText.slice(0,120);}tec('KeyE','e');await w2(300);r.aba=document.querySelector('#recipesBox .ab .on').innerText;tec('KeyE','e');await w2(300);r.aba2=document.querySelector('#recipesBox .ab .on').innerText;r.n=document.querySelectorAll('#recipesBox .ln').length;r.er=__er;return r"
+},
+{
+"n": "fogueira",
+"t": 400,
+"js": "toggleRecipes(false);await w2(200);player.hunger=20;player.goods.lenha=3;restAt(59.4,-38.3,'a fogueira da vila');await w2(600);return{t:bonfireBox.innerText.replace(/\\n/g,' | '),foco:(document.activeElement||{}).innerText,er:__er}"
+},
+{
+"n": "fogueira2",
+"t": 400,
+"js": "const r={};const b=[...document.querySelectorAll('.bfl')].find(e=>/Cozinhar/.test(e.innerText));b.click();await w2(500);r.rec=document.getElementById('recipes').classList.contains('open');r.bf=document.getElementById('bonfireUI').classList.contains('open');toggleRecipes(false);await w2(200);const q=BONFIRES.find(b=>b.azul);restAt(q.x,q.z,q.name);await w2(600);r.azul=bonfireBox.innerText.replace(/\\n/g,' | ');r.er=__er;return r"
+},
+{
+"n": "azul",
+"t": 400,
+"js": "player.souls=900;V8.fogoAzul.abre();await w2(500);tec('ArrowDown');tec('ArrowDown');tec('ArrowRight');tec('ArrowRight');tec('ArrowRight');tec('ArrowDown');tec('ArrowRight');tec('ArrowRight');await w2(300);return{t:specialBox.innerText.replace(/\\n+/g,' | '),er:__er}"
+},
+{
+"n": "azul2",
+"t": 400,
+"js": "const r={};const at0={...player.at},n0=player.level,l0=player.souls;tec('KeyR','r');await w2(200);r.desf=V8.fogoAzul.estado().postos;for(let i=0;i<5;i++)tec('ArrowRight');await w2(100);tec('Enter');await w2(900);r.nv=[n0,player.level];r.l=[l0,player.souls];r.agi=[at0.agi,player.at.agi];r.ab=document.getElementById('special').classList.contains('open');if(r.ab)tec('Escape');await w2(600);r.volta=document.getElementById('bonfireUI').classList.contains('open');r.er=__er;return r"
+}
+]
+}

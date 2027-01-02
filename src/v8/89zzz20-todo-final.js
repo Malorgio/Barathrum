@@ -67,11 +67,11 @@
     /* diagnóstico da mochila: quantos slots pintaram de verdade */
     let estavaAberta = false;
     setInterval(() => {
-      const mz = document.querySelector('.mz');
+      const mz = document.querySelector('.tl.iv');
       const aberta = !!mz && mz.offsetParent !== null;
       if (aberta && !estavaAberta) {
         setTimeout(() => {
-          const imgs = [...document.querySelectorAll('.mz img[data-ic]')];
+          const imgs = [...document.querySelectorAll('.tl img[data-ic]')];
           const ok = imgs.filter(i => i.complete && i.naturalWidth > 1 &&
             !(i.getAttribute('src') || '').startsWith('data:image/gif') &&
             i.style.opacity !== '0').length;
