@@ -1,5 +1,4 @@
-ui-unica
-ui-mundo
-ui-pausa
-ui-nova
-rosto
+ogro-lider
+vozes-1
+vozes-2
+vozes-3
