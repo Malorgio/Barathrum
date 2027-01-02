@@ -22,7 +22,7 @@ A tabela conta a primeira reforma. A fauna foi refeita em 31/12: veja [Fauna esc
 | Capataz Cego | 80 / 4.558 | 10 / 13.632 | Corpo refeito, golpes mantidos |
 | O Bispo Oco | 79 / 4.814 | 8 / 10.580 | Corpo refeito, golpes mantidos |
 | Ogros (Torga, Gorg), Carcereiro-Mor | 31 / 1.468 | o do Ogro da pedreira | Corpo novo em 31/12; vida, dano e prêmio mantidos |
-| Líder dos ogros | 51 / 2.774 | 51 / 2.774 | **Mantido no modelo antigo** |
+| Líder dos ogros (Ogro da Passagem) e o Rei Afogado | 51 / 2.774 | o do Ogro da pedreira, 20% maior | Corpo novo em 31/12; vida, dano e prêmio mantidos |
 | Orbelkampaxis, o dragão | modelo antigo | fora do jogo | Saiu em 26/12, quando entrou o Carmesim ([CRIATURAS.md](CRIATURAS.md)) |
 
 Há mais triângulos e muito menos chamadas. No M1 o gargalo deste jogo é a quantidade de chamadas, por isso o saldo é positivo.

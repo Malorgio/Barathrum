@@ -87140,7 +87140,11 @@ if(V8.charcoNegro&&V8.negro){
   raiz=new T3.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);
   const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[A,Q,R]=await Promise.all([__pacote('negro'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new T3.TextureLoader(),TX={};await Promise.all([[Q,'couro'],[R,'viga']].flatMap(([d,n])=>['c','n'].map(async s=>{const x=TX[n+'-'+s]=await TL.loadAsync(d[n+'-'+s]);x.wrapS=x.wrapT=T3.RepeatWrapping;x.anisotropy=4;x.colorSpace=s==='c'?T3.SRGBColorSpace:T3.NoColorSpace;})));await folga();P0.monta(raiz,TX);await folga();const M=G.materias(TX),pc=await V8.gundar.desempacota(bytes(A.negro));await folga();
       D=L.D=new Dragao();const c=D.C=new G.Corpo(G.OSSOS);c.veste(pc,M);c.sombra=c.sombra.filter((h,j)=>{const s=/^(escama|asa|chifre)$/.test(c.longe[j].name);if(!s)c.g.remove(h);return s;});c.g.scale.setScalar(RG);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);acido=L.acido=G.fazAcido(0,{n:1500,chao:piso});acido.o.userData.keep=true;raiz.add(acido.o);
-      D.zera();c.g.visible=acido.o.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}c.g.visible=false;L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Negro',x);L.erro=String(x)+' '+(x&&x.stack||'');});};
+      D.zera();c.g.visible=acido.o.visible=true;await V8.aquece(raiz);
+      /* a placa só termina o material no primeiro desenho, e isso prendia o jogo quase 3 s quando ele surgia. Aqui, ainda a 230 m e com o corpo debaixo da terra, cada material é desenhado uma vez, um por quadro */
+      {const F=[],vi=new Set(),qd=()=>new Promise(r=>{const t=setTimeout(r,250);requestAnimationFrame(()=>{clearTimeout(t);r();});}),y=c.g.position.y;raiz.traverse(o=>{if(o.material){F.push([o,o.visible,o.frustumCulled]);o.visible=false;}});c.g.position.set(P0.X,AG-30,P0.Z);c.g.updateMatrixWorld(true);raiz.visible=true;
+        try{for(const[o]of F){const k=o.material.uuid+o.castShadow+!!o.isSkinnedMesh;if(vi.has(k))continue;vi.add(k);o.visible=true;o.frustumCulled=false;await qd();await qd();o.visible=false;}}finally{for(const[o,v,u]of F){o.visible=v;o.frustumCulled=u;}c.g.position.y=y;raiz.visible=false;}}
+      c.g.visible=false;L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Negro',x);L.erro=String(x)+' '+(x&&x.stack||'');});};
 
   /* ================= TEMPO ================= */
   const agora=()=>V8.agoraR();/* a volta depois de fugir conta no ritmo do dia antigo (05b) */
