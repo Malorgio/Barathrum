@@ -43,6 +43,7 @@ Pedido de Felipe, 02/01/2027, sobre a lista sugerida na conversa da Europa esque
 | Navio de Pedras | túmulos em forma de barco da Escandinávia | Gávea |
 
 - **Chão próprio** (`89xc-terras-novas-chao.js`): riacho da ponte até o mar, açude da forja, caldeira do moinho, tabuleiro da nora, cova da capela, aterro e vala do monte. Entra por cima da Europa esquecida; a água rasa molha e atrasa o passo.
+- **Terra por cima de obra** (`K.terra`): usa o material do chão da ilha (`V8.chaoLonge`), em metros do mundo, e vai além do recorte da cova. Assim não há emenda com o campo. Hoje só a Capela do Sal usa.
 - **Anda sozinho:** a roda e o malho da forja, com a batida gravada que o jogo já tinha, e os rodízios do moinho.
 - **Soalho** (`K.piso`): onde se pisa acima do chão. Em cima dele a encosta de baixo não empurra (`V8.noSoalho`, lido em `16j`).
 
