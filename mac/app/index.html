@@ -117623,7 +117623,7 @@ pulso:{
     const G=P.sword,M=fichaDe(),A=V8.arma,em=P.em||{},arco=M&&M[3]==='arco',gol=Math.max(em.gol||0,em.ap||0,player.charging||player.blocking?.7:0);
     /* saindo da bainha a mão chega à pegada junto com a arma */
     const w=A&&A.fora?ss(.70,.97,A.u):1;
-    if(G&&G.visible&&player.weapon!=='funda'&&!V8.gestoOn){const g2=M&&M[2]&&!V8.tochaL&&!arco&&M[3]!=='besta'?(em.duas||0)*(1-(em.gol||0))*(1-(pr+=((player.blocking||player.charging?1:0)-pr)*(1-Math.exp(-dt*12)))):0;guarda2(P,G,player.weapon,g2);if(arma(P,G,arco?1:0,w,gol,dt,arco)&&!arco&&em.duas>.01&&!V8.tochaL&&M&&M[2]){/* a outra mão volta ao cabo, que pode ter saído do lugar */
+    if(G&&G.visible&&player.weapon!=='funda'&&!V8.gestoOn){const g2=M&&M[2]&&!V8.tochaL&&!arco&&M[3]!=='besta'?(em.duas||0)*(1-(em.gol||0))*(1-(pr+=((player.blocking||player.charging||player.atkT>0/* o mangual golpeia sem passar por em.gol */?1:0)-pr)*(1-Math.exp(-dt*12)))):0;guarda2(P,G,player.weapon,g2);if(arma(P,G,arco?1:0,w,gol,dt,arco)&&!arco&&em.duas>.01&&!V8.tochaL&&M&&M[2]){/* a outra mão volta ao cabo, que pode ter saído do lugar */
         outra(P,G,player.weapon,em.duas,em.gol>.3&&(M[4]!=='polearm'||!V8.golpes.GOLPE[em.jeito||0].est),dt);}}
     if(daTocha(1,dt));
     else if(P.shield&&P.shield.visible&&!(em.duas>.3)&&!arco&&!V8.gestoOn)escudo(P,P.shield,1,dt);
