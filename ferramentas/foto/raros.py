@@ -7,6 +7,7 @@ ARMAS=['estilete','sabre','khopesh','espadaArmar','espadaLonga','bispoEspada','d
 ARMADURAS=['cacador','couroRef','linotorax','couroBatido','escamas','lamelar','malhaSineiro','peitoral','talas','mantoNeve','vigilia','placaEnferrujada','bandas','placa','meiaArmadura','armaduraBispo','completa']
 ESCUDOS=['porta','redondo','broquel','torre','barril']
 ADORNOS=['anGuarda','anParteira','anVerdugo','anNoiva','sininho','peSal','peCulpa','palida','anGuarda']
+ESC_RARO=['porta']
 base=json.load(open(AQUI+'/nuvem/escudos.json'))['passos'][:2]
 PREPARA=r"""window.__er=[];addEventListener('error',e=>__er.push(e.message));player.god=true;for(const t of['mousemove','pointermove'])addEventListener(t,e=>e.stopImmediatePropagation(),true);await vaiA(-3987,306);
 V8.poeVista&&V8.poeVista(3);V8.dar('a:couro',1);equipArmor('couro');for(const t of['nenhum'])try{player.shieldType=t;P.shield.visible=false;}catch(e){}
@@ -38,7 +39,7 @@ ADORNO=r"""const ids=%s;folha();const R=[];V8.dar('a:couro',1);equipArmor('couro
  const alvo=pc&&{anel:P.J.wristR,anel1:P.J.wristR,maos:P.J.wristR,periapto:P.torso,pescoco:P.torso,pernas:P.J.kneeL||P.J.ankleL||P.hips,pes:P.J.kneeL||P.hips}[pc[1]]||P.head,p=new V8.V3();
  const mira=(an,D,f)=>c=>{alvo.getWorldPosition(p);p.y+=p.dy||0;const a=player.yaw+an;c.fov=f;c.position.set(p.x+Math.sin(a)*D,p.y+.12*D,p.z+Math.cos(a)*D);c.lookAt(p.x,p.y+(alvo===P.torso?.2:0),p.z);};
  const an=pc&&/^anel/.test(pc[1]),pt=pc&&/periapto|pescoco/.test(pc[1]);const noAnel=(da,al)=>c=>{/* o anel de verdade, no dedo, visto do lado de fora do corpo */const m=V8.raros.malha,v=new V8.V3(),s=new V8.V3(),n=m?m.geometry.attributes.position.count:0;let k=0;for(let i=0;i<n;i+=7){m.getVertexPosition(i,v);s.add(v.applyMatrix4(m.matrixWorld));k++;}if(k)s.multiplyScalar(1/k);const q=P.g.position,a=Math.atan2(s.x-q.x,s.z-q.z)+da;c.fov=30;c.near=.02;c.position.set(s.x+Math.sin(a)*.30,s.y+al,s.z+Math.cos(a)*.30);c.lookAt(s);};
- if(an){/* mão fechada no cabo, com o anel */V8.dar('w:machadinha',1);V8.arma.st='mao';equipWeapon('machadinha');V8.arma.sacar(true);await w2(1500);await foto(noAnel(-.3,.06),W,y,W-2,h);R.push([V8.arma.st,V8.arma.u]);V8.arma.guardar();await w2(1900);}else await foto(corpo(.45,4.1),W,y,W-2,h);
+ if(an){/* mão fechada no cabo, com o anel */V8.dar('w:machadinha',1);V8.arma.st='mao';equipWeapon('machadinha');V8.arma.sacar(true);await w2(1500);await foto(noAnel(-.3,.06),W,y,W-2,h);R.push([V8.arma.st,V8.arma.u,(V8.raros.dobra||[]).map(b=>[b.l,+b.g.toFixed(2),b.I.length,+(2*Math.acos(Math.min(1,Math.abs(b.q.w)))*57.3).toFixed(0),b.d.toArray().map(v=>+(v*100).toFixed(1))])]);V8.arma.guardar();await w2(1900);}else await foto(corpo(.45,4.1),W,y,W-2,h);
  await foto(an?noAnel(0,.05):mira(.25,pt?.95:1.1,34),W*2,y,W-2,h);await foto(an?noAnel(-.9,.12):mira(pt?-.7:-1.5,pt?.95:1.1,34),W*3,y,W-2,h);
  R.push(await chao(ch,pc?pc[0]:V8.nomeDe(ch),W*4,y,W,h),pc&&pc[1]);linha((pc?pc[0]:V8.nomeDe(ch))+' ('+id+')',y);}catch(e){R.push(String(e.stack).slice(0,300));}}
 window.__cam=null;__k.style.display='block';return[R,__er.slice(0,3)]"""

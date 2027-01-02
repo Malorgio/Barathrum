@@ -70,4 +70,4 @@ Coroas, elmos, luvas, botas, capas e armaduras de corpo estão com `teste/armadu
 | bicoCorvo | 8384 | 8976 | bispoEspada | 7990 | 6288 |
 | casteloMachado | 5292 | 3584 | dragaoGarra | 9036 | 10070 |
 
-Soma das 24: 137548 antes, 114720 agora. machadoLenhador: 2420 agora, sem medida de antes. Quadros por segundo não medidos.
+Soma das 24: 137548 antes, 114720 agora. machadoLenhador: 2620 agora, sem medida de antes. Quadros por segundo não medidos.
