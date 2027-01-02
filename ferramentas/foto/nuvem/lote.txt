@@ -1,6 +1,2 @@
-vestes-raras
-vestes-chapas
 vestes-couros
-vestes-malhas
 vestes-capas
-vestes-avulsas

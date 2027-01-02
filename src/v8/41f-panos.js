@@ -58,9 +58,9 @@ const junta=(g,M)=>{const n=g.p.length,P=new Float32Array(g.p.flat()),ix=n>65535
 /* ---- uma ficha por capa: cor linear, comprimento a partir do ombro, rasgo, prega e pelo ---- */
 const PELO_={cor:[.085,.055,.032],ponta:[.24,.17,.105]};
 const CAPAS={
- capaLa:{cor:[.088,.080,.068],L:1.12,rasga:.10,pregas:15,onda:.030,golaR:.026,semente:3},
+ capaLa:{cor:[.120,.106,.086],L:1.12,rasga:.10,pregas:15,onda:.030,golaR:.026,semente:3},
  capaPele:{cor:[.055,.037,.023],L:.92,rasga:.14,pregas:9,onda:.020,pelo:{...PELO_,n:6400,L:.070,w:.0085},tB:1.55,semente:5},
- capaChuva:{cor:[.058,.059,.058],L:1.26,rasga:.05,pregas:11,onda:.022,golaR:.030,abre:.08,semente:8},
+ capaChuva:{cor:[.100,.098,.090],L:1.26,rasga:.05,pregas:11,onda:.022,golaR:.030,abre:.08,semente:8},
  capaNevoa:{cor:[.20,.205,.21],L:1.18,rasga:.30,pregas:21,onda:.034,golaR:.018,semente:11,lama:[.14,.14,.14]},
  mantoPele:{cor:[.045,.032,.021],L:1.08,rasga:.18,pregas:9,onda:.022,pelo:{cor:[.070,.046,.027],ponta:[.21,.15,.095],n:7000,L:.085,w:.0095},tB:1.62,semente:6},
  mantoNeve:{cor:[.33,.315,.28],L:1.20,rasga:.26,pregas:13,onda:.034,pelo:{cor:[.34,.32,.28],ponta:[.66,.64,.59],n:2600,gola:1400,L:.050,w:.010,ate:.16},tB:1.52,semente:9,lama:[.12,.10,.075]},
@@ -79,6 +79,7 @@ const SAIOTES={
  armaduraBispo:{de:['yW',-.055],ate:['yK',-.16],cor:[.085,.014,.018],rasga:.03,dentes:25,pregas:15,abre:.055,estola:1,semente:41},
  vigilia:{de:['yW',-.050],ate:['yK',-.25],cor:[.044,.040,.038],rasga:.09,dentes:23,pregas:19,abre:.085,semente:42},
  cacador:{de:['yW',-.070],ate:['yL',-.27],cor:[.038,.054,.024],rasga:.16,dentes:17,pregas:13,abre:.035,semente:43},
+ trapos:{de:['yW',-.060],ate:['yK',-.13],cor:[.070,.060,.046],rasga:.26,dentes:17,pregas:13,abre:.050,ab:.50,semente:45},
  malhaSineiro:{de:['yW',-.070],ate:['yK',-.03],cor:[.075,.056,.038],rasga:.24,dentes:15,pregas:13,abre:.045,ab:.36,semente:44},
 };
 const saiote=(L,M,o)=>{const g=novo(),{rente,cz}=mede(L,M,.25),NT=120,N=28,sd=o.semente,y1=M[o.de[0]]+o.de[1],y0=M[o.ate[0]]+o.ate[1],ab=o.ab||0,tab=[],id=[],tri=[];
@@ -104,6 +105,7 @@ const TOCAS={
  cacador:{cor:[.036,.052,.024],op:.86,bico:.036,folga:.026,fecha:1,cai:.22,rasga:.20,pregas:13,rolo:3,semente:26,fora:.190},
  lamelar:{cor:[.022,.022,.028],op:.90,bico:.030,folga:.024,fecha:1,cai:.20,rasga:.12,pregas:11,semente:28,pelo:{cor:[.018,.018,.025],ponta:[.050,.052,.074],n:1500,L:.085,w:.020}},
  vigilia:{cone:.055,cor:[.046,.042,.040],op:.84,bico:.030,folga:.028,fecha:1,cai:.20,rasga:.08,pregas:11,rolo:1,semente:27},
+ mantoNeve:{cor:[.30,.285,.25],op:.86,bico:.030,folga:.028,fecha:1,cai:.10,rasga:.08,pregas:11,rolo:2,semente:29},
  gorro:{cor:[.074,.044,.034],op:3.1,bico:0,folga:.014,so:2,tric:1,semente:25},
 };
 const toca=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M,o.fora),B=M.B,sd=o.semente,[hx,hy,hz]=M.hc,NC=72,id=[],gr=o.folga,RX=M.RX+gr,RY=M.RY+gr,RZ=M.RZ+gr,
