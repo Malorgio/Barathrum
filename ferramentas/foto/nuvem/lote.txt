@@ -1,4 +1,2 @@
 raros-adornos
-raros-armas-b
-raros-escudos
 catalogo
