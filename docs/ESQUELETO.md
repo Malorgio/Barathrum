@@ -135,6 +135,7 @@ Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste traba
 | mangual e corrente: os dois braços para trás das costas depois do impacto | a conta antiga do golpe passava do ponto | o giro fica; a queda e a volta são as do golpe de cima | movimento |
 | calça furando a saia sob couraça, no homem | a chapa aperta a saia mais do que a coxa | a coxa recolhe debaixo da saia | malha |
 | pescoço do corpo furando a pele da cabeça, e degrau na nuca | o de baixo não recolhia; o encaixe ignorava a nuca, a 2,5 cm do eixo | recolhe por dentro; a cor passa aos poucos para a do corpo | malha |
+| pontos claros nas costuras de bota, calça e túnica (já existiam no jogo antigo) | o corpo é desenhado em duas passadas, que não cobrem os mesmos pontos do pixel na aresta; o fundo aparecia | a primeira passada deixa a cor da peça, com sol e céu | desenho |
 | cabelo e crânio furando o elmo | elmo mais justo que a cabeça nova | recolhem por dentro do elmo de chapa | malha |
 | barba esticada | conta de mistura trocada pelo volume do som | conta própria; a original voltou pelo `main` | código |
 
@@ -153,7 +154,9 @@ Tudo abaixo foi visto em foto do jogo, na nuvem ou neste Mac, em 01 e 02/01/2027
 - **Postura:** guarda por família de arma; nove ofícios parados; carga, doença, fome, frio, chuva, exaustão, ferida e quase morte.
 - **Cabeça:** oito cabeças em cinco ângulos; nasal, bacinete e elmo fechado sem cabelo furando; primeira pessoa com pano e com armadura completa. Trocar de rosto nove vezes não aumentou a memória.
 - **Filmes de antes e depois:** passada do homem, passada da mulher e luta, gravados neste Mac pelo mesmo roteiro. À esquerda o jogo antigo, à direita o novo. Não estão no repositório, pelo peso.
-- **Só na bancada:** emenda do pescoço (o de baixo furava a pele da cabeça em pescoço curto, e a nuca do homem tinha um degrau), corrente, e inimigo com mangual.
+- **Emenda do pescoço:** oito cabeças, sem furo nem corte de cor de frente e de lado. De costas o escudo tapa a nuca; ali vale a bancada.
+- **Pontos claros:** mulher Aûre e homem Alder, antes, agora e com uma passada só, lado a lado (lote 53271630145).
+- **Só na bancada:** corrente, inimigo com mangual e a nuca vista de costas.
 
 Dois achados sem causa conhecida: uma malha com medida inválida, avisada uma vez na base antiga e nunca mais; e o primeiro golpe de machado, que em dois lotes não saiu, com o corpo avermelhado. Essa parece ser a cor de quem leva dano; o que fere ali não foi achado.
 
@@ -168,7 +171,7 @@ Dois achados sem causa conhecida: uma malha com medida inválida, avisada uma ve
 | quadro inteiro, mesma nuvem, antes → depois | de pano: 192 → 194 chamadas de desenho, 883 → 827 mil triângulos; armadura completa: 192 → 188 chamadas, 861 → 839 mil triângulos | jogo, lote 53238099568 |
 | corpo sem a cabeça nova, antes → depois | 50 → 14 mil triângulos de pano; a cabeça nova soma 24 mil | jogo, idem |
 | conta do esqueleto por quadro, antes → depois | 0,02 → 0,11 ms de pano; 0,04 → 0,08 ms com armadura completa | jogo, idem |
-| quadros por segundo | não medido | falta |
+| quadros por segundo | não medido | pendente |
 
 Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila de fotos; `monta.swift` faz o filme.
 
@@ -178,7 +181,7 @@ Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila
 - **Pescoço com gola de malha:** a gola nova é da frente das armaduras; falta ver as duas juntas.
 - **Mão no cabo:** trocar a medida por família pela de `V8.armaCabo` quando `teste/itens-raros` entrar no conjunto.
 - **Cabeça nova:** capuzes só na bancada, onde sobram pontos pequenos de cabelo atrás do bacinete da mulher.
-- **Quadros por segundo não medidos:** falta uma hora com o Mac na tomada e sem o jogo de Felipe aberto. Não dá para dizer que atinge 30.
+- **Quadros por segundo não medidos:** falta uma hora com o Mac na tomada, livre e sem o jogo de Felipe aberto. Não dá para dizer que atinge 30. A cor na primeira passada do corpo (02/01) também entra nessa medida: a conta é curta, mas o custo não foi medido.
 - A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
 - Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. A prévia está pronta (`joias`, em `gera.py`) e espera o sim de Felipe.
 - Arte das armaduras: as chapas acompanham o corpo novo, mas a forma delas é a mesma; coxotes e elmos pedem remodelagem.
