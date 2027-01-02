@@ -18,9 +18,9 @@ const FICHA={
  placa:{modelo:1,duro:1,folga:.011,tom:[.92,.89,.86,[1.5,1.42,1.32]],pernas:['pernas'],elmo:['@_hPlaca'],chapa:(P,A)=>BRACO_(P,ACO_V)},
  placaEnferrujada:{molde:'placa',modelo:1,duro:1,folga:.011,tom:[1.18,.86,.68,0,'ferru'],pernas:['pernas'],elmo:['@_hVelho'],chapa:(P,A)=>[P.ombreira(A.velho,4,1.16),...BRACO_(P,A.velho,1)]},
  armaduraBispo:{molde:'placa',modelo:1,duro:1,folga:.011,tom:[1.16,.96,.62],pernas:['pernas'],elmo:['@_hBispo'],av:'_bispo',chapa:(P,A)=>BRACO_(P,ACO_B)},
- completa:{modelo:1,duro:1,folga:.011,tom:[1.16,1.14,1.12],pernas:['pernasLamina'],elmo:['elmoLamina',0,{ponta:.16}],chapa:(P,A)=>BRACO_(P,ACO_V)},
- bandas:{molde:'completa',modelo:1,duro:1,folga:.011,tom:[1.05,.95,.80,[2.7,1.85,.86]],pernas:['pernasLamina'],elmo:['elmoLamina',0,{ponta:.22}],av:'_selos',traje:{cor:[.050,.038,.024],manga:[.050,.038,.024],camisa:[.050,.038,.024]},chapa:(P,A)=>[...BRACO_(P,LATAO_V,1),P.cinto(A.couro,A.latao)]},
- meiaArmadura:{molde:'quinto',modelo:1,duro:1,folga:.011,tom:[1.15,1.06,.94,[1.75,1.60,1.36]],elmo:['@_hMeia'],chapa:(P,A)=>BRACO_(P,ACO_V)},
+ completa:{modelo:1,duro:1,folga:.011,tom:[1.16,1.14,1.12,[1.65,1.62,1.58]],pernas:['pernasLamina'],elmo:['@_hCompleta'],av:'_faldaCompleta',chapa:(P,A)=>BRACO_(P,ACO_V)},
+ bandas:{molde:'completa',modelo:1,duro:1,folga:.011,tom:[1.05,.95,.80,[2.7,1.85,.86]],pernas:['pernasLamina'],elmo:['@_hBandas'],av:'_selos',traje:{cor:[.050,.038,.024],manga:[.050,.038,.024],camisa:[.050,.038,.024]},chapa:(P,A)=>[...BRACO_(P,LATAO_V,1),P.cinto(A.couro,A.latao)]},
+ meiaArmadura:{molde:'quinto',modelo:1,duro:1,folga:.011,tom:[1.15,1.06,.94,[1.75,1.60,1.36]],elmo:['@_hMeia'],av:'_faldaMeia',chapa:(P,A)=>BRACO_(P,ACO_V)},
  peitoral:{molde:'quinto',modelo:1,duro:1,folga:.011,tom:[.66,.64,.62,0,'lavra'],chapa:()=>[]},
  /* sem molde: o corpete de 41g, da gola à coxa */
  talas:{av:'_talas',pernas:['pernas',[1.05,.86,.60]],elmo:['@_hTalas'],chapa:(P,A)=>[P.avambraco(ACO_V)]},
@@ -28,20 +28,20 @@ const FICHA={
  lamelar:{av:['_lamelar','_corvo'],pernas:['pernasLamina',[.55,.53,.52]],chapa:(P,A)=>[P.avambraco(ACO_V),P.manopla(ACO_V),P.cinto(A.couro,A.bronze)]},
  linotorax:{av:'_linotorax',pe:'sandalias',traje:{sand:2,calca:[.10,.080,.058]},chapa:(P,A)=>[P.avambraco(A.bronze),P.greva(A.bronze,{meia:1})]},
  /* couros */
- couro:{modelo:1,duro:0,folga:.008,tom:[1.55,1.02,.58],chapa:()=>[]},
- couracaOgro:{molde:'couro',modelo:1,duro:0,folga:.010,tom:[.62,.56,.50],chapa:(P,A)=>[P.ossos(),P.greva(A.couro,{meia:1}),P.cinto(A.couro,A.osso)]},
- couroBatido:{modelo:1,duro:0,folga:.009,tom:[.80,.82,.90],pernas:['pernasLamina',[.62,.60,.62]],elmo:['elmoLamina',0,{ponta:.24}],chapa:(P,A)=>[P.avambraco(A.ferro)]},
- couroRef:{molde:'couroBatido',modelo:1,duro:0,folga:.009,tom:[1.24,.94,.60],pernas:['pernasLamina',[1.05,.80,.52]],chapa:(P,A)=>[P.avambraco(A.couro,{cordao:1})]},
+ couro:{av:'_gibao',traje:k=>({S:k.S_.couro,cor:[.125,.066,.034],manga:[.125,.066,.034],longa:.5}),chapa:()=>[]},
+ couracaOgro:{molde:'couroOgro',modelo:1,duro:0,folga:.010,tom:[.62,.56,.50],chapa:(P,A)=>[P.ossos(),P.greva(A.couro,{meia:1}),P.cinto(A.couro,A.osso)]},
+ couroBatido:{modelo:1,duro:0,folga:.009,tom:[.84,.90,1,[1.55,1.62,1.85],'claro'],pernas:['pernasLamina',[.90,.88,.88]],elmo:['@_hBatido'],chapa:(P,A)=>[P.avambraco(A.ferro)]},
+ couroRef:{av:'_reforco',pernas:['pernasLamina',[1.25,.95,.62]]/* não cobre a cabeça no jogo: o elmo do ícone é peça à parte */,chapa:(P,A)=>[P.avambraco(A.couro,{cordao:1})]},
  cordame:{modelo:1,duro:0,folga:.008,chapa:(P,A)=>[P.avambraco(A.couro,{cordao:1})]},
- acolchoada:{modelo:1,duro:0,folga:.006,traje:{longa:.6},chapa:()=>[]},
- camisaMalha:{modelo:1,malha:1,folga:.010,decote:.17,traje:{longa:.6,S:0,zs:null,cor:[.085,.072,.055],manga:[.085,.072,.055]},chapa:()=>[]},
+ acolchoada:{modelo:1,duro:0,folga:.006,tom:[1,.98,.94,[1.95,1.88,1.66],'claro'],traje:{longa:.6},chapa:()=>[]},
+ camisaMalha:{modelo:1,malha:1,folga:.005,decote:.17,traje:{longa:.6,S:0,zs:null,cor:[.085,.072,.055],manga:[.085,.072,.055]},chapa:()=>[]},
  /* a cota longa: o mesmo molde desce até o joelho e abre na frente, para andar e montar; tom é a cor do ferro */
- malha:{molde:'camisaMalha',modelo:1,malha:1,folga:.010,decote:.15,barra:.05,fenda:.02,tom:[.88,.78,.66],traje:{longa:.6,S:0,zs:null,cor:[.085,.072,.055],manga:[.085,.072,.055]},chapa:(P,A)=>[P.cinto()]},
+ malha:{molde:'camisaMalha',modelo:1,malha:1,folga:.005,decote:.15,barra:.05,fenda:.02,tom:[.88,.78,.66],traje:{longa:.6,S:0,zs:null,cor:[.085,.072,.055],manga:[.085,.072,.055]},chapa:(P,A)=>[P.cinto()]},
  /* sem molde nenhum: a roupa da 41b com o que o ícone mostra por cima */
  cacador:{av:'_cacador'},vigilia:{av:'_vigilia',chapa:(P,A)=>[P.gibaoLiso(HABITO_),P.avambraco(A.negro),P.greva(A.negro),P.cinto()]},
  malhaSineiro:{av:'_sineiro',molde:'camisaMalha',modelo:1,malha:1,folga:.010,decote:.10,barra:.14,fenda:.05,tom:[.96,.93,.86],traje:{longa:.6,S:0,zs:null,cor:[.085,.072,.055],manga:[.085,.072,.055],cabC:[.14,.135,.125]},chapa:(P,A)=>[P.avambraco(A.ferro),P.cinto()]},
 };
-const molde=id=>(FICHA[id]||{}).molde||id,precisa=(F,id)=>[...(F.modelo?[molde(id)]:[]),...[F.pernas,F.elmo].filter(Boolean).map(q=>q[0]).filter(q=>q[0]!=='@')/* @: elmo batido em 41g, sem molde */];
+/* o molde do couro serve agora só à couraça do ogro */const molde=id=>id==='couroOgro'?'couro':(q=>q==='couroOgro'?'couro':q)((FICHA[id]||{}).molde||id),precisa=(F,id)=>[...(F.modelo?[molde(id)]:[]),...[F.pernas,F.elmo].filter(Boolean).map(q=>q[0]).filter(q=>q[0]!=='@')/* @: elmo batido em 41g, sem molde */];
 const prontos={},pedidos={};
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 /* ---- material: as fotos da peça, com chuva e gasto por cima ---- */
@@ -61,15 +61,15 @@ const pinta=(m,pano,obra)=>{m.userData.v8a=true;if(obra)m.userData.obra=obra;/* 
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     ${pano?'roughnessFactor=max(roughnessFactor,.88);':''}roughnessFactor*=mix(1.,${pano?'.66':'.70'},uWet);`)
    .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
-    diffuseColor.rgb*=mix(vec3(1.),uTom,smoothstep(.15,.55,metalnessFactor));/* douradura: pega no metal, a correia fica couro */
+    diffuseColor.rgb*=mix(vec3(1.),uTom,${m.userData.obra==='claro'?'1.':'smoothstep(.15,.55,metalnessFactor)'});/* douradura: pega no metal, a correia fica couro */
     ${pano?'':pano===0?'metalnessFactor*=.86;roughnessFactor=max(roughnessFactor*.86,.30);':'metalnessFactor*=.72;roughnessFactor=max(roughnessFactor,.40);'}${pano===2||pano===0?'':'diffuseColor.rgb*=1.38;'}diffuseColor.rgb*=mix(1.,${pano?'.58':'.80'},uWet);{float l=dot(diffuseColor.rgb,vec3(.3,.6,.1)),f=uGasto*metalnessFactor*(1.-smoothstep(.05,.30,l));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.046,.018),f*.8);metalnessFactor*=1.-f*.7;roughnessFactor=mix(roughnessFactor,.95,f*.7);}`);};
   /* lavrado de ouro em volutas, ou ferrugem que come a chapa: desenhados na peça, não na foto */
-  const ob=m.userData.obra,o_=m.onBeforeCompile;if(ob)m.onBeforeCompile=s=>{o_(s);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOb;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;');
+  const ob=m.userData.obra==='claro'?'':m.userData.obra,o_=m.onBeforeCompile;if(ob)m.onBeforeCompile=s=>{o_(s);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOb;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;');
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vOb;float obH(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float obN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(obH(i),obH(i+vec3(1,0,0)),f.x),mix(obH(i+vec3(0,1,0)),obH(i+vec3(1,1,0)),f.x),f.y),mix(mix(obH(i+vec3(0,0,1)),obH(i+vec3(1,0,1)),f.x),mix(obH(i+vec3(0,1,1)),obH(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
     .replace('#include <normal_fragment_begin>',(ob==='lavra'?`{vec3 p=vec3(abs(vOb.x),vOb.y,vOb.z)*62.;vec2 q=vec2(p.x+p.z*.55,p.y);q+=1.15*vec2(sin(q.y*1.05+p.z*.4),cos(q.x*1.15));q+=.55*vec2(sin(q.y*2.3+1.),cos(q.x*2.1));float w=abs(sin(q.x)*cos(q.y)-.18),l=1.-smoothstep(.07,.17,w),d=smoothstep(.34,.60,obN(vOb*vec3(13.,9.,13.)+3.)*.55+.45*obN(vOb*85.)+.10*smoothstep(.10,.02,abs(vOb.x)));
-      float k=l*d*smoothstep(.15,.5,metalnessFactor);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.33,.115)*(.65+.6*obN(vOb*160.)),k*.92);roughnessFactor=mix(roughnessFactor,.36,k);}`:
+      float lg=1.-smoothstep(.35,1.1,max(length(fwidth(q)),.001));l=mix(.26,l,lg);float k=l*d*smoothstep(.15,.5,metalnessFactor);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.33,.115)*(.65+.6*obN(vOb*160.)),k*.92);roughnessFactor=mix(roughnessFactor,.36,k);}`:
      `{float n=obN(vOb*16.)*.45+obN(vOb*44.+5.)*.33+obN(vOb*130.+9.)*.22,g=obN(vOb*210.),k=smoothstep(.40,.56,n)*smoothstep(.12,.45,metalnessFactor),c=smoothstep(.55,.68,n)*k;vec3 f=mix(vec3(.105,.045,.020),vec3(.27,.095,.028),c)*(.55+.8*g);diffuseColor.rgb=mix(diffuseColor.rgb,f,k*.90);metalnessFactor*=1.-.85*k;roughnessFactor=mix(roughnessFactor,.94,k);}`)+'\n#include <normal_fragment_begin>');};
   if(pano===2){s0(m);}m.customProgramCacheKey=()=>'veste5'+pano+(m.userData.obra||'');return m;};
 const foto=(src,cor)=>new Promise((ok,ruim)=>{const i=new Image();i.onload=()=>{const t=new THREE.Texture(i);t.flipY=false;t.anisotropy=8;if(cor)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;ok(t);};i.onerror=()=>ruim(new Error('foto da veste'));i.src=src;});
@@ -235,7 +235,7 @@ const malha=(geo,M,F_,id)=>{const g0=veste(id,M),sol=prontos.camisaMalha.sol,A=g
     for(let r=0;r<6;r++){const n=L.map(i=>{const o=[0,0,0];for(const j of Z[i])for(let c=0;c<3;c++)o[c]+=p[j][c]/Z[i].length;return o;});L.forEach((i,q)=>{const k=.5*ss(.10,.05,p[i][2]-hz);p[i]=p[i].map((v,c)=>v+(n[q][c]-v)*k);});}
     for(const i of L){const x=p[i][0]-hx,y=p[i][1]-hy,z=p[i][2]-hz,r=hyp(x,y,z),[a,b]=cel(x,y,z,r),m=(R[a+b*NA]||0)+.020;if(r<m&&z<.07&&y>-.10){const q=m/r;p[i]=[hx+x*q,hy+y*q,hz+z*q];}}}
   /* argola em volta do tronco, do braço ou da cabeça; a emenda fica nas costas */
-  const pos=[],uv=[],nx=[],W=[],bra=[],ja=new Map(),PA=.0085,nV=[.19,.065,.12].map(r=>Math.round(TAU*r/PA/8));
+  const pos=[],uv=[],nx=[],W=[],bra=[],ja=new Map(),PA=.0112,nV=[.19,.065,.12].map(r=>Math.round(TAU*r/PA/8));
   for(let t=0;t<Q.length;t+=3){const k=[Q[t],Q[t+1],Q[t+2]],m=cl[k[0]]<0?2:(cl[k[0]]+cl[k[1]]+cl[k[2]])/3>.5?1:0,lado=p[k[0]][0]<0?0:1;let U_=k.map(i=>{const[x,y,z]=p[i],c=m===1?M.br[lado](y):{x:0,z:m?M.hc[2]:cz(y)};return[(Math.atan2(-(x-c.x),-(z-c.z))/TAU+1)%1,y];});const mx=Math.max(...U_.map(u=>u[0]));U_=U_.map(u=>[mx-u[0]>.5?u[0]+1:u[0],u[1]]);
     k.forEach((i,q)=>{const u=U_[q][0]*nV[m],v=-U_[q][1]/PA/8,c=i+'|'+Math.round(u*200)+'|'+m;let j=ja.get(c);if(j===undefined){j=pos.length/3;ja.set(c,j);pos.push(...p[i]);uv.push(v,u);/* fileira deitada: em pé parecia tricô */W.push(w[i]);bra.push(Math.max(0,cl[i]));}nx.push(j);});}
   const g=new THREE.BufferGeometry(),N=pos.length/3,pf=new Float32Array(pos),ix=N>65535?new Uint32Array(nx):new Uint16Array(nx),[si,sw]=pesos(W,N);g.setAttribute('position',new THREE.BufferAttribute(pf,3));g.setAttribute('normal',new THREE.BufferAttribute(normais(pf,ix,solda(pf,N)),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(uv),2));
@@ -251,11 +251,11 @@ let med=null,meu=false;
 const _bc=V8.batechapa;V8.batechapa=function(def,M,sp){if(!meu)return _bc(def,M,sp);med=M;const e=def&&(FICHA[def.n]||{}).elmo;return _bc(e&&(e[0][0]==='@'||prontos[e[0]])?{...def,elmo:''}:def,M,sp);};
 /* plano: o que a pessoa veste e tem forma nova. A armadura manda; as peças avulsas que ela não cobre entram depois */
 const COURO={couro:1};
-const PECAS={celada:{elmo:['@_hCelada'],tira:['helm']},nasal:{elmo:['@_hNasal'],tira:['helm']},elmoF:{elmo:['elmoLamina',[1.1,1.05,1,[1.75,1.5,1.2]]],tira:['helm']},
+const PECAS={celada:{elmo:['@_hCelada'],tira:['helm']},nasal:{elmo:['@_hNasal'],tira:['helm']},elmoF:{elmo:['@_hFechado'],tira:['helm']},
  grevasPlaca:{pernas:['pernas',[1,.97,.94,[1.8,1.6,1.35]]],tira:['joelhos','pes']},
  /* as botas de couro são a bota comum do corpo; cada uma muda no cano */botasPele:{tira:[],cano:'pelo',bota:[.165,.115,.072]},botasMato:{tira:[],bota:[.190,.125,.068]},botasViagem:{tira:[],bota:[.130,.095,.068]},botasPesc:{tira:[],bota:[.115,.120,.075]}};
 const plano=sp=>{const F0=FICHA[sp.armor],pr=F0&&precisa(F0,sp.armor).every(q=>prontos[q]),F=pr?F0:null,X={F,av:[],pernas:F&&F.pernas,elmo:F&&F.elmo,capa:null,tira:[],falta:F0&&!pr?precisa(F0,sp.armor):[]},C=V8.panos&&V8.panos.CAPAS;
-  if(F&&F.av)X.av.push(...[].concat(F.av));if(C&&sp.armor==='gibaoPeles')X.colete=1;if(C&&C[sp.armor])X.capa=C[sp.armor];if(C&&V8.panos.TOCAS[sp.armor]){X.toca=V8.panos.TOCAS[sp.armor];X.cobre=1;X.semT=1;}const cob=((V8.COB||{})[sp.armor]||'').split(' ');
+  if(F&&F.av)X.av.push(...[].concat(F.av));if(C&&sp.armor==='gibaoPeles')X.colete=1;if(C&&C[sp.armor])X.capa=C[sp.armor];if(C&&sp.rag&&!sp.armor)X.capa=C.trapos;if(C&&V8.panos.TOCAS[sp.armor]){X.toca=V8.panos.TOCAS[sp.armor];X.cobre=1;X.semT=1;}const cob=((V8.COB||{})[sp.armor]||'').split(' ');
   for(const[s,id]of Object.entries(V8.eq||{})){if(cob.includes(s))continue;if(s==='costas'&&C&&C[id]){X.capa=C[id];X.tira.push('costas');}if(V8.panos&&V8.panos.TOCAS[id]&&!X.toca){X.toca=V8.panos.TOCAS[id];X.cobre=1;X.tira.push('helm','hood','cap');}if(V8.panos&&(id==='cachecol'||id==='golaPele')){X.gola=id==='golaPele'?'pelo':'la';X.tira.push('pescoco');}const v=V8.avulsas&&V8.avulsas.FICHA[id];if(v){if(v.cobre)X.cobre=1;X.av.push(id);X.tira.push(...v.tira);}const q=PECAS[id];if(!q)continue;if(q.cano)X.cano=q.cano;if(q.bota){X.bota=q.bota;X.tira.push('pes');}const n=[q.pernas,q.elmo].filter(Boolean).map(e=>e[0]).filter(e=>e[0]!=='@'&&!prontos[e]);if(n.length){X.falta.push(...n);continue;}Object.assign(X,q.pernas&&{pernas:q.pernas},q.elmo&&{elmo:q.elmo});X.tira.push(...q.tira);}
   if(X.elmo&&X.elmo[0][0]==='@')X.av.push(X.elmo[0].slice(1));return X;};
 /* eixo e grossura verdadeiros de cada braço e perna, tirados do corpo pronto: a medida antiga supunha o membro a prumo do quadril */
@@ -274,7 +274,7 @@ const tinge=(g,cor,alto)=>{const P=g.attributes.position,C=g.attributes.color,S=
   if(!L.length)return;const k=m.map((s,e)=>clamp(cor[e]*L.length/Math.max(s,1e-4),.3,8));for(const i of L)C.setXYZ(i,C.getX(i)*k[0],C.getY(i)*k[1],C.getZ(i)*k[2]);C.needsUpdate=true;};
 const _bb=V8.buildBody;V8.buildBody=function(m,sp){if(!meu)return _bb(m,sp);const X=plano(sp),F=X.F;if(!F&&!X.capa&&!X.pernas&&!X.elmo&&!X.toca&&!X.gola&&!X.bota&&!X.colete&&!X.av.length)return _bb(m,sp);
   const D=V8.ARMADURAS,a=D[sp.armor];med=null;let g;const s2={...sp,pecas:{...sp.pecas}};for(const k of X.tira){delete s2.pecas[k];if(/^(helm|hood|cap|hat|pack)$/.test(k))s2[k]=0;}if(X.bota&&s2.traje){s2.traje={...s2.traje,sand:0,pele:1,cano:[.056,.026,.0125]/* a cor do resto da bota; a da peça entra depois, por igual */};s2.bare=0;}if(F&&F.pe){s2.bare=1;X.av.push(F.pe);}s2.av=X.av;if(F&&F.pernas&&s2.terra)s2.terra={...s2.terra,calca:s2.terra.calca.map((v,i)=>Math.min(v,[.075,.066,.054][i]))};/* debaixo da chapa vai meia escura */
-  try{if(a)D[sp.armor]={...a,aperta:F&&F.modelo?0:a.aperta,chapa:F&&F.chapa||a.chapa,traje:k=>{const t=Object.assign(a.traje(k),F&&F.traje||{});if(X.capa){t.capa=0;t.gola=0;}if(X.semT||X.elmo)t.cabeca='';if(X.colete){t.gola=0;t.S=0;t.zs=null;}return t;}};g=_bb(m,s2);}finally{if(a)D[sp.armor]=a;}
+  try{if(a)D[sp.armor]={...a,aperta:F&&F.modelo?0:a.aperta,chapa:F&&F.chapa||a.chapa,traje:k=>{const t=Object.assign(a.traje(k),F&&(typeof F.traje==='function'?F.traje(k):F.traje)||{});if(X.capa){t.capa=0;t.gola=0;}if(X.semT||X.elmo)t.cabeca='';if(X.colete){t.gola=0;t.S=0;t.zs=null;}return t;}};g=_bb(m,s2);}finally{if(a)D[sp.armor]=a;}
   if(X.bota)tinge(g,X.bota,med?med.yK+.06:.55);if(!med)return g;med.med72=V8.esq72.ossoDe(m,sp.hum,sp.wide??1).medidas;const L=[];{/* a chapa passa por fora do ponto mais saliente; o molde segue a grossura média, senão incha */if(g.userData.chapa)acerta(g.userData.chapa,med,real(g,med,1));const r=real(g,med),q=real(g,med,1);med={...med,pn:r.pn,br:F&&F.malha?r.br:q.br};}
   if(F&&F.modelo){const v=F.malha?malha(g,med,F,sp.armor):veste(sp.armor,med);if(F.modelo)recolhe(g,v,med);L.push(v);}
   const tom=F&&F.tom;if(X.pernas){const q=pernas(X.pernas[0],med,X.pernas[1]||tom,X.pernas[2]);recolhePerna(g,q.userData.topo,med);L.push(q);}if(X.elmo&&X.elmo[0][0]!=='@')L.push(elmo(X.elmo[0],med,X.elmo[1]||tom,X.elmo[2]));
@@ -282,7 +282,7 @@ const _bb=V8.buildBody;V8.buildBody=function(m,sp){if(!meu)return _bb(m,sp);cons
   const sob=[g,g.userData.chapa,...L].filter(Boolean);if(X.colete)L.push(V8.panos.colete(sob,med));if(X.gola)L.push(V8.panos.gola(sob,med,X.gola));if(X.toca&&!X.elmo)L.push(V8.panos.toca(sob,med,X.toca));if((X.cobre||X.elmo)&&g.userData.pescoco){g.userData.pescoco.coberta=true;if(X.elmo||X.toca)g.userData.pescoco.elmo=true;}
   if(V8.panos&&F&&V8.panos.SAIOTES[sp.armor])L.push(V8.panos.saiote(sob,med,V8.panos.SAIOTES[sp.armor]));
   if(X.capa&&X.capa.manga)L.push(V8.panos.mangas(med,X.capa));
-  if(X.capa)L.push(V8.panos.capa([g,g.userData.chapa,...L].filter(Boolean),med,X.capa));
+  if(X.capa){const c=V8.panos.capa([g,g.userData.chapa,...L].filter(Boolean),med,X.capa);if(X.capa.veu)c.userData.mat=V8.panos.nevoa();L.push(c);}
   for(const q of L)q.boundingSphere=g.boundingSphere.clone();g.userData.vestes=L;if(g.userData.pescoco)g.userData.pescoco.frente=X.elmo?Object.assign(()=>null,{y1:-9})/* a barba fica dentro da gola do elmo */:frente([g,g.userData.chapa,...L],med.yN);return g;};
 /* duas capas têm a mesma marca no corpo antigo: a troca de uma pela outra precisa do nome da peça */
 {const o=V8.playerSpec;V8.playerSpec=()=>{const s=o();s.usa=Object.entries(V8.eq||{}).map(e=>e.join(':')).sort().join();return s;};}

@@ -9,6 +9,9 @@ let M_=null;const lã=()=>{if(M_)return M_;const N=256,h=new Float32Array(N*N);f
   const tx=(f,cor)=>{const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),I=x.createImageData(N,N);for(let i=0;i<N*N;i++){const q=f(i%N,i/N|0);I.data[i*4]=q[0];I.data[i*4+1]=q[1];I.data[i*4+2]=q[2];I.data[i*4+3]=255;}x.putImageData(I,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(3,3);if(cor)t.colorSpace=THREE.SRGBColorSpace;return t;},H=(x,y)=>h[((y+N)%N)*N+(x+N)%N];
   const map=tx((x,y)=>{const k=190+60*clamp(H(x,y),0,1);return[k,k,k];},1),nor=tx((x,y)=>{const a=(H(x-1,y)-H(x+1,y))*.9,b=(H(x,y-1)-H(x,y+1))*.9,l=hyp(a,b,1);return[127.5+a/l*127.5,127.5+b/l*127.5,127.5+127.5/l];});
   return M_=T.pinta(new THREE.MeshStandardMaterial({map,normalMap:nor,normalScale:new THREE.Vector2(.60,.60),roughness:.95,metalness:0,vertexColors:true,side:THREE.DoubleSide}),2);};
+/* névoa: a mesma lã, rala, com fiapos que deixam ver através */
+let N_=null;const nevoa=()=>{if(N_)return N_;const b=lã(),W=128,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),I=x.createImageData(W,W);for(let j=0;j<W;j++)for(let i=0;i<W;i++){const u=i/W*TAU,v=j/W*TAU,f=Math.sin(u*3+1.3*Math.sin(v+1))+.7*Math.sin(u*7+1.1*Math.sin(v*2))+.5*Math.sin(u*13+Math.sin(v*3)+2),k=130+46*f+22*h2(i,j);I.data.set([k,k,k,255],(j*W+i)*4);}x.putImageData(I,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ return N_=T.pinta(new THREE.MeshStandardMaterial({map:b.map,normalMap:b.normalMap,normalScale:new THREE.Vector2(.3,.3),alphaMap:t,transparent:true,opacity:1,depthWrite:true,roughness:.95,metalness:0,vertexColors:true,side:THREE.DoubleSide}),2);};
 const novo=()=>({p:[],c:[],uv:[],w:[],s:[],i:[],n:[]});
 const poe=(g,p,c,uv,w,s)=>{g.p.push(p);g.c.push(c);g.uv.push(uv);g.w.push(w);g.s.push(s);return g.p.length-1;};
 /* tufos semeados por cima de uma superfície já feita */
@@ -58,10 +61,11 @@ const junta=(g,M)=>{const n=g.p.length,P=new Float32Array(g.p.flat()),ix=n>65535
 /* ---- uma ficha por capa: cor linear, comprimento a partir do ombro, rasgo, prega e pelo ---- */
 const PELO_={cor:[.085,.055,.032],ponta:[.24,.17,.105]};
 const CAPAS={
+ /* o casaco comprido e aberto de quem anda de trapos */trapos:{cor:[.062,.060,.046],L:1.20,rasga:.34,pregas:13,onda:.026,golaR:.020,abre:.05,semente:31,manga:1,lama:[.075,.058,.038]},
  capaLa:{cor:[.120,.106,.086],L:1.12,rasga:.10,pregas:15,onda:.030,golaR:.026,semente:3},
  capaPele:{cor:[.055,.037,.023],L:.92,rasga:.14,pregas:9,onda:.020,pelo:{...PELO_,n:6400,L:.070,w:.0085},tB:1.55,semente:5},
  capaChuva:{cor:[.100,.098,.090],L:1.26,rasga:.05,pregas:11,onda:.022,golaR:.030,abre:.08,semente:8,manga:1},
- capaNevoa:{cor:[.20,.205,.21],L:1.18,rasga:.30,pregas:21,onda:.034,golaR:.018,semente:11,lama:[.14,.14,.14]},
+ capaNevoa:{veu:1,cor:[.30,.305,.31],L:1.18,rasga:.30,pregas:21,onda:.034,golaR:.018,semente:11,lama:[.14,.14,.14]},
  mantoPele:{cor:[.045,.032,.021],L:1.08,rasga:.18,pregas:9,onda:.022,pelo:{cor:[.070,.046,.027],ponta:[.21,.15,.095],n:7000,L:.085,w:.0095},tB:1.62,semente:6},
  mantoNeve:{cor:[.33,.315,.28],L:1.20,rasga:.26,pregas:13,onda:.034,pelo:{cor:[.34,.32,.28],ponta:[.66,.64,.59],n:2600,gola:1400,L:.050,w:.010,ate:.16},tB:1.52,semente:9,lama:[.12,.10,.075]},
  cacador:{cor:[.040,.058,.026],L:1.16,rasga:.34,pregas:15,onda:.032,golaR:.034,semente:12,fora:.190},
@@ -106,7 +110,7 @@ const cano=(M,y)=>{const g=novo(),tri=[];for(const s of[0,1]){const k=s?M.B.knee
    op: meia abertura do rosto; bico: quanto a beirada avança sobre a testa; fecha: o pano cruza embaixo do queixo; cai: queda do ombro à barra */
 const TOCAS={
  capuz:{cor:[.040,.038,.037],op:.86,bico:.034,folga:.026,fecha:1,cai:.24,rasga:.07,pregas:13,rolo:3,semente:21},
- veu:{cor:[.020,.019,.021],op:.98,bico:.012,folga:.018,fecha:0,cai:.46,rasga:.12,pregas:23,semente:22,joia:1},
+ veu:{cor:[.020,.019,.021],op:.98,bico:.012,folga:.018,fecha:0,cai:.58,rasga:.18,pregas:23,semente:22,joia:1},
  coifa:{op:.74,bico:.004,folga:.013,fecha:1,cai:.10,rasga:.03,pregas:7,semente:23,malha:1,cor:[.92,.90,.88]},
  coifaA:{cor:[.235,.205,.150],op:.76,bico:.004,folga:.012,so:1,fecha:1,gomo:1,semente:24},
  cacador:{cor:[.036,.052,.024],op:.86,bico:.036,folga:.026,fecha:1,cai:.22,rasga:.20,pregas:13,rolo:3,semente:26,fora:.190},
@@ -159,5 +163,5 @@ const colete=(L,M)=>{const g=novo(),{alt,raio,cz}=mede(L,M),NC=60,id=[],tri=[],y
     const rg=.05*Math.pow(ruidoA(a*7+30,41),2);for(let k=1;k<=18;k++){const f=k/18,y=ya-(ya-yb-rg)*f,r=tr(y)+.006*Math.sin(a*9+f*2)*f;l.push(poe(g,[Math.sin(a)*r,y,cz-Math.cos(a)*r],cor(a,y),[a,y*4],peso(Math.sin(a)*r,y),ss(M.yH,yb,y)*.25));}}
   for(let c=0;c<NC;c++)for(let r=0;r<id[0].length-1;r++){const a=id[c][r],b=id[c+1][r],d=id[c][r+1],e=id[c+1][r+1];tri.push(a,b,d,b,e,d);}g.i.push(...tri);
   pelo(g,tri,{n:4200,L:.055,w:.011,cor:[.070,.047,.030],ponta:[.22,.16,.105],cx:0,cz});return junta(g,M);};
-return{mangas,saiote,SAIOTES,capa,cano,colete,toca,TOCAS,gola,CAPAS,pelo,junta,mede};
+return{mangas,nevoa,saiote,SAIOTES,capa,cano,colete,toca,TOCAS,gola,CAPAS,pelo,junta,mede};
 })();
