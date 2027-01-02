@@ -1,5 +1,4 @@
 vestes-avulsas
 vestes-chapas
-vestes-raras
 vestes-capas
 vestes-prova-c
