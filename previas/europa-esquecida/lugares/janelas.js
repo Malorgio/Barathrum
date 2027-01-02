@@ -4,7 +4,7 @@
    Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,muroSeco,telhadoPlano}from'../kit2.js';
-const AG=-14,inc=.30,/* subida por metro para o norte */chao=(x,z)=>-z*inc+3*Math.sin(x*.035)+(fbm(x*.06,z*.06,3)-.5)*1.6,escada=(x,z)=>Math.abs(x-6*Math.sin(z*.05)-2)-1.2;
+const AG=-14,inc=.30,/* subida por metro para o norte */chao=(x,z)=>-z*(z>0?.5:inc)+3*Math.sin(x*.035)+(fbm(x*.06,z*.06,3)-.5)*1.6,escada=(x,z)=>Math.abs(x-6*Math.sin(z*.05)-2)-1.2;
 const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 export default{p:[-1100,1950],quem:15,ondas:.8,sombra:[34,70],luz:{...LUZ.capim,sol:[-.55,.42,.72],forca:3.9},
  terra:(x,z,h)=>borda(x,z,h,50,64,(x,z,h)=>{/* a encosta desce para o sul até o lago; a margem de lá sobe de novo, devagar, e fecha a bacia */
@@ -47,10 +47,10 @@ export default{p:[-1100,1950],quem:15,ondas:.8,sombra:[34,70],luz:{...LUZ.capim,
   for(let z=4;z>-48;z-=.34){const x=6*Math.sin(z*.05)+2;K.inst('dg',bloco(580+(z*7|0)%5,.06,.03),pd,m4(x,K.alt(x,z)-.06,z,0,2.2,.18,.42),[.92,.92,.88]);}
   muroSeco(K,pd,[[-40,-3],[-20,-2],[0,-2.5],[20,-2],[40,-3]],1.4,.7,{sem:6,esc:1.8});
   /* as casas afogadas: as pontas dos telhados no lago */
-  for(const[x,z]of[[-12,24],[3,27],[16,25]]){const y=AG+.25;telhadoPlano(K,lz,m4(x,y-.3,z,.05),6,5,1.1,{beiral:.4,quatro:1});K.poe(caixa(6,1.2,5),cal,m4(x,y-.9,z,.05));}
+  for(const[x,z]of[[-12,34],[3,38],[16,35]]){const y=AG-.35;telhadoPlano(K,lz,m4(x,y-.3,z,.05),6,5,1.1,{beiral:.4,quatro:1});K.poe(caixa(6,1.2,5),cal,m4(x,y-.9,z,.05));}
   /* a burra da água, varal, gente */
   pedras(K,pd,160,()=>{const a=R()*6.28,d=10+R()*60,x=Math.cos(a)*d,z=Math.sin(a)*d;return casas.some(([cx,cz,r])=>hyp(x-cx,z-cz)<r)||K.alt(x,z)<AG+.3?0:[x,z];},[.12,.7],7);
   await mataDe(K,'capim',(x,z)=>z<-50||(z>-4&&K.alt(x,z)>AG+1),{n:24,r0:40,r1:150});
   for(let i=0;i<6;i++)corvo(K,pt,r_(-40,40),r_(10,40),r_(-50,10),R()*6,1);
   capimDe(K,'capim',(x,z)=>{if(casas.some(([cx,cz,r])=>hyp(x-cx,z-cz)<r))return 0;return K.alt(x,z)<AG+.4?0:ss(-.1,1,escada(x,z))*(.4+.5*ss(.3,.6,fbm(x*.1,z*.1,3)));},{n:90000,r:70,h:.36});},
- vistas:{chegada:{de:[-6,AG+2.5,40,1],para:[0,6,-20,1],fov:52},escada:{de:[4.8,1.65,2],para:[1,5,-22],fov:62},janelas:{de:[-8,1.7,-3],para:[-8,5,-30],fov:56},margem:{de:[6,AG+3.2,62,1],para:[0,3,-14,1],fov:50},lago:{de:[30,AG+12,38,1],para:[-4,2,-16,1],fov:46}}};
+ vistas:{chegada:{de:[-6,AG+2.5,40,1],para:[0,6,-20,1],fov:52},escada:{de:[4.8,1.65,2],para:[1,5,-22],fov:62},janelas:{de:[-8,1.7,-3],para:[-8,5,-30],fov:56},margem:{de:[6,2.2,60],para:[0,AG+2,20,1],fov:55},lago:{de:[30,AG+12,38,1],para:[-4,2,-16,1],fov:46}}};

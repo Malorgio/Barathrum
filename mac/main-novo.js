@@ -61,7 +61,7 @@ const MANIFESTO=[/*@MANIFESTO@*/
 ["europa-hortafria.js", 618062],
 ["europa-igreja.js", 1151451],
 ["europa-imposto.js", 1573384],
-["europa-janelas.js", 2233912],
+["europa-janelas.js", 2235844],
 ["europa-juizo.js", 802582],
 ["europa-kulla.js", 1014266],
 ["europa-lacustre.js", 1264229],
