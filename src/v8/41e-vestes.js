@@ -127,8 +127,10 @@ const pernas=(id,M,tom,o={})=>{const{D,p}=prontos[id],n=D.v,ys=D.sola,ya=D.torno
   const P=new Float32Array(n*3),W=new Array(n),B=M.B;for(let i=0;i<n;i++){const g=p[i*3]<0?-1:1,x=Math.abs(p[i*3]),y=p[i*3+1],z=p[i*3+2],f=clamp((y-y0)/h,0,N-1.001),a=Math.floor(f),e=q=>mix(q[a],q[a+1],f-a),Y=al(y),pe=ss(ya+.05,ya-.02,y),X=cx+(x-e(mx))*mix(e(kx),s*.96,pe),Z=e(cz)+(z-e(mz))*mix(e(kz),s*.96,pe);P.set([g*X,Y,Z],i*3);
     const c=ss(M.yK+.05,M.yK-.05,Y),t=ss(M.yA+.03,M.yA-.02,Y),[l,k,q]=g<0?[B.legL,B.kneeL,B.ankleL]:[B.legR,B.kneeR,B.ankleR];W[i]=[[l,1-c],[k,c*(1-t)],[q,c*t]];}
   const g=fecha(M,id,P,W,tom,o.couro);g.userData.topo=al(top);if(o.ate){const y=mix(M.yA,M.yK,o.ate),I=g.index.array,q=[];for(let t=0;t<I.length;t+=3)if(P[I[t]*3+1]<y&&P[I[t+1]*3+1]<y&&P[I[t+2]*3+1]<y)q.push(I[t],I[t+1],I[t+2]);g.setIndex(q);g.userData.topo=y;}return g;};
-const elmo=(id,M,tom)=>{const{D,p}=prontos[id],n=D.v;let w=0,f=9;for(let i=0;i<n;i++)if(p[i*3+1]>D.olho-.01){w=Math.max(w,Math.abs(p[i*3]));f=Math.min(f,p[i*3+2]);}
-  const k=(M.RX+.013)/(w*.96),P=new Float32Array(n*3),W=new Array(n);for(let i=0;i<n;i++){P.set([M.hc[0]+p[i*3]*k,M.olhoY+(p[i*3+1]-D.olho)*k,M.hc[2]-M.RZ-.012+(p[i*3+2]-f)*k],i*3);W[i]=[[M.B.head,1]];}return fecha(M,id,P,W,tom);};
+const elmo=(id,M,tom)=>{const{D,p}=prontos[id],n=D.v,X=[];let f=9,b=-9,t=-9;for(let i=0;i<n;i++){const y=p[i*3+1];t=Math.max(t,y);if(y>D.olho-.03&&y<D.olho+.05)X.push(Math.abs(p[i*3]));if(y>D.olho-.01){f=Math.min(f,p[i*3+2]);b=Math.max(b,p[i*3+2]);}}
+  /* mede a casca e não o rebite da dobradiça; largura, altura e fundo cobrem o crânio cada um por si */
+  X.sort((a,b)=>a-b);const w=X[Math.floor(X.length*.60)],k=(M.RX+.016)/w,l=v=>clamp(v,k*.86,k*1.16),ky=l((M.hc[1]+M.RY+.016-M.olhoY)/(t-D.olho)),kz=l((2*M.RZ+.050)/(b-f));
+  const P=new Float32Array(n*3),W=new Array(n);for(let i=0;i<n;i++){P.set([M.hc[0]+p[i*3]*k,M.olhoY+(p[i*3+1]-D.olho)*ky,M.hc[2]-M.RZ-.016+(p[i*3+2]-f)*kz],i*3);W[i]=[[M.B.head,1]];}return fecha(M,id,P,W,tom);};
 /* a canela e o pé de baixo somem dentro da chapa; o joelho afina para entrar nela */
 const recolhePerna=(geo,topo,M)=>{const B=geo.attributes.position,SI=geo.attributes.skinIndex,SW=geo.attributes.skinWeight,b=M.B,d=new Uint8Array(B.count);for(let i=0;i<B.count;i++){let l=0;for(let k=0;k<4;k++)if([b.legL,b.kneeL,b.ankleL,b.legR,b.kneeR,b.ankleR].includes(V17[SI.getComponent(i,k)]))l+=SW.getComponent(i,k);const y=B.getY(i);if(l<.5||y>topo+.07)continue;d[i]=y<topo-.05?1:0;const c=M.pn[B.getX(i)<0?0:1](clamp(y,M.yA+.07,M.yL-.14)),q=mix(.80,1,ss(topo-.02,topo+.07,y));B.setX(i,c.x+(B.getX(i)-c.x)*q);B.setZ(i,c.z+(B.getZ(i)-c.z)*q);}
   B.needsUpdate=true;const I=geo.index.array,o=[];for(let t=0;t<I.length;t+=3)if(!(d[I[t]]&&d[I[t+1]]&&d[I[t+2]]))o.push(I[t],I[t+1],I[t+2]);geo.setIndex(o);};
@@ -159,7 +161,7 @@ const argola=(()=>{let m=null;return()=>{if(m)return m;
   const N=512,rep=8,R=.50,f=.088,h=new Float32Array(N*N),cob=new Uint8Array(N*N),tom=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/N*rep,v=y/N*rep;let a=-1,q=0;for(let j=Math.floor(v*2)-2;j<=Math.floor(v*2)+3;j++){const im=((j%2)+2)%2,o=im*.5;for(let i=Math.floor(u-o)-1;i<=Math.floor(u-o)+2;i++){const dx=u-i-o,dy=v-j*.5,d=Math.abs(hyp(dx,dy)-R);if(d<f){const z=Math.sqrt(f*f-d*d)*1.3+(im?-1:1)*dx*.34;if(z>a){a=z;q=V8.hash2((i+rep*4)%rep+j%2*.5,(j+rep*8)%(rep*2));}}}}
     h[y*N+x]=a<-.5?-.34:a;cob[y*N+x]=a<-.5?0:1;tom[y*N+x]=q;}
   const cv=()=>{const c=document.createElement('canvas');c.width=c.height=N;return c;},tx=(f,cor)=>{const c=cv(),x=c.getContext('2d'),I=x.createImageData(N,N);for(let i=0;i<N*N;i++){const q=f(i%N,i/N|0,i);I.data[i*4]=q[0];I.data[i*4+1]=q[1];I.data[i*4+2]=q[2];I.data[i*4+3]=255;}x.putImageData(I,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.flipY=false;if(cor)t.colorSpace=THREE.SRGBColorSpace;return t;};
-  const H=(x,y)=>h[((y+N)%N)*N+(x+N)%N],map=tx((x,y,i)=>{const k=cob[i]?clamp(.58+h[i]*1.1,.22,1)*(.88+.14*tom[i]):.07;return[142*k,142*k,141*k];},1),
+  const H=(x,y)=>h[((y+N)%N)*N+(x+N)%N],map=tx((x,y,i)=>{const k=cob[i]?clamp(.58+h[i]*1.1,.22,1)*(.88+.14*tom[i]):.13;return[196*k,195*k,192*k];},1),
     nor=tx((x,y)=>{const a=(H(x-1,y)-H(x+1,y))*N/rep/2*.8,b=(H(x,y-1)-H(x,y+1))*N/rep/2*.8,l=hyp(a,b,1);return[127.5+a/l*127.5,127.5+b/l*127.5,127.5+1/l*127.5];}),orm=tx((x,y,i)=>[255,cob[i]?96+50*tom[i]:245,cob[i]?190:0]);
   m=pinta(new THREE.MeshStandardMaterial({map,normalMap:nor,normalScale:new THREE.Vector2(1,1),roughnessMap:orm,metalnessMap:orm,roughness:1,metalness:1,vertexColors:true,side:THREE.DoubleSide}),0);return m;};})();
 /* ferrugem e fuligem em manchas largas, sem repetir */
@@ -180,7 +182,7 @@ const malha=(geo,M,F_,id)=>{const g0=veste(id,M),sol=prontos.camisaMalha.sol,A=g
     {const H=[];for(let i=0;i<p.length;i++)if(cl[i]<.1&&p[i][1]<M.yL+.26&&Z[i].length>4)H.push(i);for(let r=0;r<26;r++){const n=H.map(i=>{let x=0,y=0,z=0;for(const j of Z[i]){x+=p[j][0];y+=p[j][1];z+=p[j][2];}const q=Z[i].length;return[x/q,y/q,z/q];});H.forEach((i,q)=>{const k=.55*ss(M.yL+.26,M.yL+.14,p[i][1]);p[i]=[mix(p[i][0],n[q][0]*1.002,k),mix(p[i][1],n[q][1],k*.5),mix(p[i][2],n[q][2]*1.002,k)];});}}
     for(let r=0;r<10;r++){const n=L.map(i=>{const o={};for(const j of[i,i,...Z[i]])for(const[b,k]of w[j])o[b]=(o[b]||0)+k/(Z[i].length+2);return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>[+e[0],e[1]]);});L.forEach((i,q)=>{w[i]=n[q];});}}
   /* duas mangas: a de cima acaba no cotovelo, com a barra solta; a de baixo vai ao pulso */
-  for(let i=0;i<p.length;i++)if(cl[i]>.9){const[x,y,z]=p[i],c=M.br[x<0?0:1](y),d=y-(M.yE+.045),r=hyp(x-c.x,z-c.z),f=mix(1,Math.min(1,(Math.max(c.rx,c.rz)+.012)/r),.65*ss(M.yS-.10,M.yS-.20,y))*(d>0?1+.11*Math.exp(-d/.10)+.03*Math.sin(y*70+Math.atan2(x-c.x,z-c.z)):1);p[i]=[c.x+(x-c.x)*f,y,c.z+(z-c.z)*f];}
+  for(let i=0;i<p.length;i++)if(cl[i]>.9){const[x,y,z]=p[i],c=M.br[x<0?0:1](y),d=y-(M.yE+.045),r=hyp(x-c.x,z-c.z),f=mix(1,Math.min(1,(Math.max(c.rx,c.rz)+.012)/r),.86*ss(M.yS-.05,M.yS-.17,y))*(d>0?1+.11*Math.exp(-d/.10)+.03*Math.sin(y*70+Math.atan2(x-c.x,z-c.z)):1);p[i]=[c.x+(x-c.x)*f,y,c.z+(z-c.z)*f];}
   /* barra: o peso abre dobras largas */
   for(let i=0;i<p.length;i++)if(cl[i]<.1){const[x,y,z]=p[i],d=ss(M.yL+.16,M.yL-.14,y),c=cz(y),t=Math.atan2(x,z-c),f=1+d*(.022*Math.sin(t*7+.6)+.018*Math.sin(t*11+2.1));p[i]=[x*f,y,c+(z-c)*f];}
   {let b=9;for(let i=0;i<p.length;i++)if(cl[i]<.1)b=Math.min(b,p[i][1]);for(let i=0;i<p.length;i++)if(cl[i]<.1&&p[i][1]<b+.026)p[i][1]=b+.010;}
@@ -241,5 +243,5 @@ const _dr=V8.dress;V8.dress=function(k,sp,keep){const antes=meu;meu=k===P&&!V8.s
   if(X&&X.falta.length){const a=sp.armor;Promise.all([...new Set(X.falta)].map(carrega)).then(r=>{if(r.every(Boolean)&&(player.armor===a||!a)){P._v8key=null;equipArmor(player.armor);}});}
   return k;};
 {const o=V8.poseAll;let t=0;V8.poseAll=d=>{o(d);if((t-=d)<0){t=1;U.uGasto.value=V8.chapaDele.userData.u.uGasto.value;}};}
-return{FICHA,PECAS,prontos,carrega,T:{pinta,pesos,normais,solda,reparte,ruido,alisa,argola}};
+return{FICHA,PECAS,prontos,carrega,T:{pinta,pesos,normais,solda,reparte,ruido,alisa,argola,veste,pernas,elmo}};
 })();
