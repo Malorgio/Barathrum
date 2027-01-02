@@ -197,7 +197,9 @@
     /* ---- a porta: quatro tábuas numa dobradiça; fecha e tranca no sino da noite ---- */
     const porta=new THREE.Group(),[hx,hz]=mundo(dx-.5,D/2+.02);porta.position.set(hx,FL+.04,hz);porta.rotation.y=c.ry;
     for(let k=0;k<4;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(.245,2.0,.05),madF);m.position.set(.125+k*.25,1.02,0);porta.add(m);}for(const y of[.42,1.66]){const m=new THREE.Mesh(new THREE.BoxGeometry(.78,.055,.015),ferF);m.position.set(.45,y,.035);porta.add(m);}
-    porta.traverse(m=>{m.userData.keep=true;m.castShadow=true;});scene.add(porta);
+    porta.traverse(m=>{m.userData.keep=true;m.castShadow=true;});
+    /* a madeira e o ferro daqui leem a cor do vértice, e estas caixas não traziam nenhuma: a porta saía preta */
+    for(const m of porta.children){const n=m.geometry.attributes.position.count;m.geometry.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(.8),3));}scene.add(porta);
     for(const[x,z,r,l,f]of it){const[a,b]=mundo(x,z);addInteract('vila',a,b,r,l,f);}
     {const[a,b]=mundo(dx,d-.6);addInteract('vila',a,b,1.1,'Destrancar e sair',()=>{const[x,z]=mundo(dx,D/2+1.3);player.pos.set(x,0,z);V8.som&&V8.som('tabua',x,z,{v:.4,rate:.7,ref:4,legenda:'a tranca corre'});},{cond:()=>!info.aberta&&dentro(player.pos.x,player.pos.z)});}
     const G=[];for(const[m,l]of L)G.push(V8.junta(l,m,'vilaDentro',false));for(const o of G)scene.add(o);for(const s of soltos){scene.add(s);G.push(s);}G.push(porta);

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Fauna de Barathrum: estúdio</title>
+<!-- Servir o repositório (python3 -m http.server) e abrir /previas/fauna/index.html?b=lobo&p=senta. Usa o mesmo src/v8/44-fauna.js do jogo. -->
+<style>body{margin:0;background:#8a918f;overflow:hidden}canvas{display:block}</style><script type="importmap">{"imports":{"three":"../../three.module.js"}}</script>
+<script type="module">
+import * as T from '../../three.module.js';window.THREE=T;
+window.V8={clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),mix:(a,b,t)=>a+(b-a)*t,ss:(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}};
+const F0=async n=>(await (await fetch('../../src/v8/'+n+'.js',{cache:'no-store'})).text());
+(0,eval)('{const V8=window.V8,THREE=window.THREE;'+await F0('44-fauna')+'\n'+await F0('44b-fauna-posturas')+'\n'+await F0('44c-fauna-aves')+'}');
+const F=V8.fauna;F.fonte=async k=>new Uint8Array(await (await fetch('../../assets/fauna/'+k+'.bin',{cache:'no-store'})).arrayBuffer());
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;document.body.appendChild(r.domElement);
+const s=new T.Scene();s.background=new T.Color(0x9aa3a4);s.fog=new T.FogExp2(0x9aa3a4,.012);const c=new T.PerspectiveCamera(32,innerWidth/innerHeight,.05,200);
+s.add(new T.HemisphereLight(0xb8c6d0,0x5c4c38,1.5));const d=new T.DirectionalLight(0xffe6c0,3.4);d.position.set(3.2,5,3.6);d.castShadow=true;d.shadow.mapSize.set(2048,2048);Object.assign(d.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:20});d.shadow.bias=-.0006;d.shadow.normalBias=.012;s.add(d,d.target);
+const ch=new T.Mesh(new T.PlaneGeometry(80,80),new T.MeshStandardMaterial({color:0xb4b098,roughness:1}));ch.rotation.x=-Math.PI/2;for(const[q,n]of[['map','diff'],['normalMap','nor_gl']]){const x=new T.TextureLoader().load('../../assets/textures/aerial_grass_rock_'+n+'.jpg');x.wrapS=x.wrapT=T.RepeatWrapping;x.repeat.set(20,20);x.anisotropy=8;if(q==='map')x.colorSpace=T.SRGBColorSpace;ch.material[q]=x;}ch.receiveShadow=true;s.add(ch);
+window.E={T,F,r,s,c,d,L:[],async poe(k,o={}){const R=await new Promise((ok,ruim)=>{const R=F.novo(k,{...o,pronto:ok});F.traz(k).then(D=>{if(!D)ruim(Error(F.erro));});});R.g.position.set(o.x||0,0,o.z||0);R.g.rotation.y=o.a||0;s.add(R.g);this.L.push(R);return R;},
+ /* folha: cada casa é um bicho num movimento. L=[[nome,{pose},velocidade,segundos,giro]] */async folha(k,L,nc=4,o={}){this.limpa();const nl=Math.ceil(L.length/nc),w=innerWidth/nc,h=innerHeight/nl;r.setScissorTest(true);let i=0;for(const[n,po,v=0,t=2,a=1.25,m='']of L){const R=await this.poe(k,{tone:o.tone||0,a});R.seed=o.seed??2.3;R.x.lt=o.olha?1:99;if(m!=='morre')for(let q=0;q<t*30;q++)F.pose(R,v,1/30,{pasta:0,...po});else{for(let q=0;q<10;q++)F.pose(R,0,.05,{pasta:0});for(let q=0;q<t*30;q++)F.cai(R,1/30);}
+   const H=F.esp[k].H*(o.z||1),x=i%nc*w,y=innerHeight-(Math.floor(i/nc)+1)*h;r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);c.aspect=w/h;this.cam(H*.15,H*1.15,H*4.4,0,H*.62,0,o.f||30);r.render(s,c);s.remove(R.g);i++;}r.setScissorTest(false);r.setViewport(0,0,innerWidth,innerHeight);c.aspect=innerWidth/innerHeight;this.L.length=0;return i;},
+ limpa(){for(const R of this.L)s.remove(R.g);this.L.length=0;},cam(x,y,z,a,b,e,f=32){c.position.set(x,y,z);c.fov=f;c.updateProjectionMatrix();c.lookAt(a,b,e);},foto(){r.render(s,c);return r.info.render.triangles+' '+r.info.render.calls;}};window.pronto=1;
+</script>
