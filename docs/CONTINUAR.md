@@ -33,6 +33,8 @@ Atualizado em 01/01/2027. Leia este arquivo primeiro. **Status do dia, o que est
 
 Tudo se trabalha aqui e se instala no **Barathrum**; o Barathrum-novo e o Muse não recebem mais nada. O trabalho do Muse (`muse-revisao`) já está dentro de `interface/redesenho`. Três conversas andam ao mesmo tempo, cada uma no seu branch e nos seus arquivos: a interface (`interface/redesenho`, a única que instala o app), o esqueleto (`teste/esqueleto`) e o rosto (`teste/rosto`). Juntar os branches, e levar à `main`, só por ordem de Felipe. Interface: [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md).
 
+**Armaduras e vestes (02/01):** todas as peças do catálogo foram refeitas no ramo `teste/armaduras`, com fotos de ícone e corpo. Estado, contas e o que falta: [AUDITORIA-VESTES.md](AUDITORIA-VESTES.md). Fora da `main` até Felipe mandar.
+
 **Padrão comum (ordem de Felipe, 01/01):** corpo, rosto, armas e armaduras têm de casar em modelagem, textura e movimento. Regras, donos e a prova conjunta em [PADRAO-VISUAL.md](PADRAO-VISUAL.md). Conversas de modelo: `teste/esqueleto`, `teste/rosto`, `teste/itens-raros` e `teste/armaduras`. O rosto já está junto de `interface/redesenho`.
 
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui

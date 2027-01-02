@@ -1,3 +1,1 @@
-vestes-avulsas
-vestes-couros
-vestes-raras
+vestes-prova-c

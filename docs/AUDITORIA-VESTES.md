@@ -3,10 +3,58 @@
 Fotos de antes, no jogo, com frente, lado e costas: [armaduras, mulher](vestes/hoje-armaduras.jpg), [peças, folha 1](vestes/hoje-pecas-1.jpg), [peças, folha 2](vestes/hoje-pecas-2.jpg). São do corpo anterior à cabeça nova.
 "Não aparece na foto" quer dizer só isso: pode ser a peça ou o roteiro. Falta conferir à mão. As fichas de ícone estão em [ITENS-ROUPAS](ITENS-ROUPAS.md).
 
+## Estado final (02/01/2027)
+
+Quadros de ícone e corpo, no jogo: [1](vestes/quadro-1.jpg), [2](vestes/quadro-2.jpg), [3](vestes/quadro-3.jpg), [4](vestes/quadro-4.jpg), [5](vestes/quadro-5.jpg), [6](vestes/quadro-6.jpg). Movimento das raras: [bispo e vigília](vestes/movimento-bispo-vigilia.jpg), [caçador e sineiro](vestes/movimento-cacador-sineiro.jpg).
+
+- **Código:** `41e-vestes.js` (qual molde e qual cor cada peça usa), `41f-panos.js` (capa, capuz, gola, saia, cano de bota), `41g-avulsas.js` (ornamentos e peças soltas). Moldes reduzidos dos modelos de Felipe por `ferramentas/vestes`, um arquivo por molde, lido só quando a peça é vestida.
+- **Fora do catálogo, sem peça nova:** couraça de ogro, gibão de peles e as avulsas retiradas em `89zz5-catalogo.js`.
+
+| Armadura | triângulos da pessoa | desenhos |
+|---|---:|---:|
+| Trapos | 75.525 | 14 |
+| Camisa de malha | 80.183 | 15 |
+| Malha | 81.948 | 16 |
+| Peitoral | 84.192 | 15 |
+| Couro | 85.066 | 15 |
+| Gibão acolchoado | 85.441 | 15 |
+| Couraça do quinto | 87.632 | 16 |
+| Cordame | 88.328 | 16 |
+| Couro reforçado | 91.175 | 17 |
+| Talas | 92.844 | 17 |
+| Malha do sineiro | 95.789 | 17 |
+| Meia armadura | 96.568 | 17 |
+| Manto de neve | 101.753 | 17 |
+| Couro batido | 99.013 | 18 |
+| Caçador | 102.399 | 18 |
+| Linotórax | 103.101 | 15 |
+| Manto de pele | 103.149 | 15 |
+| Placa enferrujada | 104.854 | 18 |
+| Completa | 110.071 | 19 |
+| Placa | 110.664 | 19 |
+| Loriga da Coorte | 114.727 | 19 |
+| Escamas | 117.944 | 18 |
+| Hábito da vigília | 118.543 | 18 |
+| Armadura do bispo | 118.458 | 20 |
+| Lamelar | 133.262 | 18 |
+
+Números tirados no homem, menos a malha, tirada na mulher, e os dois mantos.
+
+**O que não está bom ou não foi medido**
+- **FPS não foi medido.** Os testes neste Mac estão parados até a conversa principal avisar. A conta de triângulos subiu em todas as peças contra a versão antiga.
+- Só o jogador veste as peças novas. Os outros personagens seguem com as antigas: 16 mil triângulos por pessoa pesam demais numa rua cheia.
+- O retrato redondo da tela desenha só o corpo e a chapa antiga; não mostra molde, elmo nem capa novos. O arquivo é da interface (`89zzz04-retrato.js`).
+- Lamelar, vigília e escamas ainda são as capas mais escuras, mesmo depois de clareadas.
+- A mochila mostra só os ícones pintados, sem boneco: nada a trocar ali.
+- **Longe do ícone:** os trapos são túnica remendada, não casaco longo; a capa de chuva não tem mangas; a capa de névoa não é translúcida; o peitoral não tem o lavrado; a placa enferrujada tem pouca ferrugem; nasal e celada usam o mesmo molde.
+- A prova de movimento cobre placa, malha, couro reforçado, lamelar, bispo, vigília, caçador, sineiro e os três pilotos. As outras só foram vistas paradas.
+- A cintura das saias das raras foi fechada depois da prova de movimento; parada, está certa.
+- A máscara da vigília tem bico, como manda a descrição; o ícone não mostra o bico.
+
 ## Pilotos
 
 [Prancha: ícone, antes e depois](vestes/pilotos.jpg). Movimento: [malha](vestes/movimento-camisamalha.jpg), [quinto](vestes/movimento-quinto.jpg), [gibão](vestes/movimento-acolchoada.jpg).
-**Felipe disse sim em 02/01/2027.** O resto segue por grupo, ainda em teste.
+**Felipe disse sim em 02/01/2027.** O resto foi feito depois, por grupo: ver o estado final acima.
 
 | Peça | triângulos da pessoa, antes | depois | desenhos, antes | depois |
 |---|---|---|---|---|
@@ -16,7 +64,7 @@ Fotos de antes, no jogo, com frente, lado e costas: [armaduras, mulher](vestes/h
 
 FPS não foi medido. Cada peça é um arquivo à parte (2,7 a 3,1 MB no gibão e no quinto), lido só quando é vestida.
 
-O que não está bom ou não foi visto:
+O que não estava bom nos pilotos, naquele dia:
 - só o jogador veste as peças novas; outras pessoas, a figura do inventário e o retrato seguem com as antigas ou não foram vistos;
 - agachar e montar não foram provados: o roteiro não conseguiu abaixar a pessoa;
 - mulher na prancha só de frente; movimento na mulher só com a malha; os cinco povos não foram vistos;
