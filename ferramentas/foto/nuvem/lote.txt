@@ -1,1 +1,4 @@
-raros-console
+raros-comuns-a
+raros-comuns-b
+raros-escudos
+globos
