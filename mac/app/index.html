@@ -98487,12 +98487,12 @@ joias:{
   const PE=V8.PECAS,E=V8.esq72;if(!PE||!E||!V8.encaixes)break joias;
   /* matéria: [cor, metal, aspereza] */
   const MT={ouro:[0x9a7436,1,.42],ferro:[0x6e6c68,1,.48],prata:[0x8f8b82,1,.38],estanho:[0x7c7a74,1,.52],latao:[0x8a6a3a,1,.50],osso:[0xb0a284,0,.60],crina:[0x3a2a1a,0,.90],couro:[0x2c1d12,0,.75],tira:[0x4a3222,0,.80],pedra:[0x3a1014,0,.22],cinza:[0x6a6660,0,.20],sal:[0xb8aea6,0,.40]};
-  for(const k in MT){const c=new T3.Color(MT[k][0]);MT[k]=[c.r,c.g,c.b,MT[k][1],MT[k][2]];}
+  /* o jogo clareia cada material escuro pela cor dele (V8.fixAlbedo); aqui a cor mora no vértice, e cada matéria passa pelo mesmo ajuste antes de virar vértice */
+  for(const k in MT){const m=new T3.MeshStandardMaterial({color:MT[k][0],metalness:MT[k][1],roughness:MT[k][2]});if(V8.fixAlbedo)V8.fixAlbedo(m);const c=m.color;MT[k]=[c.r,c.g,c.b,m.metalness,m.roughness];m.dispose();}
   /* joia: [matéria, pedra] */
   const PR={peCinza:['ferro','cinza'],peSal:['tira','sal'],peCulpa:['ferro'],sininho:['latao']},DI={diLuto:['estanho'],diRainha:['ouro','pedra'],diPeregrino:['tira']};
   const mat=new T3.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:1,roughness:1,side:T3.DoubleSide});
-  mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aMR;varying vec2 vMR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMR=aMR;')
-      /* a joia fica a milímetros da pele e caía na sombra do próprio corpo: a sombra é lida 2,5 cm para fora */.replace('#include <shadowmap_vertex>','#ifdef USE_SHADOWMAP\nworldPosition.xyz+=inverseTransformDirection(transformedNormal,viewMatrix)*.025;\n#endif\n#include <shadowmap_vertex>');
+  mat.userData.v8a=true;mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aMR;varying vec2 vMR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMR=aMR;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vMR;').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=vMR.y;').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=vMR.x;');};
   mat.customProgramCacheKey=()=>'joias';
   /* até onde vai a superfície na altura y e no rumo a, a partir do eixo (0,cz). Só olha os triângulos da faixa [y0,y1] */
