@@ -9,12 +9,32 @@
    passa da grossura do cabo (lâmina, cabeça, guarda) cresce com CHEIO.
    Dano, alcance, peso, preço e save não mudam. */
 {
+  /* CLASSES. Felipe (02/01/2027): o ícone é encurtado para caber no quadro; quem manda na medida é o nome da arma, "com
+     diferenças claras entre adagas, espadas curtas, longas, montantes", e "a mesma coisa para machados".
+     Peça real x 1,18. [onde divide (cm do modelo), lâmina ou cabeça (m), cabo (m), largura, grossura]
+     Na espada divide logo acima da guarda: a lâmina alonga sem esticar guarda nem punho. No machado, logo abaixo da cabeça. */
+  const CLASSE = {
+    /* adaga: lâmina de um palmo a um palmo e meio */
+    estilete: [4, .27, .15, .95, 1], adaga: [3, .27, .14, 1.25, 1.1], punhal: [3.4, .31, .15, 1, 1], misericordia: [3.4, .35, .15, .95, 1],
+    /* faca longa */
+    seax: [2, .41, .16, 1, 1], facao: [2, .52, .16, 1, 1],
+    /* espada curta: do quadril ao joelho */
+    espadaQuebrada: [3.4, .50, .18, 1, 1], gladio: [2, .60, .18, 1.02, 1], espada: [3, .64, .18, 1.5, 1.25],
+    /* espada de uma mão */
+    falcione: [3.4, .84, .19, 1.15, 1.1], khopesh: [3, .70, .28, 1.05, 1], sabre: [3, .92, .20, 1.05, 1], espadaArmar: [4, .94, .22, 1.15, 1.15], bispoEspada: [4, .98, .23, 1.08, 1.1],
+    /* longa: punho para duas mãos, lâmina até o peito de quem a finca no chão */
+    espadaLonga: [4, 1.18, .37, 1.32, 1.25],
+    /* montante: quase a altura da pessoa */
+    dragaoGarra: [8, 1.44, .54, 1.08, 1.05],
+    /* machados: de cinto, de guerra, de duas mãos, dinamarquês */
+    machadinha: [.5, .19, .31, .82, .85], machado: [17, .42, .74, 1, 1], casteloMachado: [40, .55, 1.07, 1.08, 1.05], machadoDanes: [38, .60, 1.32, 1.10, 1]
+  };
   /* comprimento de ponta a ponta, em metros, no corpo de 2,07 m */
   const ALVO = {
     adaga: .42, misericordia: .48, punhal: .45, estilete: .44, seax: .54, facao: .64, gancho: .34, foice: .54,
     espada: .82, gladio: .74, espadaArmar: 1.06, sabre: 1.06, falcione: .98, khopesh: .92, bispoEspada: 1.10, espadaQuebrada: .64,
     espadaLonga: 1.32, dragaoGarra: 1.82,
-    machadinha: .54, machadoLenha: .70, machadoLenhador: 1.10, martelo: .46, enxo: .60, clava: .86, porrete: .80, estrela: .80, macaGuerra: .92, badalo: 1.02,
+    machadinha: .54, machadoLenha: .86, machadoLenhador: 1.10, martelo: .46, enxo: .60, clava: .86, porrete: .80, estrela: .80, macaGuerra: .92, badalo: 1.02,
     machado: 1.12, maca: .98, mangual: 1.05, marteloGuerra: 1.32, picareta: 1.20, casteloMachado: 1.62, machadoDanes: 1.76, bicoCorvo: 1.78,
     lanca: 2.40, montanhaLanca: 2.65, alabarda: 2.42, glaive: 2.40, voulge: 2.28, foiceGuerra: 2.25, forcado: 1.90, arpao: 2.16,
     partasana: 2.52, bordao: 1.98, cajado: 1.88, remo: 1.95, pa: 1.48, enxada: 1.55,
@@ -23,12 +43,14 @@
   /* quanto a lâmina ou a cabeça enche além do comprimento: [largura, grossura] */
   const CHEIO = {
     /* as de duas mãos de 41d-pesadas já nascem na proporção certa */
-    espadaLonga: [1.60, 1.45], badalo: [1.0, 1.0], mangual: [1.0, 1.0],
+    badalo: [1.0, 1.0], mangual: [1.0, 1.0],
     glaive: [1.08, 1.25], voulge: [1.14, 1.30], foiceGuerra: [.88, 1.30], partasana: [.95, 1.20], montanhaLanca: [1.15, 1.25],
     lanca: [1.35, 1.30], arpao: [1.0, 1.15], remo: [.95, 1.0], enxada: [.90, .95], forcado: [1.25, 1.1]
   };
   /* de duas mãos e compridas demais para pender do braço: vão ao ombro, como o montante */
   for (const id of ['casteloMachado', 'marteloGuerra']) if (V8.ARMAS[id]) V8.ARMAS[id][3] = 'alto';
+
+  for (const id in CLASSE) ALVO[id] = CLASSE[id][1] + CLASSE[id][2];
 
   const RC = .026, KC = 1.06, altura = 2.07, tabela = [], lim = (x, a, b) => Math.max(a, Math.min(b, x));
   const mede = g => { g.computeBoundingBox(); const b = g.boundingBox; return Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); };
@@ -40,21 +62,25 @@
     if (feitas.has(g)) return; feitas.add(g);
     const alvo = ALVO[id], M = V8.ARMAS[id]; if (!alvo || !M) return;
     const medido = mede(g); if (!(medido > .05)) return;
-    const k = lim(alvo / medido, .70, 2.3);
+    const k = lim(alvo / medido, .70, 2.3), D = CLASSE[id];
+    /* a pega é a origem, a ponta aponta para -y. Duas escalas: ky para o lado do cabo, kp para o lado da ponta */
+    let ky = k, kp = k, y0 = 0;
+    if (D) { const b = g.boundingBox; y0 = -(D[0] - M[1]) / 100; const guarda = /machad/.test(id) || id === 'casteloMachado' ? y0 : M[1] / 100; ky = D[2] / (b.max.y - guarda); kp = (D[1] - (guarda - y0) * ky) / (y0 - b.min.y); }
+    const eixo = y => y >= y0 ? y * ky : y0 * ky + (y - y0) * kp;
     if (fator[id] === undefined) {
       fator[id] = k; tabela.push({ id, medido, final: medido * k, fator: k });
       /* a segunda mão anda com o cabo; a pega [1] é a origem e fica */
-      if (M[2] && !arco(id)) M[2] = [M[1] + (M[2][0] - M[1]) * k, M[1] + (M[2][1] - M[1]) * k];
+      if (M[2] && !arco(id)) M[2] = M[2].map(v => M[1] - eixo(-(v - M[1]) / 100) * 100);
     }
     if (arco(id)) return; /* o arco cresce na malha, com a corda (abaixo) */
-    const c = CHEIO[id] || [1, 1], kz = k * c[0], kx = k * c[1], p = g.attributes.position, n = g.attributes.normal, pd = g.attributes.pd;
+    const c = CHEIO[id] || [1, 1], kz = D ? D[3] : k * c[0], kx = D ? D[4] : k * c[1], p = g.attributes.position, n = g.attributes.normal, pd = g.attributes.pd;
     /* dentro do raio do cabo quase nada muda; daí para fora cresce inteiro */
     const sc = (r, q) => r <= RC ? KC : (RC * KC + (r - RC) * q) / r;
     for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z), sx = sc(r, kx), sz = sc(r, kz);
-      p.setXYZ(i, x * sx, y * k, z * sz);
-      if (n) { const a = n.getX(i) / sx, b = n.getY(i) / k, d = n.getZ(i) / sz, h = Math.hypot(a, b, d) || 1; n.setXYZ(i, a / h, b / h, d / h); }
-      if (pd && pd.getX(i) > .5) { const X = pd.getY(i), Z = pd.getW(i), R = Math.hypot(X, Z); pd.setXYZW(i, pd.getX(i), X * sc(R, kx), pd.getZ(i) * k, Z * sc(R, kz)); }
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z), sx = sc(r, kx), sz = sc(r, kz), sy = y >= y0 ? ky : kp;
+      p.setXYZ(i, x * sx, eixo(y), z * sz);
+      if (n) { const a = n.getX(i) / sx, b = n.getY(i) / sy, d = n.getZ(i) / sz, h = Math.hypot(a, b, d) || 1; n.setXYZ(i, a / h, b / h, d / h); }
+      if (pd && pd.getX(i) > .5) { const X = pd.getY(i), Z = pd.getW(i), R = Math.hypot(X, Z); pd.setXYZW(i, pd.getX(i), X * sc(R, kx), eixo(pd.getZ(i)), Z * sc(R, kz)); }
     }
     p.needsUpdate = true; if (n) n.needsUpdate = true; if (pd) pd.needsUpdate = true;
     g.computeBoundingBox(); g.computeBoundingSphere();
@@ -92,5 +118,5 @@
   try { if (V8.buildShield && player.shieldType) V8.buildShield(player.shieldType); } catch (e) {}
   try { if (typeof backBow !== 'undefined' && backBow) { const f = fatorArma('arco'); backBow.traverse(o => { if (o.isMesh && o.userData.arma === 'arco') o.scale.setScalar(f); }); } } catch (e) {}
 
-  V8.escalaArmas = { altura, ALVO, CHEIO, fatorArma, fatorEscudo, tabela };
+  V8.escalaArmas = { altura, CLASSE, ALVO, CHEIO, fatorArma, fatorEscudo, tabela };
 }

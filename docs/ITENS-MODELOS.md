@@ -123,3 +123,22 @@ Felipe: "achei as armas mal modeladas", "texturas mais bem resolvidas e modelos 
 - Metal das raras e comuns mais escuro e com menos mancha; chanfro de lâmina com luz corrida, sem facetas; penas em folha, foscas.
 - Ainda abaixo do ícone: o montante tem espinhos mais regulares e menos camadas; a cabeça do martelo é menor; arcos, bestas, lanças e cabos comuns só mudaram de cor.
 - Visto só na bancada de modelos. No jogo, ainda não; fluidez não medida.
+
+## Medida por classe (02/01/2027, em teste)
+Felipe: o ícone é encurtado para caber no quadro. Ele manda na forma e no material; a medida vem do nome da arma, com diferença clara entre as classes. Vale para espadas e machados. Substitui os tamanhos da seção anterior nestas armas. Tabela `CLASSE` em `src/v8/89zzz21-escala-armas.js`, corpo de 2,07 m; lâmina e cabo têm escala separada.
+
+| Classe | Armas | Comprimento |
+|---|---|---:|
+| Adaga | adaga, estilete, punhal, misericórdia | 0,41 a 0,50 m |
+| Faca longa | seax, facão | 0,57 e 0,68 m |
+| Espada curta | gládio, curta de milícia (a quebrada tem 0,68) | 0,78 e 0,82 m |
+| Uma mão | khopesh, falcione, sabre, de armar, do fundador | 0,98 a 1,21 m |
+| Longa | espada longa (lâmina 1,18, cabo 0,37) | 1,55 m |
+| Montante | Morgathil | 1,98 m |
+| Machadinha | | 0,50 m |
+| Machado de lenha | | 0,86 m |
+| Machado de guerra | | 1,16 m |
+| Machado de duas mãos | | 1,62 m |
+| Machado dinamarquês | | 1,92 m |
+
+Dano, alcance e duração iguais. Visto na bancada; no jogo ainda não.
