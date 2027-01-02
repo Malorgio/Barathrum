@@ -63,7 +63,6 @@ Prancha: `previas/itens/prancha-aneis.jpg`. Fotos dos modelos usadas no catálog
 - esc_porta: forma e cor certas, falta a mancha de uso do ícone.
 - machadoLenhador: tiras de couro um pouco soltas da cabeça.
 - Arcos: guardados, continuam na mão esquerda. A causa parece estar em `89zz4-gestos.js`, que só guarda arma presa ao pulso direito. Avisado à conversa do esqueleto.
-- Redondo, broquel, pavês e tampa de barril não se parecem com o ícone; não têm raridade e ficaram fora desta tarefa.
 - Quadros por segundo não medidos.
 
 `conferir` (02/01/2027): nada de fora. `tabela`: 3 buracos, os apitos do drake, da quimera e do cavalo de chama, sem preço.
@@ -88,3 +87,12 @@ Coroas, elmos, luvas, botas, capas e armaduras de corpo estão com `teste/armadu
 | casteloMachado | 5292 | 3584 | dragaoGarra | 9036 | 10070 |
 
 Soma das 24: 137548 antes, 114720 agora. machadoLenhador: 2620 agora, sem medida de antes. Quadros por segundo não medidos.
+
+## Mudança de rumo de Felipe (02/01/2027)
+
+"Só faça os 3D de itens vestíveis que aparecerão no personagem. Os itens não devem cair no chão, apenas ser indicados por globos de luz. Concentre os esforços em armas, roupas, armaduras e elmos."
+
+- **Chão:** nenhum item tem modelo no chão. Queda, largada da bolsa e item solto pelo mundo mostram só o globo, no ponto exato de pegar (`89zq-globos.js`, `89zz5-catalogo.js`). Erva e planta de colher continuam como planta. As colunas "no chão" das pranchas antigas não valem mais.
+- **Armas comuns e escudos:** 18 armas e 4 escudos refeitos pelo ícone em `41d-comuns.js`, de 550 a 4.934 triângulos, uma chamada de desenho cada. Funda e tocha ficaram como estavam: são montadas e animadas em `89zzf-funda.js` e `89zzq-corpo-vivo.js`.
+- **Roupas, armaduras e elmos:** com `teste/armaduras`.
+- Nas hastes longas a cabeça é menor que a do ícone: o ícone encurta o cabo para caber no quadro.
