@@ -5,7 +5,7 @@
    Tamanho de escudo de verdade, em metros de altura. Vale para o herói e para quem mais usa escudo. */
 escudoNaMao:{
   if(!V8.escudoMalha||!P||!P.J||!P.J.wristL||!P.shield){console.warn('escudo sem mão');break escudoNaMao;}
-  const {clamp,mix,ss}=V8,ALT={broquel:.42,pequeno:.80,grande:1.12,torre:1.24,redondo:.84,barril:.72,porta:.86},CIMA={grande:-.20,torre:-.22,pequeno:-.06},M={};V8.escudoAlt=ALT;
+  const {clamp,mix,ss}=V8,/* no corpo de 2,07 m */ALT={broquel:.48,pequeno:.90,grande:1.28,torre:1.38,redondo:1.0,barril:.84,porta:1.12},CIMA={grande:-.20,torre:-.19,pequeno:-.06},M={};V8.escudoAlt=ALT;
   const mede=(g,id)=>M[id+g.uuid]||(M[id+g.uuid]=(()=>{const p=g.attributes.position;let a=1e9,b=-1e9,c=-1e9;for(let i=0;i<p.count;i++){const y=p.getY(i);a=Math.min(a,y);b=Math.max(b,y);}const cy=(a+b)/2,h=b-a;for(let i=0;i<p.count;i++)if(Math.hypot(p.getY(i)-cy,p.getZ(i))<h*.10)c=Math.max(c,p.getX(i));return{cy,k:(ALT[id]||.8)/h,c:c>-1e8?c:0};})());
   const cabo=new THREE.CylinderGeometry(.013,.013,.15,8),couro=new THREE.MeshStandardMaterial({color:0x2e1f14,roughness:.9}),pe=new THREE.BoxGeometry(.040,.016,.020);
   const punho=(m,q)=>{const h=new THREE.Group(),c=new THREE.Mesh(cabo,couro);h.add(c);for(const s of[-1,1]){const t=new THREE.Mesh(pe,couro);t.position.set(-.018,s*.068,0);h.add(t);}h.scale.setScalar(1/q.k);h.position.set(-m.position.x/q.k,-m.position.y/q.k,0);m.add(h);};

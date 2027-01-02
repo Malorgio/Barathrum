@@ -96,3 +96,22 @@ Soma das 24: 137548 antes, 114720 agora. machadoLenhador: 2620 agora, sem medida
 - **Roupas, armaduras e elmos:** com `teste/armaduras`.
 - Nas hastes longas a cabeça é menor que a do ícone: o ícone encurta o cabo para caber no quadro.
 - **Escudos, segunda volta (Felipe: "e escudos"):** aro chato rebitado, corpo abaulado, ferro escuro, tábuas desiguais, lascas e riscos. Redondo 6.516 triângulos, tampa 5.092, pavês 4.268, porta 3.724, broquel 3.380. Ficou abaixo do ícone: o ferro é liso, sem as marcas de martelo, e a madeira é menos gasta.
+
+## Tamanho das armas e dos escudos no corpo (02/01/2027, em teste)
+
+O corpo tem 2,07 m. `89zzz21-escala-armas.js` encolhia as armas até 22%, para medidas de gente de 1,75 m. Agora o alvo é a peça real vezes 1,18, e as de duas mãos ficam no alto da faixa. A conta entra na geometria: mão, costas, bainha, inimigo e segunda mão leem a mesma medida. O cabo quase não engrossa (6%).
+
+| Arma, em metros | antes | agora |
+|---|---|---|
+| Montante | 1,35 | 1,82 |
+| Machado de duas mãos | 1,12 | 1,62 |
+| Machado dinamarquês | 1,25 | 1,76 |
+| Martelo de guerra | 0,78 | 1,32 |
+| Machado de guerra | 0,75 | 1,12 |
+| Maça de flange | 0,60 | 0,98 |
+| Picareta de guerra | 0,80 | 1,20 |
+| Bico de corvo | 1,45 | 1,78 |
+| Alabarda | 1,95 | 2,42 |
+| Remo | 0,87 | 1,95 |
+
+Escudos: broquel 0,42 para 0,48; redondo 0,84 para 1,00; pavês 1,24 para 1,38; tampa 0,72 para 0,84; porta 0,86 para 1,12; pequeno 0,80 para 0,90; grande 1,12 para 1,28. O machado de duas mãos e o martelo de guerra passam a descansar no ombro. Fotos: `proporcao`.

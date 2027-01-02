@@ -67,3 +67,22 @@ grava('golpes-3p', [{"js": VISTA % 3, "t": 300}] + sum([folha(f'3p-{i+1:02d}', a
 grava('golpes-1p', [{"js": VISTA % 1, "t": 300}] + sum([folha(f'1p-{i+1:02d}', a, t, c, p, 'null', T1) for i, (a, t, c, p) in enumerate(F1) if not SO or a in SO], []))
 grava('golpes-jogo', [{"js": JOGA, "n": "jogo", "t": 300}])
 grava('golpes-filme', [{"js": VISTA % 3, "t": 300}, {"js": FILME, "t": 50}] + sum([filme(f'f{i+1:02d}', a, c, p, A) for i, (a, t, c, p) in enumerate(F3) if a in ('espada', 'machado', 'lanca')], []))
+
+# armas de duas mãos (89zzzz-golpes-zpesadas) e o tamanho de cada arma e escudo no corpo (89zzz21-escala-armas)
+FP = [('dragaoGarra', 'Montante, 1º golpe', 1, 0), ('dragaoGarra', 'Montante, 2º golpe', 2, 0), ('dragaoGarra', 'Montante, fecho e pesado', 1, 1),
+      ('casteloMachado', 'Machado de duas mãos, golpe leve', 1, 0), ('marteloGuerra', 'Martelo de guerra, golpe pesado', 1, 1),
+      ('alabarda', 'Alabarda, 1º golpe', 1, 0), ('alabarda', 'Alabarda, golpe pesado', 1, 1)]
+PROP = r"""window.__prop=async(tit,L,cols)=>{const g=__k.getContext('2d'),S=renderer.domElement,rows=Math.ceil(L.length/cols),W=1920/cols,H=(1080-44)/rows;__k.style.display='none';g.fillStyle='#14110e';g.fillRect(0,0,1920,1080);g.fillStyle='#e8dcc0';g.font='26px Alegreya,serif';g.fillText(tit,16,32);const R=[];
+ const mede=o=>{const b=new THREE.Box3().setFromObject(o),z=b.getSize(new THREE.Vector3());return+Math.max(z.x,z.y,z.z).toFixed(2);};
+ for(let i=0;i<L.length;i++){const[id,esc]=L[i];if(esc){player.kit['esc_'+esc]=1;V8.escudos.poe(esc);}await __arma(id);await w2(900);__an=-.55;await w2(400);renderer.render(scene,camera);const h=S.height,w=Math.min(S.width,h*W/H),x=(i%cols)*W,y=44+(i/cols|0)*H;g.drawImage(S,(S.width-w)/2,0,w,h,x+1,y+1,W-2,H-2);g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x+1,y+1,W-2,24);g.fillStyle='#fff';g.font='16px sans-serif';const nome=esc||WEAPONS[id].name;g.fillText(nome,x+7,y+18);
+  const e=V8.escalaArmas,m=P.sword.children.find(o=>o.isMesh),b=m&&m.geometry.boundingBox;R.push([esc||id,esc?mede(P.shield):b?+(Math.max(b.max.y-b.min.y,b.max.z-b.min.z)*m.scale.x).toFixed(2):0,+(new THREE.Box3().setFromObject(esc?P.shield:P.sword).min.y-P.g.position.y).toFixed(2)]);__an=null;}
+ __k.style.display='block';{const m=document.createElement('canvas');m.width=1600;m.height=900;m.getContext('2d').drawImage(__k,0,0,1600,900);window.__img=m.toDataURL('image/jpeg',.78).split(',')[1];}return[V8.escalaArmas&&V8.escalaArmas.altura,R,__er.slice(0,4)];};return typeof __prop"""
+def prop(n, tit, L, cols=6):
+    return [{"n": n, "js": f"return await __prop({json.dumps(tit)},{json.dumps(L)},{cols})", "t": 350}] + [{"js": f"const s=__img.slice({i}*60000,{i+1}*60000);return s?'IMG {n} {i} '+s+' FIM':''", "t": 20} for i in range(9)]
+duas = ['dragaoGarra', 'espadaLonga', 'casteloMachado', 'machadoDanes', 'marteloGuerra', 'machado', 'maca', 'picareta', 'bicoCorvo', 'mangual', 'alabarda', 'glaive']
+uma = ['espada', 'espadaArmar', 'sabre', 'falcione', 'gladio', 'adaga', 'facao', 'clava', 'estrela', 'macaGuerra', 'machadinha', 'badalo']
+hastes = ['lanca', 'montanhaLanca', 'voulge', 'foiceGuerra', 'partasana', 'arpao', 'bordao', 'arco', 'arcoLongo', 'arcoComposto', 'besta', 'bestaLeve']
+ESCU = ['redondo', 'broquel', 'torre', 'barril', 'grande', 'pequeno']
+grava('proporcao', [{"js": VISTA % 3, "t": 300}, {"js": PROP, "t": 50}] + prop('prop-1', 'Armas de duas mãos no corpo', [[i, 0] for i in duas]) + prop('prop-2', 'Armas de uma mão no corpo', [[i, 0] for i in uma]) + prop('prop-3', 'Hastes, arcos e bestas no corpo', [[i, 0] for i in hastes]) + prop('prop-4', 'Escudos no corpo', [['espada', e] for e in ESCU], 3))
+grava('pesadas-3p', [{"js": VISTA % 3, "t": 300}] + sum([folha(f'ps3-{i+1}', a, t, c, p, A) for i, (a, t, c, p) in enumerate(FP)], []))
+grava('pesadas-1p', [{"js": VISTA % 1, "t": 300}] + sum([folha(f'ps1-{i+1}', a, t + ', primeira pessoa', c, p, 'null', T1) for i, (a, t, c, p) in enumerate(FP)], []))

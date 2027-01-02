@@ -38,3 +38,15 @@ Arco, besta e funda (atiram), golpe em cima do cavalo e inimigos seguem com a an
 
 - Console: `golpe 1`, `golpe 2` e `golpe 3` prendem numa das três; `golpe sorteio` volta ao normal.
 - Fotos: `ferramentas/foto/gestos/golpes.py` gera os roteiros `golpes-3p` e `golpes-1p` (fotos), `golpes-jogo` (golpes jogados, com dano) e `golpes-filme` (quadro a quadro) em `ferramentas/foto/nuvem/`. O relógio é de mentira, então a pose sai certa mesmo em máquina lenta.
+
+## Armas de duas mãos (02/01/2027, em teste)
+
+Pedido de Felipe: peso visual, animação própria e tamanho de arma pesada. Código: `src/v8/89zzzz-golpes-zpesadas.js`, 20 desenhos novos, sorteados pelo mesmo saco.
+
+| Família | Armas | Leve | Pesado |
+|---|---|---|---|
+| Montante | montante | talho largo; volta larga; fecho | racha de cima, roda sobre a cabeça, estocada com o corpo |
+| Marreta | machado, machado de duas mãos, machado dinamarquês, maça, martelo de guerra, picareta, bico de corvo | cai do ombro direito, golpe de lenhador, cai do ombro esquerdo | marretada, roda e despenca, arranca de baixo |
+| Lâmina de haste | alabarda, glaive, voulge, foice de guerra, partasana | talho ou varrida; estocada; talho ou varrida | racha de cima, roda sobre a cabeça, engancha e sobe |
+
+A arma sobe devagar até 28% do golpe, chega à frente entre 41% e 43%, passa do alvo e fica embaixo até 80%. Duração, dano, alcance e fôlego são os de antes. Com a tocha na outra mão valem os golpes antigos. Fotos: `pesadas-3p` e `pesadas-1p`.

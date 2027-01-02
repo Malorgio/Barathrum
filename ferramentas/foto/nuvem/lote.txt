@@ -1,3 +1,7 @@
+proporcao
+pesadas-3p
+pesadas-1p
+golpes-jogo
 raros-escudos
 globos
 raros-comuns-a
