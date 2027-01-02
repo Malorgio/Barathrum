@@ -1,5 +1,1 @@
-ui-unica
-ui-mundo
-ui-pausa
-ui-nova
-rosto
+esq-arcos
