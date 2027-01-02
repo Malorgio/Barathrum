@@ -1,3 +1,2 @@
-raros-adornos
 raros-console
-raros-escudos
+raros-adornos
