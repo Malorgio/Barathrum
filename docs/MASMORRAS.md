@@ -306,7 +306,13 @@ Todas usam o mesmo motor, `V8.masmorra.zona` em `src/v8/89zzy4-masmorra-zona.js`
 
 **Plantas:** [as seis, com números e caminhos](../previas/masmorras/plantas/). Saem da própria obra: `node ferramentas/masmorras/planta.mjs` grava os dados e `previas/masmorras/plantas.html` desenha.
 
-**Passagens conferidas (02/01/2027).** No Sumidouro a colisão fechava a saída do túnel e a chegada ao oco, e no resto parava longe da pedra que se vê. Com `solo` na PLANTA, o `assa.mjs` mede o chão na própria pedra, a partir da trilha. Depois de refazer qualquer uma, rode `node ferramentas/masmorras/passagens.mjs`: ele diz se sobrou pedaço de chão onde o corpo de quem joga não chega. Hoje ele acusa três ainda por consertar: o fundo do poço na Casa do Nome Riscado, a volta do altar e a porta grande na Igreja de Baixo, e a galeria de saída na Catacumba dos Aûre.
+**Passagens conferidas (02/01/2027).** No Sumidouro a colisão fechava a saída do túnel e a chegada ao oco, e no resto parava longe da pedra que se vê. Com `solo` na PLANTA, o `assa.mjs` mede o chão na própria pedra, a partir da trilha. Depois de refazer qualquer uma, rode `node ferramentas/masmorras/passagens.mjs`: ele diz se sobrou pedaço de chão onde o corpo de quem joga não chega. Hoje ele não acusa nada nas cinco.
+
+**As outras três (02/01/2027).** Aqui o defeito era da obra, não da conta, e por isso não usam `solo`:
+
+- **Casa do Nome Riscado:** a rampa acabava 70 cm acima do chão do fundo, e ninguém chegava ao chefe. Agora ela desce até encostar. As celas de grade aberta e os vãos do pátio também se abrem, e a folha da grade aberta já não se atravessa.
+- **Igreja de Baixo:** a soleira entre a nave e a torre não tinha chão. As raízes fechavam a volta do altar; agora saem do tronco em arco (`ARCO`) e se passa por baixo. A chegada pela corda caía em cima de um banco, e o livro do púlpito ficava fora do alcance.
+- **Catacumba dos Aûre:** faltava 1,2 m de chão entre o altar e a galeria do aqueduto, com um rombo na parede em volta do arco. A volta por trás da estátua estava fechada, e a cimalha atravessava a porta da sala dos bustos.
 
 **Sem gente à vista.** A ordem de 27/12 tirou as pessoas do jogo. Presos, doentes e fugitivos destas fichas aparecem só pelo que deixaram: gaiola vazia, sopa quente, lista na parede. Quando as pessoas voltarem, os lugares delas já estão prontos.
 
