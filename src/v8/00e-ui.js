@@ -62,7 +62,7 @@
   const pergunta = o => {
     fechaPergunta();
     const cx = document.createElement('div'), veu = document.createElement('div'), t = (v, n) => typeof v === 'function' ? v(n) : v || '';
-    let n = 1; veu.className = 'v8veu'; cx.className = 'v8conf' + (o.img ? '' : ' so'); cx.setAttribute('role', 'alertdialog');
+    let n = 1; veu.className = 'v8veu'; cx.className = 'v8conf' + (o.img ? '' : ' so') + (o.perigo ? ' per' : ''); cx.setAttribute('role', 'alertdialog');
     cx.innerHTML = (o.img ? '<div class="ic">' + o.img + '</div>' : '') + '<div class="tx"><p></p><span></span>' + (o.max > 1 ? '<div class="qt"><button tabindex="-1" data-m="-1" aria-label="Menos">−</button><b></b><button tabindex="-1" data-m="1" aria-label="Mais">+</button></div>' : '') + '</div><div class="ac"><button class="bt sim"></button><button class="bt nao"></button></div>';
     const q = s => cx.querySelector(s), sim = q('.sim'), nao = q('.nao');
     const diz = () => { q('.tx p').textContent = t(o.texto, n); q('.tx span').textContent = t(o.sub, n); cx.setAttribute('aria-label', t(o.texto, n)); if (o.max > 1) q('.qt b').textContent = n; };
