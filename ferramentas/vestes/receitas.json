@@ -1,134 +1,14 @@
 {
- "quinto": {
-  "modelo": "m7",
-  "pedaco": 0,
-  "escala": 1.97,
-  "tri": 16000,
-  "lado": 2048,
-  "centro": [
-   0,
-   0,
-   0.002
-  ],
-  "ombro": [
-   -0.015,
-   0.285,
-   0.11
-  ],
-  "cotovelo": [
-   -0.012,
-   0.157,
-   0.203
-  ],
-  "pulso": [
-   0.065,
-   0.102,
-   0.272
-  ],
-  "pescoco": 0.325,
-  "cintura": 0.085,
-  "quadril": 0.035,
-  "y": [
-   -0.205,
-   0.345
-  ],
-  "braco": 0.15,
-  "perna": -0.13,
-  "fosco": 75,
-  "tinta": [
-   1.12,
-   1.02,
-   0.92
-  ]
- },
- "acolchoada": {
-  "modelo": "m6",
-  "pedaco": 1,
-  "escala": 2.4,
-  "tri": 16000,
-  "lado": 2048,
-  "centro": [
-   0,
-   0,
-   -0.098
-  ],
-  "ombro": [
-   -0.01,
-   0.408,
-   0.078
-  ],
-  "cotovelo": [
-   -0.002,
-   0.387,
-   0.2
-  ],
-  "pulso": [
-   0.008,
-   0.375,
-   0.305
-  ],
-  "pescoco": 0.452,
-  "cintura": 0.265,
-  "quadril": 0.222,
-  "y": [
-   0.0,
-   0.51
-  ],
-  "braco": 0.233,
-  "perna": 0.12,
-  "pano": 1,
-  "clona": [
-   -0.019,
-   0.1155
-  ],
-  "tinta": [
-   0.78,
-   0.76,
-   0.7
-  ],
-  "espelha": -1
- },
- "camisaMalha": {
-  "modelo": "m6",
-  "pedaco": 1,
-  "escala": 2.4,
-  "tri": 13000,
-  "lado": 2048,
-  "centro": [
-   0,
-   0,
-   -0.098
-  ],
-  "ombro": [
-   -0.01,
-   0.408,
-   0.078
-  ],
-  "cotovelo": [
-   -0.002,
-   0.387,
-   0.2
-  ],
-  "pulso": [
-   0.008,
-   0.375,
-   0.305
-  ],
-  "pescoco": 0.452,
-  "cintura": 0.265,
-  "quadril": 0.222,
-  "y": [
-   0.112,
-   0.5
-  ],
-  "braco": 0.233,
-  "perna": 0.12,
-  "pano": 1,
-  "liso": 1.8,
-  "clona": [
-   -0.019,
-   0.1155
-  ],
-  "espelha": -1
- }
+"quinto":{"modelo":"m7","pedaco":0,"escala":1.97,"tri":16000,"lado":2048,"centro":[0,0,0.002],"ombro":[-0.015,0.285,0.11],"cotovelo":[-0.012,0.157,0.203],"pulso":[0.065,0.102,0.272],"pescoco":0.325,"cintura":0.085,"quadril":0.035,"y":[-0.205,0.345],"braco":0.27,"perna":-0.13,"fosco":75,"tinta":[1.12,1.02,0.92]},
+"acolchoada":{"modelo":"m6","pedaco":1,"escala":2.4,"tri":16000,"lado":2048,"centro":[0,0,-0.098],"ombro":[-0.01,0.408,0.078],"cotovelo":[-0.002,0.387,0.2],"pulso":[0.008,0.375,0.305],"pescoco":0.452,"cintura":0.265,"quadril":0.222,"y":[0.0,0.51],"braco":0.233,"perna":0.12,"pano":1,"clona":[-0.019,0.1155],"tinta":[0.78,0.76,0.7],"espelha":-1},
+"camisaMalha":{"modelo":"m6","pedaco":1,"escala":2.4,"tri":13000,"lado":2048,"centro":[0,0,-0.098],"ombro":[-0.01,0.408,0.078],"cotovelo":[-0.002,0.387,0.2],"pulso":[0.008,0.375,0.305],"pescoco":0.452,"cintura":0.265,"quadril":0.222,"y":[0.112,0.5],"braco":0.233,"perna":0.12,"pano":1,"liso":1.8,"clona":[-0.019,0.1155],"espelha":-1},
+"placa":{"modelo":"m5","pedaco":0,"escala":1.97,"tri":17000,"lado":2048,"centro":[0.03,0,0.009],"ombro":[-0.008,0.285,0.115],"cotovelo":[0.02,0.25,0.215],"pulso":[0.055,0.24,0.3],"pescoco":0.32,"cintura":0.105,"quadril":0.06,"y":[-0.195,0.318],"braco":0.172,"perna":-0.13,"fosco":60,"lim":0.3},
+"completa":{"modelo":"m9","pedaco":0,"escala":2.05,"tri":17000,"lado":2048,"centro":[0.205,0,0.031],"ombro":[-0.02,0.25,0.105],"cotovelo":[0.005,0.192,0.2],"pulso":[0.075,0.165,0.275],"pescoco":0.31,"cintura":0.067,"quadril":0.03,"y":[-0.175,0.306],"braco":0.205,"perna":-0.12,"fosco":60},
+"couro":{"modelo":"m4","pedaco":0,"escala":2.25,"tri":16000,"lado":2048,"centro":[-0.03,0,0.011],"ombro":[-0.021,0.4,0.115],"cotovelo":[-0.03,0.37,0.235],"pulso":[0.02,0.373,0.385],"pescoco":0.455,"cintura":0.222,"quadril":0.185,"y":[-0.05,0.49],"braco":0.255,"fosco":80},
+"couroBatido":{"modelo":"m10","pedaco":0,"escala":2.25,"tri":16000,"lado":2048,"centro":[0.057,0,-0.002],"ombro":[-0.005,-0.005,0.115],"cotovelo":[-0.005,-0.032,0.215],"pulso":[0.04,-0.026,0.34],"pescoco":0.05,"cintura":-0.205,"quadril":-0.232,"y":[-0.48,0.085],"braco":0.225,"fosco":70},
+"cordame":{"modelo":"m8","pedaco":0,"escala":1.95,"tri":16000,"lado":2048,"centro":[0,0,0],"ombro":[-0.025,0.385,0.115],"cotovelo":[-0.02,0.37,0.255],"pulso":[0.02,0.36,0.4],"pescoco":0.44,"cintura":0.155,"quadril":0.12,"y":[-0.175,0.45],"braco":0.05,"perna":-0.1,"fosco":90,"pele":1},
+"pernas":{"modelo":"m5","pedaco":0,"escala":1.97,"tri":9000,"lado":1024,"centro":[0.03,0,0.009],"ombro":[0,0.4,0.1],"cotovelo":[0,0.3,0.2],"pulso":[0,0.2,0.3],"pescoco":0.3,"cintura":0.1,"quadril":0.05,"y":[-0.48,-0.165],"fosco":60,"lim":0.18,"vao":0.03,"joelho":[0.03,-0.21,0.087],"tornozelo":[0.005,-0.39,0.108],"sola":-0.474},
+"pernasLamina":{"modelo":"m9","pedaco":0,"escala":2.05,"tri":9000,"lado":1024,"centro":[0.205,0,0.031],"ombro":[0,0.4,0.1],"cotovelo":[0,0.3,0.2],"pulso":[0,0.2,0.3],"pescoco":0.3,"cintura":0.1,"quadril":0.05,"y":[-0.46,-0.16],"fosco":60,"lim":0.2,"vao":0.03,"joelho":[0.025,-0.194,0.084],"tornozelo":[0,-0.385,0.12],"sola":-0.452},
+"elmo":{"modelo":"m7","pedaco":5,"escala":1.97,"tri":6000,"lado":1024,"centro":[-0.0265,0.36,-0.4055],"gira":1,"ombro":[0,-0.3,0.2],"cotovelo":[0,-0.3,0.3],"pulso":[0,-0.3,0.4],"pescoco":0,"cintura":0,"quadril":0,"y":[-0.13,0.1],"fosco":60,"olho":0.007},
+"elmoLamina":{"modelo":"m9","pedaco":0,"escala":2.05,"tri":6000,"lado":1024,"centro":[0.215,0.38,0.031],"ombro":[0,-0.3,0.2],"cotovelo":[0,-0.3,0.3],"pulso":[0,-0.3,0.4],"pescoco":0,"cintura":0,"quadril":0,"y":[-0.072,0.09],"fosco":60,"lim":0.065,"olho":-0.005}
 }

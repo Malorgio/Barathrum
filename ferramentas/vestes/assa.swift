@@ -21,6 +21,9 @@ struct Im{let b:UnsafeMutableBufferPointer<UInt8>,w:Int;init(_ i:Img){b=fixa(i.b
  let m=rc["modelo"] as! String,T=Int(nu("lado",2048)),alvo=Int(nu("tri",16000)),cen=ve("centro"),om=ve("ombro"),co_=ve("cotovelo"),pu=ve("pulso"),yy=li("y"),ate=nu("braco",9),pano=nu("pano")>0,fosco=nu("fosco"),tinta=rc["tinta"] == nil ? V3(1,1,1):ve("tinta")
  let Pf=ler(dir+"/"+m+".P",Float.self),Nf=ler(dir+"/"+m+".N",Float.self),Uf=ler(dir+"/"+m+".U",Float.self),I0=ler(dir+"/"+m+".I",UInt32.self),nv=Pf.count/3
  var P=(0..<nv).map{V3(Pf[$0*3],Pf[$0*3+1],Pf[$0*3+2])-cen},N=(0..<nv).map{V3(Nf[$0*3],Nf[$0*3+1],Nf[$0*3+2])},U=(0..<nv).map{V2(Uf[$0*2],Uf[$0*2+1])}
+ // peça solta que olha para o lado (-z): vira de frente (+x)
+ if rc["gira"] != nil{for i in 0..<nv{P[i]=V3(-P[i].z,P[i].y,P[i].x);N[i]=V3(-N[i].z,N[i].y,N[i].x)}}
+ let lim=nu("lim",9),vao=nu("vao",-1),pele=nu("pele")>0
  let corI=Img(dir+"/"+m+"-cor.jpg"),cor=Im(corI),nor=Im(Img(dir+"/"+m+"-nor.png",linear:true)),orm=Im(Img(dir+"/"+m+"-orm.jpg",linear:true))
  // ---- soldar e separar pedaços
  var S=[Int32](repeating:0,count:nv),p=[V3]();do{var key=[SIMD3<Int32>:Int32](minimumCapacity:nv);for i in 0..<nv{let q=SIMD3<Int32>((P[i]*20000).rounded(.toNearestOrAwayFromZero));if let o=key[q]{S[i]=o}else{key[q]=Int32(p.count);S[i]=Int32(p.count);p.append(P[i])}}}
@@ -30,7 +33,8 @@ struct Im{let b:UnsafeMutableBufferPointer<UInt8>,w:Int;init(_ i:Img){b=fixa(i.b
  // ---- recorte: ao longo do braço, na altura, e a perna debaixo da saia
  let d1=normalize(co_-om),l1=length(co_-om),d2=normalize(pu-co_)
  func aolongo(_ q0:V3)->Float{let q=V3(q0.x,q0.y,abs(q0.z));let s=dot(q-om,d1),u=dot(q-co_,d2),da=length(q-om-d1*max(0,min(l1,s))),db=length(q-co_-d2*max(0,u));return min(da,db)>0.085 ? -1:(u>0&&db<=da ? l1+u:s)}
- var I=[Int32]();for t in stride(from:0,to:I0.count,by:3){if raiz(Int(S[Int(I0[t])])) != quem{continue};let c=(P[Int(I0[t])]+P[Int(I0[t+1])]+P[Int(I0[t+2])])/3;if c.y<yy[0]||c.y>yy[1]||aolongo(c)>ate{continue}
+ var I=[Int32]();for t in stride(from:0,to:I0.count,by:3){if raiz(Int(S[Int(I0[t])])) != quem{continue};let c=(P[Int(I0[t])]+P[Int(I0[t+1])]+P[Int(I0[t+2])])/3;if c.y<yy[0]||c.y>yy[1]||aolongo(c)>ate||abs(c.z)>lim||abs(c.z)<vao{continue}
+  if pele{let k=cor.bi((U[Int(I0[t])]+U[Int(I0[t+1])]+U[Int(I0[t+2])])/3);if k.x>120&&k.x-k.z>50&&k.x-k.y>32{continue}}
   if c.y<nu("perna",-9){let k=cor.bi((U[Int(I0[t])]+U[Int(I0[t+1])]+U[Int(I0[t+2])])/3),mx=max(k.x,k.y,k.z),mn=min(k.x,k.y,k.z);if pano ? (mx-mn<0.16*mx+4&&mx<125):false{continue};if !pano&&length(V2(c.x+0.01,abs(c.z)-0.075))<0.058{continue}}
   for k in 0..<3{I.append(Int32(I0[t+k]))}}
  // ---- ombreira esculpida no pano: sai, e a manga de baixo é copiada em espelho no lugar dela (forma e cor).
@@ -132,7 +136,8 @@ struct Im{let b:UnsafeMutableBufferPointer<UInt8>,w:Int;init(_ i:Img){b=fixa(i.b
  func grava(){let E=nu("escala",1);func gira(_ q:V3)->V3{V3(-q.z,q.y,q.x)};let fq=fp.map{gira($0)*E};var bmin=V3(9,9,9),bmax=V3(-9,-9,-9);for q in fq{bmin=min(bmin,q);bmax=max(bmax,q)}
  var bin=Data();func u16(_ v:Int){var x=UInt16(v).littleEndian;bin.append(Data(bytes:&x,count:2))};let tm=bmax-bmin;for q in fq{let k=(q-bmin)/tm*65535;u16(Int(k.x.rounded()));u16(Int(k.y.rounded()));u16(Int(k.z.rounded()))};for q in fu{u16(Int((q.x*65535).rounded()));u16(Int((q.y*65535).rounded()))};for i in fi{u16(i)}
  func r(_ v:Float)->Double{(Double(v)*1e4).rounded()/1e4};func l3(_ v:V3)->[Double]{[r(v.x),r(v.y),r(v.z)]};func ju(_ v:V3)->[Double]{[r(v.z*E),r(v.y*E),r(v.x*E)]}
- let meta:[String:Any]=["v":fp.count,"i":fi.count,"min":l3(bmin),"max":l3(bmax),"ombro":ju(om),"cotovelo":ju(co_),"pulso":ju(pu),"pescoco":r(nu("pescoco")*E),"cintura":r(nu("cintura")*E),"quadril":r(nu("quadril")*E)]
+ var meta:[String:Any]=["v":fp.count,"i":fi.count,"min":l3(bmin),"max":l3(bmax),"ombro":ju(om),"cotovelo":ju(co_),"pulso":ju(pu),"pescoco":r(nu("pescoco")*E),"cintura":r(nu("cintura")*E),"quadril":r(nu("quadril")*E)]
+ for k in ["joelho","tornozelo"] where rc[k] != nil{meta[k]=ju(ve(k))};for k in ["sola","olho"] where rc[k] != nil{meta[k]=r(nu(k)*E)}
  try! bin.write(to:URL(fileURLWithPath:saida+"/\(nome).bin"));try! JSONSerialization.data(withJSONObject:meta,options:[.sortedKeys]).write(to:URL(fileURLWithPath:saida+"/\(nome).json")) }
  if rc["liso"] != nil{grava();print(" só a forma",fp.count,tempo());return}
  // ---- grade da malha inteira
