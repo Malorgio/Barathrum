@@ -48,7 +48,7 @@ Números tirados no homem, menos a malha, tirada na mulher, e os dois mantos.
 - A mochila mostra só os ícones pintados, sem boneco: nada a trocar ali.
 - **Longe do ícone:** os trapos são túnica remendada, não casaco longo; a capa de chuva não tem mangas; a capa de névoa não é translúcida; o peitoral não tem o lavrado; a placa enferrujada tem pouca ferrugem; nasal e celada usam o mesmo molde.
 - A prova de movimento cobre placa, malha, couro reforçado, lamelar, bispo, vigília, caçador, sineiro e os três pilotos. As outras só foram vistas paradas.
-- A cintura das saias das raras foi fechada depois da prova de movimento; parada, está certa.
+- Correndo com a armadura do bispo, o joelho chega a furar um ponto da estola na passada mais aberta. O golpe do caçador ficou atrás de um poste na última prova; na anterior estava certo.
 - A máscara da vigília tem bico, como manda a descrição; o ícone não mostra o bico.
 
 ## Pilotos
