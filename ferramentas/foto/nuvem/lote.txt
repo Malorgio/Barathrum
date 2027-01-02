@@ -1,6 +1,5 @@
-vestes-elmos
 vestes-perto
-vestes-avulsas
+vestes-prova-d
 vestes-couros
 vestes-chapas
 vestes-capas
