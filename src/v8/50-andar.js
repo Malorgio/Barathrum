@@ -78,7 +78,7 @@
       {const h=(1-.6*run)*(1-.7*ag);k.torso.rotation.x+=E.tronco*.62*h;k.waist.rotation.x+=E.tronco*.38*h;if(k.neck)k.neck.rotation.x+=(E.cabeca-E.tronco*.55)*h;/* o olhar volta ao horizonte */}
       k.waist.rotation.x+=acT*.25;k.torso.rotation.x+=(acT-ac0*.35)*.45;k.waist.rotation.y+=giT*.15;k.torso.rotation.y+=giC*.30;if(k.neck){k.neck.rotation.y+=giC*.75;k.neck.rotation.x-=(ac0*.45+acT*.55)*.6;}
       k.ombroAlto=clamp(E.ombro+fr*.17+fe*.05+ag*.07-(o.cansa||0)*.05+br*.012*(1+2*(o.cansa||0)),-.10,.26);
-      const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz*mix(E.braco,1,run*.7),tj=k.spec8&&k.spec8.traje,out=0.075+E.fora+w*0.06+(dwarf?0.10:0)+(tj?tj.corpo==='vestido'?0.11:tj.corpo==='habito'?0.07:0.03:0);
+      const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz*mix(E.braco,1,run*.7),tj=k.spec8&&k.spec8.traje,out=0.075+E.fora+w*0.06+(dwarf?0.10:0)+(tj?tj.corpo==='vestido'?0.11:tj.corpo==='habito'?0.07:/* a aba da túnica abre para o lado: com o braço rente, a mão parava por dentro dela (medido: 55% da mão no homem, 79% na mulher) */k.spec8.kid?0.03:k.spec8.fem?0.170:0.122:0);k.bracoFora=out;
       if(o.cold){k.armL.rotation.set(-0.62,0.35,0.30);k.armR.rotation.set(-0.62,-0.35,-0.30);J.elbowL.rotation.set(-1.75,0,0.35);J.elbowR.rotation.set(-1.75,0,-0.35);}
       else{
         k.armL.rotation.set(lag*sw+0.04-run*0.10+idle*(shift*0.05-br*0.018),0,-out-run*0.08-idle*(0.012+br*0.016));J.elbowL.rotation.set(-(0.20+E.cotov+run*1.15)-Math.max(0,-lag)*0.35*mv+br*0.01,0,0.05+run*0.18);

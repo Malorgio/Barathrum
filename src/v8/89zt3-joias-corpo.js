@@ -10,8 +10,9 @@ joias:{
   /* joia: [matéria, pedra] */
   const AN={aneis:['ouro','pedra'],anFerreiro:['ferro'],anMula:['ferro'],anGuarda:['prata'],anRemo:['osso'],anParteira:['prata'],anMendigo:['latao'],anCoveiro:['crina'],anVerdugo:['ferro','pedra'],anNoiva:['ouro']},
     PR={peCinza:['ferro','cinza'],peSal:['tira','sal'],peCulpa:['ferro'],sininho:['latao']},DI={diLuto:['estanho'],diRainha:['ouro','pedra'],diPeregrino:['tira']};
-  const mat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:1,roughness:1,side:THREE.DoubleSide});
-  mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aMR;varying vec2 vMR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMR=aMR;');
+  const mix=(a,b,k)=>a+(b-a)*k,mat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:1,roughness:1,side:THREE.DoubleSide});
+  mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aMR;varying vec2 vMR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMR=aMR;')
+      /* a joia fica a milímetros da pele e caía na sombra do próprio corpo: a sombra é lida 2,5 cm para fora */.replace('#include <shadowmap_vertex>','#ifdef USE_SHADOWMAP\nworldPosition.xyz+=inverseTransformDirection(transformedNormal,viewMatrix)*.025;\n#endif\n#include <shadowmap_vertex>');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vMR;').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=vMR.y;').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=vMR.x;');};
   mat.customProgramCacheKey=()=>'joias';
   /* até onde vai a superfície na altura y e no rumo a, a partir do eixo (0,cz). Só olha os triângulos da faixa [y0,y1] */
@@ -25,10 +26,14 @@ joias:{
     for(const{g,m,w}of L){const P_=g.attributes.position,c=P_.count;p.set(P_.array,o*3);no.set(g.attributes.normal.array,o*3);for(let i=0;i<c;i++){const j=o+i;co.set([m[0],m[1],m[2]],j*3);mr.set([m[3],m[4]],j*2);(typeof w==='function'?w(P_.getY(i)):w).forEach((q,e)=>{si[j*4+e]=q[0];sw[j*4+e]=q[1];});}o+=c;g.dispose();}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(no,3));g.setAttribute('color',new THREE.BufferAttribute(co,3));g.setAttribute('aMR',new THREE.BufferAttribute(mr,2));g.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));return g;};
 
-  /* a argola veste a primeira falange do anular */
-  const anel=(L,sk,lado,id)=>{const N=E.IX,osso=n=>new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(sk.boneInverses[N[n]]).invert()),[mt,pd]=AN[id],n='dedo30'+lado,A=osso(n),d=osso('dedo31'+lado).sub(A),c=A.addScaledVector(d,.42),f=P.spec8.fem?.88:1,w=[[N[n],1]];
-    const g=new THREE.TorusGeometry(.0112*f,.0021,8,28);g.scale(1,1,1.5);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),d.normalize()));g.translate(c.x,c.y,c.z);L.push({g,m:MT[mt],w});
-    if(pd){const h=new THREE.SphereGeometry(.0048,12,8);h.scale(.6,1,1);h.translate(c.x+Math.sign(c.x)*.0125*f,c.y,c.z);L.push({g:h,m:MT[pd],w});}};
+  /* a argola veste a primeira falange do anular. O osso corre perto do dorso: o centro e a grossura saem da carne do dedo, medida nos vértices que ele leva */
+  const anel=(L,sk,lado,id)=>{const N=E.IX,osso=n=>new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(sk.boneInverses[N[n]]).invert()),[mt,pd]=AN[id],b=N['dedo30'+lado],b1=N['dedo31'+lado],A=osso('dedo30'+lado),d=osso('dedo31'+lado).sub(A),cp=d.length(),w=[[b,1]];d.normalize();
+    /* corta o dedo no lugar da argola e mede a seção: só triângulos que são deste dedo */const u=new THREE.Vector3(1,0,0).addScaledVector(d,-d.x).normalize(),v=new THREE.Vector3().crossVectors(d,u),G=P.body.geometry,p=G.attributes.position,si=G.attributes.skinIndex,sw=G.attributes.skinWeight,ix=G.index,B=[9,-9,9,-9],Q=[0,1,2].map(()=>new THREE.Vector3()),H=[0,0,0];
+    const meu=i=>{let t=0;for(let e=0;e<4;e++){const k=si.getComponent(i,e);if(k===b||k===b1)t+=sw.getComponent(i,e);}return t>.5;};
+    for(let t=0;t<ix.count;t+=3){let n=0;for(let e=0;e<3;e++){const i=ix.getX(t+e);if(!meu(i))break;Q[e].fromBufferAttribute(p,i).sub(A);H[e]=Q[e].dot(d)-cp*.5;n++;}if(n<3)continue;for(let e=0;e<3;e++){const f=(e+1)%3;if(H[e]<0===H[f]<0)continue;const k=H[e]/(H[e]-H[f]),x=mix(Q[e].dot(u),Q[f].dot(u),k),y=mix(Q[e].dot(v),Q[f].dot(v),k);B[0]=Math.min(B[0],x);B[1]=Math.max(B[1],x);B[2]=Math.min(B[2],y);B[3]=Math.max(B[3],y);}}
+    const ok=B[1]-B[0]>.008&&B[3]-B[2]>.008,cx=ok?(B[0]+B[1])/2:0,cy=ok?(B[2]+B[3])/2:0,rx=ok?(B[1]-B[0])/2+.0010:.0112,ry=ok?(B[3]-B[2])/2+.0010:.0112,M=new THREE.Matrix4().makeBasis(u,v,d).setPosition(A.addScaledVector(d,cp*.5).addScaledVector(u,cx).addScaledVector(v,cy));
+    const g=new THREE.TorusGeometry(1,.0021/Math.max(rx,ry),8,28);g.scale(rx,ry,Math.max(rx,ry)*1.5);g.applyMatrix4(M);L.push({g,m:MT[mt],w});V8.joias.medida=[rx,ry,cx,cy].map(x=>+(x*1000).toFixed(1));
+    if(pd){const h=new THREE.SphereGeometry(.0048,12,8);h.scale(.6,1,1);h.translate(Math.sign(M.elements[12])*(rx+.0013),0,0);h.applyMatrix4(M);L.push({g:h,m:MT[pd],w});}};
   /* cordão de couro que pousa no pescoço e no peito, por cima do que se veste; a medalha pende na frente */
   const periapto=(L,id,yN)=>{const N=E.IX,[mt,pd]=PR[id],yF=yN-.135,yB=yN+.035,fora=medidor([P.body.geometry,P.chapa&&P.chapa.geometry],yF-.05,yB+.005,-.015),pts=[];
     for(let i=0;i<56;i++){const a=i/56*Math.PI*2,k=Math.pow((1+Math.cos(a))/2,4),y=yB+(yF-yB)*k;let r=0;for(const e of[-.05,0,.05])r=Math.max(r,fora(y,a+e));pts.push(new THREE.Vector3(Math.sin(a)*(r+.004),y,-.015+Math.cos(a)*(r+.004)));}
