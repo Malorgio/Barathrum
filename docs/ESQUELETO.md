@@ -134,6 +134,7 @@ Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste traba
 | braço esquerdo por dentro do peito no golpe de duas mãos | cotovelo sempre para baixo e para trás | vem para a frente quando a mão cruza | movimento |
 | mangual e corrente: os dois braços para trás das costas depois do impacto | a conta antiga do golpe passava do ponto | o giro fica; a queda e a volta são as do golpe de cima | movimento |
 | calça furando a saia sob couraça, no homem | a chapa aperta a saia mais do que a coxa | a coxa recolhe debaixo da saia | malha |
+| pescoço do corpo furando a pele da cabeça, e degrau na nuca | o de baixo não recolhia; o encaixe ignorava a nuca, a 2,5 cm do eixo | recolhe por dentro; a cor passa aos poucos para a do corpo | malha |
 | cabelo e crânio furando o elmo | elmo mais justo que a cabeça nova | recolhem por dentro do elmo de chapa | malha |
 | barba esticada | conta de mistura trocada pelo volume do som | conta própria; a original voltou pelo `main` | código |
 
@@ -145,24 +146,16 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 
 ## Provas
 
-**Estado: relatório aberto.** Vistos no jogo, em foto, sobre a base anterior à junção com o `main`: dobras, armaduras de frente, andar, correr, parar e virar, oito cabeças novas em cinco ângulos (sem vão no pescoço) e as guardas por família. Nessa base o console avisou uma vez de uma malha com medida inválida (NaN); a origem não foi achada. Na base nova (787ea067) o aviso não voltou na rodada local.
+Tudo abaixo foi visto em foto do jogo, na nuvem ou neste Mac, em 01 e 02/01/2027. O que só passou na bancada está dito.
 
-Essas fotos mostraram três defeitos. Estado na base nova, com foto do jogo:
+- **Corpo:** cinco povos nos dois sexos; sapato dentro da calça com bota, bota de pele e calça bufante; cinco armaduras de frente e de costas; dobras de ombro, cotovelo, joelho, quadril, tronco e pescoço.
+- **Movimento:** andar, correr, parar e virar, homem e mulher; golpes de espada, machado, lança e mangual; guarda e golpe com escudo; rolamento.
+- **Postura:** guarda por família de arma; nove ofícios parados; carga, doença, fome, frio, chuva, exaustão, ferida e quase morte.
+- **Cabeça:** oito cabeças em cinco ângulos; nasal, bacinete e elmo fechado sem cabelo furando; primeira pessoa com pano e com armadura completa. Trocar de rosto nove vezes não aumentou a memória.
+- **Filmes de antes e depois:** passada do homem, passada da mulher e luta, gravados neste Mac pelo mesmo roteiro. À esquerda o jogo antigo, à direita o novo. Não estão no repositório, pelo peso.
+- **Só na bancada:** emenda do pescoço (o de baixo furava a pele da cabeça em pescoço curto, e a nuca do homem tinha um degrau), corrente, e inimigo com mangual.
 
-- **Bainha sumida:** a conta de mistura (`V8.mix`) tinha sido trocada pelo volume do som. O conserto veio do `main`. **Resolvido:** a bainha aparece com espada e espada longa.
-- **Cabelo e crânio furando o elmo:** agora recolhem sob elmo de chapa. **Resolvido no elmo fechado do homem, visto de trás e de cima;** nasal e bacinete só na bancada, onde sobram pontos pequenos atrás do bacinete da mulher.
-- **Primeira pessoa olhando só para o chão:** o conserto da câmera veio do `main`. **Resolvido:** reto, para baixo e nos pés, com pano e com armadura completa.
-
-O golpe de machado, que tinha saído avermelhado e interrompido, saiu inteiro e sem cor estranha no lote 53238099568; a causa não foi confirmada. O aviso de malha inválida também não apareceu em corpo e movimento.
-
-Esse lote mostrou mais dois defeitos, corrigidos na bancada e **por ver no jogo**:
-
-- **Sapato fora da calça:** a bota nascia 4 a 5 cm para fora do tornozelo e a barra da calça 1,4 cm para dentro. As duas foram para o eixo da canela; vale para bota, bota de pele e calça bufante.
-- **Braço esquerdo por dentro do peito** nos golpes de duas mãos: em 144 instantes de machado, lança e espada longa, estava dentro do tronco em 34; agora em 1, de raspão.
-- **Greva da armadura completa:** o aperto da calça dentro da bota alta deixava a greva com cintura; o aperto agora só vale com bota alta.
-- **Estados parados:** doente, faminto, molhado e exausto eram quase iguais ao normal na foto; a postura de cada um foi reforçada.
-
-Conferidos a olho no mesmo lote, sem defeito novo: cinco povos nos dois sexos, três golpes com espada, machado e lança, passada de homem e mulher, guarda e golpe com escudo, rolamento (em parte coberto por um móvel do cenário), nove ofícios distintos parados, e frio, ferido, morrendo e carga. O "antes" da luta ficou com o cenário escuro, porque a placa de vídeo da nuvem caiu no meio; será refeito.
+Dois achados sem causa conhecida: uma malha com medida inválida, avisada uma vez na base antiga e nunca mais; e o primeiro golpe de machado, que em dois lotes não saiu, com o corpo avermelhado. Essa parece ser a cor de quem leva dano; o que fere ali não foi achado.
 
 | Prova | Resultado | Onde |
 |---|---|---|
@@ -171,24 +164,23 @@ Conferidos a olho no mesmo lote, sem defeito novo: cinco povos nos dois sexos, t
 | pé de apoio, quase morte e guarda | 0 a 2 cm/s durante o apoio | bancada |
 | cabeça nova no corpo: 4 cabeças, cabeça virada, elmo e capuz | sem vão no pescoço; conferido a olho | bancada |
 | montar o corpo | 41 a 115 ms; repartir os pesos, 2 a 14 ms | bancada |
-| fotos e vídeos de antes e depois | na fila da nuvem, lote 53238099568 (o 53236812471 foi trocado: usava a base com a conta de mistura errada) | falta |
 | corpo novo, sem a cabeça nova: povos, guarda, armaduras e juntas | seis folhas conferidas a olho, sem erro no console; os ofícios saíam quase iguais, corrigido depois | jogo, nuvem |
 | quadro inteiro, mesma nuvem, antes → depois | de pano: 192 → 194 chamadas de desenho, 883 → 827 mil triângulos; armadura completa: 192 → 188 chamadas, 861 → 839 mil triângulos | jogo, lote 53238099568 |
 | corpo sem a cabeça nova, antes → depois | 50 → 14 mil triângulos de pano; a cabeça nova soma 24 mil | jogo, idem |
 | conta do esqueleto por quadro, antes → depois | 0,02 → 0,11 ms de pano; 0,04 → 0,08 ms com armadura completa | jogo, idem |
-| quadros por segundo | só na tomada | falta |
+| quadros por segundo | não medido | falta |
 
 Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila de fotos; `monta.swift` faz o filme.
 
 ## Pendências
 
-- **Da prova conjunta 1, corrigido na bancada e por ver no jogo:** calça em farpas (as pernas da malha vinham coladas por dentro; agora cada uma tem a sua face), pose de braço igual para toda arma e barba que esticava.
+- **Textura do pano:** estica na axila, no ombro e na costura da manga. A trama é da frente das armaduras, com pilotos à espera do sim de Felipe.
 - **Pescoço com gola de malha:** a gola nova é da frente das armaduras; falta ver as duas juntas.
 - **Mão no cabo:** trocar a medida por família pela de `V8.armaCabo` quando `teste/itens-raros` entrar no conjunto.
-- **Cabeça nova, por conferir no jogo:** nasal, bacinete e capuzes. Nas duas rodadas locais, trocar de rosto nove vezes não aumentou a memória (na base nova, 3.055 malhas e 265 imagens do começo ao fim); na nuvem o número subiu no fim, e falta saber por quê.
-- **Quadros por segundo não medidos:** o Mac ficou na bateria o tempo todo. Não dá para dizer que atinge 30.
+- **Cabeça nova:** capuzes só na bancada, onde sobram pontos pequenos de cabelo atrás do bacinete da mulher.
+- **Quadros por segundo não medidos:** falta uma hora com o Mac na tomada e sem o jogo de Felipe aberto. Não dá para dizer que atinge 30.
 - A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
-- Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. O roteiro da prévia está pronto (`joias`, em `gera.py`).
+- Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. A prévia está pronta (`joias`, em `gera.py`) e espera o sim de Felipe.
 - Arte das armaduras: as chapas acompanham o corpo novo, mas a forma delas é a mesma; coxotes e elmos pedem remodelagem.
 - Ofício só muda a postura do jogador; os moradores estão fora do jogo.
 - A postura dos inimigos herda sexo, idade e povo quando a ficha deles diz; o resto não mudou.

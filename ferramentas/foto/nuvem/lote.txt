@@ -1,7 +1,5 @@
-esq-joias
-esq-luta
-esq-move
-ant-luta
-ant-move
-esq-corpo
-esq-dobra
+ui-unica
+ui-mundo
+ui-pausa
+ui-nova
+rosto
