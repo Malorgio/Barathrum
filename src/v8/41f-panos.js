@@ -39,7 +39,7 @@ const capa=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M),B=M.B,NC=o.nc||92,KO
     /* queda: a prumo, fecha para trás do braço e abre prega */
     for(let k=1;k<=NR;k++){const f=k/NR,y=yA-(yA-yb-rg)*Math.pow(f,1.08),d=ss(yA,M.yS-.34,y),a=u*mix(tH,tB,d*(1-.10*Math.sin(f*PI))),q=ss(yA-.02,M.yL,y),on=Math.sin(u*(o.pregas||17)+sd*1.9+.5*Math.sin(f*2.2+u*3))+.55*Math.sin(u*(o.pregas||17)*1.73+sd*.7)+.35*Math.sin(u*9+f*1.4),am=mix(.004,o.onda||.026,Math.pow(q,.8)),r=Math.max(raio(a,y),rA*mix(1,.80,ss(0,.3,f)))+.016+am*(1.15+on)+(o.abre??.06)*f*f,x=Math.sin(a)*r,z=-Math.cos(a)*r;
       col.push(poe(g,[x,y,cz+z],cor(a,y,clamp(.5+on*.32,0,1)),[u*tB*1.5,y*4],peso(x,y,a,1),ss(M.yS-.08,yb,y)));}
-    for(let v=0;v<5;v++){const q=col.map(i=>g.p[i]);for(let k=4;k<KO+9;k++){const f=.5*ss(3,KO-1,k)*(1-ss(KO+3,KO+9,k));g.p[col[k]]=q[k].map((c,e)=>mix(c,(q[k-1][e]+q[k+1][e])/2,f));if(k<=KO){const o=g.p[col[k]],h=alt(o[0],o[2]-cz);if(h>0)o[1]=Math.max(o[1],h+.009);}}}
+    for(let v=0;v<5;v++){const q=col.map(i=>g.p[i]);for(let k=4;k<KO+9;k++){const f=.5*ss(3,KO-1,k)*(1-ss(KO+3,KO+9,k));g.p[col[k]]=q[k].map((c,e)=>mix(c,(q[k-1][e]+q[k+1][e])/2,f));if(k<=KO){const o=g.p[col[k]],h=alt(o[0],o[2]-cz);if(h>0)o[1]=Math.max(o[1],h+mix(.009,-.022,ss(KO-4,KO,k)));}}}
     /* barra dobrada para dentro: o pano tem grossura */
     const e=g.p[col[col.length-1]],r=hyp(e[0],e[2]-cz);for(const[dr,dy]of[[.007,.002],[.011,.030]])col.push(poe(g,[e[0]*(1-dr/r),e[1]+dy,cz+(e[2]-cz)*(1-dr/r)],g.c[col[col.length-1]].map(v=>v*.55),[u*2,dy*4],g.w[col[col.length-1]],g.s[col[col.length-1]]));}
   const n=id[0].length;for(let c=0;c<NC;c++)for(let r=0;r<n-1;r++){const a=id[c][r],b=id[c+1][r],d=id[c][r+1],e=id[c+1][r+1];tri.push(a,b,d,b,e,d);}g.i.push(...tri);
@@ -113,7 +113,7 @@ const toca=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M),B=M.B,sd=o.semente,[
   /* voltas de pano franzido em redor do pescoço */
   for(let v=0;v<(o.rolo||0);v++)rolo(g,M,cz,{r:.108+v*.016,y:M.yN-.012-v*.020,R:.017,cor:o.cor,sd:sd+v*7,frente:.016+.010*v});
   if(o.joia){const y=yt+.012,z=hz+RZ*Math.sqrt(Math.max(0,1-Math.pow((y-hy)/RY,2)))+.016,S=14,c0=poe(g,[0,y,z+.004],[.16,.11,.05],[.5,.5],[[B.head,1]],0),l=[];for(let a=0;a<S;a++){const t=a/S*TAU,r=.015*(1+.14*Math.cos(t*6));l.push(poe(g,[Math.sin(t)*r,y+Math.cos(t)*r,z-.004],[.11,.075,.035],[.5,.5],[[B.head,1]],0));}for(let a=0;a<S;a++)g.i.push(c0,l[a],l[(a+1)%S]);}
-  const G=junta(g,M);if(o.malha){const U=G.attributes.uv;for(let i=0;i<U.count;i++)U.setXY(i,11*(U.getX(i)/TAU+.5),-G.attributes.position.getY(i)/.068);G.userData={mat:T.argola()};}return G;};
+  const G=junta(g,M);if(o.malha){const U=G.attributes.uv;for(let i=0;i<U.count;i++)U.setXY(i,-G.attributes.position.getY(i)/.068,11*(U.getX(i)/TAU+.5));G.userData={mat:T.argola()};}return G;};
 /* um rolo de pano ou de pele em volta do pescoço */
 const rolo=(g,M,cz,o)=>{const S=52,V=9,L=[],B=M.B,q=[];for(let a=0;a<S;a++){const t=a/S*TAU,l=[],fr=Math.max(0,Math.cos(t));L.push(l);for(let b=0;b<V;b++){const f=b/V*TAU,R=o.R*(1+.20*Math.sin(t*5+f*2+o.sd)+.14*Math.sin(t*11+o.sd*2)),r=o.r+Math.cos(f)*R*.9+(o.frente||0)*.5*fr,y=o.y+Math.sin(f)*R-(o.frente||0)*fr+.005*Math.sin(t*3+o.sd),k=(.55+.45*Math.sin(f))*(.8+.4*T.ruido(t*5+9,f*3,o.sd));l.push(poe(g,[Math.sin(t)*r,y,cz+Math.cos(t)*r*1.02],o.cor.map(v=>v*(.45+k)),[t*1.2,f*.25],[[B.torso,.55],[B.neck,.45]],0));}}
   for(let a=0;a<S;a++)for(let b=0;b<V;b++){const c=(a+1)%S,d=(b+1)%V;q.push(L[a][b],L[c][b],L[a][d],L[c][b],L[c][d],L[a][d]);}g.i.push(...q);return q;};
