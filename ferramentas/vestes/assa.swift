@@ -33,16 +33,49 @@ struct Im{let b:UnsafeMutableBufferPointer<UInt8>,w:Int;init(_ i:Img){b=fixa(i.b
  var I=[Int32]();for t in stride(from:0,to:I0.count,by:3){if raiz(Int(S[Int(I0[t])])) != quem{continue};let c=(P[Int(I0[t])]+P[Int(I0[t+1])]+P[Int(I0[t+2])])/3;if c.y<yy[0]||c.y>yy[1]||aolongo(c)>ate{continue}
   if c.y<nu("perna",-9){let k=cor.bi((U[Int(I0[t])]+U[Int(I0[t+1])]+U[Int(I0[t+2])])/3),mx=max(k.x,k.y,k.z),mn=min(k.x,k.y,k.z);if pano ? (mx-mn<0.16*mx+4&&mx<125):false{continue};if !pano&&length(V2(c.x+0.01,abs(c.z)-0.075))<0.058{continue}}
   for k in 0..<3{I.append(Int32(I0[t+k]))}}
- // ---- ombreira esculpida no pano: sai, e a manga de baixo é copiada em espelho até o ombro (forma e cor), abrindo na cava
- if rc["clona"] != nil{let k=li("clona"),s0=k[0],s1=k[1],L=s1-s0;func eixo(_ s:Float)->V3{s<l1 ? om+d1*s:co_+d2*(s-l1)};var J=[Int32](),mp=[Int32:Int32](),ms=[Int32:Int32]()
-  // a boca da cava, medida em volta: a manga copiada abre até ela e ainda entra um dedo por baixo
-  let NB=24;func fatia(_ r:V3)->Float{(atan2(r.x,r.y)/(2*Float.pi)+1).truncatingRemainder(dividingBy:1)*Float(NB)};var cava=[Float](repeating:0,count:NB),boca=cava
-  for q in I{let v=P[Int(q)],vm=V3(v.x,v.y,abs(v.z)),sv=dot(vm-om,d1),r=vm-eixo(sv),l=length(r);if l>0.078{continue};let b=min(NB-1,Int(fatia(r)));if sv>s0-0.012&&sv<s0+0.002{cava[b]=max(cava[b],l)};if abs(sv-s1)<0.006{boca[b]=max(boca[b],l)}}
-  func lisa(_ a:[Float])->[Float]{var c=a;let md=a.filter{$0>0}.sorted();let me=md.isEmpty ? 0.045:md[md.count/2];for i in 0..<NB where c[i]==0{c[i]=me};for _ in 0..<3{let d=c;for i in 0..<NB{c[i]=(d[i]*2+d[(i+1)%NB]+d[(i+NB-1)%NB])/4}};return c};cava=lisa(cava);boca=lisa(boca);print(" cava",cava.map{Int($0*1000)},"boca",boca.map{Int($0*1000)})
-  func em(_ a:[Float],_ x:Float)->Float{let i=Int(x)%NB,f=x-floor(x);return a[i]*(1-f)+a[(i+1)%NB]*f};let dedo:Float=0.022,L2=L+dedo
-  for t in stride(from:0,to:I.count,by:3){let c=(P[Int(I[t])]+P[Int(I[t+1])]+P[Int(I[t+2])])/3,s=aolongo(c);if s>=s0&&s<s1{continue};J.append(I[t]);J.append(I[t+1]);J.append(I[t+2])
-   if s>=s1&&s<s1+0.114{var no=[Int32]();for q in [0,2,1]{let i=I[t+q];if let o=mp[i]{no.append(o);continue};let v=P[Int(i)],lado:Float=v.z<0 ? -1:1,vm=V3(v.x,v.y,abs(v.z)),sv=vm.z>co_.z ? l1+dot(vm-co_,d2):dot(vm-om,d1),r=vm-eixo(sv),s2=s1-(sv-s1)*L2/0.114,ab=max(0,min(1,(s1-s2)/L)),f=ab*ab*(3-2*ab),fa=fatia(r),ent=max(0,(s0-s2)/dedo),esc=(1+(em(cava,fa)/em(boca,fa)-1)*f)*(1-0.10*ent)*min(1,0.07/max(1e-5,length(r)));var w=eixo(s2)+r*esc;w.z*=lado
+ // ---- ombreira esculpida no pano: sai, e a manga de baixo é copiada em espelho no lugar dela (forma e cor).
+ //      A ponta da cópia pousa na beirada que o corte deixou no tronco, direção por direção: não sobra vão.
+ if rc["clona"] != nil{let k=li("clona"),s0=k[0],s1=k[1],NB=48;func eixo(_ s:Float)->V3{s<l1 ? om+d1*s:co_+d2*(s-l1)}
+  func loc(_ v:V3)->(Float,V3){let vm=V3(v.x,v.y,abs(v.z)),sv=vm.z>co_.z ? l1+dot(vm-co_,d2):dot(vm-om,d1);return(sv,vm-eixo(sv))};func fatia(_ r:V3)->Float{(atan2(r.x,r.y)/(2*Float.pi)+1).truncatingRemainder(dividingBy:1)*Float(NB)}
+  func sm(_ a:Float,_ b:Float,_ x:Float)->Float{let t=max(0,min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
+  var J=[Int32](),fora=[Bool](repeating:false,count:p.count),dentro=fora,orla=[Int:V3]()
+  for t in stride(from:0,to:I.count,by:3){let c=(P[Int(I[t])]+P[Int(I[t+1])]+P[Int(I[t+2])])/3,(sc,r)=loc(c),l=length(r),cima=sm(-0.35,0.15,r.y/max(1e-5,l)),sai=sc<s1&&sc>s0*cima+0.004*(1-cima)&&l<0.064+0.024*cima
+   for q in 0..<3{let v=Int(S[Int(I[t+q])]);if sai{fora[v]=true}else{dentro[v]=true;if sc<s1-0.02{orla[v]=P[Int(I[t+q])]}}};if !sai{J+=[I[t],I[t+1],I[t+2]]}}
+  // beirada do corte e boca da manga, em volta do eixo; lado esquerdo e direito não são iguais
+  for lado in [Float(-1),1]{var bs=[[(Float,Float)]](repeating:[],count:NB),bo=[[Float]](repeating:[],count:NB)
+   for(v,pt) in orla where fora[v]&&dentro[v]&&pt.z*lado>0{let(sv,r)=loc(pt);if sv<s1-0.03{bs[min(NB-1,Int(fatia(r)))].append((length(r),sv))}}
+   for q in J{let v=P[Int(q)];if v.z*lado<0{continue};let(sv,r)=loc(v);if abs(sv-s1)<0.006&&length(r)<0.08{bo[min(NB-1,Int(fatia(r)))].append(length(r))}}
+   func cheia(_ a:[Float],_ n:Int)->[Float]{var c=a;for i in 0..<NB where c[i].isNaN{for d in 1..<NB{let l=a[(i+NB-d)%NB],r=a[(i+d)%NB];if !l.isNaN||(!r.isNaN){c[i]=l.isNaN ? r:(r.isNaN ? l:(l+r)/2);break}}};for _ in 0..<n{let d=c;for i in 0..<NB{c[i]=(d[i]*2+d[(i+1)%NB]+d[(i+NB-1)%NB])/4}};return c}
+   // camadas de dentro não contam: vale o quarto de fora
+   func alto(_ L:[(Float,Float)])->(Float,Float){if L.isEmpty{return(.nan,.nan)};let o=L.sorted{$0.0>$1.0},n=max(1,o.count/4);return(o[0..<n].reduce(0){$0+$1.0}/Float(n),o[0..<n].reduce(0){$0+$1.1}/Float(n))}
+   let Br=cheia(bs.map{alto($0).0},2),Bs=cheia(bs.map{alto($0).1},2),Bo=cheia(bo.map{$0.isEmpty ? .nan:$0.sorted()[$0.count*3/4]},3)
+   print(" beirada",lado,Br.enumerated().filter{$0.offset%6==0}.map{Int($0.element*1000)},Bs.enumerated().filter{$0.offset%6==0}.map{Int($0.element*1000)},"boca",Bo.enumerated().filter{$0.offset%6==0}.map{Int($0.element*1000)})
+   func em(_ a:[Float],_ x:Float)->Float{let i=Int(x)%NB,f=x-floor(x);return a[i]*(1-f)+a[(i+1)%NB]*f}
+   var mp=[Int32:Int32](),ms=[Int32:Int32]();let comp:Float=0.108
+   for t in stride(from:0,to:I.count,by:3){let c=(P[Int(I[t])]+P[Int(I[t+1])]+P[Int(I[t+2])])/3;if c.z*lado<0{continue};let(sc,rc0)=loc(c);if sc<s1||sc>s1+comp||length(rc0)>0.08{continue}
+    var no=[Int32]();for q in [0,2,1]{let i=I[t+q];if let o=mp[i]{no.append(o);continue};let(sv,r)=loc(P[Int(i)]),l=max(1e-5,length(r)),fa=fatia(r),a=max(0,(sv-s1)/comp)*1.05,ab=min(1,a),S2=s1+(em(Bs,fa)-s1)*a,cai=r.y<0 ? pow(ab,2.2):sm(0,1,ab),R2=em(Bo,fa)+(em(Br,fa)-em(Bo,fa))*cai+(l-em(Bo,fa))*(1-0.75*sm(0.55,1,ab))-0.0015*sm(0.9,1,ab);var w=eixo(S2)+r/l*R2;w.z*=lado
       var nn=N[Int(i)];nn.z = -nn.z;let id=Int32(P.count);P.append(w);N.append(nn);U.append(U[Int(i)]);let si=S[Int(i)];if let o=ms[si]{S.append(o)}else{ms[si]=Int32(p.count);S.append(Int32(p.count));p.append(w);pai.append(Int32(pai.count))};mp[i]=id;no.append(id)};J+=no}}
+  I=J;M=p.count}
+ // ---- só a forma: a peça vira volume, os furos fecham, a superfície sai inteira e lisa, sem avesso nem ponta de cinto
+ if rc["liso"] != nil{let h:Float=0.004,zc=om.z+(co_.z-om.z)+(pu.z-co_.z)*0.93,lo=V3(-0.16,yy[0],-zc),hi=V3(0.16,yy[1],zc),nx=Int((hi.x-lo.x)/h),ny=Int((hi.y-lo.y)/h),nz=Int((hi.z-lo.z)/h),n=nx*ny*nz;func ix(_ x:Int,_ y:Int,_ z:Int)->Int{(z*ny+y)*nx+x}
+  var cas=[Bool](repeating:false,count:n);for t in stride(from:0,to:I.count,by:3){let a=P[Int(I[t])],b=P[Int(I[t+1])],c=P[Int(I[t+2])],k=max(1,Int(max(length(b-a),length(c-a))/(h*0.5)));for i in 0...k{for j in 0...(k-i){let q=(a+(b-a)*Float(i)/Float(k)+(c-a)*Float(j)/Float(k)-lo)/h,x=Int(floor(q.x)),y=Int(floor(q.y)),z=Int(floor(q.z));if x>=0&&y>=0&&z>=0&&x<nx&&y<ny&&z<nz{cas[ix(x,y,z)]=true}}}}
+  func passo(_ a:[Bool],_ v:Bool)->[Bool]{var o=a;for z in 0..<nz{for y in 0..<ny{for x in 0..<nx where a[ix(x,y,z)] != v{if (x>0&&a[ix(x-1,y,z)]==v)||(x<nx-1&&a[ix(x+1,y,z)]==v)||(y>0&&a[ix(x,y-1,z)]==v)||(y<ny-1&&a[ix(x,y+1,z)]==v)||(z>0&&a[ix(x,y,z-1)]==v)||(z<nz-1&&a[ix(x,y,z+1)]==v){o[ix(x,y,z)]=v}}}};return o}
+  let gr=4;for _ in 0..<gr{cas=passo(cas,true)};var ar=[Bool](repeating:false,count:n),pl=[Int32]();func semeia(_ x:Int,_ y:Int,_ z:Int){let i=ix(x,y,z);if !cas[i]&&(!ar[i]){ar[i]=true;pl.append(Int32(i))}};for z in 0..<nz{for y in 0..<ny{semeia(0,y,z);semeia(nx-1,y,z)}}
+  while let q=pl.popLast(){let i=Int(q),x=i%nx,y=(i/nx)%ny,z=i/(nx*ny);if x>0{semeia(x-1,y,z)};if x<nx-1{semeia(x+1,y,z)};if y>0{semeia(x,y-1,z)};if y<ny-1{semeia(x,y+1,z)};if z>0{semeia(x,y,z-1)};if z<nz-1{semeia(x,y,z+1)}}
+  var so=ar.map{!$0};for _ in 0..<gr{so=passo(so,false)}
+  var d=so.map{$0 ? Float(1):0};let sg:Float=nu("liso"),ra=Int(sg*2.5),ker=(-ra...ra).map{exp(-Float($0*$0)/(2*sg*sg))},kt=ker.reduce(0,+);for e in 0..<3{let sx=[1,nx,nx*ny][e],ln_=[nx,ny,nz][e];var o=d;for i in 0..<n{let p_=(i/sx)%ln_;var m:Float=0;for k in -ra...ra{m+=ker[k+ra]*d[i+(min(ln_-1,max(0,p_+k))-p_)*sx]};o[i]=m/kt};d=o}
+  // um lado bom vale pelos dois: o volume é espelhado a partir dele
+  if rc["espelha"] != nil{let bom=nu("espelha")>0,c=Int((-lo.z)/h);for z in 0..<nz where (z>=c) != bom{let o=2*c-1-z;if o>=0&&o<nz{for y in 0..<ny{for x in 0..<nx{d[ix(x,y,z)]=d[ix(x,y,o)]}}}}}
+  // rede de superfície: um ponto por cubo cortado, uma face por aresta cortada
+  var id=[Int32](repeating:-1,count:n),np=[V3]();for z in 0..<nz-1{for y in 0..<ny-1{for x in 0..<nx-1{var s=V3.zero,c:Float=0;func ar2(_ a:(Int,Int,Int),_ b:(Int,Int,Int)){let u=d[ix(x+a.0,y+a.1,z+a.2)]-0.5,v=d[ix(x+b.0,y+b.1,z+b.2)]-0.5;if u*v<0||(u==0&&v != 0){let t=u/(u-v),A=V3(Float(a.0),Float(a.1),Float(a.2)),B=V3(Float(b.0),Float(b.1),Float(b.2));s+=A+(B-A)*t;c+=1}}
+    for i in 0..<2{for j in 0..<2{ar2((0,i,j),(1,i,j));ar2((i,0,j),(i,1,j));ar2((i,j,0),(i,j,1))}};if c>0{id[ix(x,y,z)]=Int32(np.count);np.append(lo+(V3(Float(x),Float(y),Float(z))+s/c+0.5)*h)}}}}
+  var J=[Int32]();func face(_ a:Int32,_ b:Int32,_ c:Int32,_ e:Int32,_ v:Bool){if a<0||b<0||c<0||e<0{return};J+=v ? [a,b,c,a,c,e]:[a,c,b,a,e,c]}
+  for z in 1..<nz-1{for y in 1..<ny-1{for x in 1..<nx-1{let u=d[ix(x,y,z)]>=0.5;if u != (d[ix(x+1,y,z)]>=0.5){face(id[ix(x,y-1,z-1)],id[ix(x,y,z-1)],id[ix(x,y,z)],id[ix(x,y-1,z)],u)};if u != (d[ix(x,y+1,z)]>=0.5){face(id[ix(x-1,y,z-1)],id[ix(x-1,y,z)],id[ix(x,y,z)],id[ix(x,y,z-1)],u)};if u != (d[ix(x,y,z+1)]>=0.5){face(id[ix(x-1,y-1,z)],id[ix(x,y-1,z)],id[ix(x,y,z)],id[ix(x-1,y,z)],u)}}}}
+  P=np;N=[V3](repeating:V3(0,1,0),count:np.count);U=[V2](repeating:.zero,count:np.count);I=J;S=(0..<np.count).map{Int32($0)};p=np;M=np.count;pai=(0..<M).map{Int32($0)};print(" volume",nx,ny,nz,"→",J.count/3,tempo())}
+ // ---- peça com foto: da cintura para cima o lado bom vale pelos dois; a emenda fica debaixo do cinto e do cordão
+ if rc["espelha"] != nil&&rc["liso"]==nil{let sg=nu("espelha"),yc=nu("cintura");var J=[Int32](),mp=[Int32:Int32](),ms=[Int32:Int32]()
+  for t in stride(from:0,to:I.count,by:3){let c=(P[Int(I[t])]+P[Int(I[t+1])]+P[Int(I[t+2])])/3;if c.y<yc{J+=[I[t],I[t+1],I[t+2]];continue};if c.z*sg<(-0.0015){continue};J+=[I[t],I[t+1],I[t+2]]
+   if c.z*sg<0.0015{continue};for q in [0,2,1]{let i=I[t+q];if let o=mp[i]{J.append(o);continue};var w=P[Int(i)],nn=N[Int(i)];w.z = -w.z;nn.z = -nn.z;let id=Int32(P.count);P.append(w);N.append(nn);U.append(U[Int(i)]);let si=S[Int(i)];if let o=ms[si]{S.append(o)}else{ms[si]=Int32(p.count);S.append(Int32(p.count));p.append(w);pai.append(Int32(pai.count))};mp[i]=id;J.append(id)}}
   I=J;M=p.count}
  print(nome,"recorte",I.count/3,tempo())
  // ---- o que se vê: a peça olhada de 74 direções; triângulo que nunca aparece sai
@@ -73,9 +106,6 @@ struct Im{let b:UnsafeMutableBufferPointer<UInt8>,w:Int;init(_ i:Img){b=fixa(i.b
   for t in adj[u] where viva[Int(t)]{for k in 0..<3 where F[Int(t)][k]==e.1{F[Int(t)][k]=e.2};adj[v].append(t)};adj[u]=[]
   for k in 0..<10{Q[v*10+k]+=Q[u*10+k]};ver[u]+=1;ver[v]+=1;vu.formUnion(vv);for x in vu where x != e.1&&x != e.2{if adj[Int(x)].isEmpty{continue};H.poe((custo(v,Int(x)),e.2,x,ver[v],ver[Int(x)]));H.poe((custo(Int(x),v),x,e.2,ver[Int(x)],ver[v]))}}
  var G=(0..<F.count).filter{viva[$0]}.map{F[$0]};do{for i in 0..<M{pai[i]=Int32(i)};for f in G{let a=raiz(Int(f.x));pai[raiz(Int(f.y))]=Int32(a);pai[raiz(Int(f.z))]=Int32(raiz(a))};var c=[Int:Int]();for f in G{c[raiz(Int(f.x)),default:0]+=1};G=G.filter{c[raiz(Int($0.x))]!>24}}
- if rc["liso"] != nil{/* só a forma: some o matelassê, fica o caimento; a argola nasce no jogo */var vz=[Set<Int32>](repeating:[],count:M),eb=[Int64:Int]();for f in G{for k in 0..<3{let a=f[k],b=f[(k+1)%3];vz[Int(a)].insert(b);vz[Int(b)].insert(a);eb[Int64(min(a,b))*Int64(M)+Int64(max(a,b)),default:0]+=1}}
-  var bv=[[Int32]](repeating:[],count:M);for(k,c) in eb where c==1{let a=Int(k/Int64(M)),b=Int(k%Int64(M));bv[a].append(Int32(b));bv[b].append(Int32(a))}
-  for _ in 0..<Int(nu("liso")){let k:Float=0.55;var q=p;for i in 0..<M where !vz[i].isEmpty{if !bv[i].isEmpty{continue};let L=vz[i];var m=V3.zero;for j in L{m+=p[Int(j)]};q[i]=p[i]+(m/Float(L.count)-p[i])*k};p=q}}
  let nt=G.count;var ln=[V3](repeating:.zero,count:M);for f in G{let L=[p[Int(f.x)],p[Int(f.y)],p[Int(f.z)]],q=nr(L[0],L[1],L[2]);if length(q)<1e-14{continue};let nm=normalize(q);for k in 0..<3{let e1=normalize(L[(k+1)%3]-L[k]),e2=normalize(L[(k+2)%3]-L[k]);ln[Int(f[k])]+=nm*acos(max(-1,min(1,dot(e1,e2))))}};for i in 0..<M where length(ln[i])>0{ln[i]=normalize(ln[i])}
  print(" reduzida a",nt,tempo())
  // ---- ilhas de UV

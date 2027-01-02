@@ -473,3 +473,7 @@ Quatro matérias do [Poly Haven](https://polyhaven.com), CC0, em 1K, cor e relev
 `previas/lumia/` e o pacote `dados/lumia.js` do jogo não baixaram nada novo. Reaproveita, por caminho relativo, fotos já creditadas aqui, em CC0: `sandstone_blocks_05`, `sandstone_blocks_08` e `weathered_brown_planks` de Aurelia, pedra, rocha, terra e ferro de Ferrugal e o ramo da ilha (Poly Haven); cabeça e pele do Profeta, do MakeHuman. Céu, manto e toda a obra são feitos no próprio Barathrum.
 
 `assets/hud/saco.png` (ícone do Lume): recorte de uma imagem fornecida pelo autor do jogo em 28/12/2026.
+
+## Vestes dos modelos do autor (02/01/2027)
+
+Dois modelos entregues pelo autor do jogo (o nome do arquivo é do Magnific): `magnific_barathrum-inventory_SyKsQz6Ub8.glb` (47,4 MB; gibão acolchoado e forma da camisa de malha) e `magnific_barathrum-inventory_TdZWlzuVNR.glb` (46,9 MB; couraça do quinto). Recortados, reduzidos e assados por `ferramentas/vestes/` em `assets/vestes/`. As argolas da malha são desenhadas pelo jogo. Nada foi baixado.

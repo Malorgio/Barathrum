@@ -416,8 +416,8 @@ const MANIFESTO=[/*@MANIFESTO@*/
 ["ukharred.js", 766462],
 ["ukhumar.js", 19438866],
 ["vazios.js", 3094494],
-["veste-acolchoada.js", 2637628],
-["veste-camisaMalha.js", 187842],
+["veste-acolchoada.js", 2673055],
+["veste-camisaMalha.js", 203367],
 ["veste-quinto.js", 3187207]
 ];
 const TAM=new Map(MANIFESTO);
