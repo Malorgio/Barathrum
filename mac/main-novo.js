@@ -26,7 +26,7 @@ const MANIFESTO=[/*@MANIFESTO@*/
 ["comportas-fundo.js", 14477709],
 ["comportas-porta.js", 480702],
 ["corpo-tela.js", 1524494],
-["corpos.js", 13028172],
+["corpos.js", 13159783],
 ["criacao.js", 2615875],
 ["degelo-fundo.js", 9019366],
 ["degelo-porta.js", 529655],
