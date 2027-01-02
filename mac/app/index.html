@@ -91649,7 +91649,7 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
   V8.fecho=(id,G)=>{if(!V8.ARMAS[id])return 1;const c=V8.armaCabo&&V8.armaCabo(id),m=G&&G.children.find(x=>x.isMesh),r=(c?(c.x+c.z)/2:CABO[familia(id)])*(m?m.scale.x:1);return Math.max(.8,Math.min(1.2,1+(.020-r)*18));};
   /* arma sem ficha na armaria (garrafa, pedra, tocha, corrente): fora do golpe quem manda é o esqueleto antigo */
   const semFicha=(k,G,at,dt,fase,jeito)=>{const em=k.em||(k.em={}),usa=at&&!player.dead&&V8.golpes.nua&&V8.golpes.nua(player.weapon,jeito);if(!(em.gol>.01)){if(em.q0v){G.quaternion.copy(em.q0);em.q0v=0;}else(em.q0||(em.q0=Q())).copy(G.quaternion);}else if(em.q0)em.q0v=1;/* sem q0, o golpe que está acabando é da arma de antes */
-    vai(em,'gol',usa?1:0,dt,usa?28:9);if(at)em.fase=fase,em.jeito=jeito;if(!(em.gol>.01)||!k.J||!G.visible)return;k.g.updateMatrixWorld(true);golpeia(k,em,at,true);G.parent.updateWorldMatrix(true,false);G.quaternion.copy(em.q0||q1.identity()).slerp(mira(G,dg,ug,q1),em.gol);G.updateMatrixWorld(true);};
+    vai(em,'gol',usa?1:0,dt,usa?28:9);if(at)em.fase=fase,em.jeito=jeito;if(at&&!usa&&!player.dead&&jeito===4&&(WEAPONS[player.weapon]||{}).family==='flail')em.gol=Math.max(em.gol,s_(.24,.38,fase));/* a corrente cai como o mangual */if(!(em.gol>.01)||!k.J||!G.visible)return;k.g.updateMatrixWorld(true);golpeia(k,em,at,true);G.parent.updateWorldMatrix(true,false);G.quaternion.copy(em.q0||q1.identity()).slerp(mira(G,dg,ug,q1),em.gol);G.updateMatrixWorld(true);};
   const poe=(k,G,id,at,bl,morto,dt,fase=.5,jeito=0)=>{const M=V8.ARMAS[id];if(!M||!k.J||!G.visible)return;const modo=M[3],fam=M[4],em=k.em||(k.em={});
     const esq=modo==='arco',pai=esq?k.J.wristL:k.J.wristR;if(G.parent!==pai&&pai){pai.add(G);{const g=k===P?V8.PALMA[0]:.012;G.position.x=esq?g:-g;}}
     k.g.updateMatrixWorld(true);k.g.getWorldQuaternion(q2);const f=V().set(0,0,1).applyQuaternion(q2),tiro=modo==='arco'||modo==='besta',haste=fam==='polearm';if(tiro&&k===P&&V8.miraY){f.y=V8.miraY();f.normalize();}
@@ -91660,11 +91660,12 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
       const pu=k===P&&V8.puxada?(player.atkT>0?.08:.30+.70*V8.puxada()):at&&k===P?Math.min(1,(1-player.atkT/player.atkDur)*2.2):.35;S.setFromMatrixPosition(k.armL.matrixWorld);const d=V().set(f.z,0,-f.x);/* direita → +x do corpo */
       alcanca(k,1,V().copy(S).addScaledVector(f,.62).addScaledVector(d,.10).setY(S.y+.02),em.ap);em.mao=V().copy(S).addScaledVector(f,.38-.28*pu).addScaledVector(d,.10).setY(S.y+.03);alcanca(k,0,em.mao,em.ap);}
     else if(em.ap>.01&&modo==='besta'){S.setFromMatrixPosition(k.armR.matrixWorld);const d=V().set(f.z,0,-f.x);alcanca(k,0,V().copy(S).addScaledVector(f,.22).addScaledVector(d,-.06).setY(S.y-.06),em.ap);}
-    /* o mangual gira pelo esqueleto antigo; as variações dele (mg) são desenhadas */
-    const pesado=(modo!=='mangual'||EU&&!!GOLPE[jeito].mg)&&!tiro&&(EU||!haste&&V8.duasMaos(id));vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;
+    /* o mangual gira pelo esqueleto antigo só até a bola subir; a queda e a volta são as do golpe de cima. A conta antiga acabava com os braços para trás das costas. As variações dele (mg) são desenhadas inteiras */
+    const gira=modo==='mangual'&&!(EU&&GOLPE[jeito].mg);if(gira)jeito=4;
+    const pesado=!gira&&!tiro&&(EU||!haste&&V8.duasMaos(id));vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;if(gira&&at&&!morto)em.gol=Math.max(em.gol,s_(.24,.38,fase));
     /* guarda da família; em primeira pessoa quem enquadra os braços é 89zzq */const gq=k.gs?Math.min(1,Math.max(0,k.gs.gu||0)):0;vai(em,'gua',!tiro&&modo!=='gancho'&&!morto&&!at&&!bl&&gq>.05&&k.gs.v<4.4&&!(EU&&V8.agacha>.5)?gq*(EU?1-(V8.fp||0):1):0,dt,at?24:8);
     if(em.gua>.01){emGuarda(k,id,em.gua,lume);gd0.copy(dg);gu0.copy(ug);}
-    if(em.gol>.01)golpeia(k,em,at,EU);
+    if(em.gol>.01)golpeia(k,em,at,EU||gira);
     pai.updateWorldMatrix(true,false);
     /* para onde aponta */
     const b0=modo==='arco'?-.25:modo==='baixo'&&V8.armaGeo(id,k===P?.42:.24).boundingBox.min.y<-.78?-.95:modo==='besta'?-1.05:GUARDA[familia(id)][7];qB.setFromEuler(e.set(b0,0,0));

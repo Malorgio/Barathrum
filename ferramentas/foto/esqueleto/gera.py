@@ -54,6 +54,8 @@ if 'passo' in grupos:
 if 'golpe' in grupos:
     for a in ('espada', 'machado', 'lanca'):
         folha('golpe-' + a, "await veste('alder','masculino');await arma('%s');window.__an=.9;window.__d=7;casa();relogio();try{for(let g=0;g<3;g++){player.st=player.maxSt;player.combo=g;tryAttack(g===2,0);for(let i=0;i<8;i++){await quadro(3);foto('golpe'+g+' '+i,8,3);}await quadro(40);}}finally{__rl.fim();}window.__d=0" % a)
+if 'mangual' in grupos: # o primeiro desenho (giro antigo), que acabava com os braços para trás
+    folha('golpe-mangual', "await veste('alder','masculino');await arma('mangual');const jg=V8.jeitoGolpe;V8.jeitoGolpe=()=>4;window.__d=7;casa();relogio();try{for(const[n,a]of[['frente',.9],['lado',1.57],['costas',2.6]]){window.__an=a;player.st=player.maxSt;player.combo=0;tryAttack(false,0);for(let i=0;i<8;i++){await quadro(4);foto(n+' '+i,8,3);}await quadro(50);}}finally{__rl.fim();V8.jeitoGolpe=jg;}window.__d=0")
 if 'estado' in grupos:
     folha('estado', "await veste('alder','masculino');await guarda();const se=V8.sente,g0=V8.gait;let Q={};V8.gait=(k,o,d)=>g0(k,k===P?{...o,...Q}:o,d);relogio();try{for(const [n,q] of[['normal',{}],['carga',{peso:1,weight:1}],['doente',{doente:1}],['faminto',{fraco:1}],['frio',{gelo:1}],['molhado',{molhado:1}],['exausto',{cansa:1}],['ferido',{ferido:1}],['morrendo',{morre:1,ferido:1}]]){Q=q;solta();casa();await quadro(75);for(const a of[.5,1.57]){window.__an=a;await quadro(1);foto(n,9,3);}casa();keys.KeyW=true;await quadro(36);foto(n+' anda',9,3);solta();}}finally{__rl.fim();V8.gait=g0;}casa()")
 if 'oficio' in grupos:
