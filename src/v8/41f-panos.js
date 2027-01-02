@@ -37,7 +37,7 @@ const capa=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M),B=M.B,NC=o.nc||92,KO
       col.push(poe(g,[x,y+pr,cz+z],cor(a0,y,.5+pr*60),[a0*.9,y*4+f],peso(x,y,a0,1),0));yA=y;rA=r;}
     /* o ombro arredonda: sem quina entre o que deita e o que cai */
     /* queda: a prumo, fecha para trás do braço e abre prega */
-    for(let k=1;k<=NR;k++){const f=k/NR,y=yA-(yA-yb-rg)*Math.pow(f,1.08),d=ss(yA,M.yS-.34,y),a=u*mix(tH,tB,d*(1-.10*Math.sin(f*PI))),q=ss(yA-.02,M.yL,y),on=Math.sin(u*(o.pregas||17)+sd*1.9+.5*Math.sin(f*2.2+u*3))+.55*Math.sin(u*(o.pregas||17)*1.73+sd*.7)+.35*Math.sin(u*9+f*1.4),am=mix(.004,o.onda||.026,Math.pow(q,.8)),r=Math.max(raio(a,y),rA*mix(1,.80,ss(0,.3,f)))+.016+am*(1.15+on)+(o.abre??.06)*f*f,x=Math.sin(a)*r,z=-Math.cos(a)*r;
+    for(let k=1;k<=NR;k++){const f=k/NR,y=yA-(yA-yb-rg)*Math.pow(f,1.08),d=ss(yA,M.yS-.34,y),a=u*mix(tH,tB,d*(1-.10*Math.sin(f*PI))),q=ss(yA-.02,M.yL,y),on=Math.sin(u*(o.pregas||17)+sd*1.9+.5*Math.sin(f*2.2+u*3))+.55*Math.sin(u*(o.pregas||17)*1.73+sd*.7)+.35*Math.sin(u*9+f*1.4),am=mix(.004,o.onda||.026,Math.pow(q,.8)),r=Math.max(raio(a,y),rA*mix(1,.80,ss(0,.3,f)))+.016+am*(1.15+on)+(o.abre??.06)*f*f+.075*Math.exp(-(((a-.95)/.42)**2))*ss(M.yW-.02,M.yL-.16,y)/* a ponta da bainha levanta o pano */,x=Math.sin(a)*r,z=-Math.cos(a)*r;
       col.push(poe(g,[x,y,cz+z],cor(a,y,clamp(.5+on*.32,0,1)),[u*tB*1.5,y*4],peso(x,y,a,1),ss(M.yS-.08,yb,y)));}
     for(let v=0;v<5;v++){const q=col.map(i=>g.p[i]);for(let k=4;k<KO+9;k++){const f=.5*ss(3,KO-1,k)*(1-ss(KO+3,KO+9,k));g.p[col[k]]=q[k].map((c,e)=>mix(c,(q[k-1][e]+q[k+1][e])/2,f));if(k<=KO){const o=g.p[col[k]],h=alt(o[0],o[2]-cz);if(h>0)o[1]=Math.max(o[1],h+mix(.009,-.022,ss(KO-4,KO,k)));}}}
     /* barra dobrada para dentro: o pano tem grossura */

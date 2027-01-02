@@ -86,8 +86,16 @@ const coxa=(M,x,y,z,f)=>{const q=ss(M.yL+.10,M.yL-.02,y);if(!q)return[x,z];for(c
 /* média corrida, para a largura mudar devagar ao longo do corpo */
 const alisa=(a,s)=>a.map((_,i)=>{let t=0,w=0;for(let j=0;j<a.length;j++){const k=Math.exp(-((i-j)**2)/(2*s*s));t+=a[j]*k;w+=k;}return t/w;});
 
+/* o ombro esquerdo da placa nasceu coberto por uma capa e veio aberto: o direito é copiado, espelhado, no lugar dele */
+const inteira=q=>{if(q.inteira)return q.inteira;const{D,p,uv,ix,sol}=q,n=D.v,ox=D.ombro[0],oy=D.ombro[1],ld=new Float32Array(n);for(let i=0;i<n;i++)ld[i]=Math.abs(p[i*3])>ox*.60&&p[i*3+1]>oy-.16||Math.abs(p[i*3])>ox*1.18&&p[i*3+1]>D.cintura-.02?1:0;
+  const I=[],novo=new Map(),de=[],nv=i=>{let j=novo.get(i);if(j===undefined){j=n+de.length;novo.set(i,j);de.push(i);}return j;};
+  for(let t=0;t<ix.length;t+=3){const a=ix[t],b=ix[t+1],c=ix[t+2],s=ld[a]+ld[b]+ld[c]===3,x=p[a*3]+p[b*3]+p[c*3];if(!(s&&x>0))I.push(a,b,c);if(s&&x<0)I.push(nv(a),nv(c),nv(b));}
+  const N=n+de.length,P=new Float32Array(N*3),T=new Uint16Array(N*2),S=new(sol.constructor)(N);P.set(p);T.set(uv);for(let i=0;i<n;i++)S[i]=sol[i];de.forEach((i,k)=>{const j=n+k;P[j*3]=-p[i*3];P[j*3+1]=p[i*3+1];P[j*3+2]=p[i*3+2];T[j*2]=uv[i*2];T[j*2+1]=uv[i*2+1];});
+  de.forEach((i,k)=>{const r=sol[i];S[n+k]=novo.has(r)?novo.get(r):n+k;});/* a solda aponta sempre para quem já existe */for(let j=n;j<N;j++)if(S[S[j]]!==S[j])S[j]=j;
+  return q.inteira={D:{...D,v:N},p:P,uv:T,ix:new Uint16Array(I),sol:S};};
+
 /* ================= O MODELO DESCE OS BRAÇOS E VESTE ================= */
-const veste=(id,M)=>{const F=FICHA[id],{D,p,uv,ix,sol}=prontos[molde(id)],mat=prontos[molde(id)].mat(F.tom),n=D.v,O=V(...D.ombro),C=V(...D.cotovelo),H=V(...D.pulso),d1=C.clone().sub(O),l1=d1.length(),d2=H.clone().sub(C),l2=d2.length();d1.divideScalar(l1);d2.divideScalar(l2);
+const veste=(id,M)=>{const F=FICHA[id],{D,p,uv,ix,sol}=molde(id)==='placa'?inteira(prontos.placa):prontos[molde(id)],mat=prontos[molde(id)].mat(F.tom),n=D.v,O=V(...D.ombro),C=V(...D.cotovelo),H=V(...D.pulso),d1=C.clone().sub(O),l1=d1.length(),d2=H.clone().sub(C),l2=d2.length();d1.divideScalar(l1);d2.divideScalar(l2);
   const baixo=V(.035,-1,0).normalize(),giro=(a,b)=>{const e=V().crossVectors(a,b),s=e.length();return[e.divideScalar(s||1),Math.atan2(s,a.dot(b))];},[e1,t1]=giro(d1,baixo),[e2,t2]=giro(d2,d1);
   /* cintura de verdade da pessoa: onde o tronco é mais fino */
   let yC=M.yW,fin=9;for(let y=M.yH+.02;y<M.yS-.20;y+=.01){const r=M.T(y).rx;if(r<fin){fin=r;yC=y;}}
@@ -140,7 +148,7 @@ const pernas=(id,M,tom,o={})=>{const{D,p}=prontos[id],n=D.v,ys=D.sola,ya=D.torno
 const elmo=(id,M,tom)=>{const{p}=prontos[id],D={...prontos[id].D,...(id==='elmo'?{olho:.052}:0)},n=D.v,X=[];let f=9,b=-9,t=-9;for(let i=0;i<n;i++){const y=p[i*3+1];t=Math.max(t,y);if(y>D.olho-.03&&y<D.olho+.05)X.push(Math.abs(p[i*3]));if(y>D.olho-.01){f=Math.min(f,p[i*3+2]);b=Math.max(b,p[i*3+2]);}}
   /* mede a casca e não o rebite da dobradiça; largura, altura e fundo cobrem o crânio cada um por si */
   X.sort((a,b)=>a-b);const w=X[Math.floor(X.length*.60)],k=(M.RX+.016)/w,l=v=>clamp(v,k*.86,k*1.16),ky=clamp((M.hc[1]+M.RY+.016-M.olhoY)/(t-D.olho),k*.86,k*1.32),kb=Math.min(k,(M.olhoY-M.yS+.035)/(D.olho-Math.min(...Array.from({length:n},(_,i)=>p[i*3+1])))),kz=l((2*M.RZ+.050)/(b-f));
-  const P=new Float32Array(n*3),W=new Array(n);for(let i=0;i<n;i++){P.set([M.hc[0]+p[i*3]*k,M.olhoY+(p[i*3+1]-D.olho)*(p[i*3+1]>D.olho?ky:id==='elmo'?kb:ky),M.hc[2]-M.RZ-.016+(p[i*3+2]-f)*kz],i*3);W[i]=[[M.B.head,1]];}return fecha(M,id,P,W,tom);};
+  const P=new Float32Array(n*3),W=new Array(n);for(let i=0;i<n;i++){P.set([M.hc[0]+p[i*3]*k*1.05,M.olhoY+(p[i*3+1]-D.olho)*(p[i*3+1]>D.olho?ky:id==='elmo'?kb:ky),M.hc[2]-M.RZ-.016+(p[i*3+2]-f)*kz],i*3);W[i]=[[M.B.head,1]];}return fecha(M,id,P,W,tom);};
 /* a canela e o pé de baixo somem dentro da chapa; o joelho afina para entrar nela */
 const recolhePerna=(geo,topo,M)=>{const B=geo.attributes.position,SI=geo.attributes.skinIndex,SW=geo.attributes.skinWeight,b=M.B,d=new Uint8Array(B.count);for(let i=0;i<B.count;i++){let l=0;for(let k=0;k<4;k++)if([b.legL,b.kneeL,b.ankleL,b.legR,b.kneeR,b.ankleR].includes(V17[SI.getComponent(i,k)]))l+=SW.getComponent(i,k);const y=B.getY(i);if(l<.5||y>topo+.07)continue;d[i]=y<topo-.05?1:0;const c=M.pn[B.getX(i)<0?0:1](clamp(y,M.yA+.07,M.yL-.14)),q=mix(.80,1,ss(topo-.02,topo+.07,y));B.setX(i,c.x+(B.getX(i)-c.x)*q);B.setZ(i,c.z+(B.getZ(i)-c.z)*q);}
   B.needsUpdate=true;const I=geo.index.array,o=[];for(let t=0;t<I.length;t+=3)if(!(d[I[t]]&&d[I[t+1]]&&d[I[t+2]]))o.push(I[t],I[t+1],I[t+2]);geo.setIndex(o);};
@@ -152,11 +160,13 @@ const recolhe=(geo,g,M)=>{const P=g.attributes.position,A=g.userData.bra,NA=40,D
   /* buraco de um ponto entre vizinhos cheios não é vão */
   const lim=G.map(q=>{const o=q.slice();for(let j=1;j<NY-1;j++)for(let a=0;a<NA;a++){const i=a+j*NA;if(!q[i]){const u=q[i-NA],d=q[i+NA],l=q[(a+1)%NA+j*NA],r=q[(a+NA-1)%NA+j*NA];if(u&&d||l&&r)o[i]=Math.max(u,d,l,r);}}
     const s=o.slice();for(let j=1;j<NY-1;j++)for(let a=0;a<NA;a++){const i=a+j*NA;if(!o[i])continue;let m=o[i];for(let u=-1;u<=1;u++)for(let w=-1;w<=1;w++){const k=o[(a+u+NA)%NA+(j+w)*NA];if(!k){m=u||w?m:0;continue;}m=Math.min(m,k);}s[i]=m;}return s;});
+  /* onde o molde tem vão numa volta quase cheia, o pano de dentro aparece mas não passa da peça */
+  const vao=lim.map((q,k)=>{const o=new Float32Array(q.length);for(let j=0;j<NY;j++){let n=0;for(let a=0;a<NA;a++)if(q[a+j*NA])n++;if(n<NA*(k?.35:.5))continue;for(let a=0;a<NA;a++){if(q[a+j*NA])continue;let l=0,r=0,u=0,w=0;for(let d=1;d<NA/2&&!(u&&w);d++){if(!u&&q[(a+d)%NA+j*NA]){u=d;l=q[(a+d)%NA+j*NA];}if(!w&&q[(a-d+NA)%NA+j*NA]){w=d;r=q[(a-d+NA)%NA+j*NA];}}if(u&&w)o[a+j*NA]=(l*w+r*u)/(u+w);}}return o;});
   const B=geo.attributes.position,SI=geo.attributes.skinIndex,SW=geo.attributes.skinWeight,dentro=new Uint8Array(B.count),b=M.B;
-  for(let i=0;i<B.count;i++){const o={};for(let k=0;k<4;k++){const s=V17[SI.getComponent(i,k)];o[s]=(o[s]||0)+SW.getComponent(i,k);}const f=(...L)=>L.reduce((t,k)=>t+(o[k]||0),0);if(f(b.head,b.neck,b.wristL,b.wristR)>.45)continue;
-    const x=B.getX(i),y=B.getY(i),z=B.getZ(i),br=f(b.armL,b.elbowL,b.armR,b.elbowR)>.5,k=br?(x<0?1:2):0,c=br?M.br[k-1](y):{x:0,z:cz(y)},j=Math.floor((y-Y0)/DY);if(j<0||j>=NY)continue;
+  for(let i=0;i<B.count;i++){const o={};for(let k=0;k<4;k++){const s=V17[SI.getComponent(i,k)];o[s]=(o[s]||0)+SW.getComponent(i,k);}const f=(...L)=>L.reduce((t,k)=>t+(o[k]||0),0);if(f(b.head,b.neck)>.45||f(b.wristL,b.wristR)>.45&&B.getY(i)<M.yWr+.015)continue;
+    const x=B.getX(i),y=B.getY(i),z=B.getZ(i),br=f(b.armL,b.elbowL,b.armR,b.elbowR,b.wristL,b.wristR)>.5,k=br?(x<0?1:2):0,c=br?M.br[k-1](y):{x:0,z:cz(y)},j=Math.floor((y-Y0)/DY);if(j<0||j>=NY)continue;
     if(!br&&f(b.legL,b.kneeL,b.legR,b.kneeR)>.3&&y<M.yL+.02){const a=ang(x,z-c.z);let h=j;if(!lim[0][a+j*NA])continue;while(h>0&&lim[0][a+(h-1)*NA])h--;const q=1-.20*ss(.02,.12,y-(Y0+h*DY))*ss(M.yL+.02,M.yL-.10,y),L=M.pn[x<0?0:1](Math.min(y,M.yL-.13));B.setX(i,L.x+(x-L.x)*q);B.setZ(i,L.z+(z-L.z)*q);dentro[i]=1;if(y<M.yL-.06)continue;}
-    const r=hyp(B.getX(i)-c.x,B.getZ(i)-c.z),l=lim[k][ang(x-c.x,z-c.z)+j*NA];if(!l)continue;dentro[i]=1;const m=Math.max(.02,l-(g.userData.mat.vertexColors?.022:.012));if(r>m){const q=m/r;B.setX(i,c.x+(B.getX(i)-c.x)*q);B.setZ(i,c.z+(B.getZ(i)-c.z)*q);}}
+    const r=hyp(B.getX(i)-c.x,B.getZ(i)-c.z),e=ang(x-c.x,z-c.z)+j*NA,l=lim[k][e]||vao[k][e];if(!l)continue;if(lim[k][e])dentro[i]=1;const m=Math.max(.02,l-(g.userData.mat.vertexColors?.022:.012));if(r>m){const q=m/r;B.setX(i,c.x+(B.getX(i)-c.x)*q);B.setZ(i,c.z+(B.getZ(i)-c.z)*q);}}
   B.needsUpdate=true;
   if(g.userData.mat.vertexColors)for(let i=0;i<B.count;i++){let a=0;for(let k=0;k<4;k++){const v=V17[SI.getComponent(i,k)];if(v===b.armL||v===b.armR||v===b.elbowL||v===b.elbowR)a+=SW.getComponent(i,k);}const x=Math.abs(B.getX(i)),y=B.getY(i);if(a>.5&&y>M.yWr+.07)dentro[i]=1;else if(x<.13&&y>M.yS-.15&&B.getZ(i)>cz(y))dentro[i]=0;}
   /* o que ficou bem para dentro não é desenhado: não fura o pano e poupa a placa. Sobra uma volta de borda em cada abertura, e a perna inteira */
@@ -249,9 +259,9 @@ const acerta=(c,M,R)=>{const P=c.attributes.position,I=c.attributes.skinIndex,S=
     const q=pe>.9&&y>M.yA+.05&&y<M.yL-.12?[M.pn[e],R.pn[e],1]:br>.45&&y>M.yWr&&y<M.yE+.10?[M.br[e],R.br[e],ss(M.yE+.10,M.yE+.04,y)]:null;if(!q)continue;const a=q[0](y),n=q[1](y),x=P.getX(i),z=P.getZ(i),dx=(x-a.x)/a.rx,dz=(z-a.z)/a.rz,h=hyp(dx,dz);if(h<.3)continue;const d=(h-1)*Math.min(a.rx,a.rz);P.setX(i,mix(x,n.x+dx/h*(n.rx+d),q[2]));P.setZ(i,mix(z,n.z+dz/h*(n.rz+d),q[2]));}
   P.needsUpdate=true;};
 const _bb=V8.buildBody;V8.buildBody=function(m,sp){if(!meu)return _bb(m,sp);const X=plano(sp),F=X.F;if(!F&&!X.capa&&!X.pernas&&!X.elmo&&!X.toca&&!X.gola&&!X.colete&&!X.av.length)return _bb(m,sp);
-  const D=V8.ARMADURAS,a=D[sp.armor];med=null;let g;const s2={...sp,pecas:{...sp.pecas}};for(const k of X.tira){delete s2.pecas[k];if(/^(helm|hood|cap|hat|pack)$/.test(k))s2[k]=0;}s2.av=X.av;
+  const D=V8.ARMADURAS,a=D[sp.armor];med=null;let g;const s2={...sp,pecas:{...sp.pecas}};for(const k of X.tira){delete s2.pecas[k];if(/^(helm|hood|cap|hat|pack)$/.test(k))s2[k]=0;}s2.av=X.av;if(F&&F.pernas&&s2.terra)s2.terra={...s2.terra,calca:s2.terra.calca.map((v,i)=>Math.min(v,[.075,.066,.054][i]))};/* debaixo da chapa vai meia escura */
   try{if(a)D[sp.armor]={...a,aperta:F&&F.modelo?0:a.aperta,chapa:F&&F.chapa||a.chapa,traje:k=>{const t=Object.assign(a.traje(k),F&&F.traje||{});if(X.capa){t.capa=0;t.gola=0;}if(X.semT||X.elmo)t.cabeca='';if(X.colete){t.gola=0;t.S=0;t.zs=null;}return t;}};g=_bb(m,s2);}finally{if(a)D[sp.armor]=a;}
-  if(!med)return g;med.med72=V8.esq72.ossoDe(m,sp.hum,sp.wide??1).medidas;const L=[];{/* a chapa passa por fora do ponto mais saliente; o molde segue a grossura média, senão incha */if(g.userData.chapa)acerta(g.userData.chapa,med,real(g,med,1));med={...med,...real(g,med)};}
+  if(!med)return g;med.med72=V8.esq72.ossoDe(m,sp.hum,sp.wide??1).medidas;const L=[];{/* a chapa passa por fora do ponto mais saliente; o molde segue a grossura média, senão incha */if(g.userData.chapa)acerta(g.userData.chapa,med,real(g,med,1));const r=real(g,med),q=real(g,med,1);med={...med,pn:r.pn,br:F&&F.malha?r.br:q.br};}
   if(F&&F.modelo){const v=F.malha?malha(g,med,F,sp.armor):veste(sp.armor,med);if(F.modelo)recolhe(g,v,med);L.push(v);}
   const tom=F&&F.tom;if(X.pernas){const q=pernas(X.pernas[0],med,X.pernas[1]||tom,X.pernas[2]);recolhePerna(g,q.userData.topo,med);L.push(q);}if(X.elmo)L.push(elmo(X.elmo[0],med,X.elmo[1]||tom));
   if(X.cano&&X.pernas&&V8.panos)L.push(V8.panos.cano(med,L[L.length-1].userData.topo));
