@@ -134,6 +134,7 @@ Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste traba
 | braço esquerdo por dentro do peito no golpe de duas mãos | cotovelo sempre para baixo e para trás | vem para a frente quando a mão cruza | movimento |
 | mangual e corrente: os dois braços para trás das costas depois do impacto | a conta antiga do golpe passava do ponto | o giro fica; a queda e a volta são as do golpe de cima | movimento |
 | arco guardado continuava na mão | guardar só aceitava a mão direita, e o arco vive na esquerda | vai às costas, rente à roupa ou à chapa; a esquerda o saca por cima do ombro | movimento |
+| parado, a mão ficava por dentro da túnica | o braço caía rente e a aba da túnica abre para o lado: 55% da mão dentro no homem, 79% na mulher | o braço abre um pouco mais em quem veste túnica (o arco em guarda acompanha); sobra cerca de 1% | postura |
 | mão direita esticada no vazio, em guarda com arco | a guarda era a da espada | descansa ao lado do corpo | postura |
 | calça furando a saia sob couraça, no homem | a chapa aperta a saia mais do que a coxa | a coxa recolhe debaixo da saia | malha |
 | pescoço do corpo furando a pele da cabeça, e degrau na nuca | o de baixo não recolhia; o encaixe ignorava a nuca, a 2,5 cm do eixo | recolhe por dentro; a cor passa aos poucos para a do corpo | malha |
@@ -174,6 +175,8 @@ Dois achados sem causa conhecida: uma malha com medida inválida, avisada uma ve
 | quadro inteiro, mesma nuvem, antes → depois | de pano: 192 → 194 chamadas de desenho, 883 → 827 mil triângulos; armadura completa: 192 → 188 chamadas, 861 → 839 mil triângulos | jogo, lote 53238099568 |
 | corpo sem a cabeça nova, antes → depois | 50 → 14 mil triângulos de pano; a cabeça nova soma 24 mil | jogo, idem |
 | conta do esqueleto por quadro, antes → depois | 0,02 → 0,11 ms de pano; 0,04 → 0,08 ms com armadura completa | jogo, idem |
+| mão parada e andando, túnica, homem e mulher | fora do pano nas doze fotos | jogo, lote 53310229991 |
+| periapto e diadema vestidos: homem, mulher, seis roupas e armaduras | no lugar; o diadema some sob elmo; 6 a 18 ms a cada troca, na máquina da nuvem | jogo, lote 53314216608 |
 | quadros por segundo | não medido | pendente |
 
 Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila de fotos; `monta.swift` faz o filme.
@@ -186,7 +189,8 @@ Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila
 - **Cabeça nova:** capuzes só na bancada, onde sobram pontos pequenos de cabelo atrás do bacinete da mulher.
 - **Quadros por segundo não medidos:** falta uma hora com o Mac na tomada, livre e sem o jogo de Felipe aberto. Não dá para dizer que atinge 30. A cor na primeira passada do corpo (02/01) também entra nessa medida: a conta é curta, mas o custo não foi medido.
 - A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
-- Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. A prévia está pronta (`joias`, em `gera.py`) e espera o sim de Felipe.
+- **Joias:** periapto e diadema aparecem no corpo de quem joga (`89zt3-joias-corpo.js`), com a forma da prévia aprovada por Felipe em 02/01/2027. Anéis não aparecem na mão, também por decisão de Felipe; o item e o efeito continuam. Periaptos e diademas com modelo próprio nos itens raros ou nas armaduras usam o deles quando os ramos se juntarem. A cor bate com a da prévia (ouro do diadema, mediana 157,106,51 na prévia e 163,106,43 no jogo).
+- **Armas compridas guardadas:** as medidas novas de `teste/itens-raros` levam a espada longa e a bastarda às costas, onde ainda não há bainha. Fica para a junção.
 - Arte das armaduras: as chapas acompanham o corpo novo, mas a forma delas é a mesma; coxotes e elmos pedem remodelagem.
 - Ofício só muda a postura do jogador; os moradores estão fora do jogo.
 - A postura dos inimigos herda sexo, idade e povo quando a ficha deles diz; o resto não mudou.
