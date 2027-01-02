@@ -58,6 +58,8 @@ A nota de antes é a da auditoria. **A nota de depois é de Felipe**; aqui fica 
 
 ## 6. O que falta
 
+- **Sistema Carmesim (02/01/2027, visual aprovado por Felipe):** está no branch `teste/interface-sistema`. Falta fotografar no jogo pausa, ofício, fogo azul e conversa depois das últimas correções, passar teclado e mouse por todas as telas e medir FPS.
+
 - FPS com as telas abertas, medido no M1 na tomada, com o jogo de Felipe fechado.
 - Passar todas as telas com um controle de verdade. A navegação foi provada só por teclado e clique.
 - "Vozes" não virou ajuste: no jogo elas não têm canal próprio de som. Está em "Passos e golpes".

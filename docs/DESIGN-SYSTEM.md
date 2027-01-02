@@ -1,5 +1,14 @@
 # Design system do Barathrum
 
+**02/01/2027: sistema Carmesim, aprovado por Felipe em fotos** ([antes e depois](../previas/interface-carmesim/)). O sistema de interface que ele fez para o Carmesim está ligado às peças daqui por `src/v8/89zzzy5-carmesim.js`, no branch `teste/interface-sistema`. Medidas, lugares, textos e teclas não mudaram. Onde este arquivo e o Carmesim discordam, vale o Carmesim:
+
+- **Botão:** um principal por tela, de ferro e carmesim (54 px). O segundo é placa (46 px), o que não dá é placa apagada, e jogar fora é placa com letra rosa.
+- **Ficha, faixa do baú e janela pequena:** moldura de ferro com cantos de bronze. Nunca moldura dentro de moldura.
+- **Lista:** a linha escolhida é carmesim, com o rubi à esquerda. No fogo azul, a linha é azul e sem rubi.
+- **Aba:** acesa por baixo. **Casa escolhida:** aro de ouro e brasa.
+- **Vermelho:** faixa e luz carmesim marcam o foco; **letra** vermelha continua só para o que piora.
+- **Ficou de fora:** Cinzel nos títulos (Alegreya, decisão de 31/12), globo de sangue (barras, decisão de 31/12), botões redondos e a chama animada (20 MB de imagem aberta).
+
 **01/01/2027:** inventário, loja, janela pequena e barra de 10 casas seguem a prévia aprovada por Felipe ([fotos](../previas/interface-total/)). Peças e medidas em `src/v8/89zzzy2-telas.js`. Está no branch de teste `interface/redesenho`; as outras telas ainda esperam prévia.
 
 31/12/2026. Tirado das telas que Felipe aprovou (inventário de 31/12, HUD da barra inferior, título e pausa). Nada aqui é desenho novo: são os valores que já estavam espalhados pelos módulos, com nome. Tokens em `src/v8/00e-ui.js` (variáveis `--b-*`); componentes em `src/v8/89zzzy-sistema-interface.js`, que carrega depois de todos os `89zzz*`.
