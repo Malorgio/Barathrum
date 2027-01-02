@@ -1,6 +1,6 @@
 # Efeitos do corpo: na tela, no som e na ficha
 
-**Mudou em 01/01/2027, no branch `interface/redesenho`:** na interface nova aprovada por Felipe, os estados voltam à HUD como círculos pequenos em cima da vida, e a armadura como terceira barra. O que segue descreve a `main`.
+**Desde 01/01/2027** a interface nova aprovada por Felipe mostra os estados na HUD como círculos pequenos em cima da vida, da fase 2 em diante (`src/v8/89j-hud.js`). O que segue sobre a HUD sem ícone é a história de 31/12.
 
 Pedido de Felipe, 31/12/2026, com uma prancha de conceito: congelamento, água e sujeira, fome, sede e doença, cada um em três fases, sentidos na imagem e no som. **A HUD não tem ícone de estado**: severidade e efeito ficam na ficha do personagem (C).
 
@@ -31,17 +31,40 @@ A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá s
 
 ## O que se vê e se ouve
 
+**Suavizados em 02/01/2027, a pedido de Felipe** ("estão muito protagonistas"): cada efeito, sozinho ou somado, em todas as fases. Três regras para quem mexer no desenho:
+
+1. **O miolo da tela é do mundo.** Nada de gota, mancha, borrão, distorção ou escurecimento no meio; só um resto de cor (30% do que entra na beira).
+2. **A beira avisa, não emoldura.** Dá para ver a cena através dela em qualquer fase.
+3. **Quase sem movimento.** Saíram a visão dupla, o grão e o brilho pulsante da sede; onda de calor, balanço e pulsação da febre só na beira, e fracos.
+
+O status se reconhece pela cor e pela marca da beira e, da fase 2 em diante, pelo ícone em cima da vida.
+
 | Estado | 1 | 2 | 3 |
 |---|---|---|---|
-| Frio | azul pálido, gelo nos cantos; um fôlego gelado, vento na roupa | penas de gelo pela beira, beira turva; dente batendo | moldura grossa de gelo, meio mais escuro; fôlego fraco, coração lento |
-| Água e sujeira | gotas finas e pó; pingo | fios que escorrem, respingo de lama embaixo; pingo, passo em poça ou na lama | lama esfregada nos cantos, beira borrada; passo pesado na lama |
-| Fome | cor desbota, beira escurece; ronco leve | quase sem cor, canto fechado; ronco | visão de túnel, meio lavado; coração surdo, zumbido baixo |
-| Sede | âmbar, tremor de calor leve; fôlego seco | onda de calor, contraste queimado; fôlego seco e forte | claro que estoura, visão dupla, barro rachado na beira; coração acelerado |
-| Doença | verde de bile na beira; uma tosse | mancha escura que pulsa, veias nos cantos, beira tonta; duas tosses | visão ondulada, cores separadas; duas tosses, sussurro, mundo abafado |
-| Armadura de metal | ferrugem apagada na ponta dos cantos; chapa que estala | ela avança um pouco; chapa e corrente que soltam, chacoalho quando leva golpe | cantos tomados, centro e lados livres; a peça parte e cai, malha solta no passo |
+| Frio | azul pálido na beira; um fôlego gelado, vento na roupa | pena de gelo fina nos cantos; dente batendo | gelo transparente em volta, beira azul; fôlego fraco, coração lento |
+| Água e sujeira | gotas finas na beira; pingo | mais gotas e um fio que escorre no lado, lama leve embaixo; pingo, passo em poça ou na lama | as gotas e a lama avançam um pouco, só na beira; passo pesado na lama |
+| Fome | a beira desbota; ronco leve | desbota mais e escurece de leve; ronco | beira cinza que respira devagar, cena inteira visível; coração surdo, zumbido baixo |
+| Sede | âmbar fraco na beira; fôlego seco | âmbar mais quente; fôlego seco e forte | beira cor de barro, rachadura tênue, calor tremendo de leve; coração acelerado |
+| Doença | verde fraco na beira; uma tosse | verde de bile, balanço quase parado na beira; duas tosses | beira verde mais escura, veia tênue nos cantos; duas tosses, sussurro, mundo abafado |
+| Armadura de metal | ferrugem apagada na ponta dos cantos; chapa que estala | ela avança um pouco; chapa e corrente que soltam, chacoalho quando leva golpe | cantos manchados, centro e lados livres; a peça parte e cai, malha solta no passo |
 | Couro e pano | a mesma mancha; costura que range | a mesma mancha; rasgo | a mesma mancha; rasgo fundo e fivela que cai |
 
-A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Sozinho, cada estado aparece inteiro, como foi aprovado em 31/12.
+Veneno (verde), calor (âmbar) e dor (vermelho) são beiras simples em CSS (`89zzz-estados.js`) e recuaram junto: começam mais longe do meio e têm perto de metade da força.
+
+Medido num quadro da mata, 1280 x 800, antes e depois. "Muda" é a parte da tela que se afasta mais de 10 níveis (de 255) do quadro limpo; "meio" é a mesma conta só no miolo.
+
+| Na fase 3 | Tela que muda | Meio que muda | Movimento em 0,4 s |
+|---|---|---|---|
+| Frio | 98% para 28% | 92% para 0 | parado |
+| Água | 41% para 12% | 8% para 0 | 0,9 para 0,1 |
+| Lama | 45% para 14% | 0 | parado |
+| Fome | 98% para 48% | 95% para 0 | 3,2 para 0,4 |
+| Sede | 99% para 26% | 99% para 0 | 4,2 para 1,1 |
+| Doença | 79% para 39% | 37% para 0 | 4,5 para 0,4 |
+| Armadura | 22% para 11% | 0 | parado |
+| Os seis juntos | 79% para 43% | 27% para 0 | 2,7 para 0,3 |
+
+A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. 
 
 ### Regra da imagem com mais de um estado (Felipe, 01/01/2027): não quebrar a imersão
 
@@ -71,7 +94,7 @@ A gravação de mãos se esfregando saiu do frio, inclusive do calafrio antigo. 
 
 Com o corpo inteiro, nada. Com qualquer estado, uma cópia do quadro e um desenho de tela cheia, um só para todos; estado ausente não é calculado. **Não medido no M1**: o jogo é limitado pela placa, ponto a ponto da tela, então é a primeira coisa a medir. `V8.corpoTela.liga=false` desliga na hora, para comparar.
 
-"Reduzir movimento", nos ajustes, para a onda de calor, a pulsação, o balanço da febre, a água que escorre e a visão dupla.
+"Reduzir movimento", nos ajustes, para a onda de calor, a pulsação, o balanço da febre e a água que escorre.
 
 ## Testar
 
