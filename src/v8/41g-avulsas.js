@@ -86,9 +86,9 @@ const FICHA={
  joelheiras:{tira:['joelhos'],f:K=>K.P_.joelho(K.A.ferro)},
  grevasCouro:{tira:[],f:K=>[K.P_.greva(K.A.couro),K.par(s=>K.pesa(rep(5,i=>K.vivo(K.Pn[s<0?0:1],K.yA+9+i*5.5,t=>1.3+1.0*Math.pow(Math.max(0,cos(t)),8),.26,K.A.corda)),()=>[[K.per_(s)[1],1]]))]},
  sandalias:{tira:[],f:sandalia},
- botasMato:{tira:['pes'],f:K=>canoDobrado(K,K.A.couroC,K.yK-7,7,{tiras:[K.yK-20]})},
- botasViagem:{tira:['pes'],f:K=>canoDobrado(K,K.A.couroE,K.yK-5,8,{tiras:[K.yK-20]})},
- botasPesc:{tira:['pes'],f:K=>canoDobrado(K,MUSGO,K.yK-3,6)},
+ botasMato:{tira:['pes'],f:K=>canoDobrado(K,K.A.couro,K.yK-10,6)},
+ botasViagem:{tira:['pes'],f:K=>canoDobrado(K,K.A.couroE,K.yK-9,8)},
+ botasPesc:{tira:['pes'],f:K=>canoDobrado(K,MUSGO,K.yK-7,6)},
 };
 return{FICHA,faz:(L,K)=>L.map(id=>CORPETE[id]?CORPETE[id](K):FICHA[id]&&FICHA[id].f(K))};
 })();
