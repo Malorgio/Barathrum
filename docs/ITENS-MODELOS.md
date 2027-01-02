@@ -60,7 +60,6 @@ Prancha: `previas/itens/prancha-aneis.jpg`. Fotos dos modelos usadas no catálog
 - anParteira: no dedo, a figura é pequena demais para se ler de longe; as mãos são mais lisas que as do ícone.
 - anGuarda: na mão vê-se mais a moldura do que a porta.
 - anNoiva: aro liso, sem o desgaste gravado do ícone.
-- esc_porta: forma e cor certas, falta a mancha de uso do ícone.
 - machadoLenhador: tiras de couro um pouco soltas da cabeça.
 - Arcos: guardados, continuam na mão esquerda. A causa parece estar em `89zz4-gestos.js`, que só guarda arma presa ao pulso direito. Avisado à conversa do esqueleto.
 - Quadros por segundo não medidos.
@@ -93,6 +92,7 @@ Soma das 24: 137548 antes, 114720 agora. machadoLenhador: 2620 agora, sem medida
 "Só faça os 3D de itens vestíveis que aparecerão no personagem. Os itens não devem cair no chão, apenas ser indicados por globos de luz. Concentre os esforços em armas, roupas, armaduras e elmos."
 
 - **Chão:** nenhum item tem modelo no chão. Queda, largada da bolsa e item solto pelo mundo mostram só o globo, no ponto exato de pegar (`89zq-globos.js`, `89zz5-catalogo.js`). Erva e planta de colher continuam como planta. As colunas "no chão" das pranchas antigas não valem mais.
-- **Armas comuns e escudos:** 18 armas e 4 escudos refeitos pelo ícone em `41d-comuns.js`, de 550 a 4.934 triângulos, uma chamada de desenho cada. Funda e tocha ficaram como estavam: são montadas e animadas em `89zzf-funda.js` e `89zzq-corpo-vivo.js`.
+- **Armas comuns e escudos:** 18 armas e 4 escudos refeitos pelo ícone em `41d-comuns.js`, de 550 a 6.516 triângulos, uma chamada de desenho cada. Funda e tocha ficaram como estavam: são montadas e animadas em `89zzf-funda.js` e `89zzq-corpo-vivo.js`.
 - **Roupas, armaduras e elmos:** com `teste/armaduras`.
 - Nas hastes longas a cabeça é menor que a do ícone: o ícone encurta o cabo para caber no quadro.
+- **Escudos, segunda volta (Felipe: "e escudos"):** aro chato rebitado, corpo abaulado, ferro escuro, tábuas desiguais, lascas e riscos. Redondo 6.516 triângulos, tampa 5.092, pavês 4.268, porta 3.724, broquel 3.380. Ficou abaixo do ícone: o ferro é liso, sem as marcas de martelo, e a madeira é menos gasta.
