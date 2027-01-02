@@ -1,2 +1,6 @@
 vestes-raras
-vestes-mochila
+vestes-chapas
+vestes-couros
+vestes-malhas
+vestes-capas
+vestes-avulsas
