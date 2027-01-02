@@ -1,1 +1,4 @@
-conjunto
+esq-cabeca
+esq-corpo
+esq-move
+esq-luta
