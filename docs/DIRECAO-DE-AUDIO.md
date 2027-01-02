@@ -75,6 +75,23 @@ As 17 do Freesound pedidas antes deixaram de ser precisas: as sessenta do FSD50K
 | Menus | [112579](https://freesound.org/s/112579/) (Dredile), [398897](https://freesound.org/s/398897/) (Anthousai), [398898](https://freesound.org/s/398898/) (Anthousai), [378402](https://freesound.org/s/378402/) (13FPanska_Stranska_Michaela), [165110](https://freesound.org/s/165110/) (Alvinwhatup2), [349274](https://freesound.org/s/349274/) (Adam_N), [349275](https://freesound.org/s/349275/) (Adam_N), [349276](https://freesound.org/s/349276/) (Adam_N), [349279](https://freesound.org/s/349279/) (Adam_N) |
 | Nevasca e vento | [393003](https://freesound.org/s/393003/) (josecruz98), [135780](https://freesound.org/s/135780/) (echobones), [29530](https://freesound.org/s/29530/) (eliasheuninck), [45642](https://freesound.org/s/45642/) (stomachache), [182897](https://freesound.org/s/182897/) (toiletrolltube), [182904](https://freesound.org/s/182904/) (toiletrolltube), [352421](https://freesound.org/s/352421/) (joseph.larralde), [413854](https://freesound.org/s/413854/) (jaegrover) |
 
+### Leva 5: voz própria das criaturas (FSD50K, sem conta). **Espera o sim de Felipe**
+
+Hoje quase toda criatura usa o mesmo urso, cachorro ou fôlego em outra altura. São 37 gravações, 26,3 MB em WAV, todas CC0 na lista do acervo. Escolhidas pelo texto; ninguém ouviu ainda. O que Anda na Névoa fica como está.
+
+| Para | Gravações | O que é |
+|---|---|---|
+| Ogro, líder e Rei Afogado | [202066](https://freesound.org/s/202066/) (harleto), [202072](https://freesound.org/s/202072/) (harleto), [410343](https://freesound.org/s/410343/) (waxsocks), [389615](https://freesound.org/s/389615/) (_stubb), [389617](https://freesound.org/s/389617/) (_stubb) | voz de gente fazendo de touro e de fera |
+| Urso Faminto e urso | [341178](https://freesound.org/s/341178/) (pnthr), [223978](https://freesound.org/s/223978/) (roman_cgr) | cão montanhês enorme e leão |
+| Javali atroz | [233177](https://freesound.org/s/233177/) (JarredGibb), [352698](https://freesound.org/s/352698/) (josepharaoh99), [233169](https://freesound.org/s/233169/) (JarredGibb) | porco gritando e grunhindo |
+| Matilha e Bocas de fogo | [332173](https://freesound.org/s/332173/) (ivolipa), [332176](https://freesound.org/s/332176/) (ivolipa), [434049](https://freesound.org/s/434049/) (klangfabrik), [266394](https://freesound.org/s/266394/) (ThaisMontanariCabral), [382736](https://freesound.org/s/382736/) (schots) | cães bravos e um uivo |
+| Mãe do Charco | [359154](https://freesound.org/s/359154/) (DissingCreeps), [31676](https://freesound.org/s/31676/) (cognito perceptu), [146964](https://freesound.org/s/146964/) (Zabuhailo) | choro abafado e lamento de gato |
+| Vazios, esqueletos, Afogado e Enforcado | [396048](https://freesound.org/s/396048/) (rezidentevil), [426229](https://freesound.org/s/426229/) (derjuli), [333623](https://freesound.org/s/333623/) (seventhredstring), [157835](https://freesound.org/s/157835/) (Tonsofpaperbrokenpen) | respiração doente e engasgo com água |
+| Memória, Eco e Remorso | [144904](https://freesound.org/s/144904/) (sketchygio), [363646](https://freesound.org/s/363646/) (nitsuga94), [429331](https://freesound.org/s/429331/) (Tomycatts) | murmúrio e suspiro |
+| Cavaleiro, guardas, Caçador, Assassinos e Mercenários | [396799](https://freesound.org/s/396799/) (scorpion67890), [345450](https://freesound.org/s/345450/) (Artmasterrich), [249791](https://freesound.org/s/249791/) (FngerSounds), [243376](https://freesound.org/s/243376/) (JohnsonBrandEditing), [243380](https://freesound.org/s/243380/) (JohnsonBrandEditing), [178313](https://freesound.org/s/178313/) (EagleClaw), [131709](https://freesound.org/s/131709/) (oldedgar) | esforço, dor e morte de homem |
+| Cavalo e Tormento | [385947](https://freesound.org/s/385947/) (felix.blume), [275388](https://freesound.org/s/275388/) (metaepitome), [400702](https://freesound.org/s/400702/) (ohmypro) | relincho, fôlego e bufo |
+| O de Fora, Conta-Olhos e O Que Puxa | [276577](https://freesound.org/s/276577/) (MickBoere), [340940](https://freesound.org/s/340940/) (Chesshunter) | último fôlego e guincho de garganta |
+
 ### Leva 2: instrumentos (GitHub, sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
 [VCSL](https://github.com/sgossner/VCSL), CC0, notas soltas gravadas de instrumentos de verdade; 77 MB em WAV, poucos MB depois do corte.
