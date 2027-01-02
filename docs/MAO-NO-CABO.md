@@ -13,7 +13,7 @@ O pulso girava até 69 graus só para alinhar o túnel dos dedos com o cabo, e a
 - **O cabo atravessa a palma de viés**, e a arma acompanha o que faltar. No golpe a lâmina quase não sai da linha que já tinha.
 - **Duas mãos**: a esquerda volta ao cabo depois que o pulso se acerta. Em guarda, as duas ficam à frente do corpo; antes a esquerda ficava a meio metro do cabo.
 - **Golpe de duas mãos** (lança, alabarda, bordão e mangual): quando o cabo passa do alcance da esquerda, a direita recua o que faltar e a esquerda corre pelo cabo até onde alcança. Assim as duas ficam nele o golpe inteiro, e a arma mantém a direção. Na estocada o cotovelo fica atrás da haste.
-- **Defesa**: o cabo fica reto na mão e a ponta da arma cai um pouco para a frente, para o pomo sair de cima do pulso.
+- **Defesa**: o cabo fica reto na mão. Com arma de uma mão a lâmina fica quase deitada, e o pomo sai de cima do pulso.
 - **Escudo**: o punho da tábua fica dentro dos dedos, e não no pulso.
 - **Primeira pessoa**: as mesmas contas. No golpe em que o cabo passa do alcance da esquerda, ela sai da vista em vez de ficar no ar.
 - **Corpos esculpidos**: a palma e a arma ficam onde a pose mandou, o pulso para no limite e o braço se refaz até ela. Deitado, agachado ou de mãos no chão, nada muda.
