@@ -58,14 +58,14 @@
 {
 "n": "sons",
 "t": 10,
-"js": "const c={};for(const n of __sons)c[n]=(c[n]||0)+1;return c;",
-"v": "return window.__er"
+"js": "const c={};for(const n of __sons)c[n]=(c[n]||0)+1;window.__R=c;",
+"v": "return[__R,__er.slice(0,4)]"
 },
 {
 "n": "cavalo",
 "t": 10,
-"js": "clearInterval(window.vida);__sons.length=0;V8.som('cavaloBufa',player.pos.x,player.pos.z,{v:.5});V8.som('cavaloRelincha',player.pos.x,player.pos.z,{v:.5});await new Promise(r=>setTimeout(r,800));return __sons;",
-"v": "return window.__er"
+"js": "clearInterval(window.vida);__sons.length=0;V8.som('cavaloBufa',player.pos.x,player.pos.z,{v:.5});V8.som('cavaloRelincha',player.pos.x,player.pos.z,{v:.5});await new Promise(r=>setTimeout(r,800));window.__R=[...__sons];",
+"v": "return[__R,__er.slice(0,4)]"
 }
 ]
 }

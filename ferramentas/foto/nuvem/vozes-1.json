@@ -5,38 +5,38 @@
 {
 "n": "ini",
 "t": 10,
-"js": "window.__er=[];addEventListener('error',e=>__er.push(String(e.message).slice(0,140)));V8.cena=null;try{endOnboarding()}catch(e){}window.w=t=>new Promise(r=>setTimeout(r,t));const p=window.p=V8.player;player.god=true;setInterval(()=>{p.hp=p.maxHp;p.st=p.maxSt;p.dead=false;p.bleed=0;},40);ensureAudio();loadRealAudio();for(let i=0;i<160&&!realAudio.ready;i++)await w(250);\nwindow.pas=async()=>{const b=document.getElementById('pas');for(let i=0;i<120&&b&&b.classList.contains('on');i++){b.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}};\nwindow.T_={};window.faz=async(nome,obj,qual,vai)=>{const r=T_[nome]={},W=V8.vozes;W.log.length=0;V8.ultimoSom=null;const O=V8[obj];if(!O)return r.falta=obj;try{if(vai){if(O.monta)await O.monta();await w(600);const q=vai(O);r.q=q&&q.map(Math.round);teleport('vila',q[0]+7,q[1],-Math.PI/2,true);}else V8.console.roda('criatura '+nome);}catch(e){return r.erro=String(e).slice(0,160);}\nawait w(1500);await pas();if(O.monta&&!vai){await O.monta();}await w(2500);\nconst dele=()=>{const S=new Set();for(const a of Object.values(O.L||{}))if(a&&a.e)S.add(a.e);for(const k of['ogro','mae','a','C'])if(O[k]&&O[k].e)S.add(O[k].e);if(O.e)S.add(O.e);if(O.B)for(const b of Object.values(O.B))for(const a of(b.L||[]))if(a&&a.e)S.add(a.e);return[...S].filter(e=>!e.dead&&e.zone===player.zone&&Math.hypot(e.pos.x-p.pos.x,e.pos.z-p.pos.z)<90);};\nlet E=[];for(let i=0;i<30&&!(E=dele()).length;i++)await w(300);r.n=E.length;if(!E.length)return r.erro='sem corpo: '+Object.keys(O).slice(0,30)+(O.erro?' '+O.erro:'');const e=E.sort((a,b)=>Math.hypot(a.pos.x-p.pos.x,a.pos.z-p.pos.z)-Math.hypot(b.pos.x-p.pos.x,b.pos.z-p.pos.z))[0];r.quem=e.name;\nconst junto=setInterval(()=>{const a=Math.atan2(p.pos.x-e.pos.x,p.pos.z-e.pos.z);p.pos.x=e.pos.x+Math.sin(a)*4.5;p.pos.z=e.pos.z+Math.cos(a)*4.5;p.yaw=a+Math.PI;camYaw=p.yaw;},30);await w(3500);\nfor(let i=0;i<7&&!e.dead;i++){damageEnemy(e,e.maxHp*.07,0);await w(1300);}r.antes=W.log.map(l=>l[1]).join(' ');W.log.length=0;for(let i=0;i<14&&!e.dead;i++){damageEnemy(e,e.maxHp*1.2,0);await w(500);}r.morto=!!e.dead;await w(900);r.fim=W.log.map(l=>l[1]).join(' ');clearInterval(junto);return r;};\nreturn[audioCtx.state,realAudio.ready,Object.keys(realAudio.buffers).length,!!V8.vozes];",
+"js": "window.__er=[];addEventListener('error',e=>__er.push(String(e.message).slice(0,140)));V8.cena=null;try{endOnboarding()}catch(e){}window.w=t=>new Promise(r=>setTimeout(r,t));const p=window.p=V8.player;player.god=true;setInterval(()=>{p.hp=p.maxHp;p.st=p.maxSt;p.dead=false;p.bleed=0;},40);ensureAudio();loadRealAudio();for(let i=0;i<160&&!realAudio.ready;i++)await w(250);\nwindow.pas=async()=>{const b=document.getElementById('pas');for(let i=0;i<120&&b&&b.classList.contains('on');i++){b.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}};\nwindow.T_={};window.faz=async(nome,obj,qual,vai)=>{const r=T_[nome]={},W=V8.vozes;W.log.length=0;V8.ultimoSom=null;const par=obj.startsWith('par:')&&obj.slice(4),O=par?{}:V8[obj];if(!O)return r.falta=obj;try{if(vai){if(O.monta)await O.monta();await w(600);const q=vai(O);r.q=q&&q.map(Math.round);teleport('vila',q[0]+7,q[1],-Math.PI/2,true);}else V8.console.roda('criatura '+nome);}catch(e){return r.erro=String(e).slice(0,160);}\nawait w(1500);await pas();if(O.monta&&!vai){await O.monta();}await w(2500);\nconst dele=()=>{const S=new Set();if(par)for(const e of enemies)if(e.par&&e.par.T.k===par||e[par]&&typeof e[par]==='object'&&e[par].e===e)S.add(e);for(const a of Object.values(O.L||{}))if(a&&a.e)S.add(a.e);for(const k of['ogro','mae','a','C'])if(O[k]&&O[k].e)S.add(O[k].e);if(O.e)S.add(O.e);if(O.B)for(const b of Object.values(O.B))for(const a of(b.L||[]))if(a&&a.e)S.add(a.e);return[...S].filter(e=>!e.dead&&e.zone===player.zone&&Math.hypot(e.pos.x-p.pos.x,e.pos.z-p.pos.z)<90);};\nlet E=[];for(let i=0;i<(par?110:30)&&!(E=dele()).length;i++)await w(300);r.n=E.length;if(!E.length)return r.erro='sem corpo: '+Object.keys(O).slice(0,30)+(O.erro?' '+O.erro:'');const e=E.sort((a,b)=>Math.hypot(a.pos.x-p.pos.x,a.pos.z-p.pos.z)-Math.hypot(b.pos.x-p.pos.x,b.pos.z-p.pos.z))[0];r.quem=e.name;\nconst junto=setInterval(()=>{const a=Math.atan2(p.pos.x-e.pos.x,p.pos.z-e.pos.z);p.pos.x=e.pos.x+Math.sin(a)*4.5;p.pos.z=e.pos.z+Math.cos(a)*4.5;p.yaw=a+Math.PI;camYaw=p.yaw;},30);await w(3500);\nfor(let i=0;i<7&&!e.dead;i++){damageEnemy(e,e.maxHp*.07,0);await w(1300);}r.antes=W.log.map(l=>l[1]).join(' ');W.log.length=0;for(let i=0;i<14&&!e.dead;i++){damageEnemy(e,e.maxHp*1.2,0);await w(500);}r.morto=!!e.dead;await w(900);r.fim=W.log.map(l=>l[1]).join(' ');clearInterval(junto);return r;};\nreturn[audioCtx.state,realAudio.ready,Object.keys(realAudio.buffers).length,!!V8.vozes];",
 "v": "return __er"
 },
 {
 "n": "guardas",
 "t": 10,
 "js": "await faz('guardas','guardas',0,null);return T_['guardas'];",
-"v": "return[__er.slice(0,4)]"
+"v": "return[T_['guardas'],__er.slice(0,4)]"
 },
 {
 "n": "cavaleiro",
 "t": 10,
 "js": "await faz('cavaleiro','cavaleiroErrante',0,null);return T_['cavaleiro'];",
-"v": "return[__er.slice(0,4)]"
+"v": "return[T_['cavaleiro'],__er.slice(0,4)]"
 },
 {
 "n": "mercenarios",
 "t": 10,
 "js": "await faz('mercenarios','mercenarios',0,null);return T_['mercenarios'];",
-"v": "return[__er.slice(0,4)]"
+"v": "return[T_['mercenarios'],__er.slice(0,4)]"
 },
 {
 "n": "cacador",
 "t": 10,
-"js": "await faz('cacador','cacador',0,O=>{const a=Object.values(O.L||{}).find(a=>a&&(a.e||a.x!==undefined))||O.C||O;const t=a.e?a.e.pos:a;return[t.x,t.z];});return T_['cacador'];",
-"v": "return[__er.slice(0,4)]"
+"js": "V8.cena=null;await faz('cacador','par:ca',0,null);",
+"v": "return[T_['cacador'],__er.slice(0,4)]"
 },
 {
-"n": "emboscada",
+"n": "assassino",
 "t": 10,
-"js": "await faz('emboscada','emboscada',0,O=>{const a=Object.values(O.L||{}).find(a=>a&&(a.e||a.x!==undefined))||O.C||O;const t=a.e?a.e.pos:a;return[t.x,t.z];});return T_['emboscada'];",
-"v": "return[__er.slice(0,4)]"
+"js": "V8.cena=null;await faz('assassino','par:as',0,null);",
+"v": "return[T_['assassino'],__er.slice(0,4)]"
 }
 ]
 }
