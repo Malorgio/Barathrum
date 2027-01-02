@@ -70,7 +70,6 @@ const junta=(g,M)=>{const n=g.p.length,P=new Float32Array(g.p.flat()),ix=n>65535
 /* ---- uma ficha por capa: cor linear, comprimento a partir do ombro, rasgo, prega e pelo ---- */
 const PELO_={cor:[.085,.055,.032],ponta:[.24,.17,.105]};
 const CAPAS={
- /* o casaco comprido e aberto de quem anda de trapos */trapos:{cor:[.062,.060,.046],L:1.20,rasga:.34,pregas:13,onda:.026,golaR:.020,abre:.05,semente:31,lama:[.075,.058,.038]},
  capaLa:{cor:[.120,.106,.086],L:1.12,rasga:.10,pregas:15,onda:.030,golaR:.026,semente:3},
  capaPele:{cor:[.055,.037,.023],L:.92,rasga:.14,pregas:9,onda:.020,pelo:{...PELO_,n:6400,L:.070,w:.0085},tB:1.55,semente:5},
  capaChuva:{cor:[.100,.098,.090],L:1.26,rasga:.05,pregas:11,onda:.022,golaR:.030,abre:.08,semente:8,manga:1},

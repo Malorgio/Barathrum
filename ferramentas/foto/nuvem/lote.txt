@@ -1,5 +1,7 @@
-vestes-perto
-vestes-prova-d
 vestes-couros
 vestes-chapas
+vestes-raras
+vestes-malhas
 vestes-capas
+vestes-avulsas
+vestes-perto
