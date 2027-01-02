@@ -153,6 +153,10 @@ Esse lote mostrou mais dois defeitos, corrigidos na bancada e **por ver no jogo*
 
 - **Sapato fora da calça:** a bota nascia 4 a 5 cm para fora do tornozelo e a barra da calça 1,4 cm para dentro. As duas foram para o eixo da canela; vale para bota, bota de pele e calça bufante.
 - **Braço esquerdo por dentro do peito** nos golpes de duas mãos: em 144 instantes de machado, lança e espada longa, estava dentro do tronco em 34; agora em 1, de raspão.
+- **Greva da armadura completa:** o aperto da calça dentro da bota alta deixava a greva com cintura; o aperto agora só vale com bota alta.
+- **Estados parados:** doente, faminto, molhado e exausto eram quase iguais ao normal na foto; a postura de cada um foi reforçada.
+
+Conferidos a olho no mesmo lote, sem defeito novo: cinco povos nos dois sexos, três golpes com espada, machado e lança, passada de homem e mulher, guarda e golpe com escudo, rolamento (em parte coberto por um móvel do cenário), nove ofícios distintos parados, e frio, ferido, morrendo e carga. O "antes" da luta ficou com o cenário escuro, porque a placa de vídeo da nuvem caiu no meio; será refeito.
 
 | Prova | Resultado | Onde |
 |---|---|---|
