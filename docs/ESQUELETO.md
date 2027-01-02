@@ -83,7 +83,7 @@ Antes, os cinco povos tinham exatamente o mesmo corpo. Agora cada um tem porte p
 - **Emenda:** a barra da malha pousa na superfície do pescoço do corpo e herda os pesos dela. As duas dobram juntas. O pescoço de baixo entra um pouco por dentro.
 - **Cor:** rosto, pescoço, mãos e pés usam a mesma conta de `V8.rostos.tinge`.
 - **Barba e trança:** pousam por cima da roupa. Só a ponta comprida vai com o peito.
-- **Elmo, coifa, capuz e gorro:** o cabelo assenta no volume do crânio antigo. A passagem fina é da frente das armaduras.
+- **Elmo, coifa, capuz e gorro:** o cabelo assenta no volume do crânio antigo; sob elmo de chapa, recolhe mais. A passagem fina é da frente das armaduras.
 - **Troca:** a cabeça antiga só sai quando a nova já carregou.
 - **Custo:** 24 mil triângulos e uma chamada de desenho a mais. O encaixe leva 80 a 250 ms na bancada, só ao trocar de roupa ou de rosto.
 - **Limite:** o rosto ainda é uma máscara. Piscar e mover os olhos é da frente do rosto.
@@ -130,6 +130,11 @@ Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste traba
 | calça em farpas na coxa | pernas coladas por dentro, como membrana | cada perna com a sua face de dentro | malha |
 | mesma pose com qualquer arma | uma guarda só | guarda por família de arma | postura |
 | mão fecha igual em todo cabo | fecho sem medida | fecho pela grossura do cabo | movimento |
+| sapato ao lado da barra da calça | bota 4 a 5 cm para fora do tornozelo, barra 1,4 cm para dentro | as duas no eixo da canela | malha |
+| braço esquerdo por dentro do peito no golpe de duas mãos | cotovelo sempre para baixo e para trás | vem para a frente quando a mão cruza | movimento |
+| mangual e corrente: os dois braços para trás das costas depois do impacto | a conta antiga do golpe passava do ponto | o giro fica; a queda e a volta são as do golpe de cima | movimento |
+| cabelo e crânio furando o elmo | elmo mais justo que a cabeça nova | recolhem por dentro do elmo de chapa | malha |
+| barba esticada | conta de mistura trocada pelo volume do som | conta própria; a original voltou pelo `main` | código |
 
 ## Os doze modelos fornecidos
 
@@ -167,7 +172,9 @@ Conferidos a olho no mesmo lote, sem defeito novo: cinco povos nos dois sexos, t
 | montar o corpo | 41 a 115 ms; repartir os pesos, 2 a 14 ms | bancada |
 | fotos e vídeos de antes e depois | na fila da nuvem, lote 53238099568 (o 53236812471 foi trocado: usava a base com a conta de mistura errada) | falta |
 | corpo novo, sem a cabeça nova: povos, guarda, armaduras e juntas | seis folhas conferidas a olho, sem erro no console; os ofícios saíam quase iguais, corrigido depois | jogo, nuvem |
-| quadro inteiro | 194 a 196 chamadas de desenho, 868 a 879 mil triângulos; conta do esqueleto, 0,06 a 0,08 ms (sem comparação com o antes) | jogo, nuvem |
+| quadro inteiro, mesma nuvem, antes → depois | de pano: 192 → 194 chamadas de desenho, 883 → 827 mil triângulos; armadura completa: 192 → 188 chamadas, 861 → 839 mil triângulos | jogo, lote 53238099568 |
+| corpo sem a cabeça nova, antes → depois | 50 → 14 mil triângulos de pano; a cabeça nova soma 24 mil | jogo, idem |
+| conta do esqueleto por quadro, antes → depois | 0,02 → 0,11 ms de pano; 0,04 → 0,08 ms com armadura completa | jogo, idem |
 | quadros por segundo | só na tomada | falta |
 
 Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila de fotos; `monta.swift` faz o filme.
