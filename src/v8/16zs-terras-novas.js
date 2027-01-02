@@ -42,8 +42,8 @@ terras:{
     ['lodo','palafitas','as Palafitas Tombadas',-3080,3960,24,'ruina'],['lodo','lodaçal','a Casa sobre Estacas',-5000,3240,10,'fogo',1],['lodo','enguias','o Fumeiro das Enguias',-2280,3880,12,'ruina'],['lodo','canoas','as Canoas de Pé',-4280,3440,13,'ponto'],
     ['juncal','casa','a Casa de Junco',-5440,2040,17,'ruina'],['juncal','ceifeiros','o Abrigo dos Ceifeiros',-5880,1280,8,'fogo',1],['juncal','feixes','os Feixes do Inverno',-5400,2680,18,'ponto'],['juncal','ninhos','os Ninhos Altos',-4920,1600,14,'ponto'],
     ['mastros','mastros','a Fila dos Mastros',-5200,-2200,24,'ruina'],['mastros','lenheiros','a Casa dos Lenheiros',-5080,-1240,10,'fogo',1],['mastros','calha','a Calha de Toras',-5880,-2200,20,'ruina'],['mastros','tocos','os Tocos Marcados',-5960,-1760,16,'ponto'],
-    ['baleeiros','portal','o Caminho das Costelas',-5480,-3200,25,'ruina'],['baleeiros','baleeiro','a Casa do Baleeiro',-5080,-3360,9,'fogo',1],['baleeiros','caldeiras','as Caldeiras de Óleo',-6600,-2440,11,'ruina'],['baleeiros','gavea','a Gávea',-5320,-3800,9,'torre']]
-    .map(([t,id,n,x,z,r,tipo,fogo],i)=>({i,t,id:'tn_'+id.normalize('NFD').replace(/[^a-z]/g,''),k:id,n,x,z,r,tipo,fogo:!!fogo,g:((i*2.39996)%6.283)}));
+    ['baleeiros','portal','o Caminho das Costelas',-5460,-3240,25,'ruina'],['baleeiros','baleeiro','a Casa do Baleeiro',-5080,-3360,9,'fogo',1],['baleeiros','caldeiras','as Caldeiras de Óleo',-6600,-2440,11,'ruina'],['baleeiros','gavea','a Gávea',-5320,-3800,9,'torre']]
+    .map(([t,id,n,x,z,r,tipo,fogo],i)=>({i,t,id:'tn_'+id.normalize('NFD').replace(/[^a-z]/g,''),k:id,n,x,z,r,tipo,fogo:!!fogo,g:id==='portal'?.26:(i*2.39996)%6.283}));
   /* o desenho de cada um na folha do mapa (89zb): os abrigos dividem o da cabana com fogo; os outros, pelo que se vê de longe */
   {const F={caieira:'forno',fornalha:'forno',picota:'poco',palicada:'forte',serradouro:'serra',ramos:'oratorio',cortes:'turfa',campo:'ancoras',bosque:'sinos',caido:'sino',casa:'junco',portal:'costelas'};for(const q of L){const k=q.id.slice(3);q.fig=q.fogo?'cabana':F[k]||k;}}
   const C=Object.fromEntries(T.map(t=>[t.id,t]));
