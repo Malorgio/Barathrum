@@ -306,6 +306,8 @@ Todas usam o mesmo motor, `V8.masmorra.zona` em `src/v8/89zzy4-masmorra-zona.js`
 
 **Plantas:** [as seis, com números e caminhos](../previas/masmorras/plantas/). Saem da própria obra: `node ferramentas/masmorras/planta.mjs` grava os dados e `previas/masmorras/plantas.html` desenha.
 
+**Passagens conferidas (02/01/2027).** No Sumidouro a colisão fechava a saída do túnel e a chegada ao oco, e no resto parava longe da pedra que se vê. Com `solo` na PLANTA, o `assa.mjs` mede o chão na própria pedra, a partir da trilha. Depois de refazer qualquer uma, rode `node ferramentas/masmorras/passagens.mjs`: ele diz se sobrou pedaço de chão onde o corpo de quem joga não chega. Hoje ele acusa três ainda por consertar: o fundo do poço na Casa do Nome Riscado, a volta do altar e a porta grande na Igreja de Baixo, e a galeria de saída na Catacumba dos Aûre.
+
 **Sem gente à vista.** A ordem de 27/12 tirou as pessoas do jogo. Presos, doentes e fugitivos destas fichas aparecem só pelo que deixaram: gaiola vazia, sopa quente, lista na parede. Quando as pessoas voltarem, os lugares delas já estão prontos.
 
 **Ainda não feito:** as missões completas das fichas (quem tirar, quem avisar), frio que mata no lago do Degelo, e a água do vale subindo e descendo de vista.
