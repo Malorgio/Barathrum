@@ -7,7 +7,7 @@
     porta:{at:[0,-.6],r:3.2,sai:[0,7],fogo:[[-4.6,3.65,1.76],[4.6,3.65,1.76]],barra:[[-16,-3.2,-7,1.6],[3.2,16,-7,1.6],[-3.4,3.4,-7,-3.0],[-15.8,-8.2,-3,4.2],[8.2,15.8,-3,4.2]],musgo:.8,longeAt:[2,20],tons:{pedra:[.80,.78,.72],lisa:[.72,.70,.64]}},
     ar:{patio:[.85,.009],poco:[.95,.0062]},dist:{patio:4.6,poco:5},dia:(s)=>s==='poco'?.7:0,terra:()=>({name:'laje gasta',noise:1.35}),
     inim:{hp:150,dmg:17,name:'Carcereiro que Ficou',armor:0x35332f,cloth:0x2a2722},
-    posto:[[-3,34],[47.8,95.6],[-7.2,143.9],[-41.4,86.7],[37.2,85.3],[-6.4,135.3],[-30,82.4],[30.5,94.7],[-19.4,118.3],[17,92],[-13,92]],
+    posto:[[-3,34],[47.8,95.6],[-7.2,143.9],[-41.4,86.7],[37.2,85.3],[-6.4,135.3],[-28.5,80.5],[30.5,94.7],[-19.4,118.3],[17,92],[-13,92]],
     som:s=>({gotaMina:[.18],ventoCasa:[s==='poco'?.34:.14],corrente:[s==='poco'?.10:0]}),
     tp:{poco:[0,45,0],volta1:[5,58,PI/2],volta2:[5,66.6,PI/2],fundo:[2,79,0]},
     chefe:{nome:'O Capitão que Ficou',at:[-3,90],r:3,rotulo:'Falar com o homem das chaves',nasce:[-6,88],corpo:{hp:960,dmg:30,speed:2.1,scale:1.28,armor:0x45413a,cloth:0x1f2430},larga:'Lá embaixo, ele começa a chamada outra vez.',sino:48,
