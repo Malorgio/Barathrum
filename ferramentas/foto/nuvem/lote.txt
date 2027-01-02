@@ -1,6 +1,4 @@
 vestes-chapas
 vestes-couros
 vestes-avulsas
-vestes-malhas
-vestes-prova-a
-vestes-prova-b
+vestes-capas
