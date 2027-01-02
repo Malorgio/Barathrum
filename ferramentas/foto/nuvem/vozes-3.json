@@ -1,0 +1,48 @@
+{
+"busca": "cena=4500,-2700&hora=12",
+"antes": 2500,
+"passos": [
+{
+"n": "ini",
+"t": 10,
+"js": "window.__er=[];addEventListener('error',e=>__er.push(String(e.message).slice(0,140)));V8.cena=null;try{endOnboarding()}catch(e){}window.w=t=>new Promise(r=>setTimeout(r,t));const p=window.p=V8.player;player.god=true;setInterval(()=>{p.hp=p.maxHp;p.st=p.maxSt;p.dead=false;p.bleed=0;},40);ensureAudio();loadRealAudio();for(let i=0;i<160&&!realAudio.ready;i++)await w(250);\nwindow.pas=async()=>{const b=document.getElementById('pas');for(let i=0;i<120&&b&&b.classList.contains('on');i++){b.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}};\nwindow.T_={};window.faz=async(nome,obj,qual,vai)=>{const r=T_[nome]={},W=V8.vozes;W.log.length=0;V8.ultimoSom=null;const O=V8[obj];if(!O)return r.falta=obj;try{if(vai){if(O.monta)await O.monta();await w(600);const q=vai(O);r.q=q&&q.map(Math.round);teleport('vila',q[0]+7,q[1],-Math.PI/2,true);}else V8.console.roda('criatura '+nome);}catch(e){return r.erro=String(e).slice(0,160);}\nawait w(1500);await pas();if(O.monta&&!vai){await O.monta();}await w(2500);\nconst dele=()=>{const S=new Set();for(const a of Object.values(O.L||{}))if(a&&a.e)S.add(a.e);for(const k of['ogro','mae','a','C'])if(O[k]&&O[k].e)S.add(O[k].e);if(O.e)S.add(O.e);if(O.B)for(const b of Object.values(O.B))for(const a of(b.L||[]))if(a&&a.e)S.add(a.e);return[...S].filter(e=>!e.dead&&e.zone===player.zone&&Math.hypot(e.pos.x-p.pos.x,e.pos.z-p.pos.z)<90);};\nlet E=[];for(let i=0;i<30&&!(E=dele()).length;i++)await w(300);r.n=E.length;if(!E.length)return r.erro='sem corpo: '+Object.keys(O).slice(0,30)+(O.erro?' '+O.erro:'');const e=E.sort((a,b)=>Math.hypot(a.pos.x-p.pos.x,a.pos.z-p.pos.z)-Math.hypot(b.pos.x-p.pos.x,b.pos.z-p.pos.z))[0];r.quem=e.name;\nconst junto=setInterval(()=>{const a=Math.atan2(p.pos.x-e.pos.x,p.pos.z-e.pos.z);p.pos.x=e.pos.x+Math.sin(a)*4.5;p.pos.z=e.pos.z+Math.cos(a)*4.5;p.yaw=a+Math.PI;camYaw=p.yaw;},30);await w(3500);\nfor(let i=0;i<7&&!e.dead;i++){damageEnemy(e,e.maxHp*.07,0);await w(1300);}r.antes=W.log.map(l=>l[1]).join(' ');W.log.length=0;for(let i=0;i<14&&!e.dead;i++){damageEnemy(e,e.maxHp*1.2,0);await w(500);}r.morto=!!e.dead;await w(900);r.fim=W.log.map(l=>l[1]).join(' ');clearInterval(junto);return r;};\nreturn[audioCtx.state,realAudio.ready,Object.keys(realAudio.buffers).length,!!V8.vozes];",
+"v": "return __er"
+},
+{
+"n": "caes",
+"t": 10,
+"js": "await faz('caes','caesLuta',0,null);return T_['caes'];",
+"v": "return[__er.slice(0,4)]"
+},
+{
+"n": "fera-urso",
+"t": 10,
+"js": "await faz('fera-urso','ferasLuta',0,null);return T_['fera-urso'];",
+"v": "return[__er.slice(0,4)]"
+},
+{
+"n": "fera-javali",
+"t": 10,
+"js": "await faz('fera-javali','ferasLuta',0,null);return T_['fera-javali'];",
+"v": "return[__er.slice(0,4)]"
+},
+{
+"n": "ogro",
+"t": 10,
+"js": "await faz('ogro','ogroLuta',0,null);return T_['ogro'];",
+"v": "return[__er.slice(0,4)]"
+},
+{
+"n": "nevoa",
+"t": 10,
+"js": "await faz('nevoa','nevoaLuta',0,null);return T_['nevoa'];",
+"v": "return[__er.slice(0,4)]"
+},
+{
+"n": "preso",
+"t": 10,
+"js": "await faz('preso','preso',0,null);return T_['preso'];",
+"v": "return[__er.slice(0,4)]"
+}
+]
+}

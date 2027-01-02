@@ -38,9 +38,9 @@ if(V8.cavalo&&V8.tormentoCorpo&&V8.ilha){
   /* nasce adiante de quem anda, do lado do mausoléu, onde dá para ver de longe */
   const nasce=async()=>{if(buscando)return;buscando=1;try{const q=rei();if(!q||q[0]>1600||q[0]<240)return'longe';await monta();if(!L.ok)return'corpo';const p=player.pos,r=q[1],b=Math.atan2(r.x-p.x,r.z-p.z);
       for(let k=0;k<14;k++){const a=b+(k%2?1:-1)*(k>>1)*.16,d=62+6*(k%3),x=p.x+Math.sin(a)*d,z=p.z+Math.cos(a)*d;if(!custo(x,z)||inSafe(x,z)||Math.abs(chao(x,z)-chao(p.x,p.z))>9)continue;const P=await caminho(x,z,r.x,r.z);if(!P)continue;const n=em(P,8);
-        A=L.A={P,s:0,r,x,z,yaw:Math.atan2(n[0]-x,n[1]-z),v:0,clip:'acende',t:0,u:-1,alvo:0,so:0,parado:0,fim:P[P.length-1][2],trecho:0};LB.limpa();L.est='vem';L.visto++;som('fogo',{v:.8,rate:.5,ref:20});som('casco',{v:.8,rate:.7,ref:20});flashPrompt('Um casco bate na pedra. Há fogo, mas não há fogueira.');return'veio';}return'sem caminho';}finally{buscando=0;}};
+        A=L.A={P,s:0,r,x,z,yaw:Math.atan2(n[0]-x,n[1]-z),v:0,clip:'acende',t:0,u:-1,alvo:0,so:0,parado:0,fim:P[P.length-1][2],trecho:0};LB.limpa();L.est='vem';L.visto++;som('fogo',{v:.8,rate:.5,ref:20});som('casco',{v:.8,rate:.7,ref:20});som('cavaloRelincha',{v:.9,rate:.62,ref:24,max:160,prio:2});flashPrompt('Um casco bate na pedra. Há fogo, mas não há fogueira.');return'veio';}return'sem caminho';}finally{buscando=0;}};
   const troca=(c,t=0)=>{A.clip=c;A.t=t;A.u=t-1e-4;};
-  const vai=()=>{/* um trecho de 70 a 120 m; perto do fim, o que falta */A.trecho++;A.alvo=Math.min(A.fim,A.s+sorte(70,120));if(A.fim-A.alvo<35)A.alvo=A.fim;L.est='corre';troca('galope');som('asas',{v:.6,rate:.5,ref:16});};
+  const vai=()=>{/* um trecho de 70 a 120 m; perto do fim, o que falta */A.trecho++;A.alvo=Math.min(A.fim,A.s+sorte(70,120));if(A.fim-A.alvo<35)A.alvo=A.fim;L.est='corre';troca('galope');som('asas',{v:.6,rate:.5,ref:16});som('cavaloFolego',{v:.7,rate:.72,ref:16,max:90});};
   const some=perdeu=>{L.est='some';troca('apaga');A.perdeu=perdeu;if(perdeu)L.perdeu++;};
   const fecha=()=>{if(A.perdeu)flashPrompt('Só cinza. O vento já leva o rastro.');raiz.visible=false;L.est='nada';A=L.A=null;saveGame();};
   const queima=(pct,dx,dz)=>{const b=player.blocking;player.blocking=false;damagePlayer(V8.vidaRef({bossId:"tormento"})*pct/100,{trueDmg:true,attackerName:'Tormento'});player.blocking=b;hitStopT=Math.max(hitStopT,.05);camShake=Math.max(camShake,.3);cede={x:dx*7,z:dz*7,t:.4};V8.som('tabua',player.pos.x,player.pos.z,{v:.8,rate:.7});};
@@ -59,7 +59,7 @@ if(V8.cavalo&&V8.tormentoCorpo&&V8.ilha){
       if(d>210){A.longe=(A.longe||0)+dt;if(A.longe>6)some(1);}else A.longe=0;
       if(d<1.7&&!A.h2&&A.v>6&&!(player.rollT>0)){A.h2=1;queima(18,dx/d,dz/d);}
       if(A.s>=A.alvo-.4){A.v=0;A.so=0;A.h2=0;if(A.alvo>=A.fim-.5){L.est='chegou';troca('espera');A.so=0;}else{L.est='espera';troca('espera');}}}
-    else if(L.est==='chegou'){A.so+=dt;if(A.clip==='espera'&&(d<22||A.so>40)){if(d>90)some(1);else{troca('empinar');som('fogo',{v:.9,rate:.5,ref:20});}}else if(A.clip==='empinar'&&A.t>=o.dur-.03){L.seguiu++;L.noite=gameDay+9;some(0);flashPrompt('O fogo baixou diante da pedra. Ele não passa daqui.');}}
+    else if(L.est==='chegou'){A.so+=dt;if(A.clip==='espera'&&(d<22||A.so>40)){if(d>90)some(1);else{troca('empinar');som('fogo',{v:.9,rate:.5,ref:20});som('cavaloRelincha',{v:1,rate:.55,ref:24,max:160,prio:2});}}else if(A.clip==='empinar'&&A.t>=o.dur-.03){L.seguiu++;L.noite=gameDay+9;some(0);flashPrompt('O fogo baixou diante da pedra. Ele não passa daqui.');}}
     else if(L.est==='some'){if(A.t>=o.dur+9){fecha();return;}}
     if(!A)return;if(L.est!=='some'&&(!dayCycle.isNight||fora||player.dead))some(1);
     o=MOV[A.clip];const v0=(o.v||0)*ES*V8.REGUA;A.t+=dt*(L.est==='corre'?clamp(A.v/Math.max(.1,v0),.55,1.3):1);let t=A.t;if(o.laco){if(t>=o.dur){A.t=t=t%o.dur;A.u-=o.dur;}}else t=Math.min(t,o.dur);

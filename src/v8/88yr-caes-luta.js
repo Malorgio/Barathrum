@@ -53,7 +53,7 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
     vai(p,modo,dt){const dx=p.x-this.x,dz=p.z-this.z,d=H(dx,dz);if(d>.25)this.anda(Math.atan2(dx,dz),modo,dt);return d;}
 
     /* ================= DECIDIR ================= */
-    acorda(){if(!this.vivo||this.est!=='posto')return;const b=this.b;this.est='luta';this.e.state='chase';this.e.alert=2;this.toca('levanta',.25);this.tM=1;this.voz('rosnado',.8,1);if(this.q==='rouca')this.vaiUivar=1;if(!b.briga){b.briga=1;b.vez=b.n==='matilha'?3.2:1.8;if(!L.visto){L.visto=1;}}
+    acorda(){if(!this.vivo||this.est!=='posto')return;const b=this.b;this.est='luta';this.e.state='chase';this.e.alert=2;this.toca('levanta',.25);this.tM=1;this.voz('caoBravo',.9,.92);if(this.q==='rouca')this.vaiUivar=1;if(!b.briga){b.briga=1;b.vez=b.n==='matilha'?3.2:1.8;if(!L.visto){L.visto=1;}}
       for(const o of b.L)if(o!==this&&o.vivo&&o.est==='posto'&&!(o.chama>0))o.chama=sorte(.25,1.1);}
     percebe(d){const l=luz()?(this.q==='fogo'?2:1.3):1,v=this.T.ve;return V8.furtivo.sente(this.e,d,v*.45,v*.45,v*.14,v*1.1,l*V8.faro(this.q==='fogo'?'fogo':'matilha'))>0||d<2;}
     /* longe do covil só briga com quem está perto; para voltar a brigar é preciso chegar mais perto do que para desistir. Com uma medida só, o cão levantava e deitava sem parar, sem morder */
@@ -78,7 +78,7 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
       /* atrás de quem anda depressa, trote não alcança: galopa até o cerco */if(d>R+4||d>R+1.6&&vj>4){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'galope',dt);return;}
       if(d>R+1.6){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'trote',dt);return;}
       if(d<R*.55){this.gira(ca,170,dt);this.segue('recuo');this.avanca(MOV.recuo.v*this.S*dt);return;}
-      if((this.tM-=dt)<0){this.para=Math.random()<.35;this.tM=this.para?sorte(.7,1.6):sorte(1.6,3.6);if(!this.para&&Math.random()<.25)this.sent=-this.sent;if(Math.random()<.45)this.voz('rosnado',.55,1);}
+      if((this.tM-=dt)<0){this.para=Math.random()<.35;this.tM=this.para?sorte(.7,1.6):sorte(1.6,3.6);if(!this.para&&Math.random()<.25)this.sent=-this.sent;if(Math.random()<.45)this.voz('caoRosna',.6,.9);}
       /* espalha: quem tem outro logo à frente no círculo espera ou vira */const th=Math.atan2(ox,oz);let livre=1;for(const o of b.L)if(o!==this&&o.luta&&!o.quer){const q=volta(Math.atan2(o.ax,o.az)-th)*this.sent;if(q>0&&q<.62){livre=0;if(o.sent!==this.sent&&q<.4)this.sent=-this.sent;}}
       if(this.para||!livre){if(Math.abs(a)>.5)this.gira(ca,130,dt);this.segue('rosna');return;}
       const s=this.sent,k=clamp((R-d)*.8,-.9,.9);this.anda(Math.atan2(oz*s+ox*k,-ox*s+oz*k),'ronda',dt,170);}
@@ -87,7 +87,7 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
       const dx=this.x-p.X,dz=this.z-p.Z;this.anda(H(dx,dz)>24?Math.atan2(-dx,-dz):volta(Math.atan2(this.ax,this.az)+(this.rumo||0)),d<4?'trote':'perdida',dt,130);}
     /* apagada: arrasta-se até a brasa da lareira. Se chegar, acende de novo */
     procura(dt){const q=this.b.P.lar;if(H(q.x-this.x,q.z-this.z)>.55){this.vai(q,'perdida',dt);this.tF=0;return;}this.gira(volta(this.b.P.yaw+PI),120,dt);this.segue('rosna');if((this.tF+=dt)>2.4){this.est='luta';this.sai=0;this.quer=0;this.som('fornalha',{v:.6,rate:1.4,ref:6});flashPrompt('A garganta acendeu de novo.');L.reacendeu=(L.reacendeu||0)+1;}}
-    ataca(n){this.quer=0;this.toca(n,.12);this.voz('rosnado',.9,1.1);this.acertou=0;}
+    ataca(n){this.quer=0;this.toca(n,.12);this.voz('caoBravo',.9,1);this.acertou=0;}
     golpe(cl,dt,d){const w=GOLPES[cl];if(!w)return;const t=this.t,[a,b,pct,tira]=w;if(t<a-.10)this.gira(this.yaw+this.ang(),cl==='bote'?120:150,dt);if(cl!=='bote'&&t>a-.16&&t<b){const f=d-MOV[cl].alvo*this.S;if(f>0)this.avanca(Math.min(1.7*dt,f));}
       if(t<a){this.ponta=null;return;}if(!this.feito.s){this.feito.s=1;this.som('morde',{v:.5,rate:this.q==='fogo'?.7:1.2,ref:5});}if(this.feito.b||t>b+dt)return;
       this.poe(dt);const C=this.C,p=player.pos,y=chao(p.x,p.z);C.g.updateMatrixWorld(true);const g=[.10,.22].map(z=>V(0,-.05,z).applyQuaternion(C.rot.cabeca).add(C.pos.cabeca).applyMatrix4(C.g.matrixWorld)),A=this.ponta||g;this.ponta=g;let foi=false;for(let i=0;i<2&&!foi;i++)for(let j=1;j<=4;j++){const q=A[i].clone().lerp(g[i],j/4);if(H(q.x-p.x,q.z-p.z)<.46&&q.y>y+.05&&q.y<y+1.95){foi=true;break;}}
@@ -127,7 +127,7 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
     /* a carne que queima */if(brasa>0){brasa-=dt;if(player.dead||fo)brasa=0;else if(player.rollT>0||player.swimming||weather.cur.rainAmt>.6){brasa=0;V8.som('apaga',px,pz,{v:.4,rate:1.4});}else if((tB-=dt)<0){tB=.8;const b=player.blocking;player.blocking=false;damagePlayer(Math.max(1,V8.vidaRef()*.015),{trueDmg:true,attackerName:T.fogo.n});player.blocking=b;for(let i=0;i<4;i++)V8.particula(px+sorte(-.2,.2),groundH(px,pz)+sorte(.7,1.3),pz+sorte(-.2,.2),{l:.8,v:[0,.7,0],s:.08,s1:.45,a:.3,c:[.12,.11,.10],br:.9});}}
     if(L.balde&&H(px-TO.fogo.X,pz-TO.fogo.Z)>45)L.balde=0;}
   function bando(b,dt,D){b.vez-=dt;if((b.tA-=dt)<0){b.tA=4;troncos(b);}
-    /* o coro responde ao uivo, cada uma no seu tempo */if(b.coro>0&&(b.coro-=dt)<=0){const r=b.L.filter(a=>a.luta&&a.q!=='rouca');r.forEach((a,i)=>setTimeout(()=>a.vivo&&a.som('uivo',{v:.6,rate:1.0+.03*i,ref:16,max:180}),i*420));}
+    /* o coro responde ao uivo, cada uma no seu tempo */if(b.coro>0&&(b.coro-=dt)<=0){const r=b.L.filter(a=>a.luta&&a.q!=='rouca');r.forEach((a,i)=>setTimeout(()=>a.vivo&&a.som(i%2?'uivo':'caoUivo',{v:.6,rate:(i%2?1:.84)+.03*i,ref:16,max:180}),i*420));}
     if(b.vez<=0&&!player.dead){const l=b.L.filter(a=>a.luta);if(l.length&&!l.some(a=>a.quer>0||GOLPES[a.clip])){/* escolhe quem está às costas */let m=null,w=-1;for(const a of l){if(a.clip||a.sai>0||a.dist()>9)continue;const q=Math.abs(volta(Math.atan2(a.ax,a.az)-player.yaw)),k=(q/PI+.35)*Math.random()*(a.q==='rouca'?(l.length>1?.12:1):1);if(k>w){w=k;m=a;}}if(m){m.quer=3.2;m.sai=0;b.vez=b.n==='fogo'?sorte(1.5,2.6):sorte(1.0,2.0);}}}
     /* fundo do olho devolve a luz de quem chega com fogo */if(b.olhos){const k=luz()?ss(26,5,D)*(dayCycle.isNight?1:.25):0;for(const m of b.olhos)m.emissiveIntensity=mix(m.emissiveIntensity,.08+2.6*k,Math.min(1,dt*3));}
     for(const a of b.L){if(!a.e)continue;/* outro sistema refez a lista de inimigos */if(!a.e.dead&&!enemies.includes(a.e))enemies.push(a.e);if(a.e.dead){if(a.est!=='morto')a.morre();a.cai(dt);}a.quadro();}}

@@ -39,7 +39,7 @@
         if(aqui&&!this.feito.h&&fr>0&&fr<1.25*RG&&la<.78*RG&&livre(Z)){this.feito.h=1;const r=fere(L,this,26,{tira:.6,forca:6},Math.sin(this.rumo),Math.cos(this.rumo));this.muda(r==='aparou'?'dano':'espera',.15);this.cd=1.3;return;}
         if(!ok){/* o fim da corrente */L.trancos++;this.muda('tranco',.08);this.som('metal',{v:1,rate:.7,ref:14,prio:3,legenda:'a corrente estica'});this.som('queda',{v:.8,rate:.7,ref:10});camShake=Math.max(camShake,.18);if(!this.disse){this.disse=1;flashPrompt('A corrente acaba antes dele. As costas ficam abertas.');}V8.saber(T.ficha,3);return;}
         if(this.cT>1.7){this.muda('espera',.35);this.cd=.9;}return;}
-      if(this.est==='calmo'){if(aqui&&d<16)V8.saber(T.ficha,1);if(aqui&&(d<8.6||d<12&&V8.ritmo()>4.6)){this.est='luta';this.cd=.9;this.som('folego',{v:.9,rate:.36,ref:12,prio:2,legenda:'a grade range'});V8.ameacaDe(this.x,this.z);return;}
+      if(this.est==='calmo'){if(aqui&&d<16)V8.saber(T.ficha,1);if(aqui&&(d<8.6||d<12&&V8.ritmo()>4.6)){this.est='luta';this.cd=.9;this.som('presoGuincha',{v:.8,rate:.5,ref:12,prio:2,dur:1.3,legenda:'a grade range'});V8.ameacaDe(this.x,this.z);return;}
         if(this.raioDe(this.x,this.z)>1.2)this.anda_(A0.X,A0.Z,.6,dt,50);else{this.muda('espera',.6);this.gira(A0.yaw,30,dt);}return;}
       if(!aqui||d>13.5||(p.z<-256.4||p.z>-241.4)&&d>7){this.est='calmo';return;}
       if(this.cd<=0&&!this.solto&&(this.hp<T.hp*.55||L.trancos>=3)){this.muda('arranca',.2);this.som('esfola',{v:.8,rate:.5,ref:10});return;}

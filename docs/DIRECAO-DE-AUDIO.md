@@ -75,9 +75,9 @@ As 17 do Freesound pedidas antes deixaram de ser precisas: as sessenta do FSD50K
 | Menus | [112579](https://freesound.org/s/112579/) (Dredile), [398897](https://freesound.org/s/398897/) (Anthousai), [398898](https://freesound.org/s/398898/) (Anthousai), [378402](https://freesound.org/s/378402/) (13FPanska_Stranska_Michaela), [165110](https://freesound.org/s/165110/) (Alvinwhatup2), [349274](https://freesound.org/s/349274/) (Adam_N), [349275](https://freesound.org/s/349275/) (Adam_N), [349276](https://freesound.org/s/349276/) (Adam_N), [349279](https://freesound.org/s/349279/) (Adam_N) |
 | Nevasca e vento | [393003](https://freesound.org/s/393003/) (josecruz98), [135780](https://freesound.org/s/135780/) (echobones), [29530](https://freesound.org/s/29530/) (eliasheuninck), [45642](https://freesound.org/s/45642/) (stomachache), [182897](https://freesound.org/s/182897/) (toiletrolltube), [182904](https://freesound.org/s/182904/) (toiletrolltube), [352421](https://freesound.org/s/352421/) (joseph.larralde), [413854](https://freesound.org/s/413854/) (jaegrover) |
 
-### Leva 5: voz própria das criaturas (FSD50K, sem conta). **Espera o sim de Felipe**
+### Leva 5: voz própria das criaturas (FSD50K, sem conta). **Baixada em 02/01/2027, com o sim de Felipe; falta ele ouvir**
 
-Hoje quase toda criatura usa o mesmo urso, cachorro ou fôlego em outra altura. São 37 gravações, 26,3 MB em WAV, todas CC0 na lista do acervo. Escolhidas pelo texto; ninguém ouviu ainda. O que Anda na Névoa fica como está.
+Hoje quase toda criatura usa o mesmo urso, cachorro ou fôlego em outra altura. São 37 gravações, 26,3 MB em WAV, todas CC0 na lista do acervo. Escolhidas pelo texto e cortadas pela energia em 65 trechos, 1,3 MB; ninguém ouviu ainda. O 266394 ficou de fora: só tinha um quarto de segundo de voz. Motor em `src/v8/60d-vozes.js`; trechos para ouvir em [`previas/som`](../previas/som) (`voz-*`). O que Anda na Névoa fica como está.
 
 | Para | Gravações | O que é |
 |---|---|---|

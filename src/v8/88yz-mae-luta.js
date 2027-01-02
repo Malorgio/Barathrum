@@ -34,7 +34,7 @@ if(V8.charcoMae&&V8.mae)V8.molde('mae',COPIA=>{
     para(x,z){return volta(Math.atan2(x-this.x,z-this.z)-this.yaw);}
     som(n,o){V8.som(n,this.x,this.z,o);}
     /* gemido de choro, feito com os sons que o jogo já tem */
-    chora(v=.8,r=1,leg='um choro, na água'){this.som('gane',{v,rate:.42*r*sorte(.95,1.05),ref:10,prio:2,legenda:leg});this.som('gargarejo',{v:v*.6,rate:.6*r,ref:8});}
+    chora(v=.8,r=1,leg='um choro, na água'){const fundo=r<=.9;V8.vozCria(this,fundo?'maeLamento':'maeChora',this.x,this.z,{v,rate:(fundo?.84:.70)*r*sorte(.95,1.05),ref:10,prio:2,legenda:leg,cala:1});this.som('gargarejo',{v:v*.6,rate:.6*r,ref:8});}
     nasce(){larga(this);const some=!!L.fim;Object.assign(this,{x:C0.X,z:C0.Z,yaw:2.4,est:some?'ausente':'ilha',clip:null,modo:'ilha',t:0,ant:null,bl:0,bd:.3,p:null,mo:{},feito:{},K:null,inc:99,cd:{chama:3},tP:0,soma:0,sen:0,longe:99,foge:0,ov:OVOS.map((o,i)=>({i,v:o[3],hp:42,s:o[3]}))});for(let i=0;i<OVOS.length;i++)OV.uOv.value[i]=OVOS[i][3];
       this.C.g.visible=!some;if(some)return;this.e=entidade(this,{name:L.terra?V8.nomeTerra(NOME,L.terra):NOME,hp:HP,maxHp:HP,souls:320,posture:1e6});enemies.push(this.e);this.poe(0);}
     posa(){const m=this.MO[this.clip||this.modo],p=m.f(m.laco?this.t%m.dur:Math.min(this.t,m.dur));return this.bl>0&&this.ant?li(this.ant,p,ss(0,1,1-this.bl/this.bd)):p;}

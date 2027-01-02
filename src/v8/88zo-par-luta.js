@@ -138,7 +138,7 @@
         if(this.acabou()){this.muda('espera',.4);this.cd=sorte(1.6,2.8);}return;}
       if(c==='dano'||c==='tomba'){if(this.acabou()){this.muda('espera',.4);this.cd=Math.max(this.cd,.5);}return;}
       /* a corda sente antes dele */if(this.perto&&this.corda.n>4&&this.cd<=0&&this.pisou()){this.agarra();return;}
-      if(this.est==='calmo'){if(d<26)V8.saber(T.ficha,1);const v=H(player.vel.x,player.vel.z);if(d<3.2*RG||v>4.4&&d<11&&!player.dead){this.est='luta';this.cd=Math.max(this.cd,.6);this.som('folego',{v:.7,rate:.45,ref:9,prio:2,legenda:'ar entrando onde não há nariz'});V8.ameacaDe(this.x,this.z);}else{this.passeia(dt,.85*RG,14);return;}}
+      if(this.est==='calmo'){if(d<26)V8.saber(T.ficha,1);const v=H(player.vel.x,player.vel.z);if(d<3.2*RG||v>4.4&&d<11&&!player.dead){this.est='luta';this.cd=Math.max(this.cd,.6);this.som('presoSopro',{v:.7,rate:.6,ref:9,prio:2,dur:2.4,legenda:'ar entrando onde não há nariz'});V8.ameacaDe(this.x,this.z);}else{this.passeia(dt,.85*RG,14);return;}}
       if(d>34||player.dead){this.est='calmo';this.troca=2;return;}
       const da=d/RG;/* de perto: coice para trás, cotovelo para o lado */if(this.cd<=0&&da<1.62){this.muda(Math.abs(costas)<.75?'coice':'giro',.14);this.som('folego',{v:.6,rate:.7,ref:7});return;}
       if(this.corda.n>4&&this.cd<=0&&d<this.alcance()+.8&&da>1.9){this.muda('lanca',.22);this.som('esfola',{v:.6,rate:.6,ref:8,prio:2});V8.ameacaDe(this.x,this.z);return;}

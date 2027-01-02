@@ -25,7 +25,7 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
     pau(z){const C=this.C;return C.pos.arma.clone().add(V(0,0,z).applyQuaternion(C.rot.arma)).applyMatrix4(C.g.matrixWorld);}
     som(n,o){V8.som(n,this.x,this.z,o);}
     /* voz de gente, grande demais: feita com os sons que o jogo já tem */
-    voz(v=.8,r=1,leg){this.som('urso',{v,rate:.52*r*sorte(.95,1.05),ref:14,prio:2,legenda:leg??'uma voz de homem, funda demais'});this.som('folego',{v:v*.7,rate:.5*r,ref:9});}
+    voz(v=.8,r=1,leg){const ruge=leg===undefined;V8.vozCria(this,ruge?'ogroRuge':'ogroVoz',this.x,this.z,{v,rate:.86*r*sorte(.95,1.05),ref:14,prio:2,cala:1,legenda:leg??'uma voz de homem, funda demais'});this.som('folego',{v:v*.7,rate:.5*r,ref:9});}
     larga(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
     nasce(){this.larga();const some=!!L.fim,h=P0.posto[0];Object.assign(this,{x:h.x,z:h.z,yaw:P0.yaw,est:some?'ausente':'posto',clip:null,modo:'vigia',t:sorte(0,5),ant:null,bl:0,bd:.3,p:null,feito:{},cd:{agarra:2,joelho:0},tP:0,soma:0,joe:0,sus:0,longe:99,perde:0,ip:0,esp:sorte(4,8),K:null,tem:0});this.C.g.visible=!some;if(some)return;
       this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:HP,maxHp:HP,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:420,hitDone:false,zone:Zn,name:V8.nomeTerra(NOME,L.terra),baseName:NOME,dmg:10,speed:1,alert:0,aggro:0,boss:false,bossId:null,posture:1e6,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'corrompido',zoneId:null,eco:true,og:this,brain:(e,dt)=>this.pensa(e,dt)};enemies.push(this.e);this.poe(0);}
@@ -81,10 +81,10 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
 
     /* ================= LEVAR GOLPE ================= */
     leva_(dano){const e=this.e;if(!e||this.est==='ausente')return;const p=player.pos,[a,b]=this.loc(p.x,p.z),an=Math.abs(Math.atan2(a,b)),d=H(a,b),baixo=this.baixo,cara=baixo&&an<1.0&&d<3.4,perna=!baixo&&d<3&&an>.75;
-      let f=cara?1.9:baixo?1.2:d>6?.7:perna?1:.6;let v=Math.max(1,Math.round(dano*f));{const h=e.hp;e.hp=h+1e5;_de(e,v,0);v=h+1e5-e.hp;e.hp=h;}const q=this.pt(cara?'cabeca':perna?(a>0?'canelaE':'canelaD'):'ventre');spawnBurst(q.x,q.y,q.z,0x6a1a14,cara?14:7);if(cara)this.som('gane',{v:.7,rate:.45,ref:8});
+      let f=cara?1.9:baixo?1.2:d>6?.7:perna?1:.6;let v=Math.max(1,Math.round(dano*f));{const h=e.hp;e.hp=h+1e5;_de(e,v,0);v=h+1e5-e.hp;e.hp=h;}const q=this.pt(cara?'cabeca':perna?(a>0?'canelaE':'canelaD'):'ventre');spawnBurst(q.x,q.y,q.z,0x6a1a14,cara?14:7);if(cara)V8.vozCria(this,'ogroVoz',this.x,this.z,{v:.9,rate:1,ref:10,cala:1});
       if(e.hp-v<=0){this.morre();return;}e.hp-=v;e.hurtT=.12;if(this.est!=='luta')this.acorda();
       /* de lado e por trás, a espada acha o joelho */if(perna){this.joe+=v;if(this.joe>=JOE&&!(this.cd.joelho>0)&&!this.tem){this.joe=0;this.cd.joelho=13;L.ajoelhou++;this.toca('joelho',.14);this.voz(1,.8);if(!L.dica){L.dica=1;flashPrompt('O joelho cede. O rosto está à sua altura.');}return;}}
-      this.soma+=v;if(this.soma>HP*.17&&!GOLPE[this.clip]){this.soma=0;this.toca('dano',.08);this.som('urso',{v:.7,rate:.6,ref:10});}}
+      this.soma+=v;if(this.soma>HP*.17&&!GOLPE[this.clip]){this.soma=0;this.toca('dano',.08);V8.vozCria(this,'ogroVoz',this.x,this.z,{v:.8,rate:.88,ref:10});}}
     morre(){const e=this.e;this.solta();L.fim=1;bestKilled.add('ogro');V8.saber&&V8.saber('ogro',3);this.est='morto';this.toca('morte',.14);this.voz(1,.7);e.hp=1;_de(e,9999,0);if(!e.dead)e.dead=true;e.state='idle';if(lockTarget===e)lockTarget=null;saveGame();}
     cai(dt){const D=MOV.morte.dur;if(this.t>=D)return;this.t=Math.min(D,this.t+dt);this.bl=Math.max(0,this.bl-dt);const F=this.feito;for(const[n,x]of[['j',.85],['c',2.35]])if(!F[n]&&this.t>x){F[n]=1;this.som('queda',{v:1,rate:.42,ref:16});const w=this.pt(n==='j'?'canelaE':'peito');spawnBurst(w.x,chao(w.x,w.z)+.1,w.z,0x5c5140,14);if(this.longe<16)camShake=Math.max(camShake,n==='c'?.3:.16);}this.poe(dt);}
     quadro(){this.longe=H(player.pos.x-this.x,player.pos.z-this.z);const l=camera.position.distanceTo(this.C.g.position)<(this.perto?30:27);if(l!==this.perto){this.perto=l;this.C.detalhe(l?0:1);}}

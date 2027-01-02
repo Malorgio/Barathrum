@@ -391,6 +391,33 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 | couro | [Leather.wav](https://freesound.org/s/127555/) | romulofs |
 | tabuaRange | [Creak_floorboard 01.wav](https://freesound.org/s/164494/) | Adam_N |
 
+### Voz das criaturas (02/01/2027, CC0 1.0, gravações do Freesound pelo acervo [FSD50K](https://zenodo.org/records/4060432))
+
+| Trechos | Gravações | Autor |
+|---|---|---|
+| ogroVoz | [härg2.3.wav](https://freesound.org/s/202066/), [Growl 4](https://freesound.org/s/389615/), [Growl 2](https://freesound.org/s/389617/) | harleto, _stubb |
+| ogroRuge | [härg9.0.wav](https://freesound.org/s/202072/), [Roar.wav](https://freesound.org/s/410343/) | harleto, waxsocks |
+| ursoRosna | [Growling Beast](https://freesound.org/s/341178/) | pnthr |
+| ursoRuge | [Lion lament](https://freesound.org/s/223978/) | roman_cgr |
+| javaliGrita | [Angry Pig Oinking](https://freesound.org/s/352698/), [Pig - Grunt and Squeal 4 - 96kHz.wav](https://freesound.org/s/233177/) | josepharaoh99, JarredGibb |
+| javaliGrunhe | [Pig - Grunt 1 - 96kHz.wav](https://freesound.org/s/233169/), [Angry Pig Oinking](https://freesound.org/s/352698/) | JarredGibb, josepharaoh99 |
+| caoRosna | [dog growls.wav](https://freesound.org/s/434049/) | klangfabrik |
+| caoBravo | [Agressive_Dog_Barks.wav](https://freesound.org/s/332173/), [Dog_Bark_Agressive.wav](https://freesound.org/s/332176/) | ivolipa |
+| caoUivo | [Dog howl](https://freesound.org/s/382736/) | schots |
+| maeChora | [Muffled Female Cry.wav](https://freesound.org/s/359154/), [cat moan.wav](https://freesound.org/s/31676/) | DissingCreeps, cognito perceptu |
+| maeLamento | [catHowling1.wav](https://freesound.org/s/146964/) | Zabuhailo |
+| mortoSopro | [sickly breathing.mp3](https://freesound.org/s/333623/), [zombie breath](https://freesound.org/s/426229/), [hard breath.wav](https://freesound.org/s/396048/) | seventhredstring, derjuli, rezidentevil |
+| mortoEngasga | [Guy retching water and gasping for air.wav](https://freesound.org/s/157835/) | Tonsofpaperbrokenpen |
+| fantSuspiro | [sonidos para el final_stems_Suspiro de terror.wav](https://freesound.org/s/363646/) | nitsuga94 |
+| fantMurmura | [54-murmullos.wav](https://freesound.org/s/429331/), [CrowdWhisper.aiff](https://freesound.org/s/144904/) | Tomycatts, sketchygio |
+| homemDor | [Jared Helm.wav](https://freesound.org/s/131709/) | oldedgar |
+| homemMorre | [Male Death 2](https://freesound.org/s/396799/), [Male_Death_03](https://freesound.org/s/345450/), [Scream.wav](https://freesound.org/s/249791/), [Male Death Scream](https://freesound.org/s/178313/), [human male scream 4](https://freesound.org/s/243380/), [human male scream 2](https://freesound.org/s/243376/) | scorpion67890, Artmasterrich, FngerSounds, EagleClaw, JohnsonBrandEditing |
+| cavaloRelincha | [Horse neigh](https://freesound.org/s/385947/) | felix.blume |
+| cavaloBufa | [HORSE BLOWS FARM AMBIANCE.wav](https://freesound.org/s/400702/) | ohmypro |
+| cavaloFolego | [Horse Breathing.wav](https://freesound.org/s/275388/) | metaepitome |
+| presoGuincha | [screech.wav](https://freesound.org/s/340940/) | Chesshunter |
+| presoSopro | [Dragons Dying Breath](https://freesound.org/s/276577/) | MickBoere |
+
 ### Armas, criaturas, menus e vento (28/12, CC0 1.0, gravações do Freesound pelo acervo [FSD50K](https://zenodo.org/records/4060432))
 
 | Som | Gravação | Autoria |

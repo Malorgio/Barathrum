@@ -16,7 +16,7 @@ if(V8.lugarM)V8.molde('mortos',COPIA=>{
 
   class Morto{
     constructor(i){Object.assign(this,{fam:'morto',i,q:i>>1,k:i&1,bit:1<<i,T:T[i>>1],M:MOV[i>>1],E:ESCALAS[i>>1]*RG,P:i>1?LU.arvore:LU.margem});}
-    som(n,o){V8.som(n,this.e.pos.x,this.e.pos.z,o);}geme(v=.5){this.q?this.som(Math.random()<.6?'torce':'tosse',{v,rate:sorte(.55,.7),ref:5,prio:1}):this.som('gargarejo',{v,rate:sorte(.5,.65),ref:6,prio:1});}
+    som(n,o){V8.som(n,this.e.pos.x,this.e.pos.z,o);}geme(v=.5){this.q?(this.som('torce',{v:v*.6,rate:sorte(.55,.7),ref:5,prio:1}),V8.vozCria(this.e,'mortoSopro',this.e.pos.x,this.e.pos.z,{v,rate:sorte(.55,.66),ref:6})):V8.vozCria(this.e,'mortoEngasga',this.e.pos.x,this.e.pos.z,{v,rate:sorte(.6,.72),ref:6});}
     dist(){return H(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)/RG;}ang(){return volta(Math.atan2(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)-this.yaw);}
     casa(){if(this.lar)return this.lar;const p=this.P;let[x,z]=this.q?[GALHOS[this.k][0],GALHOS[this.k][2]]:[[-1.5,1],[1.7,1]][this.k],m=p.mundo(x,z);/* o Afogado espera onde a água passa do joelho */if(!this.q)for(let i=0;i<40&&funda(m.x,m.z)<.42;i++)m=p.mundo(x,z-=.2);return this.lar={...m,yaw:this.q?volta(p.yaw+[.5,2.6][this.k]):p.yaw};}
     nasce(){this.tira();const h=this.casa(),fora=!!(L.mortos&this.bit),q=this.q;Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'parado',clip:null,t:this.i*3.7,ant:null,bl:0,bd:.2,p:null,feito:{},ponta:null,bateu:0,cd:{},mede:0,seco:0,solto:0,mT:0,quer:0,some:0,fala:sorte(4,9),est:fora?'ausente':q?'pende':'fundo'});

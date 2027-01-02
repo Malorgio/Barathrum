@@ -94,7 +94,7 @@ if(V8.abrigoCavalos){
     for(const f of V8.fogueiras||[])if(V8.raioFogo&&V8.raioFogo(f))ve(f.x,f.z,8,.75*t,'o fogo');if(modo!=='monta'&&player.torchOn&&player.torch>0&&L.conf<45)ve(player.pos.x,player.pos.z,4,.6*t,'a tocha');
     if(sino&&sino.t>0)ve(sino.x,sino.z,35,1.1*t,'o sino');return m;};
   const teme=(b,dt)=>{b.cdM=(b.cdM||0)-dt;if((tMed-=dt)>0)return;tMed=.4;const m=ameaca(b);b.am=m;if(!m||b.clip||modo==='sobe'||modo==='desce'){b.md=Math.max(0,(b.md||0)-.12);return;}b.md=(b.md||0)+m.f*.42;if(b.md<1||b.cdM>0)return;b.md=0;b.cdM=sorte(7,11);L.sustos++;b.foge=3.2;const n=m.f>1.1&&L.conf<60;
-    V8.som('cavalo',b.x,b.z,{v:.8,rate:1.1,ref:9,max:90,prio:2,legenda:'o cavalo se assusta'});
+    V8.som(Math.random()<.5?'cavalo':'cavaloRelincha',b.x,b.z,{v:.8,rate:1.05,ref:9,max:90,prio:2,legenda:'o cavalo se assusta'});
     if(modo==='monta'){if(L.conf<35&&m.f>.55){b.toca('empinar',0,.15);b.derruba=1;flashPrompt('Ele empina: '+m.n+'.');}else{b.toca(n?'empinar':'susto',0,.12);b.v=0;flashPrompt('O cavalo não quer: '+m.n+'.');}}
     else{b.toca('susto',0,.12);b.v=0;b.fugaDe=m;}L.conf=Math.max(0,L.conf-(m.f>1?1.5:.5));};
   const cai=(b,dano,txt)=>{if(!L.montado)return;const s=lado,[x,z]=b.rot(s*1.15,-.25);larga();player.pos.x=x;player.pos.z=z;collide(player.pos,.55,Zn);player.vel.x=player.vel.z=0;L.quedas++;V8.som('queda',x,z,{v:.8,rate:.9});V8.poeira(x,z,8);camShake=Math.max(camShake,.4);if(txt)flashPrompt(txt);if(dano&&!player.dead){_dano(dano,{trueDmg:true,attackerName:'a queda do cavalo'});}player.hurtT=Math.max(player.hurtT||0,.8);};
@@ -129,7 +129,7 @@ if(V8.abrigoCavalos){
       /* fôlego curto e excesso de peso pesam na passada */const kg=pesoCarga()+carryWeight();if(kg>f.kg)vt*=clamp(1.5-kg/f.kg*.5,.5,1);if(L.fol<.15)vt=Math.min(vt,f.v[1]);
       /* com medo, não vai na direção dele */if(b.foge>0&&b.am){const a=Math.atan2(b.am.x-b.x,b.am.z-b.z);if(Math.abs(volta(yt-a))<1){vt=0;}}}
     else gal=0;
-    if(vt===0&&b.v>6.6&&L.fol>.05){b.toca('parar',.6,.15);b.om=0;return;}
+    if(vt===0&&b.v>6.6&&L.fol>.05){b.toca('parar',.6,.15);b.om=0;V8.som('cavaloBufa',b.x,b.z,{v:.5,rate:.95,ref:6});return;}
     if(passoDe(b,vt,yt,dt)&&b.v>7)confia(-.5);};
 
   /* ================= SOLTO ================= */

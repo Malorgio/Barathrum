@@ -460,7 +460,7 @@ const MANIFESTO=[/*@MANIFESTO@*/
 ["rosto-r8.js", 1895177],
 ["salmoura.js", 19054605],
 ["serras.js", 3438223],
-["sons.js", 15141524],
+["sons.js", 16687649],
 ["submerso.js", 2860404],
 ["sumidouro-fundo.js", 3945745],
 ["sumidouro-porta.js", 761362],
