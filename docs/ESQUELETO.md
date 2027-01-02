@@ -133,6 +133,7 @@ Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste traba
 | sapato ao lado da barra da calça | bota 4 a 5 cm para fora do tornozelo, barra 1,4 cm para dentro | as duas no eixo da canela | malha |
 | braço esquerdo por dentro do peito no golpe de duas mãos | cotovelo sempre para baixo e para trás | vem para a frente quando a mão cruza | movimento |
 | mangual e corrente: os dois braços para trás das costas depois do impacto | a conta antiga do golpe passava do ponto | o giro fica; a queda e a volta são as do golpe de cima | movimento |
+| calça furando a saia sob couraça, no homem | a chapa aperta a saia mais do que a coxa | a coxa recolhe debaixo da saia | malha |
 | cabelo e crânio furando o elmo | elmo mais justo que a cabeça nova | recolhem por dentro do elmo de chapa | malha |
 | barba esticada | conta de mistura trocada pelo volume do som | conta própria; a original voltou pelo `main` | código |
 

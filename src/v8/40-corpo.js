@@ -488,6 +488,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
           x+=nx*ff;y=Math.max(.002,y+ny*ff);z+=nz*ff;if(o.cab===2){const h=ss(yN+.06,yN+.16,y);y+=.016*h;z-=.016*h;}
           /* o pano acompanha o tronco: acima do cinto sobra um dedo, não um palmo */
 if(o.perna===1&&!sp.kid&&z<0)z+=.022*ss(yL-.32,yL-.20,y);/* o fundilho recolhe debaixo da saia */
+          if(o.perna===1&&cinge===1&&!sp.fem&&y<yL+.06){/* a chapa aperta a saia também na frente: ali a coxa recolhe para dentro dela */const r=ss(yL-.30,yL-.18,y),c=Math.sign(x)*lx*.9,d=Math.hypot(x-c,z)||1,q=Math.max(0,d-.030*r)/d;if(z>0||Math.abs(x)>lx){x=c+(x-c)*q;z*=q;}}
           if(o.perna===1&&y>yL-.03&&!sp.kid){const E=torsoAt(y),an=Math.atan2(x/E.rx,(z-E.z)/E.rz),rb=Math.hypot(Math.sin(an)*E.rx,Math.cos(an)*E.rz)*chestF(an,y)+.006,h=Math.hypot(x,z-E.z),k=h>rb?mix(1,(rb+(h-rb)*.15)/h,ss(yL-.03,yL+.06,y)):1;x*=k;z=E.z+(z-E.z)*k;}
           if(!o.cab&&!o.perna&&a<.5&&y<yS+.02&&(y>yL-.34||cinge)){const E=torsoAt(Math.max(y,yL-.02)),an=Math.atan2(x/E.rx,(z-E.z)/E.rz),f=chestF(an,Math.max(y,yL-.02)),rb=Math.hypot(Math.sin(an)*E.rx,Math.cos(an)*E.rz)*f,e=Math.hypot(x,z-E.z)-rb,fo=.016+ff;
             if(e<.030&&y>yL-.34&&y<yW&&z<E.z+.02){/* a nádega não fura a saia */const k=(rb+mix(e,.030,ss(yL-.34,yL-.22,y)*(1-ss(yW-.06,yW,y))*ss(.02,-.03,z-E.z)))/(rb+e);x*=k;z=E.z+(z-E.z)*k;}
