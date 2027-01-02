@@ -12,7 +12,7 @@ pulso:{
   const qF=Q(),qA=Q(),qB=Q(),qG=Q(),t=V(),d=V(),h=V(),g0=V(),g1=V(),eT=new THREE.Euler(),I=new THREE.Matrix4();
   /* limites em radianos. ul: para o lado do mindinho; ra: para o do polegar; in: quanto o cabo se atravessa na palma */
   const CALMO={ul:.30,ra:.22,in:.32},GOLPE={ul:.44,ra:.38,in:.95},LIM={ul:0,ra:0,in:0},SUP=1.35,PRO=1.55;
-  const limite=g=>{for(const k in LIM)LIM[k]=CALMO[k]+(GOLPE[k]-CALMO[k])*clamp(g,0,1);if(g<0)LIM.in=.10;/* defesa: cabo reto na mão, senão o pomo entra no pulso */return LIM;};
+  const limite=g=>{for(const k in LIM)LIM[k]=CALMO[k]+(GOLPE[k]-CALMO[k])*clamp(g,0,1);if(g<0)LIM.in=.10;/* defesa: cabo reto na mão */return LIM;};
   /* o que foi mexido, por corpo, para desfazer */
   const feito=new Map(),guarda=(k,o)=>{let m=feito.get(k);if(!m)feito.set(k,m=new Map());if(!m.has(o))m.set(o,[o.quaternion.clone(),o.position.clone()]);};
   const desfaz=k=>{const m=feito.get(k);if(!m)return;for(const[o,q]of m){o.quaternion.copy(q[0]);o.position.copy(q[1]);}feito.delete(k);};
@@ -30,6 +30,8 @@ pulso:{
   /* a coisa presa no pulso fica para onde apontava, até o limite de atravessar na palma; daí em diante ela acompanha a mão */
   const firma=(G,q0,dir,lim)=>{const an=d.angleTo(dir);if(an>lim){h.crossVectors(dir,d);if(h.lengthSq()>1e-8)q0.premultiply(qA.setFromAxisAngle(h.normalize(),an-lim));}
     G.parent.getWorldQuaternion(qB).invert();G.quaternion.copy(qB).multiply(q0);G.updateMatrixWorld(true);};
+  /* na defesa a ponta cai um pouco para a frente, e o pomo sai de cima do pulso */
+  const tomba=(G,wr,x)=>{if(x<.005)return;h.copy(X).transformDirection(wr.matrixWorld);G.getWorldQuaternion(qG).premultiply(qA.setFromAxisAngle(h,-x));G.parent.getWorldQuaternion(qB).invert();G.quaternion.copy(qB).multiply(qG);G.updateMatrixWorld(true);};
   /* arma na mão. eixo: o lado da arma que vai com o polegar (−y é a ponta; no arco o cabo é z) */
   const PT=V(0,-1,0),rumo=V(),arma=(k,G,l,w,gol,dt,arco,olho)=>{const eixo=arco?Z:PT;const wr=l?k.J.wristL:k.J.wristR;if(!G||!wr||G.parent!==wr||w<.01)return false;guarda(k,G);G.updateWorldMatrix(true,false);G.getWorldQuaternion(qG);rumo.copy(eixo).applyQuaternion(qG);
     const L=limite(gol);if(!mao(k,l,rumo,w,L,dt,olho))return false;firma(G,qG,rumo,L.in+(1-w)*3);return true;};
@@ -47,19 +49,28 @@ pulso:{
     k.g.getWorldQuaternion(q2);k.armR.updateWorldMatrix(true,false);k.armL.updateWorldMatrix(true,false);const e=m.setFromMatrixPosition(k.armR.matrixWorld).add(g0.setFromMatrixPosition(k.armL.matrixWorld)).multiplyScalar(.5),B=(k.J.elbowR.position.length()+k.J.wristR.position.length()+.085)*k.g.scale.y,mv=ss(.1,1.6,S.v||0);
     /* respira parado, balança com o passo */e.add(g0.set(o[0]+.03*mv*Math.sin(6.2832*(S.ph||0)),o[1]+.012*Math.sin((S.t||0)*1.6)+.03*mv*Math.cos(12.566*(S.ph||0)),o[2]).multiplyScalar(B).applyQuaternion(q2));
     V8.alcanca(k,0,e,w);k.J.wristR.updateWorldMatrix(true,false);g0.set(o[3],o[4],o[5]).normalize();g1.set(1,0,0).cross(g0).applyQuaternion(q2);G.quaternion.slerp(V8.mira(G,g0.applyQuaternion(q2),g1,q3),w);G.updateMatrixWorld(true);};
-  V8.pulso={mao,guarda2,G2,arma,outra,escudo,desfaz,CALMO,GOLPE,rumoMao:d};
+  /* golpe de duas mãos que leva o cabo para longe da esquerda (estocada da lança, mangual no alto): a esquerda corre pelo cabo e, se
+     ainda não chega, a direita cede o que falta, com a arma apontando para o mesmo lado. Vem antes de a mão se acertar */
+  const chega=k=>(k.J.elbowL.position.length()+k.J.wristL.position.length()+(k===P?.111:.085))*.93;
+  /* na estocada a esquerda só corre pelo cabo o que for preciso para não soltar: 0 a 1 */
+  const corre=(k,G,id)=>{const al=chega(k);if(V8.pega(k,G,id,0,0,1)<=al)return 0;if(V8.pega(k,G,id,0,1,1)>al)return 1;let a=0,b=1;for(let i=0;i<6;i++){const c=(a+b)/2;if(V8.pega(k,G,id,0,c,1)>al)a=c;else b=c;}return b;};
+  const CT=[0,0,0],cede=(k,G,id,w,gol,es)=>{if(w<.02)return;const m=V8.pega(k,G,id,0,gol,1),f=Math.max(0,m-chega(k));if(!f&&!es)return;
+    guarda(k,k.armR);guarda(k,k.J.elbowR);guarda(k,k.J.wristR);guarda(k,G);G.getWorldQuaternion(q2);G.getWorldPosition(h);g0.setFromMatrixPosition(k.armL.matrixWorld).sub(V8.pega.T).normalize().multiplyScalar(f*w).add(h);
+    /* na estocada o cotovelo fica atrás da haste: sobe na alta, desce na baixa, e o antebraço empurra na linha dela */let ct=V8.cotovelo;if(es&&k===P){k.g.getWorldQuaternion(q3).invert();g1.copy(PT).applyQuaternion(q2).applyQuaternion(q3);CT[0]=.45-2*g1.x;CT[1]=-.25-2*g1.y;CT[2]=-.1-2*g1.z;V8.cotovelo=CT;}
+    V8.alcanca(k,0,g0,(es?1:ss(0,.06,f))*w);V8.cotovelo=ct;G.parent.updateWorldMatrix(true,false);G.parent.getWorldQuaternion(q3).invert();G.quaternion.copy(q3).multiply(q2);G.updateMatrixWorld(true);};
+  V8.pulso={mao,cede,guarda2,G2,arma,outra,escudo,desfaz,CALMO,GOLPE,rumoMao:d};
 
   /* ================= O JOGADOR ================= */
   const sela=()=>V8.montado&&!!V8.montado(1),nada=()=>V8.nado&&(V8.nado.on||V8.nado.w>.01),rola=()=>player.rollT>0||!!(V8.esquiva&&V8.esquiva.on),cria=()=>typeof creatorOpen!=='undefined'&&creatorOpen;
-  const fichaDe=()=>V8.ARMAS[player.weapon],tocha=V();let pr=0;
+  const fichaDe=()=>V8.ARMAS[player.weapon],tocha=V();let pr=0,pom=0;
   /* a tocha é posta no mundo (79-fogo): a mão vai ao rumo dela, lido no corpo sem espelho */
   const daTocha=(w,dt,olho)=>{if(!handTorch.visible||torchMode()!=='hand')return false;const D=V8.tochaMao?1:0,q=V8.tochaInc;P.g.getWorldQuaternion(qG);tocha.set(0,1,0).applyEuler(eT.set(q[0],0,(D?-1:1)*q[1],'YXZ')).applyQuaternion(qG);return mao(P,D?0:1,tocha,w,limite(.6),dt,olho)||true;};V8.pulso.tocha=daTocha;
   const heroi=dt=>{if(player.dead||rola()||nada()||sela()||!P.J.wristR)return;const vira=P.g.scale.x<0;if(vira){P.g.scale.x*=-1;P.g.updateMatrixWorld(true);}
     const G=P.sword,M=fichaDe(),A=V8.arma,em=P.em||{},arco=M&&M[3]==='arco',de=player.blocking&&!(player.atkT>0)&&!(em.gol>.05),gol=de?-1:Math.max(em.gol||0,em.ap||0,player.charging?.7:0);
     /* saindo da bainha a mão chega à pegada junto com a arma */
     const w=A&&A.fora?ss(.70,.97,A.u):1;
-    if(G&&G.visible&&player.weapon!=='funda'&&!V8.gestoOn){const g2=M&&M[2]&&!V8.tochaL&&!arco&&M[3]!=='besta'?(em.duas||0)*(1-(em.gol||0))*(1-(pr+=((player.blocking||player.charging||player.atkT>0/* o mangual golpeia sem passar por em.gol */?1:0)-pr)*(1-Math.exp(-dt*12)))):0;guarda2(P,G,player.weapon,g2);if(arma(P,G,arco?1:0,w,gol,dt,arco)&&!arco&&em.duas>.01&&!V8.tochaL&&M&&M[2]){/* a outra mão volta ao cabo, que pode ter saído do lugar */
-        outra(P,G,player.weapon,em.duas,em.gol>.3&&(M[4]!=='polearm'||!V8.golpes.GOLPE[em.jeito||0].est),dt);}}
+    if(G&&G.visible&&player.weapon!=='funda'&&!V8.gestoOn){const g2=M&&M[2]&&!V8.tochaL&&!arco&&M[3]!=='besta'?(em.duas||0)*(1-(em.gol||0))*(1-(pr+=((player.blocking||player.charging||player.atkT>0/* o mangual golpeia sem passar por em.gol */?1:0)-pr)*(1-Math.exp(-dt*12)))):0;guarda2(P,G,player.weapon,g2);const duas=!arco&&em.duas>.01&&!V8.tochaL&&M&&M[2],es=duas&&M[4]==='polearm'&&V8.golpes.GOLPE[em.jeito||0].est,pg=es?corre(P,G,player.weapon)*(em.gol||0):em.gol>.3||M&&M[3]==='mangual'&&player.atkT>0?1:0;if(duas&&(em.gol>.01||player.atkT>0))cede(P,G,player.weapon,em.duas*(M[3]==='mangual'?1:em.gol),pg,es);const posta=arma(P,G,arco?1:0,w,gol,dt,arco);pom+=((de&&!arco&&M&&!M[2]&&M[3]!=='besta'?1:0)-pom)*(1-Math.exp(-dt*16));if(posta&&!arco)tomba(G,P.J.wristR,.42*pom*w);if(posta&&duas){/* a outra mão volta ao cabo, que pode ter saído do lugar */
+        outra(P,G,player.weapon,em.duas,pg,dt);}}
     if(daTocha(1,dt));
     else if(P.shield&&P.shield.visible&&!(em.duas>.3)&&!arco&&!V8.gestoOn)escudo(P,P.shield,1,dt);
     if(vira)P.g.scale.x*=-1;P.g.updateMatrixWorld(true);};
