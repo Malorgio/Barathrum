@@ -115,7 +115,7 @@ const veste=(id,M)=>{const F=FICHA[id],{D,p,uv,ix,sol}=prontos[molde(id)],mat=pr
     for(let r=0;r<5;r++){const m=K.map(([i,k,z])=>[0,1,2].map(c=>{let s=0;for(const j of z)s+=P[j*3+c];return mix(P[i*3+c],s/z.length,k);}));K.forEach((e,q)=>P.set(m[q],e[0]*3));}
     for(let i=0;i<n;i++)if(sol[i]!==i)P.copyWithin(i*3,sol[i]*3,sol[i]*3+3);}
   for(let i=0;i<n;i++)if(sol[i]!==i)W[i]=W[sol[i]];
-  const g=new THREE.BufferGeometry(),[si,sw]=pesos(W,n);g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(normais(P,ix,sol),3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2,true));g.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));g.setIndex(new THREE.BufferAttribute(ix,1));
+  const g=new THREE.BufferGeometry(),[si,sw]=pesos(W,n);g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(normais(P,ix,sol),3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2,true));g.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));{/* fiapo do modelo que flutua ao lado do quadril não veste ninguém */const o=[],l=i=>A[i]<.1&&P[i*3+1]<M.yL+.14&&Math.abs(P[i*3])>M.T(clamp(P[i*3+1],M.yL,M.yS)).rx+.085;let q=ix;if(molde(id)==='placa'){for(let t=0;t<ix.length;t+=3)if(!(l(ix[t])||l(ix[t+1])||l(ix[t+2])))o.push(ix[t],ix[t+1],ix[t+2]);q=new Uint16Array(o);}g.setIndex(new THREE.BufferAttribute(q,1));}
   reparte(g,M);solto(g,M,F.duro?.45:.7,A);g.userData={mat,bra:A};return g;};
 
 /* ================= PERNA E ELMO DE CHAPA =================

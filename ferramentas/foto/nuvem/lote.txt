@@ -1,6 +1,6 @@
-vestes-malhas
-vestes-capas
-vestes-mov
-vestes-avulsas
 vestes-chapas
 vestes-couros
+vestes-avulsas
+vestes-capas
+vestes-mov
+vestes-malhas

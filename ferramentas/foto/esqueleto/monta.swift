@@ -9,7 +9,7 @@ func quadros(_ p: String) -> [CGImage] {
   let fs = ((try? fm.contentsOfDirectory(atPath: p)) ?? []).filter { $0.hasPrefix(a[2] + "-") && $0.hasSuffix(".jpg") }.sorted()
   return fs.flatMap { f -> [CGImage] in
     guard let s = CGImageSourceCreateWithURL(URL(fileURLWithPath: p + "/" + f) as CFURL, nil), let im = CGImageSourceCreateImageAtIndex(s, 0, nil) else { return [] }
-    let larg = im.width, alt = larg * 1200 / 1920, topo = max(0, (im.height - alt) / 2), w = larg / 4, h = alt / 3
+    let larg = im.width, alt = min(im.height, larg * 1200 / 1920), topo = max(0, (im.height - alt) / 2), w = larg / 4, h = alt / 3
     return (0..<12).compactMap { im.cropping(to: CGRect(x: ($0 % 4) * w, y: topo + ($0 / 4) * h, width: w, height: h)) } }
 }
 let L = pastas.map(quadros), n = L.map { $0.count }.min() ?? 0

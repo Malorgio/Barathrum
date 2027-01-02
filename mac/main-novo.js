@@ -447,7 +447,16 @@ const MANIFESTO=[/*@MANIFESTO@*/
 ["vazios.js", 3094494],
 ["veste-acolchoada.js", 2673055],
 ["veste-camisaMalha.js", 203367],
-["veste-quinto.js", 3187207]
+["veste-completa.js", 3005687],
+["veste-cordame.js", 3366447],
+["veste-couro.js", 2987868],
+["veste-couroBatido.js", 3124087],
+["veste-elmo.js", 678206],
+["veste-elmoLamina.js", 640169],
+["veste-pernas.js", 848690],
+["veste-pernasLamina.js", 808074],
+["veste-placa.js", 2873995],
+["veste-quinto.js", 3316132]
 ];
 const TAM=new Map(MANIFESTO);
 /* O download vem sempre da main, que pode estar à frente deste app: aí o
