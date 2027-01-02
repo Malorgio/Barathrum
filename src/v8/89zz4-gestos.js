@@ -29,7 +29,7 @@ gestos:{
     if(l==='cintoE'){p.set(-.235,.10,.09);q.setFromEuler(E3.set(.62,0,-.06));}
     else if(l==='cintoD'){p.set(.225,.09,.03);q.setFromEuler(E3.set(.30,0,.06));}
     else if(l==='argola'){const h=M?-medida(id):.4;p.set(.245,.10-(h-.10),-.02);q.setFromEuler(E3.set(PI-.12,0,0));}
-    else{o=P.torso;const f=M[4],m=M[3];if(m==='arco'){/* o arco deitado nas costas, pontas em diagonal */p.set(-.04,.08,-.25);tm.makeBasis(v6.set(0,0,1),v5.set(1,0,0),v4.set(0,1,0));q.setFromRotationMatrix(tm).premultiply(q4.setFromEuler(E3.set(0,0,.55)));}else if(m==='besta'){p.set(.02,.06,-.23);q.setFromEuler(E3.set(0,0,.5));}else if(f==='polearm'){p.set(.04,.02,-.205);q.setFromEuler(E3.set(0,0,PI-.30));}else{p.set(.20,.36,-.185);q.setFromEuler(E3.set(0,0,-.50));}}
+    else{o=P.torso;const f=M[4],m=M[3];if(m==='arco'){/* o arco deitado nas costas, pontas em diagonal, rente ao pano ou à chapa; o punho perto do ombro esquerdo, que é a mão dele */const pa=(ARMORS[player.armor]||{}).weight;p.set(-.10,.17,pa==='pesado'?-.19:pa==='médio'?-.17:-.145);tm.makeBasis(v6.set(0,0,1),v5.set(1,0,0),v4.set(0,1,0));q.setFromRotationMatrix(tm).premultiply(q4.setFromEuler(E3.set(0,0,.55)));}else if(m==='besta'){p.set(.02,.06,-.23);q.setFromEuler(E3.set(0,0,.5));}else if(f==='polearm'){p.set(.04,.02,-.205);q.setFromEuler(E3.set(0,0,PI-.30));}else{p.set(.20,.36,-.185);q.setFromEuler(E3.set(0,0,-.50));}}
     return o;};
   const A={st:'mao',u:1,alvo:1,dur:.6,fora:false,aberta:false,ped:null,tmp:0,som:0},sp=V(),sq=Q(),hp=V(),hq=Q(),nada=()=>V8.nado&&(V8.nado.on||V8.nado.w>.01),sela=()=>V8.montado&&!!V8.montado(1);
   /* u: 0 no lugar, 1 na mão */
@@ -86,7 +86,7 @@ gestos:{
     const u=A.u,o=poeLugar(id,sp,sq),mv=A.u>0&&(A.alvo||A.u>0);G.visible=true;
     o.updateWorldMatrix(true,false);if(u>0){/* o tronco ajuda */const l=lugar(id),E=esq(),k=ss(0,.36,u)*(1-ss(.60,1,u));P.torso.rotation.y+=(l==='costas'?E?-.22:.22:l==='cintoE'?-.34:.16)*k;P.torso.rotation.x+=(l==='costas'?-.02:.10)*k;P.neck&&(P.neck.rotation.x+=(l==='costas'?0:.18)*k);P.torso.updateMatrixWorld(true);
       tm.compose(sp,sq,um).premultiply(o.matrixWorld);pega.set(0,0,0).applyMatrix4(tm).applyMatrix4(gI);fio.set(0,1,0).transformDirection(tm).applyQuaternion(gQi);
-      const curso=l==='costas'?.40:l==='argola'?.20:Math.min(.52,-(V8.ARMAS[id]?medida(id):-.4)*.62),puxa=ss(PEGA,.74,u)*curso;pega.addScaledVector(fio,puxa);if(l!=='costas')pega.z+=ss(.64,.86,u)*.16;
+      if(E)fio.set(-.35,.94,0);/* o arco sobe por cima do ombro, não corre pela própria linha */const curso=E?.32:l==='costas'?.40:l==='argola'?.20:Math.min(.52,-(V8.ARMAS[id]?medida(id):-.4)*.62),puxa=ss(PEGA,.74,u)*curso;pega.addScaledVector(fio,puxa);if(l!=='costas')pega.z+=ss(.64,.86,u)*.16;else if(E)pega.z+=ss(.58,.86,u)*.34;
       const w=ss(0,.34,u)*(1-ss(.72,1,u));if(l==='costas')braco(E?0:1,pega.x,pega.y,pega.z,w,0,1,.55,.15);else braco(1,pega.x,pega.y,pega.z,w,0,.8,-.5,-.75);
       if(l==='cintoE')braco(0,-.25,1.20,.16,w*.85,0,.9,-.2,-1);/* a esquerda firma a boca da bainha */}
     /* de onde a arma está para onde a mão a leva */A.assenta();
