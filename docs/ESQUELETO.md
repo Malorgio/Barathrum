@@ -147,7 +147,12 @@ Essas fotos mostraram três defeitos. Estado na base nova, com foto do jogo:
 - **Cabelo e crânio furando o elmo:** agora recolhem sob elmo de chapa. **Resolvido no elmo fechado do homem, visto de trás e de cima;** nasal e bacinete só na bancada, onde sobram pontos pequenos atrás do bacinete da mulher.
 - **Primeira pessoa olhando só para o chão:** o conserto da câmera veio do `main`. **Resolvido:** reto, para baixo e nos pés, com pano e com armadura completa.
 
-O golpe de machado saiu avermelhado e interrompido numa foto; a causa não foi confirmada.
+O golpe de machado, que tinha saído avermelhado e interrompido, saiu inteiro e sem cor estranha no lote 53238099568; a causa não foi confirmada. O aviso de malha inválida também não apareceu em corpo e movimento.
+
+Esse lote mostrou mais dois defeitos, corrigidos na bancada e **por ver no jogo**:
+
+- **Sapato fora da calça:** a bota nascia 4 a 5 cm para fora do tornozelo e a barra da calça 1,4 cm para dentro. As duas foram para o eixo da canela; vale para bota, bota de pele e calça bufante.
+- **Braço esquerdo por dentro do peito** nos golpes de duas mãos: em 144 instantes de machado, lança e espada longa, estava dentro do tronco em 34; agora em 1, de raspão.
 
 | Prova | Resultado | Onde |
 |---|---|---|

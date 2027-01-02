@@ -70373,6 +70373,9 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
         for(let v=0;v<P.length/3;v++){const a=Math.abs(Q.a[v])/127,sg=a>.02?Math.sign(Q.a[v]):Math.sign(P[v*3])||1,y=P[v*3+1],pn=ss(H0.hips-.02,H0.hips-.22,y),x=P[v*3],xt=mix(x*(o.cab?1:kx),x+sg*dl,pn);
           P[v*3]=mix(xt,x+sg*da,a);if(fp!==1&&!o.cab&&y<.17&&a<.02){const q=mix(fp,1,ss(.09,.17,y)),c=sg*hu.m.leg[0];P[v*3]=c+(P[v*3]-c)*q;P[v*3+2]*=q;}P[v*3+1]=mix(mapa(A0.t,A1.t,y),mapa(A0.b,A1.b,y),a);
           if(dH&&n==='tunica'&&P[v*3+2]>0){const q=(P[v*3+1]-(A1.t[5]+.055))/.105;P[v*3+2]+=.008*Math.exp(-q*q)*(1-a);}}}
+      /* a bota nasceu para fora do tornozelo e a barra da calça para dentro: o sapato saía pelo lado. As duas vão para o eixo da canela */
+      if(hu&&o.perna&&!sp.kid){const cal=/^calca|^bufante/.test(n),b0=cal?.07:.12,b1=cal?.15:.20;let x0=9,x1=-9;for(let v=0;v<P.length;v+=3)if(P[v+1]>b0&&P[v+1]<b1){const x=Math.abs(P[v]);if(x<x0)x0=x;if(x>x1)x1=x;}
+        if(x1>x0){const d=lx+.004-(x0+x1)/2;for(let v=0;v<P.length;v+=3){const g=Math.sign(P[v])||1;P[v]+=g*d*(cal?ss(.42,.16,P[v+1]):1);if(n==='bota'&&TJ&&!TJ.bufante){/* o cano entra na barra da calça */const k=1-.16*ss(.13,.19,P[v+1]),c=g*(lx+.004);P[v]=c+(P[v]-c)*k;P[v+2]=.012+(P[v+2]-.012)*k;}}}}
       /* sal: crosta clara que sobe da barra */let y0=9;if(o.sal){for(let i=1;i<P.length;i+=3)if(P[i]<y0)y0=P[i];if(o.longa&&y0<yH)y0=yH+.02-(yH+.02-y0)*o.longa;}const rs=(sp.seed??.5)*37;
       /* a calça nasceu com as pernas coladas por dentro, como membrana, até perto do joelho: abaixo do fundilho cada perna ganha a sua face de dentro */
       const sep=o.perna===1&&/^calca|^bufante/.test(n)&&!sp.kid,yC=yL-.075,CX=.016,LA=v=>{const y=P[v*3+1];return y>yC?0:P[v*3]<-CX?-1:P[v*3]>CX?1:0;};let lado8=0;
@@ -70385,7 +70388,7 @@ if(o.perna===1&&!sp.kid&&z<0)z+=.022*ss(yL-.32,yL-.20,y);/* o fundilho recolhe d
           if(!o.cab&&!o.perna&&a<.5&&y<yS+.02&&(y>yL-.34||cinge)){const E=torsoAt(Math.max(y,yL-.02)),an=Math.atan2(x/E.rx,(z-E.z)/E.rz),f=chestF(an,Math.max(y,yL-.02)),rb=Math.hypot(Math.sin(an)*E.rx,Math.cos(an)*E.rz)*f,e=Math.hypot(x,z-E.z)-rb,fo=.016+ff;
             if(e<.030&&y>yL-.34&&y<yW&&z<E.z+.02){/* a nádega não fura a saia */const k=(rb+mix(e,.030,ss(yL-.34,yL-.22,y)*(1-ss(yW-.06,yW,y))*ss(.02,-.03,z-E.z)))/(rb+e);x*=k;z=E.z+(z-E.z)*k;}
             else if(e>fo&&(y>yW-.10||cinge)){const k=(rb+fo+(e-fo)*mix(1,cinge===1?(z<E.z&&y<yH+.06?.75:.18):cinge?.28:.42,(1-a*2)*(cinge===1?1:ss(yW-(cinge?.24:.10),yW+(cinge?-.06:.02),y))*(1-ss(yS-.10,yS+.02,y))))/(rb+e);x*=k;z=E.z+(z-E.z)*k;}}
-          if(o.fina&&y<.46){const f=1-.40*ss(.46,.35,y),c=(x<0?-1:1)*lx;x=c+(x-c)*f;z=-.012+(z+.012)*f;}/* a calça entra no cano */
+          if(o.fina&&y<.46){const f=1-.58*ss(.47,.37,y),c=(x<0?-1:1)*lx;x=c+(x-c)*f;z=-.012+(z+.012)*f;}/* a calça entra no cano */
           if(o.larga&&y>.50){const f=1-.24*ss(.50,.70,y);x*=f;z=-.01+(z+.01)*f;}/* o pano largo recolhe sob a túnica */
           if(o.longa&&y<yH+.02){const d=yH+.02-y;y-=d*(o.longa-1);x*=1+d*.35;z*=1+d*.35;}
           /* a manga nasceu de braço aberto: baixa e recolhe o ombro */
@@ -91584,7 +91587,10 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
   /* braço de dois ossos até um ponto do mundo, cotovelo para baixo e para fora */
   const alcanca=(k,l,alvo,w)=>{const arm=l?k.armL:k.armR,el=l?k.J.elbowL:k.J.elbowR,wr=l?k.J.wristL:k.J.wristR;if(!arm||!el||!wr||w<.01)return;
     arm.updateWorldMatrix(true,false);S.setFromMatrixPosition(arm.matrixWorld);const L1=el.position.length(),L2=wr.position.length()+(k===P?.111:.085),h=n.copy(alvo).sub(S);let d=h.length();const mx=(L1+L2)*.995;d=Math.max(.12,Math.min(mx,d));h.normalize();
-    k.g.getWorldQuaternion(q2);const po=k===P&&V8.cotovelo||[.55,-1,-.35];/* em primeira pessoa o cotovelo abre para o lado (89zzq) */pl.set(l?-po[0]:po[0],po[1],po[2]).applyQuaternion(q2);pl.addScaledVector(h,-pl.dot(h)).normalize();
+    k.g.getWorldQuaternion(q2);const po=k===P&&V8.cotovelo||[.55,-1,-.35];/* em primeira pessoa o cotovelo abre para o lado (89zzq) */pl.set(l?-po[0]:po[0],po[1],po[2]).applyQuaternion(q2);
+    /* mão que cruza para o outro lado do peito: o cotovelo vem para a frente, senão o braço passa por dentro do tronco */
+    if(!(k===P&&V8.cotovelo)){arm.parent.getWorldQuaternion(q1);const t=V().copy(h).applyQuaternion(q3.copy(q1).invert()),cr=Math.max(0,Math.min(1,(-Math.sign(arm.position.x)*t.x-.38)/.34)),c2=cr*cr*(3-2*cr);if(c2>0)pl.normalize().lerp(V().set(Math.sign(arm.position.x)*.55,-.6,1).normalize().applyQuaternion(q1),c2);}
+    pl.addScaledVector(h,-pl.dot(h)).normalize();
     const ca=Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))),sa=Math.sqrt(1-ca*ca);const E=V().copy(S).addScaledVector(h,L1*ca).addScaledVector(pl,L1*sa),up=V().copy(E).sub(S).normalize(),fo=V().copy(S).addScaledVector(h,d).sub(E).normalize();
     arm.parent.getWorldQuaternion(q1).invert();up.applyQuaternion(q1);fo.applyQuaternion(q1);
     q2.setFromUnitVectors(dn,up);q3.copy(q2).invert();const lo=V().copy(fo).applyQuaternion(q3);q2.multiply(q1.setFromAxisAngle(Y,Math.atan2(lo.x,lo.z)));arm.quaternion.slerp(q2,w);
