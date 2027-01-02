@@ -1,5 +1,5 @@
 """Folhas de prova da mão no cabo (89zzzz-pulso). Gera em ferramentas/foto/nuvem/: pega-3p e pega-1p (o jogador com cada tipo de item),
-pega-gente (os corpos esculpidos, no lugar deles) e pega-busto (a sala da foto que o Felipe mandou, e a arma usada de verdade).
+pega-gente (os corpos esculpidos, no lugar deles) e pega-busto (a sala da foto que o Felipe mandou) e pega-jogo (golpe, defesa, guardar e sacar pelo comando, com o laço de verdade).
 O laço para e o relógio é de mentira, a 30 quadros por segundo: a pose sai igual em máquina lenta, e dá para comparar duas versões."""
 import json
 
@@ -14,14 +14,14 @@ window.__mao=(l,an,r=1.25)=>c=>{const a=player.yaw+an,w=(l?P.J.wristL:P.J.wristR
 /* quanto a mão dobra sobre o antebraço, em graus */
 window.__dobra=l=>{const v=new T3.Vector3(),e=(l?P.J.elbowL:P.J.elbowR),w=(l?P.J.wristL:P.J.wristR);P.g.updateMatrixWorld(true);const a=new T3.Vector3(0,-1,0).transformDirection(e.matrixWorld),b=new T3.Vector3(0,-1,0).transformDirection(w.matrixWorld);return Math.round(a.angleTo(b)*57.3);};
 window.__arma=async id=>{ownedWeapons.add(id);if(durability[id]===undefined)durability[id]=weaponMaxDur(id);for(let i=0;i<5&&player.weapon!==id;i++){try{equipWeapon(id);}catch(e){__er.push('equipar '+id+': '+String(e.stack).slice(0,500));}await w2(500);}for(let i=0;i<60&&V8.arma&&V8.arma.fora;i++){if(V8.arma.st==='guardada')V8.arma.troca();await w2(100);}await w2(300);if(player.weapon!==id)__er.push('sem '+id);};
-window.__para=async f=>{const raf=window.requestAnimationFrame,agora=performance.now.bind(performance);let rel=agora(),guard=null;window.requestAnimationFrame=q=>{guard=q;return 0;};await w2(150);performance.now=()=>rel;
+window.__para=async f=>{const raf=window.requestAnimationFrame,agora=performance.now.bind(performance);let rel=agora();const guard=[];/* mais de um laço pode estar rodando */window.requestAnimationFrame=q=>{guard.push(q);return 0;};await w2(150);performance.now=()=>rel;
  const passo=(pinta,antes)=>{rel+=1000/30;antes&&antes();animatePlayerRig(1/30);if(pinta)renderer.render(scene,camera);else{V8.poseAll(1/30);V8.tickShadow();}};
  const pose=(est)=>{player.atkT=0;player.atkHeavy=false;player.charging=player.blocking=player.correndo=false;player.vel.x=player.vel.z=0;V8.golpesSorteados&&V8.golpesSorteados.prende(1);let u=null;
   if(est==='apara')u=()=>{player.blocking=true;};else if(est==='anda')u=()=>{player.vel.x=Math.sin(player.yaw)*3;player.vel.z=Math.cos(player.yaw)*3;};
   for(let i=0;i<(est==='anda'?37:30);i++)passo(false,u);
   if(est[0]==='g'){const T=+est.slice(1),fam=V8.animArma.familia(),dur=(WEAPONS[player.weapon].dur||.5)*V8.animArma.fator();player.combo=1;player.hitDone=true;P.atkFamily=fam==='sword'?'slash':fam;player.atkDur=dur;let t=0;while(t<T){t=Math.min(t+1/30/dur,T);player.atkT=Math.max(1e-4,dur*(1-t));passo(false);}}
   return u;};
- try{return await f(passo,pose);}finally{performance.now=agora;window.requestAnimationFrame=raf;__cam=null;player.atkT=0;player.blocking=false;player.vel.x=player.vel.z=0;V8.golpesSorteados&&V8.golpesSorteados.prende(0);guard&&raf(guard);}};
+ try{return await f(passo,pose);}finally{performance.now=agora;window.requestAnimationFrame=raf;__cam=null;player.atkT=0;player.blocking=false;player.vel.x=player.vel.z=0;V8.golpesSorteados&&V8.golpesSorteados.prende(0);guard.forEach(q=>raf(q));}};
 /* L: [arma, nome]; Q: [pose, câmera, nome da pose] */
 window.__folha=async(tit,L,Q)=>{const g=k.getContext('2d'),S=renderer.domElement,W=1920/Q.length,H=Math.floor(1036/L.length),R=[];k.style.display='none';g.fillStyle='#14110e';g.fillRect(0,0,1920,1080);g.fillStyle='#e8dcc0';g.font='26px Alegreya,serif';g.fillText(tit,16,32);
  for(let i=0;i<L.length;i++){await __arma(L[i][0]);const r=[L[i][0]];player.torchOn=!!L[i][2];if(L[i][2])player.torch=Math.max(player.torch,400);await w2(L[i][2]?900:100);
@@ -58,4 +58,5 @@ def grava(nome, passos):
 grava('pega-3p', [{"js": VILA, "t": 300}, {"js": VISTA % 3, "t": 300}] + [{"n": f'3p-{n}', "js": f"return await __folha({json.dumps(t)},{json.dumps(L)},{Q3})", "t": 400} for n, t, L in G])
 grava('pega-1p', [{"js": VILA, "t": 300}, {"js": VISTA % 1, "t": 300}] + [{"n": f'1p-{n}', "js": f"return await __folha({json.dumps(t + ', em primeira pessoa')},{json.dumps(L)},{Q1})", "t": 400} for n, t, L in G])
 grava('pega-gente', [{"js": GENTE, "t": 100}] + [{"n": f'gente-{n}', "js": f"return await __gente('{n}',{p},{h})", "t": 400} for n, p, h in LUG])
-grava('pega-busto', [{"js": BUSTO, "t": 300}, {"n": 'busto', "js": CENA % "[['parado',__corpo(-.9,4.4)],['parado',__mao(0,-1.5,.95)],['apara',__corpo(-.9,4.4)],['g.41',__corpo(-.9,4.4)]]", "t": 400}, {"js": "__k.style.display='none';await w2(1500)", "n": "sala", "t": 300}, {"n": 'jogo', "js": JOGA, "t": 300}])
+grava('pega-busto', [{"js": BUSTO, "t": 300}, {"n": 'busto', "js": CENA % "[['parado',__corpo(-.9,4.4)],['parado',__mao(0,-1.5,.95)],['apara',__corpo(-.9,4.4)],['g.41',__corpo(-.9,4.4)]]", "t": 400}])
+grava('pega-jogo', [{"js": BUSTO, "t": 300}, {"n": 'escudo', "js": CENA % "[['parado',__mao(1,-1.1,1.1)],['apara',__mao(1,-1.1,1.1)],['anda',__corpo(-.9,4.4)],['anda',__mao(0,-1.5,.95)]]", "t": 400}, {"js": "__k.style.display='none';await w2(1500)", "n": "sala", "t": 300}, {"n": 'jogo', "js": JOGA, "t": 300}])

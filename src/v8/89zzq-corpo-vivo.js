@@ -116,7 +116,7 @@ corpoVivo:{
       rumo(d,pose[3]+tomba,pose[4]-.10*corr,pose[5]+.12*corr);const rx=d.dot(di),ry=d.dot(ci),rz=d.dot(fr);
       if(W){b.set(...W).cross(c.set(rx,ry,rz));rumo(u,b.x,b.y,b.z);}else if(besta)u.copy(ci);else rumo(u,-.25,-.35,.9);
       dirM(d);dirM(u);G.quaternion.slerp(V8.mira(G,d,u,q2),w);G.updateMatrixWorld(true);
-      const cabo=V8.ARMAS[player.weapon]&&V8.ARMAS[player.weapon][2],duas=cabo&&!tl&&(um||haste)&&(at||car||bl||besta);duasM=!!duas;if(duas)V8.pega(P,G,player.weapon,w,(at||car)&&(!haste||!V8.golpes.GOLPE[V8.jeitoGolpe()].est));}
+      const cabo=V8.ARMAS[player.weapon]&&V8.ARMAS[player.weapon][2],duas=cabo&&!tl&&(um||haste)&&(at||car||bl||besta);duasM=!!duas;if(duas){const m=V8.pega(P,G,player.weapon,w,(at||car)&&(!haste||!V8.golpes.GOLPE[V8.jeitoGolpe()].est));/* cabo longe demais do ombro esquerdo: a mão sai da vista em vez de ficar no ar */if(m>(V8.mao2?.84:.78))duasM=false;}}
     if(livre&&arco){const mi=V8.aponta||car||at,pu=mi?at?.08:.30+.70*(V8.puxada?V8.puxada():0):0,o=mi?[-.02,-.075,.60,0,0,1]:[-.23,-.30,.46,.30,.06,.95];for(let i=0;i<6;i++)pose[i]=chega(pose[i],o[i],dt,mi?14:9);
       leva(alvo,pose[0]+bx,pose[1]+by+desce,pose[2]);V8.alcanca(P,1,mundo(alvo),w);J().wristL.updateWorldMatrix(true,false);rumo(d,pose[3],pose[4],pose[5]);if(mi)rumo(u,.14,1,0);else rumo(u,.62,.78,.1);dirM(d);dirM(u);G.quaternion.slerp(V8.mira(G,d,u,q2),w);G.updateMatrixWorld(true);
       if(mi){leva(alvo,.075,-.085,.40-.24*pu);mundo(alvo);V8.alcanca(P,0,alvo,w);const co=G.userData.corda;if(co&&!at){a.copy(alvo);G.worldToLocal(a);co.poe([a.x,a.y,a.z]);co.f.position.copy(a);}}}
