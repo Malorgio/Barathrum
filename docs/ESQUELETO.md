@@ -139,13 +139,13 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 
 ## Provas
 
-**Estado: relatório aberto.** Vistos no jogo, em foto, sobre a base anterior à junção com o `main`: dobras, armaduras de frente, andar, correr, parar e virar, oito cabeças novas em cinco ângulos (sem vão no pescoço) e as guardas por família. Nessa base o console avisou uma vez de uma malha com medida inválida (NaN); a origem não foi achada, e os corpos adultos da bancada não têm nenhuma.
+**Estado: relatório aberto.** Vistos no jogo, em foto, sobre a base anterior à junção com o `main`: dobras, armaduras de frente, andar, correr, parar e virar, oito cabeças novas em cinco ângulos (sem vão no pescoço) e as guardas por família. Nessa base o console avisou uma vez de uma malha com medida inválida (NaN); a origem não foi achada. Na base nova (787ea067) o aviso não voltou na rodada local.
 
-Essas fotos mostraram três defeitos, corrigidos e ainda por rever no jogo:
+Essas fotos mostraram três defeitos. Estado na base nova, com foto do jogo:
 
-- **Bainha sumida:** a conta de mistura (`V8.mix`) tinha sido trocada pelo volume do som. É a causa provável; o conserto veio do `main`.
-- **Cabelo e crânio furando o elmo:** agora recolhem sob elmo de chapa. Na bancada sobram pontos pequenos atrás do bacinete da mulher.
-- **Primeira pessoa olhando só para o chão:** o `main` mexeu nessa câmera; falta a foto que diga se resolveu.
+- **Bainha sumida:** a conta de mistura (`V8.mix`) tinha sido trocada pelo volume do som. O conserto veio do `main`. **Resolvido:** a bainha aparece com espada e espada longa.
+- **Cabelo e crânio furando o elmo:** agora recolhem sob elmo de chapa. **Resolvido no elmo fechado do homem, visto de trás e de cima;** nasal e bacinete só na bancada, onde sobram pontos pequenos atrás do bacinete da mulher.
+- **Primeira pessoa olhando só para o chão:** o conserto da câmera veio do `main`. **Resolvido:** reto, para baixo e nos pés, com pano e com armadura completa.
 
 O golpe de machado saiu avermelhado e interrompido numa foto; a causa não foi confirmada.
 
@@ -168,7 +168,7 @@ Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila
 - **Da prova conjunta 1, corrigido na bancada e por ver no jogo:** calça em farpas (as pernas da malha vinham coladas por dentro; agora cada uma tem a sua face), pose de braço igual para toda arma e barba que esticava.
 - **Pescoço com gola de malha:** a gola nova é da frente das armaduras; falta ver as duas juntas.
 - **Mão no cabo:** trocar a medida por família pela de `V8.armaCabo` quando `teste/itens-raros` entrar no conjunto.
-- **Cabeça nova, por conferir no jogo:** primeira pessoa, elmos depois do conserto e capuzes. Na fila local, trocar de rosto nove vezes manteve 3.108 malhas e 262 imagens na memória; na nuvem o número subiu no fim, e falta saber por quê.
+- **Cabeça nova, por conferir no jogo:** nasal, bacinete e capuzes. Nas duas rodadas locais, trocar de rosto nove vezes não aumentou a memória (na base nova, 3.055 malhas e 265 imagens do começo ao fim); na nuvem o número subiu no fim, e falta saber por quê.
 - **Quadros por segundo não medidos:** o Mac ficou na bateria o tempo todo. Não dá para dizer que atinge 30.
 - A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
 - Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. O roteiro da prévia está pronto (`joias`, em `gera.py`).
