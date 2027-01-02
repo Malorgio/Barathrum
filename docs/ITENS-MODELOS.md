@@ -149,12 +149,12 @@ Pedido de Felipe: saem Garra do dragão (Montante), Bico de corvo e Estilete; en
 
 | Sai | Entra | Código novo | Comprimento | Triângulos | Números |
 |---|---|---|---:|---:|---|
-| Montante `dragaoGarra` | Flambergue | `flambergue` | 1,98 m | 6614 | os mesmos do montante; 1373 Lume |
-| Bico de corvo `bicoCorvo` | Machado de guerra | `machadoGuerra` | 1,46 m | 7474 | os mesmos do bico; 521 Lume |
-| Estilete `estilete` | Espada bastarda | `espadaBastarda` | 1,35 m | 3258 | novos, entre a de armar e a longa: dano 43, 0,52 s, alcance 2,8 m; 258 Lume |
+| Montante `dragaoGarra` | Flambergue | `flambergue` | 1,98 m | 7300 | os mesmos do montante; 1373 Lume |
+| Bico de corvo `bicoCorvo` | Machado de guerra | `machadoGuerra` | 1,46 m | 7366 | os mesmos do bico; 521 Lume |
+| Estilete `estilete` | Espada bastarda | `espadaBastarda` | 1,35 m | 3998 | novos, entre a de armar e a longa: dano 43, 0,52 s, alcance 2,8 m; 258 Lume |
 
 - Quem tinha a antiga recebe a nova, pela troca do catálogo (`SAI`, em `89zz5-catalogo.js`). As fichas antigas ficam no código só para isso; modelo e ícone saíram.
 - Saque, passagem, ofício, donos, cartas e golpes apontam para as novas. O bônus de golpe certeiro do estilete saiu com ele.
-- Os ícones novos são fotos do próprio modelo, alargadas para encher o quadro.
+- Ícones: as três artes que Felipe mandou em 02/01/2027, recortadas com `ferramentas/icones/recorta.swift`. Os modelos foram refeitos por elas: a arte dá a forma, o tipo dá o tamanho.
 - Falta fora desta frente (`89zz4-gestos.js`, do esqueleto): pôr `espadaBastarda` em `TEM`, para ela ter bainha.
 - O machado antigo `machado` segue com o nome "Machado de guerra de barba longa".

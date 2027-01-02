@@ -29,7 +29,7 @@
     /* montante: quase a altura da pessoa */
     flambergue: [8, 1.44, .54, 1, 1],
     /* machados: de cinto, de guerra, de duas mãos, dinamarquês */
-    machadinha: [.5, .19, .31, .82, .85], machado: [17, .42, .74, 1, 1], machadoGuerra: [44, .50, .96, 1, 1], casteloMachado: [40, .55, 1.07, 1.08, 1.05], machadoDanes: [38, .60, 1.32, 1.10, 1]
+    machadinha: [.5, .19, .31, .82, .85], machado: [17, .42, .74, 1, 1], machadoGuerra: [33, .56, .90, 1, 1], casteloMachado: [40, .55, 1.07, 1.08, 1.05], machadoDanes: [38, .60, 1.32, 1.10, 1]
   };
   /* comprimento de ponta a ponta, em metros, no corpo de 2,07 m */
   const ALVO = {
