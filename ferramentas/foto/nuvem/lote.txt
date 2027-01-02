@@ -1,4 +1,3 @@
-vestes-chapas
-vestes-couros
+vestes-raras
+vestes-prova-c
 vestes-avulsas
-vestes-capas

@@ -20,14 +20,14 @@ const pelo=(g,tri,o)=>{const A=[],V=(i)=>g.p[i];let t=0;const sub=(a,b)=>[a[0]-b
     const em=(f,e,la)=>[0,1,2].map(x=>P[x]+N[x]*(.004+e)+cai[x]*L*f+lado[x]*w*la),c=(k_)=>o.cor.map((x,e)=>mix(x*.22,mix(x,o.ponta[e],k_),Math.min(1,k_*1.6+.1))*tom),n0=[em(0,0,-.5),em(0,0,.5),em(.5,.016,-.42),em(.5,.016,.42),em(1,.008,0)].map((p,x)=>{const n=poe(g,p,c([0,0,.55,.55,1][x]),[.5,.5],W,S);g.n[n]=un([N[0],N[1]+.45,N[2]]);return n;});
     g.i.push(n0[0],n0[1],n0[2],n0[1],n0[3],n0[2],n0[2],n0[3],n0[4]);}};
 /* corpo vestido visto de fora: altura do ombro em cada ponto do chão e raio em cada direção */
-const mede=(L,M)=>{const D=.014,N=56,H=new Float32Array(N*N).fill(-9),NA=72,DY=.02,Y0=M.yA,NY=Math.ceil((M.yS+.12-Y0)/DY),R=new Float32Array(NA*NY),cz=M.T(M.yS).z;
-  for(const g of L){const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i)-cz;if(y>M.yS+.09||hyp(x,z)<.06&&y>M.yS)continue;if(y>M.yS-.24){const a=Math.round(x/D+N/2),b=Math.round(z/D+N/2);for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const k=(a+u)+(b+v)*N;if(a+u>=0&&a+u<N&&b+v>=0&&b+v<N)H[k]=Math.max(H[k],y);}}
+const mede=(L,M,fora)=>{const D=.014,N=56,H=new Float32Array(N*N).fill(-9),NA=72,DY=.02,Y0=M.yA,NY=Math.ceil((M.yS+.12-Y0)/DY),R=new Float32Array(NA*NY),cz=M.T(M.yS).z;
+  for(const g of L){const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i)-cz;if(y>M.yS+.09||hyp(x,z)<.06&&y>M.yS||fora&&z<-fora)continue;/* aljava vai por fora da capa */if(y>M.yS-.24){const a=Math.round(x/D+N/2),b=Math.round(z/D+N/2);for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const k=(a+u)+(b+v)*N;if(a+u>=0&&a+u<N&&b+v>=0&&b+v<N)H[k]=Math.max(H[k],y);}}
     if(Math.abs(x)>M.ax-.015&&y<M.yS-.17||y>M.yS-.02&&hyp(x,z)<.16&&z>.05)continue;/* barba e queixo não empurram o pano */const j=Math.floor((y-Y0)/DY);if(j<0||j>=NY)continue;const a=Math.floor((Math.atan2(x,-z)/TAU+1)%1*NA)%NA,r=hyp(x,z);for(let u=-1;u<=1;u++){const k=(a+u+NA)%NA+j*NA;R[k]=Math.max(R[k],r);}}}
   const alt=(x,z)=>{let s=0,w=0,mx=-9;const a=x/D+N/2,b=z/D+N/2;for(let u=-2;u<=2;u++)for(let v=-2;v<=2;v++){const i=Math.round(a)+u,j=Math.round(b)+v;if(i<0||j<0||i>=N||j>=N)continue;const h=H[i+j*N];if(h<0)continue;const k=Math.exp(-(u*u+v*v)/3);s+=h*k;w+=k;if(u*u+v*v<3)mx=Math.max(mx,h);}return w?mix(s/w,mx,.6):-9;};
   /* dali para baixo o pano não volta para dentro: guarda o mais saliente, com folga que cede devagar */
   const Q=new Float32Array(NA*NY);for(let a=0;a<NA;a++){let m=0;for(let j=NY-1;j>=0;j--){m=Math.max(m*.997,R[a+j*NA]);Q[a+j*NA]=m;}}
   const raio=(a,y)=>{const f=((a/TAU+1)%1)*NA-.5,i=Math.floor(f),q=f-i,j=clamp(Math.floor((y-Y0)/DY),0,NY-1),g=(u,v)=>Q[(i+u+NA)%NA+clamp(j+v,0,NY-1)*NA];return mix((g(0,0)+g(0,1)+g(-1,0))/3,(g(1,0)+g(1,1)+g(2,0))/3,q);};return{alt,raio,cz};};
-const capa=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M),B=M.B,NC=o.nc||92,KO=9,NR=30,yb=Math.max(M.yA+.05,M.yS-(o.L||1.05)),sd=o.semente||3,tri=[],id=[];
+const capa=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M,o.fora),B=M.B,NC=o.nc||92,KO=9,NR=30,yb=Math.max(M.yA+.05,M.yS-(o.L||1.05)),sd=o.semente||3,tri=[],id=[];
   const rs=a=>ruidoA(a,sd),peso=(x,y,a,f)=>{const q=Math.abs(a),br=f*ss(1.0,1.45,q)*ss(M.yE-.02,M.yS-.06,y),k=ss(M.yL+.10,M.yK+.05,y),s=ss(-.14,.14,x),t=br*.62,A=x<0?B.armL:B.armR,c=ss(M.yS+.03,M.yS+.10,y)*.3;const C=y>M.yL+.10?M.wTor(clamp(y,M.yH,M.yS)).map(e=>[e[0],e[1]*(1-t)*(1-c)]):[[B.hips,(1-k*.42)],[B.legR,k*.42*s],[B.legL,k*.42*(1-s)]];return[...C,[A,t],[B.neck,c*(1-t)]];};
   const tH=o.tH||2.86,tB=o.tB||1.38,cor=(a,y,f)=>{const n=T.ruido(a*3+20,y*7,sd)*.6+T.ruido(a*11+40,y*19,sd+3)*.4,d=ss(M.yK+.10,yb,y),k=(.72+.5*n)*(.82+.36*f);return o.cor.map((c,e)=>mix(c*k,(o.lama||[.062,.046,.032])[e]*(.6+.6*n),d*.62*ss(.25,.6,n+d*.3)));};
   for(let c=0;c<=NC;c++){const u=c/NC*2-1,col=[];id.push(col);let rg=0;{const q=(u+1)*NC/2;rg=(o.rasga??.10)*(.30*rs(u*9)+.55*Math.pow(rs(u*31+7),3)*1.6+.35*h2(c,sd));}
@@ -64,13 +64,14 @@ const CAPAS={
  capaNevoa:{cor:[.20,.205,.21],L:1.18,rasga:.30,pregas:21,onda:.034,golaR:.018,semente:11,lama:[.14,.14,.14]},
  mantoPele:{cor:[.045,.032,.021],L:1.08,rasga:.18,pregas:9,onda:.022,pelo:{cor:[.070,.046,.027],ponta:[.21,.15,.095],n:7000,L:.085,w:.0095},tB:1.62,semente:6},
  mantoNeve:{cor:[.33,.315,.28],L:1.20,rasga:.26,pregas:13,onda:.034,pelo:{cor:[.34,.32,.28],ponta:[.66,.64,.59],n:2600,gola:1400,L:.050,w:.010,ate:.16},tB:1.52,semente:9,lama:[.12,.10,.075]},
- cacador:{cor:[.040,.058,.026],L:1.16,rasga:.34,pregas:15,onda:.032,golaR:.034,semente:12},
+ cacador:{cor:[.040,.058,.026],L:1.16,rasga:.34,pregas:15,onda:.032,golaR:.034,semente:12,fora:.190},
  armaduraBispo:{cor:[.115,.018,.022],L:1.26,rasga:.07,pregas:11,onda:.032,golaR:.022,semente:14},
  placa:{cor:[.088,.036,.022],L:1.16,rasga:.36,pregas:15,onda:.030,semente:15},
  completa:{cor:[.25,.245,.235],L:1.20,rasga:.30,pregas:15,onda:.030,semente:16,lama:[.10,.085,.065]},
- bandas:{cor:[.026,.038,.082],L:1.14,rasga:.24,pregas:15,onda:.030,semente:17},
+ escamas:{cor:[.026,.025,.026],L:1.16,rasga:.28,pregas:15,onda:.030,semente:20},
+ bandas:{cor:[.030,.038,.062],L:1.14,rasga:.24,pregas:15,onda:.030,semente:17},
  vigilia:{cor:[.032,.030,.030],L:1.28,rasga:.20,pregas:13,onda:.030,golaR:.032,semente:18},
- lamelar:{cor:[.028,.027,.032],L:1.10,rasga:.30,pregas:13,onda:.028,pelo:{cor:[.022,.022,.030],ponta:[.060,.060,.085],n:4200,L:.10,w:.0095,ate:.20},semente:19},
+ lamelar:{cor:[.028,.027,.032],L:1.10,rasga:.30,pregas:13,onda:.028,pelo:{cor:[.022,.022,.030],ponta:[.050,.052,.074],n:2600,L:.125,w:.024,ate:.26},semente:19},
 };
 /* boca de pele da bota: dois anéis de tufo em volta da canela */
 const cano=(M,y)=>{const g=novo(),tri=[];for(const s of[0,1]){const k=s?M.B.kneeR:M.B.kneeL,L=[],V=6,S=26;for(let r=0;r<V;r++){const Y=y+.015-r*.016,c=M.pn[s](clamp(Y,M.yA+.07,M.yL-.14)),q=.010+.012*Math.sin(r/(V-1)*PI),l=[];L.push(l);for(let a=0;a<S;a++){const t=a/S*TAU;l.push(poe(g,[c.x+Math.sin(t)*(c.rx+q),Y,c.z+Math.cos(t)*(c.rz+q)],[.045,.030,.018],[.5,.5],[[k,1]],0));}}const n=g.p.length,c=M.pn[s](clamp(y,M.yA+.07,M.yL-.14)),q=[];for(let r=0;r<V-1;r++)for(let a=0;a<S;a++){const b=(a+1)%S;q.push(L[r][a],L[r+1][a],L[r][b],L[r][b],L[r+1][a],L[r+1][b]);}g.i.push(...q);pelo(g,q,{n:700,L:.045,w:.009,cor:[.075,.050,.030],ponta:[.24,.17,.11],cx:c.x,cz:c.z});}return junta(g,M);};
@@ -81,11 +82,12 @@ const TOCAS={
  veu:{cor:[.020,.019,.021],op:.98,bico:.012,folga:.018,fecha:0,cai:.46,rasga:.12,pregas:23,semente:22,joia:1},
  coifa:{op:.74,bico:.004,folga:.013,fecha:1,cai:.10,rasga:.03,pregas:7,semente:23,malha:1,cor:[.92,.90,.88]},
  coifaA:{cor:[.235,.205,.150],op:.76,bico:.004,folga:.012,so:1,fecha:1,gomo:1,semente:24},
- cacador:{cor:[.036,.052,.024],op:.86,bico:.036,folga:.026,fecha:1,cai:.22,rasga:.20,pregas:13,rolo:3,semente:26},
- vigilia:{cor:[.030,.028,.028],op:.84,bico:.030,folga:.028,fecha:1,cai:.20,rasga:.08,pregas:11,rolo:1,semente:27},
+ cacador:{cor:[.036,.052,.024],op:.86,bico:.036,folga:.026,fecha:1,cai:.22,rasga:.20,pregas:13,rolo:3,semente:26,fora:.190},
+ lamelar:{cor:[.022,.022,.028],op:.90,bico:.030,folga:.024,fecha:1,cai:.20,rasga:.12,pregas:11,semente:28,pelo:{cor:[.018,.018,.025],ponta:[.050,.052,.074],n:1500,L:.085,w:.020}},
+ vigilia:{cone:.115,cor:[.030,.028,.028],op:.84,bico:.030,folga:.028,fecha:1,cai:.20,rasga:.08,pregas:11,rolo:1,semente:27},
  gorro:{cor:[.074,.044,.034],op:3.1,bico:0,folga:.014,so:2,tric:1,semente:25},
 };
-const toca=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M),B=M.B,sd=o.semente,[hx,hy,hz]=M.hc,NC=72,id=[],gr=o.folga,RX=M.RX+gr,RY=M.RY+gr,RZ=M.RZ+gr,
+const toca=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M,o.fora),B=M.B,sd=o.semente,[hx,hy,hz]=M.hc,NC=72,id=[],gr=o.folga,RX=M.RX+gr,RY=M.RY+gr,RZ=M.RZ+gr,
   yt=M.olhoY+(o.so===2?.030:.052),yq=M.yN+.030,yp=M.yN+.012,cor=(a,y,f)=>{const n=T.ruido(a*3+20,y*9,sd)*.6+T.ruido(a*11+40,y*23,sd+3)*.4,k=(.70+.55*n)*(.74+.5*f);return o.cor.map(c=>c*k);};
   /* alturas: do alto do crânio à barra do pescoço */
   const NR=o.so===2?13:26,fim=o.so===2?yt:o.so?yq-.026:yp;
@@ -97,15 +99,16 @@ const toca=(L,M,o)=>{const g=novo(),{alt,raio,cz}=mede(L,M),B=M.B,sd=o.semente,[
       let rx=RX*cr,rz=RZ*cr;rx=mix(rx,.088+gr*.9,pes);rz=mix(rz,.090+gr*.9,pes);
       const on=Math.sin(a*(o.pregas||9)+sd+f*3)+.5*Math.sin(a*(o.pregas||9)*1.7+sd*2),am=o.gomo?.0035*Math.abs(Math.sin(a*9)):o.tric?.0022*Math.sin(a*46):mix(.0015,.0065,ss(hy+.02,yp,y))*on;
       const cz2=mix(hz,M.T(M.yN).z,pes),x=Math.sin(a)*(rx+am),z=cz2-Math.cos(a)*(rz+am)+(o.bico||0)*fr*ss(hy+RY*.96,hy+RY*.3,y)*(1-pes)-(o.fecha&&!o.malha?.012*(1-fr)*ss(hy+RY,hy,y):0),yy=y+(o.bico>.02?.010*fr*ss(hy+RY*.4,hy+RY*.9,y):0);
+      const al=o.cone?ss(hy+RY*.15,hy+RY,y):0;/* capelo: sobe em bico e cai um pouco para trás */
       const w=ss(M.yN+.055,M.yN-.01,y),W=[[B.head,1-w],[B.neck,w*.7],[B.torso,w*.3]];
-      col.push(poe(g,[hx+x,yy,z],cor(a,y,clamp(.5+on*.3,0,1)),[a*1.0,y*4],W,0));ult=[a,rx,rz];}
+      col.push(poe(g,[hx+x*(1-.18*al),yy+(o.cone||0)*Math.pow(al,1.5),z-(o.cone||0)*.80*al*al*al],cor(a,y,clamp(.5+on*.3,0,1)),[a*1.0,y*4],W,0));ult=[a,rx,rz];}
     if(!o.so){/* ombro e queda */const rb=(a,y)=>raio(a,y)+.026,KO=7,KQ=Math.max(4,Math.round(o.cai*40)),rg=o.rasga*(.3*ruidoA(u*9+9,sd)+.7*Math.pow(ruidoA(u*29+40,sd),3)),tF=o.fecha?PI:PI-o.op,lar=o.fecha?1:.985;let ya=g.p[col[col.length-1]][1],rA=.11;const a0=u*tF*lar,P0=g.p[col[col.length-1]],r0=hyp(P0[0],P0[2]-cz),re=Math.max(rb(a0,M.yS-.06),r0+.02);
       const pes=(x,y)=>{const t=.55*ss(M.ax*.55,M.ax*1.05,Math.abs(x)),n=ss(M.yS,M.yS+.07,y)*.5;return[...M.wTor(clamp(y,M.yH,M.yS)).map(e=>[e[0],e[1]*(1-t)*(1-n)]),[x<0?B.armL:B.armR,t*(1-n)],[B.neck,n]];};
       for(let k=1;k<=KO;k++){const f=k/KO,r=mix(r0,re,f),x=Math.sin(a0)*r,z=-Math.cos(a0)*r,h=alt(x,z),on=Math.sin(a0*(o.pregas||9)+sd+3);let y=Math.min(ya-.002,Math.max(h>0?h+.022:-9,ya-.034));ya=y;rA=r;col.push(poe(g,[x,y+.004*on*f,cz+z],cor(a0,y,.5+.3*on),[a0,y*4+f],pes(x,y),0));}
       for(let k=1;k<=KQ;k++){const f=k/KQ,y=ya-(o.cai*(.72+.28*Math.abs(Math.cos(a0)))-rg)*f,on=Math.sin(a0*(o.pregas||9)+sd+f*1.5)+.5*Math.sin(a0*(o.pregas||9)*1.7+sd*2),r=Math.max(rb(a0,y),rA*.97)+.005+mix(.003,.013,f)*(1+on),x=Math.sin(a0)*r,z=-Math.cos(a0)*r;col.push(poe(g,[x,y,cz+z],cor(a0,y,clamp(.5+on*.3,0,1)),[a0,y*4],pes(x,y),o.cai>.3?ss(.3,1,f)*.35:0));}}
     /* barra virada: grossura */
     const e=g.p[col[col.length-1]],l=hyp(e[0],e[2]-cz)||1;col.push(poe(g,[e[0]*(1-.007/l),e[1]+.006,cz+(e[2]-cz)*(1-.007/l)],g.c[col[col.length-1]].map(v=>v*.5),[u,0],g.w[col[col.length-1]],g.s[col[col.length-1]]));}
-  const n=id[0].length,tri=[];for(let c=0;c<NC;c++)for(let r=0;r<n-1;r++){const a=id[c][r],b=id[c+1][r],d=id[c][r+1],e=id[c+1][r+1];tri.push(a,b,d,b,e,d);}g.i.push(...tri);
+  const n=id[0].length,tri=[];for(let c=0;c<NC;c++)for(let r=0;r<n-1;r++){const a=id[c][r],b=id[c+1][r],d=id[c][r+1],e=id[c+1][r+1];tri.push(a,b,d,b,e,d);}g.i.push(...tri);if(o.pelo)pelo(g,tri,{...o.pelo,cx:hx,cz:hz});
   /* beirada do rosto: bainha roliça que acompanha o arco */
   if(o.so!==2){const R=o.malha?.0035:o.bico>.02?.0075:.0045,ate=o.so?NR:o.fecha?NR-2:n-3,ant=[];for(const[c,d]of[[0,1],[NC,-1]]){let A=null;for(let r=o.so?5:8;r<=ate;r++){const i=id[c][r],P=g.p[i],q=[];for(let b=0;b<6;b++){const t=b/6*TAU,ri=hyp(P[0]-hx,P[2]-hz)||1,ex=(P[0]-hx)/ri,ez=(P[2]-hz)/ri;q.push(poe(g,[P[0]+ex*Math.cos(t)*R+ez*d*Math.sin(t)*R,P[1],P[2]+ez*Math.cos(t)*R-ex*d*Math.sin(t)*R],g.c[i].map(v=>v*1.25),[b/6,P[1]*4],g.w[i],g.s[i]));}if(A)for(let b=0;b<6;b++){const e=(b+1)%6;g.i.push(A[b],q[b],A[e],A[e],q[b],q[e]);}A=q;}}}
   /* gorro: a aba dobrada, com o canelado */
