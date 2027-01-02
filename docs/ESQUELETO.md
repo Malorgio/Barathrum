@@ -139,7 +139,15 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 
 ## Provas
 
-**Estado: relatório aberto.** Só a primeira versão do esqueleto foi vista no jogo, sem erro no console. Proporções, roupa, posturas, giro parado, luva, cabeça nova e molas do pano passaram na bancada, mas ainda não foram vistos no jogo.
+**Estado: relatório aberto.** Vistos no jogo, em foto, sobre a base anterior à junção com o `main`: dobras, armaduras de frente, andar, correr, parar e virar, oito cabeças novas em cinco ângulos (sem vão no pescoço) e as guardas por família. Nessa base o console avisou uma vez de uma malha com medida inválida (NaN); a origem não foi achada, e os corpos adultos da bancada não têm nenhuma.
+
+Essas fotos mostraram três defeitos, corrigidos e ainda por rever no jogo:
+
+- **Bainha sumida:** a conta de mistura (`V8.mix`) tinha sido trocada pelo volume do som. É a causa provável; o conserto veio do `main`.
+- **Cabelo e crânio furando o elmo:** agora recolhem sob elmo de chapa. Na bancada sobram pontos pequenos atrás do bacinete da mulher.
+- **Primeira pessoa olhando só para o chão:** o `main` mexeu nessa câmera; falta a foto que diga se resolveu.
+
+O golpe de machado saiu avermelhado e interrompido numa foto; a causa não foi confirmada.
 
 | Prova | Resultado | Onde |
 |---|---|---|
@@ -148,8 +156,8 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 | pé de apoio, quase morte e guarda | 0 a 2 cm/s durante o apoio | bancada |
 | cabeça nova no corpo: 4 cabeças, cabeça virada, elmo e capuz | sem vão no pescoço; conferido a olho | bancada |
 | montar o corpo | 41 a 115 ms; repartir os pesos, 2 a 14 ms | bancada |
-| fotos e vídeos de antes e depois | na fila da nuvem, lote 53236812471 | falta |
-| corpo novo, sem a cabeça nova: povos, guarda, armaduras e juntas | seis folhas tiradas, sem erro no console; **fotos ainda não conferidas** | jogo, nuvem |
+| fotos e vídeos de antes e depois | na fila da nuvem, lote 53238099568 (o 53236812471 foi trocado: usava a base com a conta de mistura errada) | falta |
+| corpo novo, sem a cabeça nova: povos, guarda, armaduras e juntas | seis folhas conferidas a olho, sem erro no console; os ofícios saíam quase iguais, corrigido depois | jogo, nuvem |
 | quadro inteiro | 194 a 196 chamadas de desenho, 868 a 879 mil triângulos; conta do esqueleto, 0,06 a 0,08 ms (sem comparação com o antes) | jogo, nuvem |
 | quadros por segundo | só na tomada | falta |
 
@@ -160,7 +168,7 @@ Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila
 - **Da prova conjunta 1, corrigido na bancada e por ver no jogo:** calça em farpas (as pernas da malha vinham coladas por dentro; agora cada uma tem a sua face), pose de braço igual para toda arma e barba que esticava.
 - **Pescoço com gola de malha:** a gola nova é da frente das armaduras; falta ver as duas juntas.
 - **Mão no cabo:** trocar a medida por família pela de `V8.armaCabo` quando `teste/itens-raros` entrar no conjunto.
-- **Cabeça nova, por conferir no jogo:** sombra, primeira pessoa, elmos, capuzes e memória ao trocar de rosto.
+- **Cabeça nova, por conferir no jogo:** primeira pessoa, elmos depois do conserto e capuzes. Na fila local, trocar de rosto nove vezes manteve 3.108 malhas e 262 imagens na memória; na nuvem o número subiu no fim, e falta saber por quê.
 - **Quadros por segundo não medidos:** o Mac ficou na bateria o tempo todo. Não dá para dizer que atinge 30.
 - A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
 - Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. O roteiro da prévia está pronto (`joias`, em `gera.py`).
