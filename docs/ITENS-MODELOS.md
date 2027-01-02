@@ -51,6 +51,23 @@ Não tinham modelo no corpo nem no chão: só o globo marcava o lugar.
 | palida | flor de seis pétalas pálidas, com haste | sim (relíquia: só no chão) |
 | esc_porta | porta rachada de tábuas, umbo e argola, seis cortes por dentro | sim |
 
+Anéis refeitos em 02/01/2027 (triângulos no chão): anParteira 5538, anVerdugo 9356, anGuarda 3536. Na mão, todos os adornos do corpo continuam numa chamada só. O anel acompanha o dedo quando a mão fecha (`89zt1-raros-adornos.js`, `dobra` e `acompanha`): lê o mesmo deslocamento de pele que fecha a mão. Com o esqueleto novo (osso de dedo), usa o osso, e isso ainda não foi visto.
+
+Prancha: `previas/itens/prancha-aneis.jpg`. Fotos dos modelos usadas no catálogo: `previas/itens/modelos/`.
+
+### O que ainda não está bom
+
+- anParteira: no dedo, a figura é pequena demais para se ler de longe; as mãos são mais lisas que as do ícone.
+- anGuarda: na mão vê-se mais a moldura do que a porta.
+- anNoiva: aro liso, sem o desgaste gravado do ícone.
+- esc_porta: forma e cor certas, falta a mancha de uso do ícone.
+- machadoLenhador: tiras de couro um pouco soltas da cabeça.
+- Arcos: guardados, continuam na mão esquerda. A causa parece estar em `89zz4-gestos.js`, que só guarda arma presa ao pulso direito. Avisado à conversa do esqueleto.
+- Redondo, broquel, pavês e tampa de barril não se parecem com o ícone; não têm raridade e ficaram fora desta tarefa.
+- Quadros por segundo não medidos.
+
+`conferir` (02/01/2027): nada de fora. `tabela`: 3 buracos, os apitos do drake, da quimera e do cavalo de chama, sem preço.
+
 Coroas, elmos, luvas, botas, capas e armaduras de corpo estão com `teste/armaduras`.
 
 ## Peso do modelo (triângulos; uma chamada de desenho cada, antes e depois)
