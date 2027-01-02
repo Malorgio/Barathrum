@@ -6,7 +6,7 @@ Fotos de antes, no jogo, com frente, lado e costas: [armaduras, mulher](vestes/h
 ## Pilotos
 
 [Prancha: ícone, antes e depois](vestes/pilotos.jpg). Movimento: [malha](vestes/movimento-camisamalha.jpg), [quinto](vestes/movimento-quinto.jpg), [gibão](vestes/movimento-acolchoada.jpg).
-**À espera do sim de Felipe. Nada mais é refeito antes disso.**
+**Felipe disse sim em 02/01/2027.** O resto segue por grupo, ainda em teste.
 
 | Peça | triângulos da pessoa, antes | depois | desenhos, antes | depois |
 |---|---|---|---|---|
