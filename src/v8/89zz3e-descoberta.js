@@ -60,7 +60,7 @@ descoberta:{
      Pelo nome que aparece na tela; nome que ninguém previu cai no chão em que se pisa. A ordem importa: a Mata Afogada é água, a Planície da Cinza é seca. */
   const QUAL=[['purgatorio',/lumia|elysum/i],['ilha',/caldeira|ilha|ba[ií]a|costa|litoral/i],['agua',/afogad|brejo|charco|p[âa]ntano|lago/i],['ruina',/ru[ií]na|castelo|c[ií]rculo|farol|capela|aldeia|aqueduto|antas|^a torre$|cemit[ée]rio/i],['serra',/serra|dentes|altos|montanha|geada/i],['seco',/duna|deserto|cinza|pedras em p/i],['mata',/mata|floresta|bosque/i],['campo',/campo|pradaria|vale|plan[ií]cie/i],
     ['cidade',/aldermere|ferrugal|aurelia|derradeira|ukhumar|salmoura|nevoeiro|hrafnvik|teropolitata|cidade|vila/i]];
-  const tipo=D.tipo=n=>{/* o nome da cidade manda; os Altos de Hrafnvik são serra */if(QUAL[8][1].test(n)&&!/^altos/i.test(n))return'cidade';const q=QUAL.find(q=>q[1].test(n));if(q)return q[0];const T=V8.terras&&player.zone==='vila'?V8.terras(player.pos.x,player.pos.z):{};return T.gelo>.5?'serra':T.areia>.5||T.cinza>.5||T.seco>.5?'seco':T.brejo>.5?'agua':T.mata>.5||T.pinho>.5?'mata':'campo';};
+  const tipo=D.tipo=n=>{/* o nome da cidade manda; os Altos de Hrafnvik são serra */if(QUAL[8][1].test(n)&&!/^altos/i.test(n))return'cidade';const S=V8.terrasNovas&&V8.terrasNovas.som[n];if(S)return S;/* cada terra nova diz a sua (16zs) */const q=QUAL.find(q=>q[1].test(n));if(q)return q[0];const T=V8.terras&&player.zone==='vila'?V8.terras(player.pos.x,player.pos.z):{};return T.gelo>.5?'serra':T.areia>.5||T.cinza>.5||T.seco>.5?'seco':T.brejo>.5?'agua':T.mata>.5||T.pinho>.5?'mata':'campo';};
 
   /* ================= TOCAR ================= */
   let bus=null,vivos=[];const vez={},vol=()=>D.nivel*(settings.musica??.8)/.8*settings.volume;

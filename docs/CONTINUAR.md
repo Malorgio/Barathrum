@@ -1,5 +1,9 @@
 # Continuar daqui
 
+## Dezesseis terras novas no mapa (01/01/2027): no PR em rascunho, falta Felipe ver
+
+Ramo `terras/mais-regioes`. Toda a ilha tem nome agora; cada terra nova tem quatro lugares próprios, achados, guardas, bichos e uma folha no mapa. Lista, regra, save e o que mexer: [TERRAS-NOVAS.md](TERRAS-NOVAS.md). Não medido: a fluidez no Mac dele.
+
 ## Versão junta: interface nova e main (01/01/2027; na main por ordem de Felipe às 22h36)
 
 `interface/redesenho` (`efdb45c6`) com a `main`, mais a câmera (#68 e `camera/interface-nova`, `fe0605a4`) e a mão no cabo (#69). Agora a `main` tem tudo, e é dela que o app se instala. **O app instalado ainda é o `71dd5e04`, até a instalação abaixo.**
