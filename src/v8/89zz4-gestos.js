@@ -46,7 +46,7 @@ gestos:{
 
   /* a bainha de couro: segue o perfil da lâmina que está nela */
   const BAIN=new THREE.Group();BAIN.userData.keep=true;let bId=null;const mCouro=new THREE.MeshStandardMaterial({color:0x2c1d13,roughness:.82,metalness:0}),mFerro=new THREE.MeshStandardMaterial({color:0x5a554c,roughness:.5,metalness:.8});
-  const TEM=new Set(['espada','espadaArmar','espadaLonga','sabre','gladio','bispoEspada','adaga','misericordia','punhal','estilete','seax','facao']);
+  const TEM=new Set(['espada','espadaArmar','espadaLonga','espadaBastarda','sabre','gladio','bispoEspada','adaga','misericordia','punhal','estilete','seax','facao']);
   const faixa=(g,n)=>{/* perfil da lâmina em n fatias, do punho à ponta: [y, zmin, zmax, meia espessura] */const p=g.attributes.position,ix=g.index,y1=g.boundingBox.min.y,F=[];
     for(let i=0;i<n;i++)F.push([y1*(i+.5)/n,9,-9,0]);const T=ix?ix.count:p.count,at=i=>ix?ix.getX(i):i,H=-y1/n;
     for(let t=0;t<T;t+=3)for(let e=0;e<3;e++){const a=at(t+e),b=at(t+(e+1)%3),ya=p.getY(a),yb=p.getY(b);for(let i=Math.max(0,Math.floor(-Math.max(ya,yb)/H));i<=Math.min(n-1,Math.floor(-Math.min(ya,yb)/H));i++){const f=F[i],u=Math.abs(yb-ya)<1e-6?0:clamp((f[0]-ya)/(yb-ya),0,1),z=mix(p.getZ(a),p.getZ(b),u),x=Math.abs(mix(p.getX(a),p.getX(b),u));if(z<f[1])f[1]=z;if(z>f[2])f[2]=z;if(x>f[3])f[3]=x;}}
