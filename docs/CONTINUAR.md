@@ -1,5 +1,25 @@
 # Continuar daqui
 
+## Versão junta: interface nova e main (01/01/2027; na main por ordem de Felipe às 22h36)
+
+`interface/redesenho` (`efdb45c6`) com a `main`, mais a câmera (#68 e `camera/interface-nova`, `fe0605a4`) e a mão no cabo (#69). Agora a `main` tem tudo, e é dela que o app se instala. **O app instalado ainda é o `71dd5e04`, até a instalação abaixo.**
+
+- Único conflito: o `MANIFESTO` de `mac/main-novo.js`, que o `build.py` refaz.
+- Choque achado entre as duas: o retrato dos bichos esculpidos ficava em branco no caderno novo, porque a espera do corpo só procurava a folha antiga (`63-saber.js`).
+- Visto no Mac da nuvem, sem erro: as três vistas (4,23 m em terceira pessoa, 8,8 m de altura na de cima, olho no lugar na primeira), as seis masmorras, a mochila, a loja, o baú, o ofício, a fogueira, o fogo azul, a pausa, os ajustes, o caderno e o mapa. Aqui, um save da interface e um da `main` continuaram no mesmo ponto.
+- Não testado, por ordem de Felipe ("sem testar"): o app no Mac dele, com o save dele, e a fluidez. O rosto na criação e os consertos gráficos não foram repetidos nesta versão.
+
+### Instalar esta versão no Mac
+
+1. Barathrum fechado (`pgrep -f /Applications/Barathrum.app` não pode achar nada).
+2. Guardar, com data no nome, uma cópia de `/Applications/Barathrum.app` e outra de `~/Library/Application Support/Barathrum`.
+3. `git fetch origin main` e abrir o commit numa pasta separada (`git worktree add`), sem mexer na cópia de trabalho.
+4. Prova com cópia do save, quando Felipe quiser (desta vez ele pediu para instalar sem testar): `ferramentas/foto` com o roteiro `nuvem/ui-save.json` e `PERFIL` próprio (o perfil fica na pasta temporária do sistema, em `barathrum-foto-<PERFIL>`).
+5. Trocar no app a pasta que tem `index.html`, `main.js` e `dados` pela `mac/app` deste commit, com a pasta `dados` inteira: há pacotes novos (`criacao.js`, `rosto-*.js`, `fauna-*.js` e os das masmorras).
+6. Trocar `Contents/Resources/electron.icns` por `mac/icon.icns`.
+7. Assinar de novo e conferir a assinatura. Comparar os arquivos do app com os de `mac/app`: têm de ser iguais. Os saves têm de estar como antes.
+8. Abrir, olhar as três vistas (F) e anotar aqui a versão instalada.
+
 ## Câmera presa no corpo (01/01/2027): causa achada e consertada, falta instalar
 
 - **Causa:** desde `19708cf9`, os Ajustes de volume definiam `V8.mix` em `60b-mesa.js`. `V8.mix` já era a conta de mistura de `00-base.js`, usada por quase todos os módulos: toda mistura passou a devolver 1. Na câmera, distância 1 m, inclinação de 57 graus para baixo e altura 1 m, em qualquer vista. Luz, passada e água também usavam a conta quebrada.
