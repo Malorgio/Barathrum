@@ -25,7 +25,7 @@
    I.pele=(R,X,Z)=>{const r=p(R,X,Z)||R,P=em(X,Z);if(P){const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);if(w>0){r.t=max(r.t,cam(P,x,z)*.95*w);r.g=mix(r.g,Math.sqrt(cap(P,x,z))*(1-cam(P,x,z)),w);}}return r;};
    V8.semCapim=(X,Z)=>{const P=em(X,Z);if(P){const x=X-P.x,z=Z-P.z;if(E.peso(P,x,z)>.5&&cap(P,x,z)<.1)return true;}return!!(sc&&sc(X,Z));};}
   /* brejo da Estrada de Tábua: nível da poça sobre o chão do centro; fora da tábua, afunda-se */
-  E.POCA={turfa:-.34};
+  E.POCA={turfa:-.34,banidos:0,janelas:-14,rocha:0};E.POCAR={banidos:46,janelas:55,rocha:66};/* o poço da Ilha dos Banidos: água no zero do lugar, até a margem */
   {const T=E.de.turfa;if(T){const y0=le(T.H,T,0,0)/50,_t=terrainAt;T.nv=()=>(T.y0??y0)-.34;terrainAt=function(zn,X,Z){if(zn==='vila'&&Math.hypot(X-T.x,Z-T.z)<33&&T.gr){const h=groundH(X,Z);if(T.nv()-h>.05&&pisoH(X,Z)-h<.06)return{name:'brejo',speed:.60,stam:1.3,noise:1.35,wet:1,vadeia:true};}return _t(zn,X,Z);};}}
   /* ---- pisar e esbarrar: a grade de 25 cm chega com a obra. 255 = não se passa; o resto é a altura do piso, em 2 cm ---- */
   const casa=(P,x,z)=>{const G=P.G,i=Math.floor((x+G)/P.CEL),j=Math.floor((z+G)/P.CEL);return i<0||j<0||i>=P.GW||j>=P.GW?0:P.gr[j*P.GW+i];};
