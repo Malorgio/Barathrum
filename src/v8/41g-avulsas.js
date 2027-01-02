@@ -68,7 +68,7 @@ const CORPETE={
  /* Bispalion: hábito vinho até a canela, estola lavrada e a cruz */
  _bispo:K=>{const{yS,yW}=K,R=V8.vestes.relevo('armaduraBispo'),Z=y=>K.T(clamp(y,K.yL,yS)).z+Math.max(...[-.25,0,.25].map(t=>R(t,y)*cos(t)))+.5,y1=yS-9,y0=yW-9,w=5.6,lz=v=>{const y=mix(y1,y0,v);return[y,Z(y)];};
    const yc=yS-18,zc=Z(yc)+1.0,c=(x,y,a,b)=>B(a,b,.9,OURO,[x,yc+y,zc],[0,0,0],1,.15);return K.pesa([F((u,v)=>{const x=(u-.5)*2,[y,z]=lz(v);return[x*w,y,z+.3-.35*x*x];},BROCADO,8,30),LA.map(s=>U(rep(15,i=>{const[y,z]=lz(i/14);return[s*w,y,z];}),.40,OURO,{n:44})),c(0,0,1.9,15),c(0,3.2,8.4,1.9),c(0,-2.4,5.6,1.7),S(1.0,CERA,[0,yc+3.2,zc+.6],[0,0,0],[1,1,.6],10),
-    /* cinta de ouro por cima da boca da saia */U(rep(40,i=>{const t=i/40*TAU,y=yW-5.5,r=R(t,y)+1.5;return[sin(t)*r,y,K.T(y).z+cos(t)*r];}),.75,OURO,{f:true,n:90,y:2.0})],K.saia);},
+],K.saia);},
  _vigilia:K=>{const{yS,yK,yW,pt,T}=K,R=V8.vestes.relevo('vigilia'),f=(t,y)=>{const r=R(t,Math.max(y,K.yL))+4.2+9*Math.pow(clamp((yW-5-y)/(yW-yK+19),0,1),1.4);return[sin(t)*r,y,T(clamp(y,K.yL,yS)).z+cos(t)*r];},arco=(t0,t1,y0,y1,d)=>rep(7,i=>{const u=i/6;return f(mix(t0,t1,u),mix(y0,y1,u)-d*Math.sin(u*PI));});
    return[K.pesa([corrente(arco(-.9,.9,yW-7,yW-7,11),FERRO_E,24),corrente(arco(-.7,1.0,yW-7,yW-9,20),FERRO_E,28),corrente(rep(6,i=>f(.10,yW-22-i*7)),FERRO_E,24)],K.saia),
     K.pesa([S(4.0,BRONZE_V,pt(T,0,yS-26,4.6),[0,0,0],1,20),O(4.1,.40,OURO,pt(T,0,yS-26,4.6),[PI/2,0,0]),O(4.1,.32,OURO,pt(T,0,yS-26,4.6)),O(1.1,.28,OURO,pt(T,0,yS-21.2,4.6)),LA.map(s=>U([pt(T,0,yS-21,4.5),pt(T,s*.35,yS-11,3.4),pt(T,s*.55,yS-2,3.2)],.30,BRONZE_V,{n:16}))],K.tor)];},

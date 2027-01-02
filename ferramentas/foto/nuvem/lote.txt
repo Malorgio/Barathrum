@@ -1,3 +1,2 @@
 vestes-raras
-vestes-prova-c
-vestes-avulsas
+vestes-mochila
