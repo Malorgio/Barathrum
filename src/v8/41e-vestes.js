@@ -24,7 +24,7 @@ const FICHA={
  peitoral:{molde:'quinto',modelo:1,duro:1,folga:.011,tom:[.66,.64,.62,0,'lavra'],chapa:()=>[]},
  /* sem molde: o corpete de 41g, da gola à coxa */
  talas:{av:'_talas',pernas:['pernas',[1.05,.86,.60]],elmo:['@_hTalas'],chapa:(P,A)=>[P.avambraco(ACO_V)]},
- escamas:{av:['_escamas','_dragao'],pernas:['pernasLamina',[.66,.78,.82]],elmo:['elmoLamina',[.72,.80,.84],{ponta:.10}],chapa:(P,A)=>[P.ombreira(ACO_V,5,1.0),P.avambraco(ACO_V)]},
+ escamas:{av:['_escamas','_dragao'],pernas:['pernasLamina',[.66,.78,.82]],elmo:['@_hEscamas'],chapa:(P,A)=>[P.ombreira(ACO_V,5,1.0),P.avambraco(ACO_V)]},
  lamelar:{av:['_lamelar','_corvo'],pernas:['pernasLamina',[.55,.53,.52]],chapa:(P,A)=>[P.avambraco(ACO_V),P.manopla(ACO_V),P.cinto(A.couro,A.bronze)]},
  linotorax:{av:'_linotorax',pe:'sandalias',traje:{sand:2,calca:[.10,.080,.058]},chapa:(P,A)=>[P.avambraco(A.bronze),P.greva(A.bronze,{meia:1})]},
  /* couros */
@@ -155,8 +155,8 @@ const tampa=q=>{if(q.tampado)return;q.tampado=1;const{p,ix,sol}=q,E=new Map(),K=
   q.furos=(o.length-ix.length)/3;q.ix=new Uint16Array(o);};
 const elmo=(id,M,tom,o={})=>{tampa(prontos[id]);const{p}=prontos[id],D={...prontos[id].D,...(id==='elmo'?{olho:.052}:0)},n=D.v,X=[];let f=9,b=-9,t=-9;for(let i=0;i<n;i++){const y=p[i*3+1];t=Math.max(t,y);if(y>D.olho-.03&&y<D.olho+.05)X.push(Math.abs(p[i*3]));if(y>D.olho-.01){f=Math.min(f,p[i*3+2]);b=Math.max(b,p[i*3+2]);}}
   /* mede a casca e não o rebite da dobradiça; largura, altura e fundo cobrem o crânio cada um por si */
-  X.sort((a,b)=>a-b);const w=X[Math.floor(X.length*.60)],k=(M.RX+.016)/w,l=v=>clamp(v,k*.86,k*1.16),ky=clamp((M.hc[1]+M.RY+.016-M.olhoY)/(t-D.olho),k*.86,k*1.32),kb=Math.min(k,(M.olhoY-M.yS+.035)/(D.olho-Math.min(...Array.from({length:n},(_,i)=>p[i*3+1])))),kz=l((2*M.RZ+.050)/(b-f));
-  const P=new Float32Array(n*3),W=new Array(n);for(let i=0;i<n;i++){P.set([M.hc[0]+p[i*3]*k*1.05,M.olhoY+(p[i*3+1]-D.olho)*(p[i*3+1]>D.olho?ky:id==='elmo'?kb:ky),M.hc[2]-M.RZ-.016+(p[i*3+2]-f)*kz],i*3);W[i]=[[M.B.head,1]];}
+  X.sort((a,b)=>a-b);const w=X[Math.floor(X.length*.60)],k=(M.RX+.009)/w,l=v=>clamp(v,k*.86,k*1.16),ky=clamp((M.hc[1]+M.RY+.010-M.olhoY)/(t-D.olho),k*.86,k*1.32),kb=Math.min(k,(M.olhoY-M.yS+.035)/(D.olho-Math.min(...Array.from({length:n},(_,i)=>p[i*3+1])))),kz=l((2*M.RZ+.036)/(b-f));
+  const P=new Float32Array(n*3),W=new Array(n);for(let i=0;i<n;i++){P.set([M.hc[0]+p[i*3]*k*1.02,M.olhoY+(p[i*3+1]-D.olho)*(p[i*3+1]>D.olho?ky:id==='elmo'?kb:ky),M.hc[2]-M.RZ-.010+(p[i*3+2]-f)*kz],i*3);W[i]=[[M.B.head,1]];}
   /* bacinete pontudo e mitra: o casco sobe do alto da testa e fecha em ponta */
   if(o.ponta){let T_=-9;for(let i=0;i<n;i++)T_=Math.max(T_,P[i*3+1]);const y0=M.olhoY+.045;for(let i=0;i<n;i++){const q=clamp((P[i*3+1]-y0)/(T_-y0),0,1);if(!q)continue;const e=1-Math.min(.62,.30+o.ponta*.4)*Math.pow(q,2.2);P[i*3]=M.hc[0]+(P[i*3]-M.hc[0])*e;P[i*3+2]=M.hc[2]-.006+(P[i*3+2]-M.hc[2]+.006)*e;P[i*3+1]+=o.ponta*M.RY*(.35*q+.65*q*q*q);}}
   return fecha(M,id,P,W,tom);};

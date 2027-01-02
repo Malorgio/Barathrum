@@ -15,7 +15,7 @@ const pesa=(o,w)=>{const g=G([o]);g.userData.w=w;return g;};
 
 V8.batechapa=function(def,M,sp){
  const b=M.B,c=v=>v*100,per=f=>y=>{const e=f(y/100);return{x:c(e.x),rx:c(e.rx),rz:c(e.rz),z:c(e.z)};},T=per(M.T),Br=M.br.map(per),Pn=M.pn.map(per);
- const yH=c(M.yH),yW=c(M.yW),yT=c(M.yT),yS=c(M.yS),yN=c(M.yN),yL=c(M.yL),yK=c(M.yK),yA=c(M.yA),yE=c(M.yE),yWr=c(M.yWr),ax=c(M.ax),lx=c(M.lx),hx=c(M.hc[0]),hy=c(M.hc[1]),hz=c(M.hc[2]),RX=c(M.RX)+1.1,RY=c(M.RY)+.8,RZ=c(M.RZ)+1.1,oy=c(M.olhoY),ox=c(M.olhoX);
+ const yH=c(M.yH),yW=c(M.yW),yT=c(M.yT),yS=c(M.yS),yN=c(M.yN),yL=c(M.yL),yK=c(M.yK),yA=c(M.yA),yE=c(M.yE),yWr=c(M.yWr),ax=c(M.ax),lx=c(M.lx),hx=c(M.hc[0]),hy=c(M.hc[1]),hz=c(M.hc[2]),/* o elmo daqui assenta a 6 mm do crânio; as avulsas recebem a medida delas */RX=c(M.RX)+.6,RY=c(M.RY)+.4,RZ=c(M.RZ)+.6,oy=c(M.olhoY),ox=c(M.olhoX);
  const LA=[-1,1],par=f=>LA.map(f),wB=(...e)=>()=>e,tor=wB([b.torso,1]),cab=wB([b.head,1]),saia=(x,y)=>{if(y>=M.yH+.02)return M.wT(x,y);const h=ss(M.yH+.02,M.yH-.20,y)*.97,l=ss(-.09,.09,x);return[[b.hips,1-h],[b.legR,h*l],[b.legL,h*(1-l)]];},bra=s=>[s<0?b.armL:b.armR,s<0?b.elbowL:b.elbowR,s<0?b.wristL:b.wristR],per_=s=>[s<0?b.legL:b.legR,s<0?b.kneeL:b.kneeR,s<0?b.ankleL:b.ankleR];
  const ferroB=!!sp.steel&&sp.steel[0]<.13;/* chefe de ferro escuro */
  const fe=a=>ferroB&&(a===A.aco||a===A.acoB)?A.negro:a;
@@ -102,7 +102,7 @@ V8.batechapa=function(def,M,sp){
  const LISTA=[];if(def)LISTA.push(def.chapa?def.chapa(P_,A):null,def.elmo&&!sp.helm&&H[def.elmo]?H[def.elmo]():null);
  if(sp.helm&&sp.helm!=='coifa')LISTA.push((H[sp.helm==='grande'?'fechado':sp.helm]||H.nasal)());
  const q=sp.pecas;if(q){const f=v=>v==='ferro'?A.aco:A.couro;if(q.ombros)LISTA.push(P_.ombreira(f(q.ombros),q.ombros==='ferro'?4:3));if(q.bracos)LISTA.push(P_.cotovelo(A.aco));if(q.antebracos)LISTA.push(P_.avambraco(f(q.antebracos),{cordao:q.antebracos!=='ferro'}));if(q.joelhos)LISTA.push(P_.joelho(A.aco));if(q.pescoco==='ferro')LISTA.push(P_.gorjal(A.aco));}
- if(sp.av&&V8.avulsas)LISTA.push(V8.avulsas.faz(sp.av,{T,Br,Pn,yH,yW,yT,yS,yN,yL,yK,yA,yE,yWr,ax,lx,hx,hy,hz,RX,RY,RZ,oy,ox,b,par,wB,tor,cab,saia,bra,per_,casca,vivo,pt,placas,cravos,pesa,nuca,calota,aba,P_,H,A,fe}));
+ if(sp.av&&V8.avulsas)LISTA.push(V8.avulsas.faz(sp.av,{T,Br,Pn,yH,yW,yT,yS,yN,yL,yK,yA,yE,yWr,ax,lx,hx,hy,hz,RX:RX+.5,RY:RY+.4,RZ:RZ+.5,oy,ox,b,par,wB,tor,cab,saia,bra,per_,casca,vivo,pt,placas,cravos,pesa,nuca,calota,aba,P_,H,A,fe}));
  const E=LISTA.flat(9).filter(Boolean);if(!E.length)return null;
  return assa({n:'chapa'+(def?def.n:''),f:()=>E},sp.player?.46:.27,'corpo');};
 
