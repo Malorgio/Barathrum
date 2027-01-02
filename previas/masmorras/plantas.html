@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang=pt-BR><meta charset=utf-8><title>Barathrum: plantas das masmorras colossais</title><link rel=stylesheet href="../../docs/estudos/fontes.css">
+<style>body{margin:0;background:#1b140e}canvas{display:block;width:100%;height:auto;margin:0 0 24px}</style><script src="plantas-dados.js"></script>
+<script type=module>import{papel,escreve}from'./mapa.js';import{LUGARES,desenha}from'./plantas.js';
+await Promise.all(['600 84px Cinzel','italic 500 44px Alegreya','600 46px Alegreya','400 38px "Alegreya Sans"','700 30px "Alegreya Sans"'].map(f=>document.fonts.load(f,'Aû')));const l=new URLSearchParams(location.search).get('l');window.__fotos=[];
+for(const i in LUGARES)if(!l||l===i){const c=desenha(i,PLANTAS[i],{papel,escreve});document.body.appendChild(c);window.__fotos.push(c.toDataURL('image/jpeg',.9));}document.title='PRONTO';</script></html>

@@ -1,6 +1,6 @@
 """Gera index.html e mac/app/index.html (código) e mac/app/dados/*.js (texturas, modelos, sons) a partir de
 game-source.html + src/telas + src/v8/*.js + assets/ + three.module.js."""
-import base64, filecmp, glob, json, os, re, shutil
+import base64, filecmp, glob, gzip, json, os, re, shutil
 
 html = open('game-source.html', encoding='utf8').read()
 three = open('three.module.js', encoding='utf8').read()
@@ -122,6 +122,17 @@ dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-sal
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 _lu = ['aurelia-nova/sandstone_blocks_05_', 'aurelia-nova/sandstone_blocks_08_', 'aurelia-nova/weathered_brown_planks_', 'ferrugal-nova/rocha-', 'ferrugal-nova/pedra-', 'ferrugal-nova/terra-', 'ferrugal-nova/ferro-']
 dados['lumia'] = pacote('lumia', {**{(p + k).split('/')[-1]: jpg('assets/' + p + k + '.jpg') for p in _lu for k in 'cn'}, 'ceu': jpg('previas/lumia/dados/ceu.jpg'), 'manto': b64('previas/lumia/dados/manto.bin')}) + 'window.__PAC.lumia.fabrica=' + lum + ';\n'  # a cidade do Profeta: abre em 'tp lumia'
+_cp = {'pedra': ('teropolitata/pedra-c', 'teropolitata/pedra-n'), 'lisa': ('ferrugal-nova/pedra-c', 'ferrugal-nova/pedra-n'), 'laje': ('leito/laje-c', 'leito/laje-n'), 'tijolo': ('ferrugal-nova/tijolo-c', 'ferrugal-nova/tijolo-n'), 'ferro': ('ferrugal-nova/ferro-c', 'ferrugal-nova/ferro-n')}
+_cd = {'tijoloc': ('teropolitata/barro-c', 'teropolitata/barro-n'), 'rocha': ('ferrugal-nova/rocha-c', 'ferrugal-nova/rocha-n'), 'lodo': ('salmoura-nova/brown_mud_03_c', 'salmoura-nova/brown_mud_03_n'), 'madeira': ('leito/prancha-c', 'leito/prancha-n')}
+_ft = lambda d: {k + s: jpg('assets/' + a[i] + '.jpg') for k, a in d.items() for i, s in enumerate(('-c', '-n'))}
+dados['comportas-fotos'] = pacote('comportas-fotos', _ft(_cp))  # Casa das Comportas: fotos que a porta e o fundo dividem
+# A obra de cada masmorra grande vai comprimida: o jogo abre com DecompressionStream (89zzy4-masmorra-zona.js)
+gz = lambda p: base64.b64encode(gzip.compress(open(p, 'rb').read(), 9, mtime=0)).decode()
+dados['masmorra-fotos'] = pacote('masmorra-fotos', _ft(_cd))  # o resto das fotos, que só o lado de dentro usa
+for _m in ('comportas', 'degelo', 'aures', 'riscado', 'igreja-de-baixo', 'sumidouro'):
+    if os.path.exists(f'assets/{_m}/obra.bin'):
+        dados[_m + '-porta'] = pacote(_m + '-porta', {'porta': gz(f'assets/{_m}-porta/porta.bin')})
+        dados[_m + '-fundo'] = pacote(_m + '-fundo', {'obra': gz(f'assets/{_m}/obra.bin')})
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
 dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
     'marca': b64('assets/telas/logo/marca.png'), 'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'
