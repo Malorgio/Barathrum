@@ -2,3 +2,5 @@ vestes-malhas
 vestes-capas
 vestes-mov
 vestes-avulsas
+vestes-chapas
+vestes-couros

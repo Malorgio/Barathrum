@@ -88,22 +88,22 @@
           if(a>.3){float m=texture2D(det,pR*vec2(2.1,1.8)+uRo.w*3.).b,m2=texture2D(det,pR*vec2(5.3,4.7)+uRo.w).b;diffuseColor.rgb*=1.-vec3(.24,.34,.40)*smoothstep(.56,.70,m*.45+m2*.55)*smoothstep(.3,1.,a);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.10,.90,.86),smoothstep(.45,.7,m)*a*.6);}
           diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.42,1.12,1.10)+vec3(.030,.014,.012),clamp(ci.y,0.,1.)*.85);gR=mix(gR,.42,clamp(ci.y,0.,1.)*.6);}
         float gM=0.;if(gC<3.6){gM=mH(vDu);float su=smoothstep(.40,.72,texture2D(det,(gC<.5?vBp.xy*.42+vBp.z*vec2(.21,.13):vDu*.19)+.07).b),ri=texture2D(det,vDu*vec2(1.3,.42)+.6).g;
-          if(gC<.5){diffuseColor.rgb*=mix(1.10,.62,su)*(.80+.42*gM);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.060,.050,.038)*(.6+gH),su*.32);}
+          if(gC<.5){diffuseColor.rgb*=mix(1.06,.80,su)*(.90+.20*gM);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.060,.050,.038)*(.6+gH),su*.20);}
           else if(gC<1.6){diffuseColor.rgb*=mix(1.06,.60,su)*(.76+.50*gM);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.7+vec3(.030,.024,.017),smoothstep(.66,.86,ri*.55+gM*.55)*.75);}
           else diffuseColor.rgb*=mix(1.05,.55,su*(1.-ri*.5));}
         diffuseColor.rgb*=mix(1.0,0.66,uWet*(gC>1.5&&gC<4.5||gC>7.5?0.2:1.0));`)
       .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR>=0.0?clamp(gR,.05,1.)*mix(1.,.62,gC<8.5?uWet:0.):clamp(vS.x+(0.5-gH)*(gC>1.5&&gC<2.5?0.34:0.10)+(gC<3.6?(.5-gM)*(gC<.5?.10:.42):0.),0.12,1.0)*mix(1.0,0.55,uWet);')
       .replace('#include <metalnessmap_fragment>','float metalnessFactor=vS.y;')
-      .replace('#include <normal_fragment_maps>',`{float st=gC<0.5?0.0032:gC<1.5?0.0038:gC<2.5?0.0022:gC<3.5?0.0060:gC<4.5?0.0018:gC<5.5?0.0060:0.011;
+      .replace('#include <normal_fragment_maps>',`{float st=gC<0.5?0.0024:gC<1.5?0.0038:gC<2.5?0.0022:gC<3.5?0.0060:gC<4.5?0.0018:gC<5.5?0.0060:0.011;
         float fd=1.0-smoothstep(5.0,16.0,length(vViewPosition));
         if(gC>6.5){if(fd>0.01&&gC<8.5){vec2 a=dFdx(vFt),b=dFdy(vFt);float hx,hy,k=gC>7.5?.00055*mix(.55,1.25,uRo.z):.0022;if(gC>7.5){vec3 w=vec3(.3,.59,.11)/uPm;hx=dot(texture2D(uPele,vFt+a).rgb,w)-gH;hy=dot(texture2D(uPele,vFt+b).rgb,w)-gH;}else{hx=texture2D(uFios,vFt+a).r-gH;hy=texture2D(uFios,vFt+b).r-gH;}
           hx*=k*fd;hy*=k*fd;if(gVd>.01){vec2 da=dFdx(vDu)*vec2(.2,.3333),db=dFdy(vDu)*vec2(.2,.3333);if(abs(da.x)+abs(db.x)<.02){hx+=(rug(pR+da)+cicf(pR+da).x-gV)*.00105*gVd;hy+=(rug(pR+db)+cicf(pR+db).x-gV)*.00105*gVd;}}vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}
-        else if(fd>0.01){vec2 dux=dFdx(vDu),duy=dFdy(vDu);float hx=(dH(vDu+dux)-gH)*st*fd,hy=(dH(vDu+duy)-gH)*st*fd;if(gC<3.6){float mk=(gC<.5?.030:gC<1.6?.018:.006)*(1.-smoothstep(12.,26.,length(vViewPosition)));hx+=(mH(vDu+dux)-gM)*mk;hy+=(mH(vDu+duy)-gM)*mk;}if(gC>.2&&gC<.3){float q0=gQ(vFt);hx+=clamp(gQ(vFt+dFdx(vFt))-q0,-.5,.5)*.009*fd;hy+=clamp(gQ(vFt+dFdy(vFt))-q0,-.5,.5)*.009*fd;}
+        else if(fd>0.01){vec2 dux=dFdx(vDu),duy=dFdy(vDu);float hx=(dH(vDu+dux)-gH)*st*fd,hy=(dH(vDu+duy)-gH)*st*fd;if(gC<3.6){float mk=(gC<.5?.009:gC<1.6?.018:.006)*(1.-smoothstep(12.,26.,length(vViewPosition)));hx+=(mH(vDu+dux)-gM)*mk;hy+=(mH(vDu+duy)-gM)*mk;}if(gC>.2&&gC<.3){float q0=gQ(vFt);hx+=clamp(gQ(vFt+dFdx(vFt))-q0,-.5,.5)*.009*fd;hy+=clamp(gQ(vFt+dFdy(vFt))-q0,-.5,.5)*.009*fd;}
           /* trama esticada de um lado só (emenda do pano) vira risca: ali o relevo some */{float ee=dot(dux,dux)+dot(duy,duy),iso=smoothstep(.14,.42,2.*abs(dux.x*duy.y-dux.y*duy.x)/max(ee,1e-12));hx*=iso;hy*=iso;}
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;
           vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}`);};
     if(pre){/* só a profundidade: a mesma conta de vértice e os mesmos recortes, sem pintar nada */const f=m.onBeforeCompile,g='float roughnessFactor=gR';m.onBeforeCompile=sh=>{f(sh);if(sh.fragmentShader.split(g).length!==2)throw new Error('corpo: gancho da profundidade');sh.fragmentShader=sh.fragmentShader.replace(g,'gl_FragColor=vec4(0.);return;'+g);};m.colorWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=2;m.name='corpoPre';}
-    m.customProgramCacheKey=()=>pre?'v8corpo22pre':'v8corpo22';return m;};
+    m.customProgramCacheKey=()=>pre?'v8corpo22tpre':'v8corpo22t';return m;};
   /* 28/12: o corpo do jogador pintava também o que ele mesmo esconde (avesso, camada de baixo): 16 a 20 ms no M1. Primeiro a profundidade, depois a pintura só do que se vê. A peça segue o corpo sozinha: malha, ossos e camada são os dele */
   V8.corpoPre=b=>{const m0=b.material,o=new THREE.SkinnedMesh(b.geometry,V8.bodyMat(m0.userData.ex,1)),liga=(k,get)=>Object.defineProperty(o,k,{configurable:true,enumerable:true,get,set(){}});o.bind(b.skeleton,b.bindMatrix);
     liga('geometry',()=>b.geometry);liga('skeleton',()=>b.skeleton);liga('layers',()=>b.layers);liga('boundingSphere',()=>b.boundingSphere);liga('castShadow',()=>false);liga('visible',()=>!V8.semPre&&b.material===m0);
