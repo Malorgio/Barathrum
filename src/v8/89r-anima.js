@@ -88,7 +88,10 @@
       if(!a.loop&&a.t>=c.dur){if(a.depois){const d=a.depois;a.nome=d;a.t=0;a.loop=/_Loop$/.test(d);a.depois=null;}else{a.t=c.dur;if(a.fim){const f=a.fim;a.fim=null;f();}}}
       amostra(CL[a.nome],a.t,a.loop);
       const bra=a.bracos;if(!bra){/* guarda os braços da passada */k._ba=k._ba||[Q(),Q(),Q(),Q()];k._ba[0].copy(k.armL.quaternion);k._ba[1].copy(k.armR.quaternion);k._ba[2].copy(k.J.elbowL.quaternion);k._ba[3].copy(k.J.elbowR.quaternion);}
+      /* em descanso o clipe só empresta o olhar e a respiração: bacia, pernas e metade do tronco continuam da passada, que sabe o povo, o ofício e o estado de cada um */
+      const de=/^Idle/.test(a.nome)?[k.hips,k.legL,k.legR,k.J.kneeL,k.J.kneeR,k.J.ankleL,k.J.ankleR,k.waist,k.torso,k.neck]:null;if(de){k._bd=k._bd||de.map(()=>Q());k._bp=k._bp||k.hips.position.clone();de.forEach((b,i)=>b&&k._bd[i].copy(b.quaternion));k._bp.copy(k.hips.position);}
       aplica(k,ss(a.w));
+      if(de){de.forEach((b,i)=>b&&b.quaternion.slerp(k._bd[i],i<7?1:i<9?.6:.4));k.hips.position.copy(k._bp);}
       if(!bra){k.armL.quaternion.copy(k._ba[0]);k.armR.quaternion.copy(k._ba[1]);k.J.elbowL.quaternion.copy(k._ba[2]);k.J.elbowR.quaternion.copy(k._ba[3]);}}
   };
   /* parados: moradores e o jogador respiram, olham em volta, cansam; andar volta à passada */
@@ -105,6 +108,6 @@
       quieto(k,dt,!o.dead&&!(o.atkT>0)&&!(o.hurtT>0)&&d<22&&k.g.visible,IDLE,!k.tool);}};
   const _pa=V8.poseAll;V8.poseAll=function(dt){if(dt>0)V8.anima.quietos(Math.min(dt,.05));_pa(dt);
     /* o herói parado: por cima do clipe, o tronco abre, os braços descolam do corpo e a cabeça sobe */
-    if(dt>0&&P.an&&/^Idle/.test(P.an.nome)&&P.an.w>.01&&!player.dead){const h=ss(Math.min(1,P.an.w));P.torso.rotateX(-.085*h);P.waist&&P.waist.rotateX(-.02*h);if(P.neck)P.neck.rotateX(.055*h);P.armL.rotateZ(-.07*h);P.armR.rotateZ(.07*h);P.armL.rotateX(.07*h);P.armR.rotateX(.07*h);}};
+    if(dt>0&&P.an&&/^Idle/.test(P.an.nome)&&P.an.w>.01&&!player.dead){const h=.45*ss(Math.min(1,P.an.w));/* o clipe agora entra pela metade */P.torso.rotateX(-.085*h);P.waist&&P.waist.rotateX(-.02*h);if(P.neck)P.neck.rotateX(.055*h);P.armL.rotateZ(-.07*h);P.armR.rotateZ(.07*h);P.armL.rotateX(.07*h);P.armR.rotateX(.07*h);}};
   const ss=t=>t*t*(3-2*t);
 }

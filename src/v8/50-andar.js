@@ -37,7 +37,8 @@
     const seg=(n,q,t)=>S[n]=(S[n]||0)+(q-(S[n]||0))*(1-Math.exp(-dt/t)),ac0=clamp(S.ac*S.dz*.020,-.13,.13)*(1-eu*run)*(1-ag*.6),acT=seg('acT',ac0,.11),acB=seg('acB',acT,.13),gi0=clamp(S.turn*.055,-.24,.24)*(1-ag*.4),giC=seg('giC',gi0,.05),giT=seg('giT',gi0,.14),giB=seg('giB',giT,.12);
     /* bacia */
     /* repouso: o peso passa de uma perna para a outra, para e volta; o peito enche mais depressa do que esvazia */
-    const idle=1-mv,sh0=Math.sin(S.t*0.36+Math.sin(S.t*0.13)*1.4),shift=sh0*(1.5-0.5*sh0*sh0)*idle,bw=S.t*(1.45+w*0.35),br=Math.sin(bw+0.35*Math.sin(bw)),olha=(Math.sin(S.t*0.23)+0.5*Math.sin(S.t*0.61+1.7))*idle;
+    const idle=1-mv,sh0=Math.sin(S.t*0.36+Math.sin(S.t*0.13)*1.4),qt=idle*(1-gq)*(1-ag),shift=(sh0*(1.5-0.5*sh0*sh0)*(1-.55*Math.min(1,Math.abs(E.apoio)))+E.apoio*(1-gq))*idle,bw=S.t*(1.45+w*0.35),br=Math.sin(bw+0.35*Math.sin(bw)),olha=(Math.sin(S.t*0.23)+0.5*Math.sin(S.t*0.61+1.7))*idle;
+    /* parado, a postura aparece mais do que andando */E.tronco*=1+.7*qt;E.cabeca*=1+.7*qt;E.ombro*=1+.5*qt;E.fora*=1+.4*qt;
     const crouch=mix(0.012,0.048,mv)+run*mix(0.05,mix(.012,.028,cr),eu)+(o.block?0.05:0)+(o.atk?0.05:0)+w*0.012+ag*(0.285-0.03*mv)+gu*(o.block||o.atk?0.012:0.052)+E.joelho*(1-ag)+fe*(0.014+0.030*mv*Math.max(0,Math.sin(TAU*ph)))/* manca de um lado */+(o.sal?o.sal.dobra*(1-o.sal.ar):0);const sA=o.sal?o.sal.ar:0,sV=o.sal?o.sal.vy:0,sP=ss(-3.5,3,sV)/* 1 subindo, 0 caindo */,sF=o.sal?o.sal.solta:0;
     const bob=mv*(run*-0.040*Math.cos(TAU*2*ph-mix(0.9,TAU*st*.92,eu))/* mais baixo com o pé debaixo do corpo, mais alto no voo */+(1-run)*-0.020*Math.cos(TAU*2*ph-0.35)*(1+w*0.4))*(1-0.6*ag)*(1+0.25*eu*run);
     const base=g.position.y,gx=g.position.x,gz=g.position.z;
@@ -47,7 +48,7 @@
       else{const q=(p-st)/(1-st),q2=q*q,q3=q2*q,E=(-2*q3+3*q2)+vm*(q3-2*q2+q)+vm*(q3-q2);f=SL*(fr0-1+E);y=(0.105+.05*cr)*(1-ss(0,0.42,q))+Math.pow(Math.sin(Math.PI*Math.min(1,q*1.03)),1.5)*mix(0.070,0.28,run)*(1-0.30*q);pit=mix(mix(0.62,0.86+.22*cr,run),-0.26*(1-run*0.8)+.16*cr,ss(0,0.88,q))+0.16*run*Math.sin(Math.PI*ss(0,.5,q));
         /* na corrida o calcanhar sobe atrás, cedo, e o joelho vem alto na frente */if(eu*run>0){const h=er*mix(.62,1,cr);y+=h*0.20*Math.sin(Math.PI*ss(0,0.72,q))+cr*(.13*Math.sin(Math.PI*ss(0,.70,q))+.11*Math.sin(Math.PI*ss(.34,1,q)));f-=h*0.10*SL*Math.sin(Math.PI*Math.min(1,q*1.5))*(q<0.67?1:0);pit+=h*0.45*Math.sin(Math.PI*ss(0,0.7,q));}}
       /* furtivo: a ponta do pé toca antes do calcanhar, e o pé sobe reto, sem raspar */if(ag>0){pit=mix(pit,p<st?0.20*(1-ss(0,0.45,p/st))+0.42*ss(0.70,1,p/st):0.42*(1-ss(0,0.5,(p-st)/(1-st)))+0.20*ss(0.6,1,(p-st)/(1-st)),ag);}
-      f*=mv;y*=Math.max(mv,gira*.62);pit*=Math.max(mv,gira*.35);const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)*mix(E.larg,1,run)+(o.block||o.atk?0.06:gu*0.048)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.17:0.17)*(1-mv*0.72));
+      f*=mv;y*=Math.max(mv,gira*.62);pit*=Math.max(mv,gira*.35);const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)*mix(E.larg,1,run)+(o.block||o.atk?0.06:gu*0.048)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*(0.055+E.frente*(1-gq))+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.17:0.17)*(1-mv*0.72));
       const FX=()=>s*wd+f*S.dx,FZ=()=>f*(sA>0?mix(S.dz,Math.max(.6,S.dz),sA):S.dz)+off*(1-mv*0.5)*(1-sA);
       /* no ar: subindo, um joelho sobe e a outra perna fica para trás; caindo, as duas procuram o chão */
       if(sA>0){const b=Math.sin(S.t*11+i*2.6)*.10*sF;f=mix(f,(i?mix(.15,.30,sP)*mix(.55,1,run):-mix(.12,.34,sP)*mix(.55,1,run))+b,sA);y=mix(y,(i?mix(.09,.30,sP):mix(.05,.15,sP))+Math.abs(b)*.6,sA);pit=mix(pit,i?mix(.22,.10,sP):mix(.35,.75,sP),sA);}
@@ -99,6 +100,8 @@
         if(gu>0){q(k.armR,-0.30+br*0.020+vai,-0.12,0.20,gu);q(J.elbowR,-1.08-br*0.018-vai,0,-0.12,gu);
           if(!o.light){q(k.armL,mix(-0.34,-0.58,gE)+br*0.018-vai*.6,mix(0.10,0.26,gE),mix(-0.24,0.02,gE),gu);q(J.elbowL,mix(-1.12,-1.34,gE)-br*0.014,0,mix(0.16,0.32,gE),gu);}
           k.torso.rotation.x+=gu*0.020;k.torso.rotation.y+=gu*0.20;k.waist.rotation.x+=gu*0.03;if(k.neck){const h=gu*.9;k.neck.rotation.y=mix(k.neck.rotation.y,-(k.hips.rotation.y+k.torso.rotation.y+k.waist.rotation.y)*.62,h);k.neck.rotation.x=mix(k.neck.rotation.x,-0.13,h);}}
+        /* cada ofício tem onde descansar as mãos; carga, doença, chuva e frio tiram esse conforto */
+        if(qt>.01&&(E.mE||E.mD)){const h=qt*(1-run)*(1-clamp(E.solta*1.6,0,1))*(1-fe)*(1-fr);if(h>0){const b=br*.014;if(E.mE&&!o.light){q(k.armL,E.mE[0]+b,E.mE[1],E.mE[2],h);q(J.elbowL,E.mE[3]-b,0,.05,h);}if(E.mD){q(k.armR,E.mD[0]+b,E.mD[1],E.mD[2],h);q(J.elbowR,E.mD[3]-b,0,-.05,h);}}}
         /* ferido em descanso: a mão aperta o flanco e o tronco dobra para ele */
         if(fe>0){const h=fe*(1-gq)*(1-run)*(o.light?0:1);k.torso.rotation.x+=fe*0.13;k.torso.rotation.z+=fe*0.09;if(h>0){q(k.armL,-0.10+br*0.02,0.86,-0.02,h);q(J.elbowL,-1.52,0,0.05,h);}}
         /* frio: braços fechados no peito, ombro alto, um tremor curto que vem e passa */

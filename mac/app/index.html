@@ -71698,7 +71698,8 @@ if(V8.coisas&&V8.banca){
     const seg=(n,q,t)=>S[n]=(S[n]||0)+(q-(S[n]||0))*(1-Math.exp(-dt/t)),ac0=clamp(S.ac*S.dz*.020,-.13,.13)*(1-eu*run)*(1-ag*.6),acT=seg('acT',ac0,.11),acB=seg('acB',acT,.13),gi0=clamp(S.turn*.055,-.24,.24)*(1-ag*.4),giC=seg('giC',gi0,.05),giT=seg('giT',gi0,.14),giB=seg('giB',giT,.12);
     /* bacia */
     /* repouso: o peso passa de uma perna para a outra, para e volta; o peito enche mais depressa do que esvazia */
-    const idle=1-mv,sh0=Math.sin(S.t*0.36+Math.sin(S.t*0.13)*1.4),shift=sh0*(1.5-0.5*sh0*sh0)*idle,bw=S.t*(1.45+w*0.35),br=Math.sin(bw+0.35*Math.sin(bw)),olha=(Math.sin(S.t*0.23)+0.5*Math.sin(S.t*0.61+1.7))*idle;
+    const idle=1-mv,sh0=Math.sin(S.t*0.36+Math.sin(S.t*0.13)*1.4),qt=idle*(1-gq)*(1-ag),shift=(sh0*(1.5-0.5*sh0*sh0)*(1-.55*Math.min(1,Math.abs(E.apoio)))+E.apoio*(1-gq))*idle,bw=S.t*(1.45+w*0.35),br=Math.sin(bw+0.35*Math.sin(bw)),olha=(Math.sin(S.t*0.23)+0.5*Math.sin(S.t*0.61+1.7))*idle;
+    /* parado, a postura aparece mais do que andando */E.tronco*=1+.7*qt;E.cabeca*=1+.7*qt;E.ombro*=1+.5*qt;E.fora*=1+.4*qt;
     const crouch=mix(0.012,0.048,mv)+run*mix(0.05,mix(.012,.028,cr),eu)+(o.block?0.05:0)+(o.atk?0.05:0)+w*0.012+ag*(0.285-0.03*mv)+gu*(o.block||o.atk?0.012:0.052)+E.joelho*(1-ag)+fe*(0.014+0.030*mv*Math.max(0,Math.sin(TAU*ph)))/* manca de um lado */+(o.sal?o.sal.dobra*(1-o.sal.ar):0);const sA=o.sal?o.sal.ar:0,sV=o.sal?o.sal.vy:0,sP=ss(-3.5,3,sV)/* 1 subindo, 0 caindo */,sF=o.sal?o.sal.solta:0;
     const bob=mv*(run*-0.040*Math.cos(TAU*2*ph-mix(0.9,TAU*st*.92,eu))/* mais baixo com o pé debaixo do corpo, mais alto no voo */+(1-run)*-0.020*Math.cos(TAU*2*ph-0.35)*(1+w*0.4))*(1-0.6*ag)*(1+0.25*eu*run);
     const base=g.position.y,gx=g.position.x,gz=g.position.z;
@@ -71708,7 +71709,7 @@ if(V8.coisas&&V8.banca){
       else{const q=(p-st)/(1-st),q2=q*q,q3=q2*q,E=(-2*q3+3*q2)+vm*(q3-2*q2+q)+vm*(q3-q2);f=SL*(fr0-1+E);y=(0.105+.05*cr)*(1-ss(0,0.42,q))+Math.pow(Math.sin(Math.PI*Math.min(1,q*1.03)),1.5)*mix(0.070,0.28,run)*(1-0.30*q);pit=mix(mix(0.62,0.86+.22*cr,run),-0.26*(1-run*0.8)+.16*cr,ss(0,0.88,q))+0.16*run*Math.sin(Math.PI*ss(0,.5,q));
         /* na corrida o calcanhar sobe atrás, cedo, e o joelho vem alto na frente */if(eu*run>0){const h=er*mix(.62,1,cr);y+=h*0.20*Math.sin(Math.PI*ss(0,0.72,q))+cr*(.13*Math.sin(Math.PI*ss(0,.70,q))+.11*Math.sin(Math.PI*ss(.34,1,q)));f-=h*0.10*SL*Math.sin(Math.PI*Math.min(1,q*1.5))*(q<0.67?1:0);pit+=h*0.45*Math.sin(Math.PI*ss(0,0.7,q));}}
       /* furtivo: a ponta do pé toca antes do calcanhar, e o pé sobe reto, sem raspar */if(ag>0){pit=mix(pit,p<st?0.20*(1-ss(0,0.45,p/st))+0.42*ss(0.70,1,p/st):0.42*(1-ss(0,0.5,(p-st)/(1-st)))+0.20*ss(0.6,1,(p-st)/(1-st)),ag);}
-      f*=mv;y*=Math.max(mv,gira*.62);pit*=Math.max(mv,gira*.35);const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)*mix(E.larg,1,run)+(o.block||o.atk?0.06:gu*0.048)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.17:0.17)*(1-mv*0.72));
+      f*=mv;y*=Math.max(mv,gira*.62);pit*=Math.max(mv,gira*.35);const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)*mix(E.larg,1,run)+(o.block||o.atk?0.06:gu*0.048)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*(0.055+E.frente*(1-gq))+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.17:0.17)*(1-mv*0.72));
       const FX=()=>s*wd+f*S.dx,FZ=()=>f*(sA>0?mix(S.dz,Math.max(.6,S.dz),sA):S.dz)+off*(1-mv*0.5)*(1-sA);
       /* no ar: subindo, um joelho sobe e a outra perna fica para trás; caindo, as duas procuram o chão */
       if(sA>0){const b=Math.sin(S.t*11+i*2.6)*.10*sF;f=mix(f,(i?mix(.15,.30,sP)*mix(.55,1,run):-mix(.12,.34,sP)*mix(.55,1,run))+b,sA);y=mix(y,(i?mix(.09,.30,sP):mix(.05,.15,sP))+Math.abs(b)*.6,sA);pit=mix(pit,i?mix(.22,.10,sP):mix(.35,.75,sP),sA);}
@@ -71760,6 +71761,8 @@ if(V8.coisas&&V8.banca){
         if(gu>0){q(k.armR,-0.30+br*0.020+vai,-0.12,0.20,gu);q(J.elbowR,-1.08-br*0.018-vai,0,-0.12,gu);
           if(!o.light){q(k.armL,mix(-0.34,-0.58,gE)+br*0.018-vai*.6,mix(0.10,0.26,gE),mix(-0.24,0.02,gE),gu);q(J.elbowL,mix(-1.12,-1.34,gE)-br*0.014,0,mix(0.16,0.32,gE),gu);}
           k.torso.rotation.x+=gu*0.020;k.torso.rotation.y+=gu*0.20;k.waist.rotation.x+=gu*0.03;if(k.neck){const h=gu*.9;k.neck.rotation.y=mix(k.neck.rotation.y,-(k.hips.rotation.y+k.torso.rotation.y+k.waist.rotation.y)*.62,h);k.neck.rotation.x=mix(k.neck.rotation.x,-0.13,h);}}
+        /* cada ofício tem onde descansar as mãos; carga, doença, chuva e frio tiram esse conforto */
+        if(qt>.01&&(E.mE||E.mD)){const h=qt*(1-run)*(1-clamp(E.solta*1.6,0,1))*(1-fe)*(1-fr);if(h>0){const b=br*.014;if(E.mE&&!o.light){q(k.armL,E.mE[0]+b,E.mE[1],E.mE[2],h);q(J.elbowL,E.mE[3]-b,0,.05,h);}if(E.mD){q(k.armR,E.mD[0]+b,E.mD[1],E.mD[2],h);q(J.elbowR,E.mD[3]-b,0,-.05,h);}}}
         /* ferido em descanso: a mão aperta o flanco e o tronco dobra para ele */
         if(fe>0){const h=fe*(1-gq)*(1-run)*(o.light?0:1);k.torso.rotation.x+=fe*0.13;k.torso.rotation.z+=fe*0.09;if(h>0){q(k.armL,-0.10+br*0.02,0.86,-0.02,h);q(J.elbowL,-1.52,0,0.05,h);}}
         /* frio: braços fechados no peito, ombro alto, um tremor curto que vem e passa */
@@ -71802,18 +71805,27 @@ if(V8.coisas&&V8.banca){
    mudam pouco e sempre; carga, doença, chuva e quase morte mudam mais e passam devagar.
    Ângulos em radianos, comprimentos em fração da perna. Tudo soma ou multiplica sobre o passo comum, nada troca a passada.
    passo: comprimento · larg: distância entre os pés · quad: balanço da bacia · braco: amplitude do braço · fora: braço longe do corpo
+   frente: um pé adiante do outro, parado · apoio: bacia sobre uma das pernas, parado · mE, mD: onde a mão descansa [braço x,y,z, cotovelo]
    tronco, cabeca: curvar (+ é para a frente) · joelho: quanto fica dobrado · cotov: cotovelo dobrado · ombro: ombro alto */
 {
-  const {clamp,ss}=V8,M=['passo','larg','quad','braco'],S=['fora','tronco','cabeca','joelho','cotov','ombro'],
+  const {clamp,ss}=V8,M=['passo','larg','quad','braco'],S=['fora','tronco','cabeca','joelho','cotov','ombro','frente','apoio'],
   POVO={alder:{tronco:.025,passo:.98,ombro:.02},aure:{tronco:-.030,larg:.96,fora:-.008,cabeca:-.02},hrafir:{larg:1.08,fora:.020,braco:1.06},rugl:{larg:1.08,tronco:.035,joelho:.008,passo:.96,fora:.015},ukhur:{tronco:-.020,passo:1.04,quad:1.08,cabeca:-.02}},
-  OFICIO={cavaleiro:{tronco:-.025,larg:1.05,ombro:-.02},guerreiro:{larg:1.08,fora:.022,braco:1.05},cacador:{joelho:.008,tronco:.020,braco:.92},ladrao:{tronco:.050,joelho:.016,larg:.94,cabeca:-.05,cotov:.08},penitente:{tronco:.070,cabeca:.07,passo:.94,braco:.85},coveiro:{tronco:.060,ombro:.05,fora:.015},druida:{tronco:.015,quad:1.08,cotov:.05},bruxo:{tronco:.045,cabeca:.04,braco:.85,cotov:.10},bardo:{tronco:-.025,quad:1.12,braco:1.12}},
+  OFICIO={cavaleiro:{tronco:-.035,larg:1.10,ombro:-.03,cabeca:-.03,frente:.03,mE:[.06,.48,-.20,-1.05]},/* a esquerda no punho da espada */
+   guerreiro:{larg:1.22,fora:.040,braco:1.05,joelho:.004,mE:[.16,.62,-.34,-1.12],mD:[.16,-.62,.34,-1.12]},/* polegares no cinto */
+   cacador:{joelho:.010,tronco:.025,braco:.92,frente:.10,apoio:-.5},
+   ladrao:{tronco:.075,joelho:.022,larg:.90,cabeca:-.07,cotov:.16,frente:.13,ombro:.03},
+   penitente:{tronco:.095,cabeca:.13,passo:.94,braco:.85,larg:.82,mE:[-.14,.74,-.02,-1.12],mD:[-.14,-.74,.02,-1.12]},/* mãos juntas à frente */
+   coveiro:{tronco:.085,ombro:.08,fora:.020,joelho:.008,cabeca:.02,larg:1.12},
+   druida:{tronco:.015,quad:1.08,cotov:.07,apoio:.7,frente:.05,mD:[-.05,-.50,.06,-.95]},
+   bruxo:{tronco:.060,cabeca:.06,braco:.85,cotov:.10,larg:.88,mE:[-.22,.88,-.02,-1.50],mD:[-.22,-.80,.02,-1.38]},/* uma mão dentro da outra, junto do peito */
+   bardo:{tronco:-.040,quad:1.12,braco:1.12,apoio:1.1,frente:.07,mE:[.50,.82,-.60,-1.55]}},/* mão na cintura, peso numa perna só */
   MULHER={quad:1.28,larg:.90,fora:-.012,cotov:.05,passo:.98},VELHO={tronco:.110,cabeca:-.05,joelho:.020,passo:.86,braco:.80,larg:1.06,ombro:.04},
-  ESTADO={peso:{tronco:.085,joelho:.014,larg:1.07,braco:.80,ombro:-.05,cabeca:-.04},doente:{tronco:.075,cabeca:.09,passo:.90,braco:.75,ombro:.05},molhado:{ombro:.09,fora:-.030,cotov:.14,cabeca:.05},morre:{tronco:.150,cabeca:.12,joelho:.034,passo:.78,larg:1.12,braco:.60}};
-  const novo=()=>({passo:1,larg:1,quad:1,braco:1,fora:0,tronco:0,cabeca:0,joelho:0,cotov:0,ombro:0}),poe=(E,q,k=1)=>{if(q&&k>0)for(const n in q)if(M.includes(n))E[n]*=1+(q[n]-1)*k;else E[n]+=q[n]*k;return E;};
+  ESTADO={peso:{tronco:.110,joelho:.020,larg:1.07,braco:.80,ombro:-.05,cabeca:-.04},doente:{tronco:.075,cabeca:.09,passo:.90,braco:.75,ombro:.05},molhado:{ombro:.13,tronco:.045,fora:-.040,cotov:.14,cabeca:.05},morre:{tronco:.150,cabeca:.12,joelho:.034,passo:.78,larg:1.12,braco:.60}};
+  const novo=()=>({passo:1,larg:1,quad:1,braco:1,fora:0,tronco:0,cabeca:0,joelho:0,cotov:0,ombro:0,frente:0,apoio:0}),poe=(E,q,k=1)=>{if(q&&k>0)for(const n in q)if(n==='mE'||n==='mD')E[n]=q[n];else if(M.includes(n))E[n]*=1+(q[n]-1)*k;else E[n]+=q[n]*k;return E;};
   const base=k=>{const s=k.spec8||{},E=novo();if(s.kid||s.deadSkin||s.dwarf)return E;poe(E,POVO[s.povo||s.terra&&s.terra.povo||s.traje&&s.traje.povo]);if(s.fem)poe(E,MULHER);poe(E,VELHO,ss(.45,1,s.old||0));if(k===P)poe(E,OFICIO[player.classe]);return E;};
   const E=novo();
   V8.postura=(k,o,dt)=>{const c=k===P?player.classe:0;let b=k.est;if(!b||b.s!==k.spec8||b.c!==c)b=k.est={s:k.spec8,c,E:base(k),q:b?b.q:{}};
-    for(const n of M)E[n]=b.E[n];for(const n of S)E[n]=b.E[n];
+    for(const n of M)E[n]=b.E[n];for(const n of S)E[n]=b.E[n];E.mE=b.E.mE;E.mD=b.E.mD;E.solta=Math.max(o.morre||0,o.peso||0,o.doente||0,o.molhado||0);
     for(const n in ESTADO){const a=o[n]||0;if(!a&&!b.q[n])continue;const v=b.q[n]=(b.q[n]||0)+clamp(a-(b.q[n]||0),-dt/2.2,dt/1.1);poe(E,ESTADO[n],v);}
     return E;};
   V8.postura.tabela={POVO,OFICIO,MULHER,VELHO,ESTADO};
@@ -91061,7 +91073,10 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
       if(!a.loop&&a.t>=c.dur){if(a.depois){const d=a.depois;a.nome=d;a.t=0;a.loop=/_Loop$/.test(d);a.depois=null;}else{a.t=c.dur;if(a.fim){const f=a.fim;a.fim=null;f();}}}
       amostra(CL[a.nome],a.t,a.loop);
       const bra=a.bracos;if(!bra){/* guarda os braços da passada */k._ba=k._ba||[Q(),Q(),Q(),Q()];k._ba[0].copy(k.armL.quaternion);k._ba[1].copy(k.armR.quaternion);k._ba[2].copy(k.J.elbowL.quaternion);k._ba[3].copy(k.J.elbowR.quaternion);}
+      /* em descanso o clipe só empresta o olhar e a respiração: bacia, pernas e metade do tronco continuam da passada, que sabe o povo, o ofício e o estado de cada um */
+      const de=/^Idle/.test(a.nome)?[k.hips,k.legL,k.legR,k.J.kneeL,k.J.kneeR,k.J.ankleL,k.J.ankleR,k.waist,k.torso,k.neck]:null;if(de){k._bd=k._bd||de.map(()=>Q());k._bp=k._bp||k.hips.position.clone();de.forEach((b,i)=>b&&k._bd[i].copy(b.quaternion));k._bp.copy(k.hips.position);}
       aplica(k,ss(a.w));
+      if(de){de.forEach((b,i)=>b&&b.quaternion.slerp(k._bd[i],i<7?1:i<9?.6:.4));k.hips.position.copy(k._bp);}
       if(!bra){k.armL.quaternion.copy(k._ba[0]);k.armR.quaternion.copy(k._ba[1]);k.J.elbowL.quaternion.copy(k._ba[2]);k.J.elbowR.quaternion.copy(k._ba[3]);}}
   };
   /* parados: moradores e o jogador respiram, olham em volta, cansam; andar volta à passada */
@@ -91078,7 +91093,7 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
       quieto(k,dt,!o.dead&&!(o.atkT>0)&&!(o.hurtT>0)&&d<22&&k.g.visible,IDLE,!k.tool);}};
   const _pa=V8.poseAll;V8.poseAll=function(dt){if(dt>0)V8.anima.quietos(Math.min(dt,.05));_pa(dt);
     /* o herói parado: por cima do clipe, o tronco abre, os braços descolam do corpo e a cabeça sobe */
-    if(dt>0&&P.an&&/^Idle/.test(P.an.nome)&&P.an.w>.01&&!player.dead){const h=ss(Math.min(1,P.an.w));P.torso.rotateX(-.085*h);P.waist&&P.waist.rotateX(-.02*h);if(P.neck)P.neck.rotateX(.055*h);P.armL.rotateZ(-.07*h);P.armR.rotateZ(.07*h);P.armL.rotateX(.07*h);P.armR.rotateX(.07*h);}};
+    if(dt>0&&P.an&&/^Idle/.test(P.an.nome)&&P.an.w>.01&&!player.dead){const h=.45*ss(Math.min(1,P.an.w));/* o clipe agora entra pela metade */P.torso.rotateX(-.085*h);P.waist&&P.waist.rotateX(-.02*h);if(P.neck)P.neck.rotateX(.055*h);P.armL.rotateZ(-.07*h);P.armR.rotateZ(.07*h);P.armL.rotateX(.07*h);P.armR.rotateX(.07*h);}};
   const ss=t=>t*t*(3-2*t);
 }
 </script>
