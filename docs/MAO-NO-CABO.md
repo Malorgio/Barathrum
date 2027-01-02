@@ -4,7 +4,7 @@ Pedido de Felipe em 01/01/2027, com uma foto da Sala dos bustos: segurar um item
 
 ## O que era
 
-O pulso girava até 69 graus só para alinhar o túnel dos dedos com o cabo, e a arma parecia sair de trás do punho da manga. Nos corpos esculpidos (Cavaleiro, guardas, emboscada, mercenários, esqueletos) a mão inteira ficava na linha da lâmina: 93 graus com o Cavaleiro parado.
+O pulso girava até 69 graus só para alinhar o túnel dos dedos com o cabo, e a arma parecia sair de trás do punho da manga. Nos corpos esculpidos (Cavaleiro, guardas, emboscada, mercenários, esqueletos) a mão inteira ficava na linha da lâmina: 90 graus com o Cavaleiro parado.
 
 ## O que é
 
@@ -27,7 +27,7 @@ Dano, alcance, tempo e som não mudam: nenhum deles lê a animação.
 | Aparando | 29 | 17 |
 | Golpe, o pior instante dos 61 itens | 69 | 25 |
 | Mão esquerda na lança, parada | 55 | 9 |
-| Cavaleiro parado | 93 | 26 |
+| Cavaleiro parado | 90 | 26 |
 
 Em graus, da mão sobre o antebraço.
 
