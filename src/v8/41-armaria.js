@@ -215,7 +215,7 @@ const assa=(nome,ql,eixo='lamina',g=[0,0,0],esc=.01)=>{const E=typeof nome==='st
 /* um material para tudo que sai da armaria */
 const foto=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d',{willReadFrequently:true}),t=new THREE.CanvasTexture(c);x.fillStyle='#808080';x.fillRect(0,0,512,512);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.colorSpace=THREE.NoColorSpace;
  const le=k=>new Promise((s,e)=>{const i=new Image();i.onload=()=>s(i);i.onerror=e;i.src=V8_TEX[k];});
- Promise.all([le('item_madeira'),le('item_ferro')]).then(([a,b])=>{x.drawImage(a,0,0,512,512);const A_=x.getImageData(0,0,512,512);x.drawImage(b,0,0,512,512);const B_=x.getImageData(0,0,512,512);for(let i=0;i<A_.data.length;i+=4){A_.data[i+1]=B_.data[i];A_.data[i+2]=128;}x.putImageData(A_,0,0);t.needsUpdate=true;}).catch(()=>console.warn('armaria: foto de matéria não abriu'));return t;})();
+ Promise.all([le('item_madeira'),le('item_ferro'),le('item_lavrado')]).then(([a,b,l])=>{x.drawImage(a,0,0,512,512);const A_=x.getImageData(0,0,512,512);x.drawImage(b,0,0,512,512);const B_=x.getImageData(0,0,512,512);x.drawImage(l,0,0,512,512);const C_=x.getImageData(0,0,512,512);for(let i=0;i<A_.data.length;i+=4){A_.data[i+1]=B_.data[i];A_.data[i+2]=C_.data[i];}x.putImageData(A_,0,0);t.needsUpdate=true;}).catch(()=>console.warn('armaria: foto de matéria não abriu'));return t;})();
 const GL=`varying vec3 vL,vN0,vC2,vC3,vFq;varying vec2 vUu;varying vec4 vMa;uniform sampler2D uT;uniform float uGasto;
 float h1(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -223,11 +223,14 @@ float fb(vec3 p){return .53*ns(p)+.27*ns(p*2.1+3.)+.14*ns(p*4.3+7.);}
 float px(vec2 u,float v){vec4 q=texture2D(uT,u);return v>.5?q.r:q.g;}
 float ftt(vec3 p,vec3 n,float v){p*=vFq.x;n=abs(n);n=n*n*n*n;n/=n.x+n.y+n.z;if(v>.5)return mix(px(vec2(p.y*.42,p.x),v),px(vec2(p.y*.42+.37,p.z),v),n.x/max(n.x+n.z,.001));return px(p.zy,v)*n.x+px(p.xz,v)*n.y+px(p.xy,v)*n.z;}
 /* altura, mistura de gasto e sujeira de cada matéria */
+vec3 gX,gY;vec2 lav=vec2(0.);
 vec3 mat(float k,vec3 p){
- if(k>9.5){float n=ns(p*4.2+ns(p*2.6+5.)*2.)*2.3,e=length(fwidth(p))*8.,l=smoothstep(.56,.90,abs(fract(n)-.5)*2.)*(1.-.7*smoothstep(.4,1.6,e));return vec3((1.-l)*.16+fb(p*2.)*.05,smoothstep(.3,.7,fb(p*1.3)),max(l,smoothstep(.50,.80,fb(p*2.4+4.))*.6));}
+ if(k>9.5){/* lavrado: desenho de ramos em voluta (assets/textures/item_lavrado.jpg), no canal azul da foto de matéria. 13 cm por repetição */
+  vec3 an=abs(vN0);bool z=an.z>max(an.x,an.y),x=an.x>an.y;vec2 q=(z?p.xy:x?p.zy:p.xz)*.51,a=(z?gX.xy:x?gX.zy:gX.xz)*.51,b=(z?gY.xy:x?gY.zy:gY.xz)*.51;
+  float h=textureGrad(uT,q,a,b).b;lav=vec2(textureGrad(uT,q+a,a,b).b-h,textureGrad(uT,q+b,a,b).b-h);return vec3(0.,smoothstep(.75,.30,h)*.5,smoothstep(.55,.08,h)*.85);}
  if(k<.5)return vec3(fb(p*3.)*.35,smoothstep(.3,.65,fb(p*1.1)),0.);
- if(k<1.5)return vec3(fb(vec3(p.x*7.,p.y*.5,p.z*7.))*.05,smoothstep(.3,.7,fb(p*1.3)),smoothstep(.60,.78,fb(p*2.4+4.))*.5);
- if(k<2.5)return vec3(fb(p*2.)*.08,smoothstep(.38,.62,fb(p*1.5+2.)),smoothstep(.52,.72,fb(p*2.6+1.))*.6);
+ if(k<1.5)return vec3(fb(vec3(p.x*7.,p.y*.5,p.z*7.))*.05,smoothstep(.3,.7,fb(p*1.3)),smoothstep(.64,.82,fb(p*1.5+4.))*.30);
+ if(k<2.5)return vec3(fb(p*2.)*.08,smoothstep(.38,.66,fb(p*1.1+2.))*.8,smoothstep(.58,.80,fb(p*1.7+1.))*.42);
  if(k<3.5){float g=fb(vec3(p.x*5.,p.y*.32,p.z*5.)+ns(p*.6)*.8);return vec3(g*.18,smoothstep(.2,.8,g)*.55,smoothstep(.62,.85,ns(vec3(p.x*20.,p.y*.5,p.z*20.)))*.55);}
  if(k<4.5)return vec3(fb(p*1.6)*.14,smoothstep(.35,.65,fb(p*1.2+5.)),smoothstep(.55,.75,fb(p*3.+8.))*.7);
  if(k<5.5){vec2 u=vUu*60.;float q=mix(sin(u.x*6.283)*.5+.5,sin(u.y*6.283)*.5+.5,step(.5,fract((floor(u.x)+floor(u.y))*.5)));return vec3(q*.10+fb(p*1.2)*.4,smoothstep(.3,.65,fb(p*.9+3.)),smoothstep(.6,.75,fb(p*2.2+9.))*.6);}
@@ -239,14 +242,14 @@ const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,me
  M.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lp,ln,c2,c3,ft;attribute vec4 ma,pd;uniform vec3 uB;\n/* pano, corrente e pena caem para o chão do mundo, seja qual for a posição da arma */\nvec3 pende(vec3 o){vec3 a=vec3(0.,cos(pd.x-1.),sin(pd.x-1.)),b=normalize(uB*mat3(modelMatrix)),v=cross(a,b);float c=dot(a,b);if(c<-.995)return vec3(o.x,-o.y,-o.z);return o*c+cross(v,o)+v*dot(v,o)/(1.+c);}\nvarying vec3 vL,vN0,vC2,vC3,vFq;varying vec2 vUu;varying vec4 vMa;').replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nif(pd.x>.5)objectNormal=pende(objectNormal);').replace('#include <begin_vertex>','#include <begin_vertex>\nif(pd.x>.5)transformed=pd.yzw+pende(position-pd.yzw);vL=lp*.15;vN0=ln;vUu=uv;vC2=c2;vC3=c3;vMa=ma;vFq=ft;');
   s.fragmentShader=s.fragmentShader.replace('#include <lights_pars_begin>',V8.luzMansa||'#include <lights_pars_begin>').replace('#include <common>','#include <common>\n'+GL)
-   .replace('#include <color_fragment>',`float kk=floor(vMa.z+.5),luz=step(19.5,kk);kk-=luz*20.;float vv=kk>2.5&&kk<3.5||kk>.5&&kk<1.5||kk>8.5?1.:0.,gv=step(9.5,kk);vec3 mm=mat(kk,vL);float fO=ftt(vL,normalize(vN0),vv),fer=(kk>.5&&kk<2.5||gv>.5?1.:0.)*step(.3,vMa.x)*(1.-luz)*smoothstep(.70-uGasto*.30,.82-uGasto*.24,fb(vL*2.1+11.))*min(1.,.5+uGasto)*step(.02,uGasto);
+   .replace('#include <color_fragment>',`float kk=floor(vMa.z+.5),luz=step(19.5,kk);kk-=luz*20.;float vv=kk>2.5&&kk<3.5||kk>.5&&kk<1.5||kk>8.5?1.:0.,gv=step(9.5,kk);gX=dFdx(vL);gY=dFdy(vL);vec3 mm=mat(kk,vL);float fO=ftt(vL,normalize(vN0),vv),fer=(kk>.5&&kk<2.5||gv>.5?1.:0.)*step(.3,vMa.x)*(1.-luz)*smoothstep(.70-uGasto*.30,.82-uGasto*.24,fb(vL*2.1+11.))*min(1.,.5+uGasto)*step(.02,uGasto);
     diffuseColor.rgb=mix(vColor,vC2,mm.y);diffuseColor.rgb=mix(diffuseColor.rgb,vC3,mm.z*.75);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.046,.018)*(.6+.8*fO),fer*.9);diffuseColor.rgb*=(.8+.4*ns(vL*.7+20.))*max(.12,1.+(fO-.5)*3.2*vFq.y);
     /* uso que se lê a dois passos: na madeira, veio comprido e fenda escura; no ferro, risco claro e cova de ferrugem */
     float uso=0.;if(kk>2.5&&kk<3.5){float g=ns(vec3(vL.x*4.5,vL.y*.22,vL.z*4.5)+ns(vL*.5)*.7),d=smoothstep(.70,.84,ns(vec3(vL.x*9.,vL.y*.30+7.,vL.z*9.)));diffuseColor.rgb*=mix(.66,1.22,g)*(1.-.5*d);uso=.12*d;}
-    else if(kk>.5&&kk<2.5&&luz<.5){float fz=1.-smoothstep(.25,.9,length(fwidth(vL))*6.),co=smoothstep(.60,.76,fb(vL*3.1+17.)),ri=smoothstep(.80,.95,ns(vec3(vL.x*1.3+vL.y*.5,(vL.y-vL.x*.7)*7.,vL.z*2.)))*fz;diffuseColor.rgb*=(1.-.34*co)*(1.+.30*ri);uso=.16*co-.07*ri;}`)
+    else if(kk>.5&&kk<2.5&&luz<.5){float fz=1.-smoothstep(.25,.9,length(fwidth(vL))*6.),co=smoothstep(.60,.76,fb(vL*3.1+17.)),ri=smoothstep(.80,.95,ns(vec3(vL.x*1.3+vL.y*.5,(vL.y-vL.x*.7)*7.,vL.z*2.)))*fz;diffuseColor.rgb*=(1.-.20*co)*(1.+.16*ri);uso=.10*co-.05*ri;}`)
    .replace('#include <roughnessmap_fragment>','float metal=vMa.x,roughnessFactor=clamp(vMa.y+(mm.y-.4)*.10-(fO-.5)*.21+mm.z*mix(.12,.45,metal)+fer*.45+uso,mix(.06,.27,metal*(1.-luz)),1.);')
    .replace('#include <metalnessmap_fragment>','float metalnessFactor=metal*(1.-mm.z*.8)*(1.-fer*.85);')
-   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float lg=1.-smoothstep(2.5,7.,-vViewPosition.z*-1.);if(lg>.01){vec3 P=-vViewPosition,sx=dFdx(P),sy=dFdy(P);float H=(mm.x*vMa.w*.32+(fO-.5)*vFq.z*min(1.4,.35+vMa.w))*.045*lg,dx=dFdx(H),dy=dFdy(H);vec3 R1=cross(sy,normal),R2=cross(normal,sx);float dt=dot(sx,R1);vec3 g=sign(dt)*(dx*R1+dy*R2);normal=normalize(abs(dt)*normal-g);}\n/* relevo menor que um ponto da tela vira aspereza: sem isso o metal pisca em branco */vec3 dn=fwidth(normal);roughnessFactor=min(1.,roughnessFactor+metal*min(.3,max(dn.x,max(dn.y,dn.z))*.55));}')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float lg=1.-smoothstep(2.5,7.,-vViewPosition.z*-1.);if(lg>.01){vec3 P=-vViewPosition,sx=dFdx(P),sy=dFdy(P);float H=(mm.x*vMa.w*.32+(fO-.5)*vFq.z*min(1.4,.35+vMa.w))*.045*lg,dx=dFdx(H)+lav.x*.0011*vMa.w*lg,dy=dFdy(H)+lav.y*.0011*vMa.w*lg;vec3 R1=cross(sy,normal),R2=cross(normal,sx);float dt=dot(sx,R1);vec3 g=sign(dt)*(dx*R1+dy*R2);normal=normalize(abs(dt)*normal-g);}\n/* relevo menor que um ponto da tela vira aspereza: sem isso o metal pisca em branco */vec3 dn=fwidth(normal);roughnessFactor=min(1.,roughnessFactor+metal*min(.3,max(dn.x,max(dn.y,dn.z))*.55));}')
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=luz*vec3(.34,.58,.50)*.55;');};
  M.customProgramCacheKey=()=>'armaria';return M;};
 const comum=material(),dele=material();V8.chapaM=material();V8.chapaDele=material();

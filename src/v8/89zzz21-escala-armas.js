@@ -22,9 +22,9 @@
   };
   /* quanto a lâmina ou a cabeça enche além do comprimento: [largura, grossura] */
   const CHEIO = {
-    dragaoGarra: [1.22, 1.35], espadaLonga: [1.20, 1.30], casteloMachado: [1.22, 1.30], machadoDanes: [1.12, 1.30], machado: [1.0, 1.25],
-    marteloGuerra: [.80, 1.35], bicoCorvo: [.68, 1.30], picareta: [.82, 1.40], maca: [1.05, 1.05], badalo: [1.0, 1.0], mangual: [1.0, 1.0],
-    alabarda: [1.12, 1.25], glaive: [1.08, 1.25], voulge: [1.14, 1.30], foiceGuerra: [.88, 1.30], partasana: [.95, 1.20], montanhaLanca: [1.15, 1.25],
+    /* as de duas mãos de 41d-pesadas já nascem na proporção certa */
+    espadaLonga: [1.60, 1.45], badalo: [1.0, 1.0], mangual: [1.0, 1.0],
+    glaive: [1.08, 1.25], voulge: [1.14, 1.30], foiceGuerra: [.88, 1.30], partasana: [.95, 1.20], montanhaLanca: [1.15, 1.25],
     lanca: [1.35, 1.30], arpao: [1.0, 1.15], remo: [.95, 1.0], enxada: [.90, .95], forcado: [1.25, 1.1]
   };
   /* de duas mãos e compridas demais para pender do braço: vão ao ombro, como o montante */

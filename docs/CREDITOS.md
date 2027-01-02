@@ -356,6 +356,8 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 ## Texturas das armas, escudos e armaduras
 
 `assets/textures/item_madeira.jpg` e `item_ferro.jpg`: detalhe de matéria montado a partir de fotos CC0 que já estavam no repositório (madeira, basalto, pedra e ferro das cidades, `rough_wood` da Poly Haven e `Fabric087` do ambientCG). Origem anotada em `previas/itens/LEIA.md`, na branch `itens/concept`.
+
+`assets/textures/item_lavrado.jpg` (99 KB): desenho próprio do projeto, gerado por `ferramentas/texturas/lavrado.swift`; nenhuma imagem de fora.
 ### Instrumentos e voz do protagonista (28/12, CC0 1.0)
 
 | Som | Gravação | Autoria |

@@ -115,3 +115,11 @@ O corpo tem 2,07 m. `89zzz21-escala-armas.js` encolhia as armas até 22%, para m
 | Remo | 0,87 | 1,95 |
 
 Escudos: broquel 0,42 para 0,48; redondo 0,84 para 1,00; pavês 1,24 para 1,38; tampa 0,72 para 0,84; porta 0,86 para 1,12; pequeno 0,80 para 0,90; grande 1,12 para 1,28. O machado de duas mãos e o martelo de guerra passam a descansar no ombro. Fotos: `proporcao`.
+
+## Armas redesenhadas e textura nova (02/01/2027, em teste)
+Felipe: "achei as armas mal modeladas", "texturas mais bem resolvidas e modelos mais limpos". Vale também para as comuns.
+- `src/v8/41d-pesadas.js`: montante, machado de duas mãos, machado dinamarquês, martelo, machado, maça, picareta, bico de corvo e alabarda, desenhados de novo pelo ícone. De 2.836 a 10.230 triângulos, uma chamada de desenho cada.
+- Lavrado: saiu o desenho por conta, que virava rachadura, e entrou `assets/textures/item_lavrado.jpg` (99 KB, 512 x 512), feito por `ferramentas/texturas/lavrado.swift`. Vai no canal azul da textura que a armaria já usava. Muda em tudo que usa a matéria `gravado`.
+- Metal das raras e comuns mais escuro e com menos mancha; chanfro de lâmina com luz corrida, sem facetas; penas em folha, foscas.
+- Ainda abaixo do ícone: o montante tem espinhos mais regulares e menos camadas; a cabeça do martelo é menor; arcos, bestas, lanças e cabos comuns só mudaram de cor.
+- Visto só na bancada de modelos. No jogo, ainda não; fluidez não medida.

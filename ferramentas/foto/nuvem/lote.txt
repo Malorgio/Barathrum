@@ -1,8 +1,10 @@
 proporcao
+raros-comuns-a
 pesadas-3p
-pesadas-1p
+raros-comuns-b
+raros-armas-a
+raros-armas-b
 golpes-jogo
 raros-escudos
 globos
-raros-comuns-a
-raros-comuns-b
+pesadas-1p

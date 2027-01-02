@@ -4,7 +4,7 @@
    Funda (89zzf) e tocha (89zzq) são montadas e animadas nos arquivos delas. */
 if(V8.raros&&V8.raros.fe){
 const B_=V8.banca,{G,L,C,S,O,X,B,U,F,rep,haste}=B_,{mt,M,folha,espelha,fita,pende,trapo,enr,cinta,esp}=V8.raros.fe,PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,max=Math.max,sq=Math.sqrt;
-const lam=mt('metal',0x464442,0x33302d,0x24170f,{m:1,r:.46,b:.9,vc:1}),velho=mt('forja',0x2c2621,0x211a15,0x2e180c,{m:.8,r:.6,b:1.2,vc:1}),courV=mt('couro',0x2c170d,0x1b0e08,0x0d0704,{r:.68,b:.9}),casca=mt('crosta',0x2a2018,0x1a130d,0x0c0805,{r:.92,b:1.4}),osso=mt('liso',0x8c7c5c,0x6c5c40,0x382c1c,{r:.7,b:.5}),corda=mt('pano',0x3c2e1c,0x281e12,0x140f08,{r:1,b:.9});
+const lam=B_.mt('metal',0x302e2c,0x272421,0x1e130d,{m:.78,r:.50,b:.6,vc:1}),velho=mt('forja',0x2a2420,0x211a15,0x2e170c,{m:.8,r:.6,b:.8,vc:1}),courV=mt('couro',0x2c170d,0x1b0e08,0x0d0704,{r:.68,b:.9}),casca=mt('crosta',0x2a2018,0x1a130d,0x0c0805,{r:.92,b:1.4}),osso=mt('liso',0x8c7c5c,0x6c5c40,0x382c1c,{r:.7,b:.5}),corda=mt('pano',0x3c2e1c,0x281e12,0x140f08,{r:1,b:.9});
 /* lâmina cheia como a do ícone: [largura, altura, grossura] */
 const CHEIO={punhal:[1.3,1.06,1.2],misericordia:[1.25,1.04,1.15],seax:[1.2,1,1.1],gladio:[1.35,1,1.15],facao:[1.3,1,1.15],falcione:[1.3,1,1.15],espadaQuebrada:[1.3,1,1.15],clava:[1.12,1,1.12],machadinha:[1.12,1.04,1.12]};
 const pau=mt('madeira',0x30261b,0x1f1811,0x0e0a07,{r:.84,b:1.2});
@@ -41,8 +41,7 @@ arma('clava','Clava',()=>{const R=t=>(t<.06?2.9:2.3+4.4*Math.pow(t,1.5))*(1+.06*
  U([[0,-35,0],[.5,-20,0],[-.5,-4,.3],[.6,14,0],[0,32,0]],R,casca,{n:64,s:13,z:.94}),S(6.2,pau,[.05,31.4,0],[0,0,0],[1,.36,.94],16),rep(7,k=>{const w=k*.9;return U([[cos(w)*2,-20,sin(w)*1.9],[cos(w+.25)*4,4,sin(w+.25)*3.8],[cos(w+.1)*6.1,29,sin(w+.1)*5.7]],t=>.7*sin(PI*t)+.1,casca,{n:14,s:4});}),
  enr(2.6,2.5,-29,-17,7,M.trapoC,.92,.2),rep(15,k=>{const w=k*2.4,y=5+k*1.72,q=2.3+4.4*Math.pow((y+35)/67,1.5);return esp(1.1,4,M.ferro,[cos(w)*(q-.6),y,sin(w)*(q-.6)*.94],[cos(w),.28,sin(w)],5);})];});
 arma('machadinha','Machadinha',()=>{const y=15;return[U([[0,-23,0],[.6,-14,0],[.1,0,0],[-.3,12,0],[0,22,0]],t=>(1.55+.12*sin(t*21))*(t<.1?1+.35*(1-t/.1):1),pau,{n:36,s:10,z:.84}),
- folha([-4.4,y-3.6],[[[-5.4,y+4.8]],[[-3.9,y+4.4],[1,y+4.6],[6,y+4.6],[10.4,y+7]],['f',[13.2,y+1],[13,y-6],[9.6,y-14]],[[7.6,y-7.4],[4.4,y-4.2]],[[1.6,y-3.4]],[[-4.4,y-3.6]]],{th:3,fio:1.9,b:.5,mo:[.5,.84],nk:.5},M.ferro),
- /* o nó gravado na face */rep(2,l=>{const z=(l?-1:1)*1.42;return[U([[3,y+1.8,z],[5.4,y+2.6,z],[6.4,y-.6,z],[3.8,y-1.8,z],[3,y+.2,z]],.22,M.claro,{f:1,n:22,s:4}),U([[6.2,y+1.4,z],[8.6,y+.6,z*.8],[8.4,y-3.4,z*.8],[6.2,y-3.2,z]],.2,M.claro,{f:1,n:20,s:4}),U([[-3.6,y+2.8,z],[-1.8,y+.4,z],[-3.4,y-2,z]],.22,M.claro,{n:10,s:4})];}),
+ folha([-4.4,y-3.6],[[[-5.4,y+4.8]],[[-3.9,y+4.4],[1,y+4.6],[6,y+4.6],[10.4,y+7]],['f',[13.2,y+1],[13,y-6],[9.6,y-14]],[[7.6,y-7.4],[4.4,y-4.2]],[[1.6,y-3.4]],[[-4.4,y-3.6]]],{th:3,fio:1.9,b:.5,mo:[.6,.84],nk:.35,am:M.ferro},M.gFerro),
  S(1.5,M.madeira,[0,y+6.6,0],[0,0,0],[1.1,.5,.95],12),enr(1.75,1.7,1.5,10.6,5,M.couro),xis(1.6,10.6,2.05,courV,.34,2),enr(1.75,1.7,-15,-7,6,courV)];});
 arma('picareta','Picareta',()=>[galho(-43,31,2,M.madeira,.25),U([[0,-43,0],[0,-39,0]],t=>2.3-.5*t,M.madeira,{n:6,s:10}),
  U([[-27,19.5,0],[-20,26,0],[-10,31.4,0],[0,33,0]],t=>.3+2.5*Math.pow(t,.6),M.ferro,{n:26,s:6,z:.8}),folha([0,35],[[[7,33.6],[14,29],[20.6,20.6]],[[19.6,19.4]],[[10.6,24.4],[5.2,28.4],[0,29.8]],[[0,35]]],{th:3.4,b:.5,eb:.5,st:2},M.ferro),
