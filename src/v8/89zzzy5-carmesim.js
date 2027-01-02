@@ -1,4 +1,4 @@
-/* ---------- CARMESIM NO BARATHRUM (pedido de Felipe, 01/01/2027; em teste, espera o sim dele) ----------
+/* ---------- CARMESIM NO BARATHRUM (pedido de Felipe, 01/01/2027; visual aprovado por ele em 02/01/2027) ----------
    O sistema de interface que Felipe fez para o Carmesim (github.com/Malorgio/Carmesim, pasta interface/) ligado às
    peças que o jogo já tem. Molduras, rubi, cores e tempos são os arquivos dele; mudou só a transparência do vidro
    (.8 para .62, para o mundo aparecer). Medidas, lugares, textos e teclas das telas continuam os de 89zzzy2 a 89zzzy4.

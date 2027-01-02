@@ -1,0 +1,175 @@
+{
+"busca": "teste=1",
+"antes": 1500,
+"passos": [
+{
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.__er=[];addEventListener('error',e=>__er.push(e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno));window.tec=(c,k)=>{for(const t of['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{code:c,key:k||c,bubbles:true,cancelable:true}));};window.cl=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(!e)throw Error('sem '+q);e.click();return e;};await w2(2500);['w:gladio','w:maca','w:arco','w:machado','a:camisaMalha','a:placaEnferrujada','a:couro','p:nasal','p:capuz','p:luvasCouro','p:botasMato','p:capaLa','p:anMula','p:anGuarda','p:gorjal','k:esc_redondo'].forEach(k=>{try{V8.dar(k,1)}catch(e){__er.push(k+e.message)}});for(const[k,n]of[['c:bandage',3],['k:con_curMel',2],['g:lenha',4],['g:minerio',3],['k:carne',2],['c:food',2]])V8.dar(k,n);gainAmmo('arrows','comum',20);gainAmmo('arrows','incendiaria',5);equipWeapon('machado');V8.eq.reserva='arco';equipArmor('camisaMalha');for(const p of['nasal','luvasCouro','botasMato','capaLa','anMula'])if(!V8.emUso(p))V8.vestePeca(p);player.souls=1840;toggleEquip(true);await w2(900);return{corpo:V8.mochila.CORPO().map(c=>c[0]+'='+c[2]).join(' '),mochila:V8.naMochila().length,tudo:V8.bolsa().length,er:__er}",
+"t": 300
+},
+{
+"js": "window.pronto=async()=>{const q=document.getElementById('pas');let n=0;for(let i=0;i<220&&(i<6||q&&q.classList.contains('on')||V8.cena||narration.active);i++){n=i;if(q)q.dispatchEvent(new Event('click'));V8.cena=null;await w2(150);}return n};const a=document.getElementById('equip').classList.contains('open');await pronto();toggleEquip(false);await w2(300);return __er;",
+"t": 600
+},
+{
+"js": "window.CM=document.getElementById('carmesim');window.liga=v=>{CM.disabled=!v};weather.kind='limpo';return [!!CM,CM.sheet.cssRules.length,CM===document.head.lastElementChild,player.zone]",
+"t": 300
+},
+{
+"js": "player.god=false;player.hp=Math.round(player.maxHp*.6);player.hunger=12;await w2(1500);player.god=true;return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "hud"
+},
+{
+"js": "toggleEquip(true);await w2(600);const e=document.querySelector('.iv .gr [data-k=\"a:placaEnferrujada\"]');e.focus();await w2(300);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "equipamento"
+},
+{
+"js": "const e=document.querySelector('.iv .gr [data-k=\"w:gladio\"]');e.click();e.focus();await w2(300);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "equipamento-arma"
+},
+{
+"js": "V8.invSel('c:food');await w2(200);tec('Delete');await w2(300);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "jogar-fora"
+},
+{
+"js": "tec('Escape');await w2(200);tec('KeyC','c');await w2(700);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "personagem"
+},
+{
+"js": "tec('Escape');await w2(300);player.coins=player.souls=420;V8.abreLoja('ferreiro');await w2(900);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "loja"
+},
+{
+"js": "const b=document.querySelector('.lj .fi .bt');b.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));await w2(900);const c=b.querySelectorAll('.cm-spark').length;document.body.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));await w2(1600);return{brasas:c,sobra:document.querySelectorAll('.cm-spark').length,er:__er}",
+"t": 200
+},
+{
+"js": "const c=[...document.querySelectorAll('.lj .gr .ca:not(.ap):not(.v)')][1];c.click();await w2(200);document.querySelector('.lj .fi .bt').click();await w2(400);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "loja-comprar"
+},
+{
+"js": "tec('Escape');await w2(200);toggleMarket(false);await w2(300);chest.food=3;chest.goods.lenha=2;toggleChest(true);await w2(600);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "bau"
+},
+{
+"js": "toggleChest(false);await w2(200);for(const[k,n]of[['g:lenha',6],['c:herb',6],['g:couro',3],['g:minerio',3]])V8.dar(k,n);toggleRecipes(true);await w2(600);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "oficio"
+},
+{
+"js": "toggleRecipes(false);await w2(200);restAt(player.pos.x,player.pos.z,'a fogueira da lagoa');await w2(700);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "fogueira"
+},
+{
+"js": "closeBonfire();const q=BONFIRES.find(b=>b.azul);restAt(q.x,q.z,q.name);await w2(600);player.souls=900;V8.fogoAzul.abre();await w2(500);tec('ArrowDown');tec('ArrowRight');tec('ArrowRight');await w2(300);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "fogo-azul"
+},
+{
+"js": "tec('Escape');await w2(600);closeBonfire();await w2(600);tec('Escape');await w2(600);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "pausa"
+},
+{
+"js": "document.querySelector('.pz [data-m=ajus]').click();await w2(300);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "ajustes"
+},
+{
+"js": "tec('Escape');await w2(300);document.querySelector('.pz [data-m=tecl]').click();await w2(300);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "teclas"
+},
+{
+"js": "tec('Escape');await w2(200);tec('Escape');await w2(300);for(const k of Object.keys(LORE).slice(0,5))loreFound.add(k);tec('KeyJ','j');await w2(600);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "caderno"
+},
+{
+"js": "tec('KeyE','e');await w2(900);return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "mapa"
+},
+{
+"js": "toggleMap(false);await w2(300);openChoice('Marta da Praça','Peixe de hoje. O de ontem eu já comi.',[['Ver o que ela vende',()=>{}],['[Carisma] Pedir desconto',()=>{}],['Perguntar da estrada',null],['Ir embora',null]]);await w2(500);document.querySelector('#dlgTreeChoices .dlgChoice').focus();return {er:__er}",
+"t": 700
+},
+{
+"js": "liga(true);return {er:__er,ov:[...document.querySelectorAll('.tl .fi')].filter(f=>f.offsetWidth).map(f=>[f.scrollHeight,f.clientHeight,f.scrollWidth,f.clientWidth]),bt:[...document.querySelectorAll('.tl .bt,.v8conf .bt')].filter(b=>b.offsetWidth).map(b=>[b.textContent,b.offsetWidth,b.scrollWidth,b.offsetHeight]),f:(document.activeElement||{}).innerText}",
+"t": 700,
+"n": "conversa"
+}
+]
+}
