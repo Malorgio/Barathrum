@@ -8,6 +8,10 @@ if(!/[?&]nado=velho/.test(location.search)){
   const pesado=()=>V8.peso?V8.peso.agora().i>1||encumbrance()>1.3:ARMORS[player.armor].weight==='pesado';
   const lago=(x,z)=>{const a=L&&L.agua(x,z);return a&&a[2]==='lago'?a[0]:0;};
   const daqui=()=>{if(V8.escala&&V8.escala.agua!=null&&!player.dead)return V8.escala.agua;/* a meio da subida ainda é água: a espada só volta à mão lá em cima */if(player.zone!=='vila'||player.dead||!player.swimming)return null;const p=player.pos,t=_ta('vila',p.x,p.z);if(!t.water)return null;if(t.mar){const y=V8.nadoY&&V8.nadoY(p.x,p.z,0);return y==null?null:y+1.62;}return lago(p.x,p.z)>0?L.Y:null;};
+  /* mergulhando não há golpe nem aparo (Felipe, 02/01/2027): conta do mergulho para baixo, o mesmo .42 que gasta o ar, e a descida até lá. Na tona e na água rasa, nada muda.
+     Quem recusa o botão é o jogo (noMergulho, em game-source); aqui cai o que vinha de cima: golpe no meio, aparo aberto e carga segurada, que também não sai ao voltar à tona */
+  V8.mergulhando=()=>N.on&&!player.dead&&(N.d>.42||N.quer&&N.vy>.3);
+  const larga=()=>{player.atkT=0;player.charging=false;parryT=0;};
   /* o impulso manda no passo: a água segura, a perna empurra */
   /* a média é 1 e a água não solta: entre um impulso e outro o corpo desliza, não para. Antes ia de .42 a 1.4 e o nado parecia engasgar */
   const pulso=ph=>.92+.17*Math.exp(-Math.pow((ph-.76)/.20,2))+.09*Math.exp(-Math.pow((ph-.30)/.18,2));
@@ -96,6 +100,7 @@ if(!/[?&]nado=velho/.test(location.search)){
         if(N.ar<.34&&(avT-=dt)<0){avT=2.4;som('coracao',.5,1,{prio:1});if(N.ar<.2&&!feito){feito=1;flashPrompt(N.fundo?'O ferro prende no fundo. Procure a margem.':'O peito pede ar. Sobe.');}}
         if(N.ar<=0){player.hp-=dt*9;camShake=Math.max(camShake,.05);if((coT-=dt)<0){coT=1.6;som('gargarejo',.6,1,{prio:1});}if(player.hp<=0){player.hp=0;die();return;}}}
       else{if(vinha){if(SOM_ANTIGO||!realAudio.buffers.vozArFora1){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);}/* o ar e a tosse agora são da boca do protagonista, em 89zz3b */if(!sob){anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
+      if(V8.mergulhando())larga();
       N.modo=N.fundo?'fundo':sob?'mergulho':N.costas>.5?'boia':pes?'pesado':anda?'peito':'parado';
       /* passada */
       const nada=anda&&!N.fundo&&N.costas<.5?1:0;N.nd=(N.nd||0)+(nada-(N.nd||0))*Math.min(1,dt*4.4);const T=sob?2.0:pes?1.35:corre?1.12:1.6,p0=N.ph;
