@@ -158,3 +158,7 @@ Pedido de Felipe: saem Garra do dragão (Montante), Bico de corvo e Estilete; en
 - Ícones: as três artes que Felipe mandou em 02/01/2027, recortadas com `ferramentas/icones/recorta.swift`. Os modelos foram refeitos por elas: a arte dá a forma, o tipo dá o tamanho.
 - Falta fora desta frente (`89zz4-gestos.js`, do esqueleto): pôr `espadaBastarda` em `TEM`, para ela ter bainha.
 - O machado antigo `machado` segue com o nome "Machado de guerra de barba longa".
+
+## Anéis fora da mão (02/01/2027)
+
+Felipe: "nao precisa ter aneis na mao com modelos". Os quatro anéis raros não são mais desenhados no dedo; item, efeito e ícone ficam. Periapto e diadema continuam no corpo.
