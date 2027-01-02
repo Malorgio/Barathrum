@@ -36,7 +36,7 @@ Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é f
 | Corvath, Bico de Corvo | O bico entra onde a lâmina escorrega. Quebra a guarda. | 521 | sim |
 | Ambrôth, Quarenta Riscos | Pesa na mão e fere fundo. | 750 | sim |
 | Aelindor, Absolvição Antes | Rápida para o tamanho, e não perde o fio cedo. | 1008 | sim |
-| Carcath, Lista no Cabo | Abre placa como abre lenha: fere mais quem veste ferro. | 1251 | **falta** |
+| Carcath, Lista no Cabo | Abre placa como abre lenha: fere mais quem veste ferro. | 1251 | sim |
 | Morgathil, Osso Negro | O golpe mais fundo que um homem consegue dar. | 1373 | sim |
 | Laerion, Verde de Partida | Quem caça percebe você mais tarde. | 281 | sim |
 | Nodhrim, Doze Nós | Couro que verga: protege sem prender o corpo. | 341 | sim |
@@ -46,13 +46,13 @@ Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é f
 | Hrafnlam, Seguram as Outras | Protege bem e aguenta estrago. | 476 | sim |
 | Cuthbron, Bronze Rachado | Tine baixo quando você anda. | 486 | sim |
 | Dûram, Amassado Fiel | Peito e costas de aço, braços livres. | 502 | sim |
-| Talarion, Range ao Andar | Pesada, e segura golpe de gume. | 546 | **falta** |
-| Nivath, Metade Tomada | O maior calor que se pode vestir. | 378 | **falta** |
+| Talarion, Range ao Andar | Pesada, e segura golpe de gume. | 546 | sim |
+| Nivath, Metade Tomada | O maior calor que se pode vestir. | 378 | sim |
 | Vigilath, Hábito da Vigília | Quem caça percebe você mais tarde. | 603 | sim |
-| Ferrath, Cofre Úmido | Pesada, e ainda segura quase tudo. | 782 | **falta** |
+| Ferrath, Cofre Úmido | Pesada, e ainda segura quase tudo. | 782 | sim |
 | Aurethil, Sete Selos | Pesada e barulhenta. Segura golpe de frente. | 807 | sim |
 | Tharion, Velho Dentro | Viseira em bico: a ponta escorrega. | 870 | sim |
-| Pedathil, Quem Anda a Pé | Placa em cima, passo solto embaixo. | 893 | **falta** |
+| Pedathil, Quem Anda a Pé | Placa em cima, passo solto embaixo. | 893 | sim |
 | Bispalion, Dinheiro do Poço | Segura quase tudo, e todos sabem de quem foi. | 1411 | sim |
 | Anorath, Respiração de Outro | A maior proteção que existe. O corpo paga em fôlego. | 1535 | sim |
 | Andath, Portão Aberto | Apara parte do golpe. | 160 | sim |

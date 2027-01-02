@@ -16,7 +16,7 @@ const M={
  gMadeira:gv(0x3e2a1a,0x281a10,0x080503,{m:0,r:.72}),madeira:mt('madeira',0x34241a,0x1f150e,0x0e0906,{r:.76,b:1}),crua:mt('madeira',0x46321f,0x2c1e12,0x120b06,{r:.82,b:1.1}),
  couro:mt('couro',0x2e1b10,0x1c1009,0x0b0704,{r:.68,b:.9}),couroN:mt('couro',0x14110f,0x0c0a09,0x1e1610,{r:.62,b:.8}),couroA:mt('couro',0x141a26,0x0d1119,0x060709,{r:.62,b:.8}),trapoC:mt('pano',0x43362a,0x2c231a,0x15100b,{r:1,b:.5}),
  osso:mt('crosta',0x121112,0x0a0909,0x1e1a18,{r:.58,b:.9,m:.3}),pena:mt('liso',0x08090d,0x0e1017,0x040405,{r:.78,b:.3}),
- panoN:mt('pano',0x121112,0x0a0a0a,0x181513,{r:1,b:.5}),panoA:mt('pano',0x1e2c40,0x131c2a,0x0a0d12,{r:1,b:.5}),panoV:mt('pano',0x520d0f,0x2e0708,0x120404,{r:1,b:.5}),panoO:mt('pano',0x5c4524,0x3c2c16,0x1a1209,{r:1,b:.5}),panoM:mt('pano',0x241813,0x160f0c,0x0a0605,{r:1,b:.5})};
+ panoN:mt('pano',0x121112,0x0a0a0a,0x181513,{r:1,b:.5}),panoA:mt('pano',0x1e2c40,0x131c2a,0x0a0d12,{r:1,b:.5}),panoV:mt('pano',0x3e1210,0x260c0a,0x120605,{r:1,b:.5}),panoO:mt('pano',0x5c4524,0x3c2c16,0x1a1209,{r:1,b:.5}),panoM:mt('pano',0x241813,0x160f0c,0x0a0605,{r:1,b:.5})};
 const gema=(c,c2)=>mt('liso',c,c2||c,c2||c,{r:.07,m:.25,b:.05});
 /* ---- contorno por trechos: cada trecho é uma curva que começa onde a outra acabou; 'f' marca o fio ---- */
 const trechos=(i,T,st)=>{const P=[];let u=i;for(const t of T){const f=t[0]==='f',q=f?t.slice(1):t,c=new THREE.CatmullRomCurve3([u,...q].map(p=>V(p[0],p[1])),false,'catmullrom',.5),l=c.getLength(),n=max(q.length>1?q.length+1:1,Math.round(q.length>1||f?l/st:1));for(let k=0;k<n;k++){const p=c.getPoint(k/n);P.push([p.x,p.y,f?1:0,k?0:1]);}u=q[q.length-1];}return P;};

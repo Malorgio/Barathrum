@@ -23,7 +23,7 @@ Nenhuma das 25 lembrava o ícone. Todas dividiam o mesmo aço claro e liso e o m
 | macaGuerra | bola dourada lisa | sol lavrado com cinco torres |
 | badalo | bastão de ponta redonda | sino deitado, chaves e sinetas |
 | machado | uma folha pequena | duas folhas lavradas |
-| machadoLenhador | a conferir na foto do jogo | quarenta riscos no cabo |
+| machadoLenhador | machado de lenha comum | cabeça rude amarrada em X, cabo de tronco, quarenta riscos |
 | machadoDanes | folha pequena | meia-lua grande, cabeça de ave, pena |
 | casteloMachado | folha pequena | folha larga e contrapeso de pontas |
 | glaive | faca na haste | meia-lua dupla, argola e pano |
@@ -34,3 +34,40 @@ Nenhuma das 25 lembrava o ícone. Todas dividiam o mesmo aço claro e liso e o m
 | arcoComposto | arco claro com fitas coloridas | recurvo de chifre lavrado, duas cordas |
 | arcoLongo | vara lisa | madeira escura lavrada, punho verde |
 | besta | caixa lisa | braços de ferro, manivela, virote grosso |
+
+## Anéis, colares, relíquias e escudo: o que se via antes
+
+Não tinham modelo no corpo nem no chão: só o globo marcava o lugar.
+
+| Item | O que o ícone pede | Modelo agora |
+|---|---|---|
+| anGuarda | portão sobre o aro negro, porta entreaberta | sim |
+| anParteira | feto de osso e carne preso por garras, gotas claras | sim |
+| anVerdugo | aro largo de ferro com quatro talhos vermelhos | sim |
+| anNoiva | aliança de ouro velho com anzol | sim |
+| sininho | coleira de couro com sino pequeno | sim |
+| peSal | losango de bronze com cristais de sal | sim |
+| peCulpa | cravo de ferro com a ponta suja, no cordão | sim |
+| palida | flor de seis pétalas pálidas, com haste | sim (relíquia: só no chão) |
+| esc_porta | porta rachada de tábuas, umbo e argola, seis cortes por dentro | sim |
+
+Coroas, elmos, luvas, botas, capas e armaduras de corpo estão com `teste/armaduras`.
+
+## Peso do modelo (triângulos; uma chamada de desenho cada, antes e depois)
+
+| Arma | Antes | Agora | Arma | Antes | Agora |
+|---|---|---|---|---|---|
+| estilete | 1394 | 5836 | sabre | 3030 | 3692 |
+| khopesh | 8568 | 2800 | espadaArmar | 6932 | 6572 |
+| arcoComposto | 7644 | 1592 | maca | 3702 | 3070 |
+| espadaLonga | 8700 | 6484 | estrela | 3524 | 3962 |
+| glaive | 5256 | 4296 | mangual | 2012 | 4630 |
+| marteloGuerra | 3084 | 3590 | arcoLongo | 2244 | 1532 |
+| macaGuerra | 6700 | 5440 | machado | 5818 | 3070 |
+| alabarda | 9762 | 4490 | machadoDanes | 3918 | 4254 |
+| besta | 6266 | 2544 | montanhaLanca | 7300 | 2980 |
+| partasana | 7478 | 5896 | badalo | 3514 | 9072 |
+| bicoCorvo | 8384 | 8976 | bispoEspada | 7990 | 6288 |
+| casteloMachado | 5292 | 3584 | dragaoGarra | 9036 | 10070 |
+
+Soma das 24: 137548 antes, 114720 agora. machadoLenhador: 2420 agora, sem medida de antes. Quadros por segundo não medidos.

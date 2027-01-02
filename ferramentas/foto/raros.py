@@ -5,6 +5,7 @@ import json,os
 AQUI=os.path.dirname(os.path.abspath(__file__))
 ARMAS=['estilete','sabre','khopesh','espadaArmar','espadaLonga','bispoEspada','dragaoGarra','maca','estrela','mangual','marteloGuerra','macaGuerra','badalo','machado','machadoLenhador','machadoDanes','casteloMachado','glaive','alabarda','montanhaLanca','partasana','bicoCorvo','arcoComposto','arcoLongo','besta']
 ARMADURAS=['cacador','couroRef','linotorax','couroBatido','escamas','lamelar','malhaSineiro','peitoral','talas','mantoNeve','vigilia','placaEnferrujada','bandas','placa','meiaArmadura','armaduraBispo','completa']
+ESCUDOS=['porta','redondo','broquel','torre','barril']
 ADORNOS=['anGuarda','anParteira','anVerdugo','anNoiva','sininho','peSal','peCulpa','palida']
 base=json.load(open(AQUI+'/nuvem/escudos.json'))['passos'][:2]
 PREPARA=r"""window.__er=[];addEventListener('error',e=>__er.push(e.message));player.god=true;for(const t of['mousemove','pointermove'])addEventListener(t,e=>e.stopImmediatePropagation(),true);await vaiA(-3987,306);
@@ -49,4 +50,4 @@ def grava(nome,js,ids,n):
     for i in range(0,len(ids),n):p.append({'t':200,'n':'%s-%02d'%(nome,i//n+1),'js':js%json.dumps(ids[i:i+n])})
     json.dump({'antes':1500,'passos':p},open(AQUI+'/nuvem/%s.json'%nome,'w'),ensure_ascii=False)
 if __name__=='__main__':
-    grava('raros-armas-a',ARMA,ARMAS[:13],3);grava('raros-armas-b',ARMA,ARMAS[13:],3);grava('raros-armaduras',ROUPA,ARMADURAS,2);grava('raros-escudos',ESCUDO,['porta','redondo','broquel','torre','barril'],3);grava('raros-comuns',ARMA,['lanca','machadinha','gladio','clava','arco','cajado'],3);grava('raros-adornos',ADORNO,ADORNOS,3)
+    grava('raros-armas-a',ARMA,ARMAS[:13],3);grava('raros-armas-b',ARMA,ARMAS[13:],3);grava('raros-armaduras',ROUPA,ARMADURAS,2);grava('raros-escudos',ESCUDO,ESCUDOS,3);grava('raros-comuns',ARMA,['lanca','machadinha','gladio','clava','arco','cajado'],3);grava('raros-adornos',ADORNO,ADORNOS,3)
