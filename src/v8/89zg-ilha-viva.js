@@ -14,6 +14,7 @@ viva:{
     ['Dunas',(x,z)=>x>4700?w('areia',x,z):0],['Terra das Pedras em Pé',(x,z)=>w('seco',x,z)+(x>4700?0:w('areia',x,z))],
     ['Brejo dos Devolvidos',(x,z)=>z>2150?w('brejo',x,z):0],['Vale Afogado',(x,z)=>x<-1900&&z>650?Math.max(z>2150?0:w('brejo',x,z),z<2300?.62:0):0],
     ['Mata sem Fundo',(x,z)=>x<-1500&&z<-250?w('pinho',x,z)+w('mata',x,z):0],['Mata do Meio',(x,z)=>x<-600&&x>-3000&&z>-250&&z<1900?w('mata',x,z)+w('pinho',x,z):0],...(TN?TN.enche:[])];
+  /* as divisas antigas de conta reta (x > 4700, z > 650) tremem: no mapa saíam de régua */if(TN){const tr=(a,k)=>(V8.noise(a*.0042+k,k)-.5)*230+(V8.noise(a*.013+k,k+5)-.5)*60;for(const r of REG)if(/^(Baía de Seixo|Dunas|Terra das Pedras|Brejo dos|Vale Af|Mata sem|Mata do M)/.test(r[0])&&!TN.corta.includes(r)&&!TN.enche.includes(r)){const f=r[1];r[1]=(x,z)=>f(x+tr(z,7),z+tr(x,3));}}
   let reg=-1;
   /* entra com peso .6 e só sai abaixo de .4: na divisa o nome não pisca */
   /* diz(x,z,de): a terra de um ponto, vindo da terra de número "de". A terra de dentro (antes na lista) toma o nome da de fora: quem vinha da Cinza chegava à Caldeira sem ler o nome dela */

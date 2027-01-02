@@ -14,8 +14,8 @@ terras:{
     {id:'colos',n:'Alto dos Colos',som:'serra',marca:'moledro',rot:[760,-430],enche:[[-1800,-1700],[-1000,-1250],[-400,-900],[300,-900],[700,-1300],[1900,-1300],[1900,-100],[1100,330],[300,250],[-300,350],[-1000,500],[-1250,-250],[-1700,-700]]},
     {id:'carvoeiros',n:'Terra dos Carvoeiros',som:'seco',marca:'talho',rot:[1230,1230],enche:[[-250,250],[1100,300],[1900,-100],[2200,300],[2100,1500],[1300,2150],[700,2200],[450,1400],[250,900]]},
     {id:'varzea',n:'Várzea do Sal',som:'campo',marca:'estaca',rot:[-930,1900],enche:[[-2200,900],[-1000,300],[250,250],[450,1400],[700,2200],[1500,2000],[1500,3000],[-1700,3000],[-1700,2000],[-2300,1700]]},
-    {id:'dremi',n:'Pontal dos Dremi',som:'ruina',marca:'moledro',rot:[-1650,-3260],corta:[[-2450,-4300],[-900,-4300],[-900,-3000],[-1500,-2650],[-2200,-2600],[-2450,-3000]],enche:[[-2600,-4300],[200,-4300],[200,-3000],[-2600,-2600]]},
-    {id:'turfeira',n:'Turfeira Alta',som:'agua',marca:'estaca',rot:[1780,-2120],corta:[[1250,-2700],[2400,-2850],[2700,-2300],[2250,-1500],[2000,-1250],[1100,-1200]],enche:[[700,-2700],[2500,-2700],[2500,-1100],[700,-1100]]},
+    {id:'dremi',n:'Pontal dos Dremi',som:'ruina',marca:'moledro',rot:[-1650,-3260],corta:[[-2720,-4300],[-900,-4300],[-900,-3000],[-1500,-2650],[-2300,-2600],[-2720,-2950]],enche:[[-2720,-4300],[200,-4300],[200,-3000],[-2720,-2600]]},
+    {id:'turfeira',n:'Turfeira Alta',som:'agua',marca:'estaca',rot:[1780,-2120],corta:[[1250,-2700],[2400,-2850],[2700,-2300],[2250,-1500],[2000,-1250],[1480,-1330],[1250,-1750]],enche:[[700,-2700],[2500,-2700],[2500,-1100],[700,-1100]]},
     {id:'bigornas',n:'Cabo das Bigornas',som:'ilha',marca:'ferro',rot:[4150,-3720],corta:[[2750,-4300],[3300,-4600],[5400,-4600],[5600,-3650],[4600,-3330],[3500,-3150],[2900,-3050],[2700,-3400]],enche:[[1200,-4700],[7000,-5600],[7000,-3300],[2500,-3000],[1200,-3600]]},
     {id:'vidro',n:'Costa do Vidro',som:'ilha',marca:'vidro',rot:[5900,-2520],corta:[[5150,-3600],[6700,-4200],[7400,-1500],[6900,-1300],[5150,-1450]],enche:[[5000,-4200],[7600,-4200],[7600,-1300],[5000,-1300]]},
     {id:'sede',n:'Chapada da Sede',som:'seco',marca:'cantaro',rot:[5120,1420],corta:[[3750,250],[4300,300],[6400,900],[6500,2050],[5200,2000],[4300,1750],[3750,1300]],enche:[[3700,200],[7000,800],[7000,2200],[3700,1500]]},
@@ -48,13 +48,13 @@ terras:{
   {const F={caieira:'forno',fornalha:'forno',picota:'poco',palicada:'forte',serradouro:'serra',ramos:'oratorio',cortes:'turfa',campo:'ancoras',bosque:'sinos',caido:'sino',casa:'junco',portal:'costelas'};for(const q of L){const k=q.id.slice(3);q.fig=q.fogo?'cabana':F[k]||k;}}
   const C=Object.fromEntries(T.map(t=>[t.id,t]));
   /* metros até a divisa: positivo dentro. A linha treme com o ruído para não parecer régua */
-  const sd=(P,x,z)=>{let c=false,m=1e18;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j],ux=b[0]-a[0],uz=b[1]-a[1],k=Math.max(0,Math.min(1,((x-a[0])*ux+(z-a[1])*uz)/(ux*ux+uz*uz))),dx=a[0]+ux*k-x,dz=a[1]+uz*k-z,d=dx*dx+dz*dz;if(d<m)m=d;if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return(c?1:-1)*Math.sqrt(m)+(noise(x*.0045+9,z*.0045+4)-.5)*170;};
+  const sd=(P,X0,Z0)=>{const x=X0+(noise(Z0*.0042+9,X0*.0012)-.5)*230+(noise(Z0*.013,7)-.5)*50,z=Z0+(noise(X0*.0042+4,Z0*.0012)-.5)*230+(noise(X0*.013,2)-.5)*50;let c=false,m=1e18;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j],ux=b[0]-a[0],uz=b[1]-a[1],k=Math.max(0,Math.min(1,((x-a[0])*ux+(z-a[1])*uz)/(ux*ux+uz*uz))),dx=a[0]+ux*k-x,dz=a[1]+uz*k-z,d=dx*dx+dz*dz;if(d<m)m=d;if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return(c?1:-1)*Math.sqrt(m);};
   const faixa=P=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,z]of P){a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z);}return[a-140,b-140,c+140,d+140];};
   const peso=P=>{const B=faixa(P);return(x,z)=>x<B[0]||z<B[1]||x>B[2]||z>B[3]?0:ss(-45,45,sd(P,x,z));};
   const N=V8.terrasNovas={T,L,C,
     /* entram antes das terras antigas */corta:T.filter(t=>t.corta).map(t=>[t.n,peso(t.corta)]),
     /* entram depois de todas */enche:T.map(t=>[t.n,peso(t.enche)]),
-    /* o que sobra entre duas terras é da mais perto */perto:(x,z)=>{let m=-900,n='';for(const t of T){const d=sd(t.enche,x,z);if(d>m){m=d;n=t.n;}}return n;},
+    /* o que sobra entre duas terras é da mais perto */perto:(x,z)=>{let m=-1e9,n='';for(const t of T){const d=sd(t.enche,x,z);if(d>m){m=d;n=t.n;}}return n;},
     som:Object.fromEntries(T.map(t=>[t.n,t.som])),achados:[],guardas:[],bichos:[]};
   /* do lugar para o mundo: +z local é a frente */
   const em=(q,x,z)=>{const c=Math.cos(q.g),s=Math.sin(q.g);return[q.x+x*c+z*s,q.z-x*s+z*c];};N.em=em;
