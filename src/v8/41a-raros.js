@@ -6,11 +6,11 @@
 {
 const B_=V8.banca,{m,G,L,C,S,O,X,B,U,W,F,K,r,rep,A,d_,haste}=B_,PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max,V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
 /* cores lidas no ícone, clareadas para a luz do jogo (medido na praça, 13 h) */
-const CLARO={metal:1.15,gravado:1.25,forja:1.35,couro:1.4,pano:1.6,madeira:1.4,crosta:1.6,liso:1.3,pelo:1.2},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),f=CLARO[k]||1;a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(k==='gravado'?.7:f*.8);a.m*=.82;/* metal velho: um pouco da cor aparece também na sombra */return a;};
+const CLARO={metal:1.15,gravado:1.25,forja:1.35,couro:1.4,pano:1.6,madeira:1.4,crosta:1.6,liso:1.3,pelo:1.2},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),me=/metal|gravado|forja/.test(k),Y=.3*a.c.r+.6*a.c.g+.1*a.c.b,/* o que o ícone tem de mais escuro é o que mais sobe: o ouro fica como está, o ferro negro deixa de sumir na sombra */f=(CLARO[k]||1)*(me||/couro|madeira/.test(k)?min(me?2:1.3,max(1,Math.pow(.11/max(.004,Y),me?.40:.2))):1),/* clarear sem avermelhar */cz=me?.42*min(1,f-1):/couro/.test(k)?.30:0;for(const c_ of[a.c,a.c2,a.c3]){const l=.3*c_.r+.6*c_.g+.1*c_.b;c_.r+=(l-c_.r)*cz;c_.g+=(l-c_.g)*cz;c_.b+=(l-c_.b)*cz;}a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(k==='gravado'?.7:f*.8);a.m*=me?.66:.82;/* metal velho: parte da cor aparece também na sombra */return a;};
 const gv=(c,c2,c3,o={})=>mt('gravado',c,c2,c3,{m:1,r:.4,b:1,vc:1,...o});
 /* as matérias dos ícones: escuras, gastas, com o fundo do lavrado sujo */
 const M={
- aco:mt('metal',0x5c5d60,0x3c3a39,0x2a1c14,{m:1,r:.36,b:.7,vc:1}),claro:mt('metal',0x7c7870,0x565046,0x302218,{m:1,r:.40,b:.6,vc:1}),fio:mt('metal',0x86878a,0x545250,0x3a2419,{m:1,r:.40,b:.6,vc:1}),
+ aco:mt('metal',0x5c5d60,0x3c3a39,0x2a1c14,{m:1,r:.36,b:.7,vc:1}),claro:mt('metal',0x7c7870,0x565046,0x302218,{m:1,r:.40,b:.6,vc:1}),fio:mt('metal',0x6c6c6c,0x4a4846,0x3a2419,{m:1,r:.40,b:.6,vc:1}),
  gAco:gv(0x444447,0x2e2c2b,0x0a0807,{r:.5}),gFerro:gv(0x3a322d,0x28201c,0x090605,{r:.54}),gNegro:gv(0x262528,0x19191b,0x050505,{r:.42}),gOuro:gv(0x735526,0x4e3714,0x0e0803,{r:.46}),gBronze:gv(0x5c4c30,0x3c3020,0x0e0904,{r:.44}),gAreia:gv(0x8c6e40,0x624826,0x1c1108,{r:.50,m:.8}),
  ferro:mt('forja',0x2e2723,0x211815,0x3a160c,{m:.85,r:.54,b:1,vc:1}),negro:mt('forja',0x191819,0x101010,0x24120c,{m:.85,r:.48,b:.8,vc:1}),ouro:mt('metal',0x785826,0x4e3614,0x1a0f07,{m:1,r:.42,b:.6,vc:1}),bronze:mt('metal',0x604e30,0x403220,0x180f07,{m:1,r:.38,b:.7,vc:1}),
  gMadeira:gv(0x3e2a1a,0x281a10,0x080503,{m:0,r:.72}),madeira:mt('madeira',0x34241a,0x1f150e,0x0e0906,{r:.76,b:1}),crua:mt('madeira',0x46321f,0x2c1e12,0x120b06,{r:.82,b:1.1}),

@@ -1,3 +1,5 @@
 raros-armas-a
 raros-armas-b
 raros-adornos
+raros-escudos
+raros-comuns
