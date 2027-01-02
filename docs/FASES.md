@@ -17,7 +17,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 ## Status em 01/01/2027
 
-App instalado: `58acdb22`, em 01/01/2027, 17h04.
+App instalado: `71dd5e04`, do branch `interface/redesenho`, em 01/01/2027, 19h29. A `main` ainda não tem a interface nova nem o rosto novo.
 
 ### O que entrou desde o app de 29/12 (`5851a786`)
 
@@ -37,6 +37,8 @@ App instalado: `58acdb22`, em 01/01/2027, 17h04.
 | `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): todas as telas, com I e C numa só, pelos protótipos aprovados por ele. Já contém `muse-revisao` (#31) e o que estava no Barathrum-novo | Provas em foto e teclas; controle de verdade e FPS no Mac; entrega em [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md); só vai à `main` por ordem dele |
 | `teste/esqueleto`, sem pull request | Esqueleto, postura e movimento dos corpos (pedido de 01/01) | em andamento, em outra conversa |
 | `teste/rosto`, sem pull request | Rosto da criação com as cabeças dos modelos de Felipe, cor de cabelo e de barba | em andamento, em outra conversa |
+| `teste/itens-raros`, sem pull request | Modelo 3D de armas, escudos e joias raras igual ao ícone; catálogo | em andamento, em outra conversa |
+| `teste/armaduras`, sem pull request | Modelo 3D de armaduras e roupas | em andamento; três pilotos esperam o sim de Felipe |
 | #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
 | #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
 | #48 `visual/anti-pisca` | chão miúdo e árvores que crescem em vez de pipocar | olhar no Mac |

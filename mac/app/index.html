@@ -69490,7 +69490,7 @@ V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
    {let tip=0;for(let i=0;i<NM;i++)if(m[i*3+1]<0&&(m[tip*3+1]>=0||m[i*3]<m[tip*3]))tip=i;const D=new Float32Array(NM).fill(9);D[tip]=0;for(let muda=1,n=0;muda&&n<60;n++){muda=0;for(let t=0;t<TM.length;t+=3)for(let e=0;e<3;e++){const a=TM[t+e],b=TM[t+(e+1)%3],l=Math.hypot(m[a*3]-m[b*3],m[a*3+1]-m[b*3+1],m[a*3+2]-m[b*3+2]);if(D[a]+l<D[b]-1e-6){D[b]=D[a]+l;muda=1;}if(D[b]+l<D[a]-1e-6){D[a]=D[b]+l;muda=1;}}}
     const v=new T3.Vector3(),q=new T3.Quaternion(),q0=new T3.Quaternion(),jun=(c,a,b,x0,x1)=>{const C=new T3.Vector3(...c),Q=new T3.Quaternion().setFromUnitVectors(new T3.Vector3(...a).normalize(),new T3.Vector3(...b).normalize());for(let i=0;i<NM;i++){const w=ss(x0,x1,D[i]);if(w<=0)continue;v.fromArray(P,i*3).sub(C).applyQuaternion(q.copy(q0).slerp(Q,w)).add(C).toArray(P,i*3);}};
     jun([-.073,-.086,.038],[-.029,-.003,-.020],[-.017,-.028,-.022],.054,.034);jun([-.044,-.072,.043],[-.029,-.014,-.005],[-.018,-.025,-.008],.096,.070);for(let i=0;i<P.length;i++)d[i]=P[i]-m[i];}
-   const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
+   V8.H.__mb={m,P,TM};const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
   const exT=new T3.DataTexture(tx,WT,ht,T3.RGBAFormat,T3.FloatType);exT.minFilter=exT.magFilter=T3.NearestFilter;exT.generateMipmaps=false;exT.needsUpdate=true;
   V8.H.GLSL=`attribute float aId;uniform sampler2D uExT;uniform vec4 uExI,uExW;uniform vec2 uPu,uOl;uniform float uExK;
     void v8rosto(out vec3 dp,out vec3 dn){dp=vec3(0.0);dn=vec3(0.0);if(aId<0.5)return;float id=aId-1.0,sx=1.0;
@@ -69654,6 +69654,161 @@ V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
   V8.trajeDer=(sp,v)=>{const a=DE[v.p];if(!a)return null;const T=monta(sp,a,{povo:'derradeira',pano:'cinza'},v);T.couro=[.030,.022,.016];/* bota velha, preta de barro: a clara parecia pé descalço */if(a.capa&&!sp.kid){sp.cloak=1;sp.cloakC=LA[a.capa];sp.cloakL=1.08;}return T;};
   V8.trajeHra=(sp,v)=>{const a=HR[v.p];if(!a)return null;const T=monta(sp,a,{povo:'hrafir',pano:'cinza',pele:1},v);sp.furCollar=a.gola?1:0;if(a.capa){sp.cloak=1;sp.cloakC=LA[a.capa];sp.cloakL=a.capa==='oleada'?.95:1.08;}return T;};
   V8.trajeSal=(sp,v)=>SM[v.p]?monta(sp,SM[v.p],{povo:'salmoura',pano:'cinza'},v):null;
+}
+</script>
+<script type="text/plain" data-p="39c-proporcao">/* ---------- PROPORÇÃO HUMANA (pedido de Felipe, 01/01/2027) ----------
+   A forma de base vem de um modelo livre com braço alto curto, antebraço longo, cintura de vespa e peito de barril.
+   Aqui as juntas vão para o lugar que têm em gente de verdade, e cada povo ganha um porte seu, todo ele dentro do comum humano.
+   hu.m0 guarda a medida de origem: roupa, mão e perfil nasceram nela, e 40-corpo leva cada altura de m0 para m.
+   Tabela do antes e do depois: docs/ESQUELETO.md. */
+{
+  const {clamp,mix}=V8,ss=V8.ss,faz=V8.H.pessoa;
+  /* alto: estatura. ombro: largura da junta. tronco, perna, antebraço: comprimento. peito: largura e fundo da caixa */
+  const PORTE={alder:{alto:.985,tronco:1.01,perna:.99,peito:1.02},aure:{ombro:.98,perna:1.01,peito:.97},hrafir:{alto:1.025,ombro:1.03,peito:1.03},rugl:{alto:.96,ombro:1.03,perna:.975,tronco:1.01,peito:1.05},ukhur:{perna:1.03,tronco:.98,antebraco:1.02,peito:.97}};
+  V8.porte=sp=>PORTE[sp.povo||sp.terra&&sp.terra.povo||sp.traje&&sp.traje.povo]||{};
+  V8.H.pessoa=function(sp){const h=faz(sp),m=h.m,c=x=>Array.isArray(x)?x.slice():x;h.m0={};for(const k in m)h.m0[k]=c(m[k]);
+    if(sp.kid||sp.dwarf)return h;const fem=!!sp.fem,q=V8.porte(sp),a=q.alto||1,M=h.m0,ht=M.hips+M.waist+M.torso,yS=ht+M.arm[1];
+    /* braço: cotovelo na altura da cintura, pulso na do quadril. Mulher: também coxa, mão e pé, que vinham curtos */
+    m.elbow*=(fem?1.095:1.098)*a;m.wrist*=(fem?1.01:.917)*a*(q.antebraco||1);m.arm[0]*=(fem?1.07:1)*a*(q.ombro||1);m.arm[1]*=a*(q.tronco||1);
+    m.waist*=a*(q.tronco||1);m.torso*=a*(q.tronco||1);m.neck*=a;
+    const p=a*(q.perna||1),l0=M.leg[1]+M.knee+M.ankle;m.leg[0]*=a;m.leg[1]*=a;m.knee*=p*(fem?1.04:1);m.ankle*=p;m.hips+=l0-(m.leg[1]+m.knee+m.ankle);
+    const fm=(fem?1.12:1)*a,fp=(fem?1.12:1)*a;h.fm=fm;h.fp=fp;
+    if(fm!==1)for(let i=0;i<h.mao.length;i+=3){const k=h.mao[i+1]<0?fm:mix(fm,1,ss(0,.06,h.mao[i+1]));h.mao[i]*=k;h.mao[i+2]*=k;if(h.mao[i+1]<0)h.mao[i+1]*=fm;}
+    if(fp!==1)for(let i=0;i<h.pes.length;i+=3){const k=mix(fp,1,ss(.09,.17,h.pes[i+1]));h.pes[i]*=k;h.pes[i+2]*=k;}
+    /* tronco: a caixa do peito não passa da junta do ombro, e a cintura volta à largura de gente */
+    const cx=(fem?.80:.82)*M.arm[0],g2=(d,w)=>Math.exp(-d*d/(w*w)),pt=q.peito||1;
+    for(let j=0;j<h.lv.length;j++){const y=h.lv[j],zo=ss(ht-.05,ht+.03,y)*(1-ss(yS-.03,yS+.03,y)),ci=g2(y-M.hips-M.waist*.95,.125),pe=g2(y-ht-M.arm[1]*.4,.16);
+      for(let k=0;k<17;k++){const s=Math.sin(k/16*Math.PI);let t=h.tr[j*17+k]*(1+ci*(fem?.24:.15)*s*s);const x=t*s;if(x>cx*.8&&zo>0){const X=cx*.8+(x-cx*.8)*.30;t*=mix(1,X/x,zo);}h.tr[j*17+k]=t*a*(1+(pt-1)*pe);}}
+    for(let i=0;i<h.br.length;i++)h.br[i]*=a;for(let i=0;i<h.pn.length;i++)h.pn[i]*=a;
+    return h;};
+}
+</script>
+<script type="text/plain" data-p="39d-esqueleto">/* ---------- O ESQUELETO DE PELE (pedido de Felipe, 01/01/2027) ----------
+   Os 17 ossos de comando (bacia, cintura, tronco, pescoço, cabeça, ombro/cotovelo/pulso, quadril/joelho/tornozelo)
+   continuam sendo os únicos que o jogo move: passada, clipes, golpe, gestos e IK não mudam de endereço.
+   Entre eles e a malha entram 55 ossos deduzidos, calculados logo antes de desenhar:
+     coluna     lombar, dorsal, nuca: metade da dobra de cada junta, para o tronco curvar e não quebrar
+     ombro      clavícula e escápula: sobem e avançam com o braço; a mão fica onde estava (o braço é refeito por dois ossos)
+     torção     alto do braço e fim do antebraço: a torção se reparte pelo osso em vez de estrangular o ombro e o pulso
+     dobra      ombro, cotovelo, punho, virilha, joelho, tornozelo: meia dobra, para a carne não achatar
+     mão        cinco dedos de três ossos, polegar oponível; fecham por V8.corpo.ex.uPu (52-rosto), como antes
+     pé         artelhos: ficam no chão quando o calcanhar sobe
+   Eixos em repouso, iguais aos da raiz: +z frente, +y cima. Um osso deduzido não é Object3D: só tem matrixWorld.
+   Ordem, limites e uso de IK: docs/ESQUELETO.md. */
+{
+  const {clamp,mix,ss}=V8,PI=Math.PI;
+  const CTRL=['hips','waist','torso','neck','head','armL','elbowL','wristL','armR','elbowR','wristR','legL','kneeL','ankleL','legR','kneeR','ankleR'];
+  const N=[...CTRL,'lombar','dorsal','nuca'],LADO=['clav','escap','ombro','bracoT','cotov','antebT','punho','virilha','joelho','tornoz','artelho'];
+  for(const s of'LR')for(const n of LADO)N.push(n+s);for(const s of'LR')for(let f=0;f<5;f++)for(let j=0;j<3;j++)N.push('dedo'+f+j+s);
+  const IX={};N.forEach((n,i)=>IX[n]=i);const NB=N.length,CB=5,DEDO=IX.dedo00L;
+  const V=()=>new T3.Vector3(),Q=()=>new T3.Quaternion();
+
+  /* ================= A MÃO: cinco dedos achados na própria malha =================
+     A distância é medida pela pele a partir de cada ponta; as juntas ficam nas proporções da mão humana.
+     Os ângulos do punho fechado são lidos do molde de punho que já segurava o cabo: cada falange é o giro rígido que melhor o repete. */
+  const MAO=(()=>{const{m:M,P:F,TM}=V8.H.__mb,n=M.length/3,adj=Array.from({length:n},()=>[]);delete V8.H.__mb;
+    for(let t=0;t<TM.length;t+=3)for(let e=0;e<3;e++){const a=TM[t+e],b=TM[t+(e+1)%3],l=Math.hypot(M[a*3]-M[b*3],M[a*3+1]-M[b*3+1],M[a*3+2]-M[b*3+2]);adj[a].push([b,l]);adj[b].push([a,l]);}
+    const geo=S=>{const D=new Float32Array(n).fill(9);let G=S;for(const s of S)D[s]=0;while(G.length){const H=new Set();for(const a of G)for(const[b,l]of adj[a])if(D[a]+l<D[b]-1e-6){D[b]=D[a]+l;H.add(b);}G=[...H];}return D;};
+    const anel=[];for(let i=0;i<n;i++)if(M[i*3+1]>0&&M[i*3+1]<.03)anel.push(i);const Dw=geo(anel),T=[],DT=[];
+    for(const i of[...Array(n).keys()].filter(i=>M[i*3+1]<0&&Dw[i]<9).sort((a,b)=>Dw[b]-Dw[a])){if(!adj[i].every(([b])=>Dw[b]<=Dw[i]))continue;const D=geo([i]);if(T.every(t=>D[t]>.03)){T.push(i);DT.push(D);}if(T.length===5)break;}
+    if(T.length<5)throw new Error('mão: '+T.length+' dedos');
+    /* 0 polegar, 1 indicador, 2 médio, 3 anular, 4 mínimo: do polegar (+z) para fora */
+    const or=[0,1,2,3,4].sort((a,b)=>M[T[b]*3+2]-M[T[a]*3+2]),Lh=-Math.min(...T.map(t=>M[t*3+1]));
+    const JU=[[.50,.30,.135],[.43,.221,.103],[.485,.25,.112],[.465,.247,.112],[.37,.198,.103]].map(q=>q.map(v=>v*Lh));
+    const dono=new Int8Array(n).fill(-1),dis=new Float32Array(n);for(let i=0;i<n;i++){if(M[i*3+1]>-.012)continue;let b=9;or.forEach((t,f)=>{if(DT[t][i]<b){b=DT[t][i];dono[i]=f;dis[i]=b;}});}
+    /* pesos: palma, três falanges, com passagem curta em cada junta */
+    const peso=new Float32Array(n*4);for(let i=0;i<n;i++){const f=dono[i],o=i*4;if(f<0){peso[o]=1;continue;}const s=dis[i],g=JU[f].map((c,j)=>1-ss(c-(j?.0065:.013),c+(j?.0065:.013),s));peso[o]=1-g[0];peso[o+1]=g[0]*(1-g[1]);peso[o+2]=g[0]*g[1]*(1-g[2]);peso[o+3]=g[0]*g[1]*g[2];}
+    const anelJ=JU.map((q,f)=>q.map((c,j)=>{for(let w=.004;w<.03;w+=.002){const L=[];for(let i=0;i<n;i++)if(dono[i]===f&&Math.abs(dis[i]-c)<w)L.push(i);if(L.length>=8)return L;}return[];}));
+    const centro=(A,f,j)=>{const a=[9,9,9],b=[-9,-9,-9];for(const i of anelJ[f][j])for(let k=0;k<3;k++){a[k]=Math.min(a[k],A[i*3+k]);b[k]=Math.max(b[k],A[i*3+k]);}return[0,1,2].map(k=>(a[k]+b[k])/2);};
+    /* giro rígido de um grupo de pontos (Horn): o quaternion é o autovetor maior, achado por potência */
+    const giro=L=>{const a=[0,0,0],b=[0,0,0];for(const i of L)for(let k=0;k<3;k++){a[k]+=M[i*3+k]/L.length;b[k]+=F[i*3+k]/L.length;}const S=[0,0,0,0,0,0,0,0,0];for(const i of L)for(let p=0;p<3;p++)for(let q=0;q<3;q++)S[p*3+q]+=(M[i*3+p]-a[p])*(F[i*3+q]-b[q]);
+      const[xx,xy,xz,yx,yy,yz,zx,zy,zz]=S,t=Math.abs(xx)+Math.abs(yy)+Math.abs(zz)+1e-9,K=[[xx+yy+zz,yz-zy,zx-xz,xy-yx],[yz-zy,xx-yy-zz,xy+yx,zx+xz],[zx-xz,xy+yx,yy-xx-zz,yz+zy],[xy-yx,zx+xz,yz+zy,zz-xx-yy]];let v=[1,.1,.1,.1];
+      for(let n=0;n<160;n++){const u=K.map((r,i)=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]+r[3]*v[3]+t*3*v[i]),l=Math.hypot(...u);v=u.map(x=>x/l);}if(v[0]<0)v=v.map(x=>-x);return new T3.Quaternion(v[1],v[2],v[3],v[0]);};
+    const fecha=[];for(let f=0;f<5;f++){let pai=Q();for(let j=0;j<3;j++){const L=[];for(let i=0;i<n;i++)if(dono[i]===f&&peso[i*4+j+1]>.85)L.push(i);const R=L.length>5?giro(L):pai.clone();fecha.push(pai.clone().invert().multiply(R));pai=R;}}
+    return{n,dono,peso,centro,fecha};})();
+  /* em descanso os dedos já caem um pouco fechados, o mínimo mais que o indicador; fechando, o mínimo vai na frente */
+  const SOLTO=[.13,.15,.20,.25,.29];
+
+  /* ================= REPARTIR O PESO =================
+     A malha nasce com peso nos 17 ossos (40-corpo). Aqui cada vértice passa aos 72, e volta a quatro por vértice. */
+  const PARES=s=>{const a=s?IX.armR:IX.armL,l=s?IX.legR:IX.legL,S=s?'R':'L',i=n=>IX[n+S];return{a,e:a+1,w:a+2,l,k:l+1,t:l+2,clav:i('clav'),escap:i('escap'),ombro:i('ombro'),bracoT:i('bracoT'),cotov:i('cotov'),antebT:i('antebT'),punho:i('punho'),virilha:i('virilha'),joelho:i('joelho'),tornoz:i('tornoz'),artelho:i('artelho'),ded:DEDO+(s?15:0)};},LD=[PARES(0),PARES(1)];
+  const o=new Float32Array(NB);
+  /* tenda: no meio da junta manda o osso de meia dobra; nas beiradas, cada vizinho */
+  const par=(p,c,h,u=1)=>{const t=o[p]+o[c];if(o[p]<1e-4||o[c]<1e-4)return;const a=o[c]/t,m=t*(1-Math.abs(2*a-1))*u;o[h]+=m;o[p]-=m/2;o[c]-=m/2;};
+  const passa=(de,para,k)=>{const q=o[de]*k;o[para]+=q;o[de]-=q;};
+  function reparte(b,M){const{yS,yE,yWr,yN,yT,ax,zb}=M,si=b.si,sw=b.sw,mv=new Map();if(b.dd)for(const q of b.dd)mv.set(q[0],q);
+    for(let n=0;n<b.n;n++){const x=b.p[n*3],y=b.p[n*3+1],z=b.p[n*3+2];o.fill(0);for(let i=0;i<4;i++)o[si[n*4+i]]+=sw[n*4+i];
+      if(o[4]>.999)continue;
+      par(0,1,IX.lombar);par(1,2,IX.dorsal);par(2,3,IX.nuca);
+      const pL=o[11]+o[12]+o[13],pR=o[14]+o[15]+o[16];
+      for(let s=0;s<2;s++){const L=LD[s],lado=s?1:-1;
+        if(o[L.a]+o[L.e]+o[L.w]>1e-4){par(2,L.a,L.ombro);passa(L.a,L.bracoT,1-ss(.20,.85,(yS-y)/(yS-yE)));par(L.a,L.e,L.cotov);par(L.e,L.w,L.punho);passa(L.e,L.antebT,ss(.25,1,(yE-y)/(yE-yWr)));}
+        const p=s?pR:pL;if(p>1e-4){const u=ss(.80,1,p/(pL+pR));par(0,L.l,L.virilha,u);par(L.l,L.k,L.joelho,u);par(L.k,L.t,L.tornoz,u);if(o[L.t]>1e-4)passa(L.t,L.artelho,ss(zb-.020,zb+.020,z));}
+        /* o que é tronco perto do ombro segue a clavícula; nas costas, a escápula */
+        const c=x*lado/ax;if(c>.15&&o[2]>1e-4){const kc=ss(.22,.95,c)*ss(yS-.17,yS,y)*(1-ss(yS+.10,yN+.05,y)),ke=.75*ss(.15,.60,c)*ss(yS-.30,yS-.14,y)*(1-ss(yS-.03,yS+.04,y))*ss(-.01,-.07,z);if(ke>.001)passa(2,L.escap,ke);if(kc>.001)passa(2,L.clav,kc);}}
+      const q=mv.get(n);if(q){const[,v,s]=q,L=LD[s>0?1:0],f=MAO.dono[v],w=o[L.w];if(f>=0&&w>0){o[L.w]=w*MAO.peso[v*4];for(let j=0;j<3;j++)o[L.ded+f*3+j]+=w*MAO.peso[v*4+j+1];}}
+      /* quatro por vértice: tira o quinto de todos, sem degrau */
+      let i0=-1,i1=-1,i2=-1,i3=-1,q5=0;for(let i=0;i<NB;i++){const v=o[i];if(v<=1e-5)continue;if(i0<0||v>o[i0]){q5=i3<0?0:o[i3];i3=i2;i2=i1;i1=i0;i0=i;}else if(i1<0||v>o[i1]){q5=i3<0?0:o[i3];i3=i2;i2=i1;i1=i;}else if(i2<0||v>o[i2]){q5=i3<0?0:o[i3];i3=i2;i2=i;}else if(i3<0||v>o[i3]){q5=i3<0?0:o[i3];i3=i;}else if(v>q5)q5=v;}
+      let t=0;const I=[i0,i1,i2,i3];for(let i=0;i<4;i++){const w=I[i]<0?0:o[I[i]]-q5;si[n*4+i]=Math.max(0,I[i]);sw[n*4+i]=w;t+=w;}if(t<1e-5){sw[n*4]=1;t=1;}for(let i=0;i<4;i++)sw[n*4+i]/=t;}}
+
+  /* ================= O OSSO EM REPOUSO ================= */
+  const ossoDe=(m,hu,wd)=>{const p=new Float32Array(NB*3),poe=(n,x,y,z=0)=>{const i=IX[n]*3;p[i]=x;p[i+1]=y;p[i+2]=z;};
+    const yH=m.hips,yW=yH+m.waist,yT=yW+m.torso,yS=yT+m.arm[1],yN=yT+m.neck,yL=yH+m.leg[1],yK=yL+m.knee,yA=yK+m.ankle,yE=yS+m.elbow,yWr=yE+m.wrist,ax=m.arm[0]*wd,lx=m.leg[0];
+    poe('hips',0,yH);poe('waist',0,yW);poe('torso',0,yT);poe('neck',0,yN);poe('head',0,yN+m.head);poe('lombar',0,yW);poe('dorsal',0,yT);poe('nuca',0,yN);
+    let z0=-.09,z1=.21;if(hu){z0=9;z1=-9;const P=hu.pes;for(let i=0;i<P.length;i+=3)if(P[i+1]<.06){z0=Math.min(z0,P[i+2]);z1=Math.max(z1,P[i+2]);}}const zb=z0+(z1-z0)*.72;
+    const ded=[];if(hu)for(let f=0;f<5;f++)for(let j=0;j<3;j++)ded.push(MAO.centro(hu.mao,f,j));
+    for(const[S,s]of[['L',-1],['R',1]]){poe('arm'+S,s*ax,yS);poe('elbow'+S,s*ax,yE);poe('wrist'+S,s*ax,yWr);poe('leg'+S,s*lx,yL);poe('knee'+S,s*lx,yK);poe('ankle'+S,s*lx,yA);
+      poe('clav'+S,s*.022,yS+.012,.030);for(const n of['escap','ombro','bracoT'])poe(n+S,s*ax,yS);poe('cotov'+S,s*ax,yE);poe('antebT'+S,s*ax,yWr);poe('punho'+S,s*ax,yWr);poe('virilha'+S,s*lx,yL);poe('joelho'+S,s*lx,yK);poe('tornoz'+S,s*lx,yA);poe('artelho'+S,s*lx,.022,zb);
+      for(let f=0;f<5;f++)for(let j=0;j<3;j++){const c=ded[f*3+j]||[0,-.1,0];poe('dedo'+f+j+S,s*(ax+c[0]),yWr+c[1],c[2]);}}
+    return{p,zb,medidas:{yS,yE,yWr,yN,yT,ax,zb}};};
+
+  /* ================= DEDUZIR =================
+     c: os 17 ossos de comando, na ordem de CTRL. Tudo é conta local do osso pai; só a última multiplicação vai ao mundo. */
+  const I=Q(),q1=Q(),q2=Q(),q3=Q(),q4=Q(),qa=Q(),qf=Q(),qw=Q(),qr=Q(),qc=Q(),v1=V(),v2=V(),v3=V(),v4=V(),v5=V(),v6=V(),d0=V(),um=new T3.Vector3(1,1,1),DN=new T3.Vector3(0,-1,0),EX=new T3.Vector3(1,0,0),EY=new T3.Vector3(0,1,0),EZ=new T3.Vector3(0,0,1),ml=new T3.Matrix4(),mi=new T3.Matrix4();
+  const filho=(W,pai,p,q)=>{ml.compose(p,q,um);W.multiplyMatrices(pai,ml);},meia=(q,t=.5)=>q1.copy(I).slerp(q,t);
+  const deduz=(r)=>{const{c,B}=r,W=i=>B[i].matrixWorld,ex=r.k&&r.k.ex;
+    filho(W(IX.lombar),c[0].matrixWorld,c[1].position,meia(c[1].quaternion));filho(W(IX.dorsal),c[1].matrixWorld,c[2].position,meia(c[2].quaternion));filho(W(IX.nuca),c[2].matrixWorld,c[3].position,meia(c[3].quaternion));
+    const Mt=c[2].matrixWorld,p=r.p;
+    for(let s=0;s<2;s++){const L=LD[s],lado=s?1:-1,arm=c[L.a],el=c[L.e],wr=c[L.w],l1=el.position.length(),l2=wr.position.length();
+      /* ---- clavícula: sobe com o braço, avança com ele, recua quando ele vai atrás ---- */
+      qa.copy(arm.quaternion);qf.copy(qa).multiply(el.quaternion);const d=v1.copy(DN).applyQuaternion(qa),e=Math.acos(clamp(-d.y,-1,1)),f=v2.copy(DN).applyQuaternion(qf);
+      const so=.40*ss(.45,2.75,e)+(r.k&&r.k.ombroAlto||0),av=clamp(.24*Math.max(0,d.z)-.17*Math.max(0,-d.z)+.12*Math.max(0,-d.x*lado)*ss(.3,1,e),-.2,.34);
+      qc.setFromAxisAngle(EY,-lado*av).multiply(q2.setFromAxisAngle(EZ,lado*so));
+      const ci=L.clav*3,pv=v3.set(p[ci],p[ci+1]-p[7],p[ci+2]),S0=arm.position,S1=v4.copy(S0).sub(pv).applyQuaternion(qc).add(pv);
+      /* ---- a mão não sai do lugar: o braço é refeito do ombro novo até o mesmo pulso ---- */
+      const E0=v5.copy(S0).addScaledVector(d,l1),H=v6.copy(E0).addScaledVector(f,l2);let h=d0.copy(H).sub(S1),dd=h.length();const mx=(l1+l2)*.99999;if(dd>mx){S1.addScaledVector(h,(dd-mx)/dd);h.copy(H).sub(S1);dd=mx;}h.normalize();
+      const po=E0.sub(S1);po.addScaledVector(h,-po.dot(h));if(po.lengthSq()<1e-8)po.set(lado*.3,-.2,-1).addScaledVector(h,-po.dot(h));po.normalize();const ca=clamp((l1*l1+dd*dd-l2*l2)/(2*l1*dd),-1,1),sa=Math.sqrt(1-ca*ca);
+      const u=po.multiplyScalar(l1*sa).addScaledVector(h,l1*ca),f1=H.sub(S1).sub(u).normalize();u.normalize();
+      qa.premultiply(q2.setFromUnitVectors(d,u));qr.copy(qf).premultiply(q3.setFromUnitVectors(f,f1));/* giro total do pulso, no tronco */qw.copy(qf).multiply(wr.quaternion);
+      q4.copy(qa).invert().multiply(qr);
+      filho(W(L.clav),Mt,pv,qc);filho(W(L.escap),Mt,S1,q2.copy(qc).multiply(q3.setFromAxisAngle(EZ,lado*.16*ss(.5,2.6,e))));
+      filho(W(L.a),Mt,S1,qa);filho(W(L.e),W(L.a),el.position,q4);
+      /* balanço sem torção: o alto do braço acompanha a direção, não o giro em torno de si */
+      q2.setFromUnitVectors(DN,u);filho(W(L.bracoT),Mt,S1,q3.copy(q2).slerp(qa,.15));
+      q3.copy(qc).slerp(q2,.5);filho(W(L.ombro),Mt,S1,q3);
+      filho(W(L.cotov),W(L.a),v3.copy(el.position).addScaledVector(EZ,-.006*Math.sin(Math.min(1.57,2*Math.acos(Math.min(1,Math.abs(q4.w)))))),meia(q4));
+      /* ---- a torção do pulso entra aos poucos no antebraço ---- */
+      q3.copy(qr).invert().multiply(qw);if(q3.w<0)q3.set(-q3.x,-q3.y,-q3.z,-q3.w);const tl=Math.hypot(q3.y,q3.w)||1;q2.set(0,q3.y/tl,0,q3.w/tl);q4.copy(I).slerp(q2,.72);filho(W(L.antebT),W(L.e),wr.position,q4);q4.slerp(q3,.5);filho(W(L.punho),W(L.e),wr.position,q4);
+      /* ---- dedos ---- */
+      const Mw=wr.matrixWorld,g=ex?(s?ex.uPu.value.y:ex.uPu.value.x):0,wi=L.w*3;for(let k=0;k<5;k++){const a=SOLTO[k],t=clamp(a+(1-a)*clamp(g*(1+.10*(k-1))+.06*(k-2)*g*(1-g)*4,0,1),0,1);let pai=Mw,b=wi;for(let j=0;j<3;j++){const i=L.ded+k*3+j,o3=i*3,F=MAO.fecha[k*3+j];v3.set(p[o3]-p[b],p[o3+1]-p[b+1],p[o3+2]-p[b+2]);if(s)q2.copy(F);else q2.set(F.x,-F.y,-F.z,F.w);filho(W(i),pai,v3,q3.copy(I).slerp(q2,t));pai=W(i);b=o3;}}
+      /* ---- perna ---- */
+      const le=c[L.l],kn=c[L.k],an=c[L.t];filho(W(L.virilha),c[0].matrixWorld,le.position,meia(le.quaternion));const kx=Math.min(1.57,2*Math.acos(Math.min(1,Math.abs(kn.quaternion.w))));filho(W(L.joelho),le.matrixWorld,v3.copy(kn.position).addScaledVector(EZ,.003*Math.sin(kx)),meia(kn.quaternion));filho(W(L.tornoz),kn.matrixWorld,an.position,meia(an.quaternion));
+      /* ---- artelhos: o calcanhar sobe, a ponta fica no chão ---- */
+      const Ma=an.matrixWorld,ai=L.artelho*3,ti=L.t*3;v3.set(p[ai]-p[ti],p[ai+1]-p[ti+1],p[ai+2]-p[ti+2]);mi.copy(r.raiz?r.raiz.matrixWorld:ml.identity()).invert().multiply(Ma);const Em=mi.elements,be=Math.atan2(-Em[9],Math.hypot(Em[8],Em[10])),al=v5.copy(v3).applyMatrix4(mi).y;
+      filho(W(L.artelho),Ma,v3,q2.setFromAxisAngle(EX,-clamp(be,0,1.0)*(1-.75*ss(.05,.16,al))));}};
+
+  /* ================= PRENDER =================
+     comando: os 17 Object3D; raiz: o grupo da pessoa. Devolve ossos para T3.Skeleton e as inversas do repouso. */
+  const VIRT=new Set([5,6,8,9]);
+  /* casa de equipamento -> osso e lugar, em metros, no espaço do osso em repouso. Uma peça nova prende aqui e acompanha o corpo. lado: +1 direita, -1 esquerda */
+  const CASAS={maoD:['wristR',0,-.09,0],maoE:['wristL',0,-.09,0],costas:['torso',0,.20,-.20],cabeca:['head',0,.12,0],diadema:['head',0,.17,0],armadura:['torso',0,.15,0],luvas:['punhoR','punhoL'],botas:['ankleR','ankleL'],capa:['torso',0,.30,-.13],cinto:['waist',0,-.02,0],periapto:['torso',0,.20,.17],anel1:['dedo30R',0,-.014,0],anel2:['dedo30L',0,-.014,0]};
+  V8.esq72={N,IX,NB,CASAS,
+    /* matriz no mundo do lugar de uma casa; a tela e as peças de fora usam esta, nunca o índice do osso */
+    casa(k,n,out=new T3.Matrix4()){const c=CASAS[n],B=k.body.skeleton.bones[IX[c[0]]];out.copy(B.matrixWorld);return typeof c[1]==='number'?out.multiply(ml.makeTranslation(c[1],c[2],c[3])):out;},
+    MAO,reparte,ossoDe,
+    prende(c,raiz,k,m,hu,wd){const{p}=ossoDe(m,hu,wd),B=[],inv=[];for(let i=0;i<NB;i++){B.push(i<17&&!VIRT.has(i)?c[i]:{matrixWorld:new T3.Matrix4(),deduzido:N[i]});inv.push(new T3.Matrix4().makeTranslation(-p[i*3],-p[i*3+1],-p[i*3+2]));}return{r:{c,raiz,k,B,p},inv};},
+    /* um esqueleto do three que deduz antes de mandar à placa */
+    esqueleto(r,inv){const s=new T3.Skeleton(r.B,inv),_u=s.update;s.r=r;s.update=function(){deduz(this.r);_u.call(this);};return s;},deduz};
 }
 </script>
 <script type="text/plain" data-p="40-corpo">/* ---------- V8.4 — CORPO ----------
@@ -69835,13 +69990,13 @@ V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
       if(y>yWr+0.03)return[[E,1]];const q=ss(yWr+0.03,yWr-0.02,y);return[[E,1-q],[W,q]];};
     const shW=(s,x,y)=>{const q=ss(ax-0.10,ax+0.005,Math.abs(x))*ss(yS+0.16,yS+0.02,y)*0.9+0.1*ss(ax-0.1,ax,Math.abs(x));const w=armW(s,y);return q>0.98?w:[[B.torso,1-q],...w.map(e=>[e[0],e[1]*q])];};
     const legW=(s,y)=>{const A=s<0?B.legL:B.legR,K=A+1,F=A+2;if(y>yL-0.04){const q=ss(yL+0.10,yL-0.04,y);return[[B.hips,1-q],[A,q]];}
-      if(y>yK+0.08)return[[A,1]];if(y>yK-0.08){const q=ss(yK+0.08,yK-0.08,y);return[[A,1-q],[K,q]];}
+      if(y>yK+0.115)return[[A,1]];if(y>yK-0.095){const q=ss(yK+0.115,yK-0.095,y);return[[A,1-q],[K,q]];}
       if(y>yA+0.07)return[[K,1]];const q=ss(yA+0.07,yA+0.0,y);return[[K,1-q],[F,q]];};
     /* ---- medidas do tronco, usadas por corpo, roupa e couraça ---- */
     const TP=[[yL-0.06,0.170,0.140,0],[yH+0.00,0.205+fem*0.014,0.150,-0.006],[yH+0.07,0.200+fem*0.006,0.142,-0.004],[yW+0.04,0.172-fem*0.016,0.126,0.004],[yT-0.05,0.178-fem*0.010,0.130,0.008],[yT+0.05,0.200,0.146,0.010],
       [yT+0.15,0.222,0.160,0.010],[yT+0.235,0.232,0.152,0.002],[yS+0.005,0.226,0.126,-0.010],[yS+0.055,0.172,0.100,-0.014],[yS+0.088,0.126,0.090,-0.014],[yN+0.03,0.072,0.074,-0.004]];
     /* medidas do corpo humano: raio por altura e direção, recentrado */
-    const TN=hu&&(()=>{const n=hu.lv.length,M=hu.m,hy=M.hips,ht=hy+M.waist+M.torso,L=[[hy+M.leg[1],yL],[hy,yH],[ht,yT],[ht+M.arm[1],yS],[ht+M.neck,yN]],mp=y=>{let i=0;while(i<3&&y>L[i+1][0])i++;return L[i][1]+(y-L[i][0])*(L[i+1][1]-L[i][1])/(L[i+1][0]-L[i][0]);},o=[];
+    const TN=hu&&(()=>{const n=hu.lv.length,M=hu.m0,hy=M.hips,ht=hy+M.waist+M.torso,L=[[hy+M.leg[1],yL],[hy,yH],[ht,yT],[ht+M.arm[1],yS],[ht+M.neck,yN]],mp=y=>{let i=0;while(i<3&&y>L[i+1][0])i++;return L[i][1]+(y-L[i][0])*(L[i+1][1]-L[i][1])/(L[i+1][0]-L[i][0]);},o=[];
       for(let j=0;j<n;j++){const t=hu.tr.subarray(j*17,j*17+17),zc=(t[0]-t[16])/2,pts=[];for(let k=0;k<17;k++){const a=k/16*PI,x=Math.sin(a)*t[k],z=Math.cos(a)*t[k]-zc;pts.push([Math.atan2(x,z),Math.hypot(x,z)]);}pts.sort((a,b)=>a[0]-b[0]);
         const rc=[];for(let k=0;k<17;k++){const a=k/16*PI;let i=0;while(i<15&&pts[i+1][0]<a)i++;const A=pts[i],C=pts[i+1];rc.push(mix(A[1],C[1],clamp((a-A[0])/Math.max(1e-4,C[0]-A[0]),0,1)));}o.push({y:mp(hu.lv[j]),zc,rc,rx:rc[8],rz:(rc[0]+rc[16])/2});}
       return o.sort((a,b)=>a.y-b.y);})();
@@ -69880,11 +70035,11 @@ V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
         const n=b.v(s*lx+x,y,z,x*3,z*3+y*3,mul(c,d),S,[[F,1-k],[A,k]]);return n;},s<0);return;}const F=s<0?B.ankleL:B.ankleR,k=dw*(o.k||1),R=[[-0.085,0.045,0.026,0.050],[-0.07,0.055,0.042,0.058],[-0.02,0.058,0.046,0.068],[0.05,0.058,0.050,0.060],[0.12,0.046,0.058,0.046],[0.18,0.036,0.054,0.036],[0.225+(o.toe||0)*0.5,0.028,0.038,0.026],[0.245+(o.toe||0),0.022,0.010,0.012]].map((f,i)=>({x:s*(lx+0.006),y:f[1]*k,z:f[0]*k,rx:f[2]*k,rz:Math.min(f[3],f[1])*k,c:mul(c,i%2&&o.lam?0.7:0.86),s:S,w:[[F,1]]}));
       b.tube(R,SG(12),{axis:'z',f:(a,q,R)=>[Math.cos(a)<-0.3?1:1]});b.tube(R.map(f=>({...f,rx:f.rx*1.05,rz:0.011,y:0.011,c:mul(C_.couroE,0.5)})),SG(12),{axis:'z'});};
     const hand=(s,c,S,o={})=>{const W=s<0?B.wristL:B.wristR,x=s*ax,k=dw*(fem?0.9:1),w=[[W,1]],y=yWr;
-      if(CH_){const P=hu.mao,A=s<0?B.elbowL:B.elbowR,k=dw,gl=S!==S_.pele,La=-hu.m.wrist/1.05,Lb=-hu.m.elbow/1.06,lim=!gl&&sp.rolled?La+0.07:0.07;
+      if(CH_){const P=hu.mao,A=s<0?B.elbowL:B.elbowR,k=dw,gl=S!==S_.pele,La=-hu.m0.wrist/1.05,Lb=-hu.m0.elbow/1.06,lim=!gl&&sp.rolled?La+0.07:0.07;
         cheia(V8.H.cheia.mao,v=>{const X=P[v*3]*k,Y=P[v*3+1],Z=P[v*3+2]*k,y1=Y<0?yWr+Y*k:Y<La?yWr+Y/La*(yE-yWr):yE+(Y-La)/Lb*(yS-yE),q=ss(-0.01,0.05,Y),un=ss(-0.15,-0.19,Y);
-          const n=b.v(x+s*X*(gl?1.10:1),y1,Z*(gl?1.10:1),X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(lerpC(c,[c[0]*1.05,c[1]*0.86,c[2]*0.82],un*0.3),[0.26,0.045,0.032],sp.ferida?0.75*ss(0.0,0.022,Y)*ss(0.112,0.075,Y)*ss(0.36,0.62,fbm(X*46+3,Y*60+Z*46,3)):0),gl?S:SP,Y>0.05?armW(s,y1):[[W,1-q],[A,q]]);b.id[n]=1+V8.H.NC+v+(s<0?V8.H.NM:0);return n;},s<0,v=>P[v*3+1]<lim);return;}
+          const n=b.v(x+s*X*(gl?1.10:1),y1,Z*(gl?1.10:1),X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(lerpC(c,[c[0]*1.05,c[1]*0.86,c[2]*0.82],un*0.3),[0.26,0.045,0.032],sp.ferida?0.75*ss(0.0,0.022,Y)*ss(0.112,0.075,Y)*ss(0.36,0.62,fbm(X*46+3,Y*60+Z*46,3)):0),gl?S:SP,Y>0.05?armW(s,y1):[[W,1-q],[A,q]]);(b.dd=b.dd||[]).push([n,v,s]);return n;},s<0,v=>P[v*3+1]<lim);return;}
       if(hu){const P=hu.mao,A=s<0?B.elbowL:B.elbowR,k=dw,gl=S!==S_.pele,inf=gl?1.10:1;malha(V8.H.mao(sp.player?820:420),v=>{const X=P[v*3]*k,Y=P[v*3+1]*k,Z=P[v*3+2]*k,q=ss(-0.01,0.05,Y),un=ss(-0.15,-0.19,Y);
-          const n=b.v(x+s*X*inf,y+Y,Z*inf,X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(mul(c,0.97),[c[0]*1.05,c[1]*0.80,c[2]*0.74],un*0.35+0.12*ss(0.02,-0.09,Y)),S,[[W,1-q],[A,q]]);b.id[n]=1+V8.H.NC+v+(s<0?V8.H.NM:0);return n;},s<0);return;}
+          const n=b.v(x+s*X*inf,y+Y,Z*inf,X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(mul(c,0.97),[c[0]*1.05,c[1]*0.80,c[2]*0.74],un*0.35+0.12*ss(0.02,-0.09,Y)),S,[[W,1-q],[A,q]]);(b.dd=b.dd||[]).push([n,v,s]);return n;},s<0);return;}
       b.tube([[0.02,0.034,0.026],[-0.03,0.036,0.026],[-0.065,0.044,0.024],[-0.095,0.043,0.020],[-0.108,0.036,0.014]].map(f=>({x,y:y+f[0]*k,z:0.004,rx:f[2]*k,rz:f[1]*k,c,s:S,w})),SG(10));
       if(sp.lo>1)return;for(let i=0;i<4;i++){const z=(-0.030+i*0.0205)*k,l=[0.068,0.082,0.086,0.074][i]*k,cu=o.curl??0.55;
         b.tube([0,0.34,0.68,1].map((q,j)=>({x:x-s*Math.sin(q*cu*1.6)*l*0.62,y:y-0.10*k-Math.cos(q*cu)*q*l,z,rx:(0.0112-q*0.0030)*k,rz:(0.0110-q*0.0028)*k,c:mul(c,j===3?1.1:0.94),s:S,w})),6);}
@@ -70123,19 +70278,25 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
       b.tube([[-0.118,0.092,0.120],[-0.16,0.096,0.108],[-0.205,0.130,0.122],[-0.25,0.205,0.150],[-0.30,0.262,0.168]].map((T,i)=>({y:hc[1]+T[0]*K,z:hc[2]-0.012,rx:T[1]*(i>2?wd*dw:K),rz:T[2],c:mul(c,0.9),s:S_.malha})),SG(26),{w:(x,y)=>y>yN+0.06?[[B.head,0.6],[B.neck,0.4]]:wT(x,y)});};
 
     /* armadura da forja (41b): a parte mole é roupa modelada, a dura é chapa medida sobre ela */
-    const FJ=hu&&V8.roupa&&V8.batechapa?1:0,AR_=FJ&&sp.armor&&V8.ARMADURAS[sp.armor]||null,TA=AR_?AR_.traje({sp,C_,S_,c1,c2,mul,lerpC,col}):null,_te=TA&&sp.terra&&Object.assign(TA,{calca:sp.terra.calca},TA.S?{}:{manga:sp.terra.manga}),A=AR_?'':sp.armor||'',TJ=!A&&hu&&V8.roupa&&(TA||sp.traje)||null;
+    const FJ=hu&&V8.roupa&&V8.batechapa?1:0,AR_=FJ&&sp.armor&&V8.ARMADURAS[sp.armor]||null,cinge=AR_&&!sp.kid&&AR_.aperta||0,TA=AR_?AR_.traje({sp,C_,S_,c1,c2,mul,lerpC,col}):null,_te=TA&&sp.terra&&Object.assign(TA,{calca:sp.terra.calca},TA.S?{}:{manga:sp.terra.manga}),A=AR_?'':sp.armor||'',TJ=!A&&hu&&V8.roupa&&(TA||sp.traje)||null;
     /* peça de pano modelada: soma as formas da pessoa e prende cada ponto aos ossos dela */
-    const homem=()=>V8.H.homem||(V8.H.homem=V8.H.pessoa({seed:.5,girth:1,mus:0}).m);
+    const homem=()=>V8.H.homem||(V8.H.homem=V8.H.pessoa({seed:.5,girth:1,mus:0}).m0);
     const veste=(n,cor,S,o={})=>{const Q=V8.roupa.peca(n),P=V8.roupa.pos(n,hu.W),T=Q.t[CH_?0:sp.lo>1?2:1],M=new Map(),axm=hu.m.arm[0],ff=o.fora||0;
-      /* túnica, calça e gorro só existem na forma do homem: na mulher, cada altura vai para a junta dela */
-      if(fem&&!sp.kid&&V8.roupa.deHomem(n)){const H0=homem(),alt=q=>{const h=q.hips,t=h+q.waist+q.torso,s=t+q.arm[1],k=h+q.leg[1]+q.knee;return{t:[0,k+q.ankle,k,h,h+q.waist,t,s,t+q.neck,t+q.neck+q.head],b:[s+q.elbow+q.wrist,s+q.elbow,s]};},A0=alt(H0),A1=alt(hu.m),
+      /* a roupa nasceu na medida de origem (a do homem, quando a peça só existe nele): cada altura vai para a junta desta pessoa */
+      const dH=fem&&!sp.kid&&V8.roupa.deHomem(n);if(dH||!sp.kid&&!sp.dwarf){const H0=dH?homem():hu.m0,fp=hu.fp||1,alt=q=>{const h=q.hips,t=h+q.waist+q.torso,s=t+q.arm[1],k=h+q.leg[1]+q.knee;return{t:[0,k+q.ankle,k,h,h+q.waist,t,s,t+q.neck,t+q.neck+q.head],b:[s+q.elbow+q.wrist,s+q.elbow,s]};},A0=alt(H0),A1=alt(hu.m),
           mapa=(X,Y,y)=>{if(y<=X[0])return Y[0]+y-X[0];for(let i=1;i<X.length;i++)if(y<=X[i])return mix(Y[i-1],Y[i],(y-X[i-1])/(X[i]-X[i-1]||1));return Y[Y.length-1]+y-X[X.length-1];},da=hu.m.arm[0]-H0.arm[0],kx=mix(1,hu.m.arm[0]/H0.arm[0],.7),dl=hu.m.leg[0]-H0.leg[0];
         for(let v=0;v<P.length/3;v++){const a=Math.abs(Q.a[v])/127,sg=a>.02?Math.sign(Q.a[v]):Math.sign(P[v*3])||1,y=P[v*3+1],pn=ss(H0.hips-.02,H0.hips-.22,y),x=P[v*3],xt=mix(x*(o.cab?1:kx),x+sg*dl,pn);
-          P[v*3]=mix(xt,x+sg*da,a);P[v*3+1]=mix(mapa(A0.t,A1.t,y),mapa(A0.b,A1.b,y),a);
-          if(n==='tunica'&&P[v*3+2]>0){const q=(P[v*3+1]-(A1.t[5]+.055))/.105;P[v*3+2]+=.008*Math.exp(-q*q)*(1-a);}}}
+          P[v*3]=mix(xt,x+sg*da,a);if(fp!==1&&!o.cab&&y<.17&&a<.02){const q=mix(fp,1,ss(.09,.17,y)),c=sg*hu.m.leg[0];P[v*3]=c+(P[v*3]-c)*q;P[v*3+2]*=q;}P[v*3+1]=mix(mapa(A0.t,A1.t,y),mapa(A0.b,A1.b,y),a);
+          if(dH&&n==='tunica'&&P[v*3+2]>0){const q=(P[v*3+1]-(A1.t[5]+.055))/.105;P[v*3+2]+=.008*Math.exp(-q*q)*(1-a);}}}
       /* sal: crosta clara que sobe da barra */let y0=9;if(o.sal){for(let i=1;i<P.length;i+=3)if(P[i]<y0)y0=P[i];if(o.longa&&y0<yH)y0=yH+.02-(yH+.02-y0)*o.longa;}const rs=(sp.seed??.5)*37;
       for(let i=0;i<T.length;i++){if(o.acima&&i%3===0&&P[T[i]*3+1]<o.acima&&P[T[i+1]*3+1]<o.acima&&P[T[i+2]*3+1]<o.acima){i+=2;continue;}if(o.abaixo&&i%3===0&&Math.max(P[T[i]*3+1],P[T[i+1]*3+1],P[T[i+2]*3+1])>o.abaixo){i+=2;continue;}const v=T[i];let q=M.get(v);if(q===undefined){let x=P[v*3],y=P[v*3+1],z=P[v*3+2];const a=Math.abs(Q.a[v])/127,s=a>.02?Math.sign(Q.a[v]):Math.sign(x)||1,nx=Q.n[v*3]/127,ny=Q.n[v*3+1]/127,nz=Q.n[v*3+2]/127;
           x+=nx*ff;y=Math.max(.002,y+ny*ff);z+=nz*ff;if(o.cab===2){const h=ss(yN+.06,yN+.16,y);y+=.016*h;z-=.016*h;}
+          /* o pano acompanha o tronco: acima do cinto sobra um dedo, não um palmo */
+if(o.perna===1&&!sp.kid&&z<0)z+=.022*ss(yL-.32,yL-.20,y);/* o fundilho recolhe debaixo da saia */
+          if(o.perna===1&&y>yL-.03&&!sp.kid){const E=torsoAt(y),an=Math.atan2(x/E.rx,(z-E.z)/E.rz),rb=Math.hypot(Math.sin(an)*E.rx,Math.cos(an)*E.rz)*chestF(an,y)+.006,h=Math.hypot(x,z-E.z),k=h>rb?mix(1,(rb+(h-rb)*.15)/h,ss(yL-.03,yL+.06,y)):1;x*=k;z=E.z+(z-E.z)*k;}
+          if(!o.cab&&!o.perna&&a<.5&&y<yS+.02&&(y>yL-.34||cinge)){const E=torsoAt(Math.max(y,yL-.02)),an=Math.atan2(x/E.rx,(z-E.z)/E.rz),f=chestF(an,Math.max(y,yL-.02)),rb=Math.hypot(Math.sin(an)*E.rx,Math.cos(an)*E.rz)*f,e=Math.hypot(x,z-E.z)-rb,fo=.016+ff;
+            if(e<.030&&y>yL-.34&&y<yW&&z<E.z+.02){/* a nádega não fura a saia */const k=(rb+mix(e,.030,ss(yL-.34,yL-.22,y)*(1-ss(yW-.06,yW,y))*ss(.02,-.03,z-E.z)))/(rb+e);x*=k;z=E.z+(z-E.z)*k;}
+            else if(e>fo&&(y>yW-.10||cinge)){const k=(rb+fo+(e-fo)*mix(1,cinge===1?(z<E.z&&y<yH+.06?.75:.18):cinge?.28:.42,(1-a*2)*(cinge===1?1:ss(yW-(cinge?.24:.10),yW+(cinge?-.06:.02),y))*(1-ss(yS-.10,yS+.02,y))))/(rb+e);x*=k;z=E.z+(z-E.z)*k;}}
           if(o.fina&&y<.46){const f=1-.40*ss(.46,.35,y),c=(x<0?-1:1)*lx;x=c+(x-c)*f;z=-.012+(z+.012)*f;}/* a calça entra no cano */
           if(o.larga&&y>.50){const f=1-.24*ss(.50,.70,y);x*=f;z=-.01+(z+.01)*f;}/* o pano largo recolhe sob a túnica */
           if(o.longa&&y<yH+.02){const d=yH+.02-y;y-=d*(o.longa-1);x*=1+d*.35;z*=1+d*.35;}
@@ -70145,12 +70306,12 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
           const zo=Q.z[v],cv=clamp(1-(Q.c[v]-128)/128*.55,.55,1.18),mud=o.lama?mix(1-o.lama*2.2,1,ss(0,.42,y)):1,k=cv*mud*(.90+.16*fbm(x*7+3,y*6+z*7,3)),cc=zo&&o.z&&o.z[zo]||cor,Sv=o.zs&&o.zs[zo]?o.zs[zo]:zo===2&&o.z&&o.z[2]?S_.couro:zo===4?S_.pelo:S;
           let w;if(o.perna===2){const l=ss(.10,.17,y);w=[[x<0?B.ankleL:B.ankleR,1-l],[x<0?B.kneeL:B.kneeR,l]];}else if(o.perna){const l=ss(-.03,.03,x);w=l>.98||l<.02||y<yL-.16?legW(x<0?-1:1,y):[...legW(1,y).map(e=>[e[0],e[1]*l]),...legW(-1,y).map(e=>[e[0],e[1]*(1-l)])];}
           else if(o.cab){const h=o.cab===1?1:ss(yN-.05,yN+.09,y);w=[[B.head,h],[B.torso,(1-h)*(1-a)],[s<0?B.armL:B.armR,(1-h)*a]];}
-          else{let t=y<yH?wSkirt(x,y):wTor(y);if(o.curta&&y<yH){const h=ss(yH+.02,yH-.20,y)*.97,l=ss(-.09,.09,x);t=[[B.hips,1-h],[B.legR,h*l],[B.legL,h*(1-l)]];}else if(y<yH&&!o.perna){/* saia comprida: passa de uma perna à outra na largura toda. Estreita, a passagem enrugava o pano ao andar */const l=Math.max(0,Math.min(1,.5+x/.32)),h=t[1][1]+t[2][1],q=y<yK?.84*ss(yK+.05,yA+.12,y):0;t=[t[0],[B.legR,h*(1-q)*l],[B.legL,h*(1-q)*(1-l)],[B.kneeR,h*q*l],[B.kneeL,h*q*(1-l)]];}else if(y<yK){const q=.84*ss(yK+.05,yA+.12,y),lk=ss(-.07,.07,x),tk=(t[1][1]+t[2][1])*q;t=[t[0],[t[1][0],t[1][1]*(1-q)],[t[2][0],t[2][1]*(1-q)],[B.kneeR,tk*lk],[B.kneeL,tk*(1-lk)]];/* a barra segue a canela: sentado, ela não fura mais a saia */}w=a>.02?[...t.map(e=>[e[0],e[1]*(1-a)]),...armW(s,y).map(e=>[e[0],e[1]*a])]:t;}
+          else{let t=y<yH?wSkirt(x,y):wTor(y);if(o.curta&&y<yH){const h=ss(yH+.02,yH-.20,y)*.97,l=ss(-.09,.09,x);t=[[B.hips,1-h],[B.legR,h*l],[B.legL,h*(1-l)]];}else if(y<yH&&!o.perna){/* saia comprida: passa de uma perna à outra na largura toda. Estreita, a passagem enrugava o pano ao andar */const l=Math.max(0,Math.min(1,.5+x/.32)),h=t[1][1]+t[2][1],q=y<yK?.84*ss(yK+.05,yA+.12,y):0;t=[t[0],[B.legR,h*(1-q)*l],[B.legL,h*(1-q)*(1-l)],[B.kneeR,h*q*l],[B.kneeL,h*q*(1-l)]];}else if(y<yK){const q=.84*ss(yK+.05,yA+.12,y),lk=ss(-.07,.07,x),tk=(t[1][1]+t[2][1])*q;t=[t[0],[t[1][0],t[1][1]*(1-q)],[t[2][0],t[2][1]*(1-q)],[B.kneeR,tk*lk],[B.kneeL,tk*(1-lk)]];/* a barra segue a canela: sentado, ela não fura mais a saia */}w=a>.02?[...t.map(e=>[e[0],e[1]*(1-a)]),...armW(s,y).map(e=>[e[0],e[1]*a])]:t;if(a>.02&&a<.98&&!sp.kid){/* passagem curta: o pano da axila não abre como asa */const q=ss(.18,.80,a);w=[...t.map(e=>[e[0],e[1]*(1-q)]),...armW(s,y).map(e=>[e[0],e[1]*q])];}}
           if(w.length>4){/* o motor aceita quatro ossos: tira o quinto de todos, sem degrau, senão o pano enruga */const m=new Map();for(const[q,k]of w)m.set(q,(m.get(q)||0)+k);w=[...m].sort((p,q)=>q[1]-p[1]);if(w.length>4){const c=w[4][1];w=w.slice(0,4).map(e=>[e[0],e[1]-c]);if(w[0][1]<1e-4)w[0][1]=1;}}
           const sl=o.sal?o.sal*ss(y0+.30,y0+.04,y+.16*(fbm(x*9+rs,y*5+z*9,3)-.5)):0;q=b.v(x,y,z,Q.uv[v*2]*Q.uk,Q.uv[v*2+1]*Q.uk,sl>.01?lerpC(mul(cc,k),[.30,.295,.27],sl):mul(cc,k),Sv,w);if(o.remendo&&!zo){b.ft[q*2]=Q.uv[v*2]*Q.uk*.60+rs;b.ft[q*2+1]=Q.uv[v*2+1]*Q.uk*.60+60;}if(Sv[2]===.25){/* matelassê: o gomo corre em volta do tronco ou do braço */b.ft[q*2]=a>.5?x-s*ax:x;b.ft[q*2+1]=(a>.5?20:0)+z;}if(!o.perna&&!o.cab&&y<yH)b.s[q*4+3]=-.0005-.0185*ss(yH,Math.max(yK-.25,.12),y);/* quanto o pano balança: nada no cinto, tudo na barra */b.nf.push([q,nx,ny,nz]);M.set(v,q);}b.i.push(q);}};
     /* ---- pernas e botas: sempre ---- */
     const heavyLeg=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada'].includes(A);
-    if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste(t.bufante?'bufante':'calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3,sal:t.sal*.8,remendo:t.remendo,acima:t.pele?.24:0,fina:t.pele,larga:t.bufante});
+    if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste(t.bufante?'bufante':'calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3,sal:t.sal*.8,remendo:t.remendo,acima:t.pele||AR_&&AR_.greva?.24:0,fina:t.pele||AR_&&AR_.greva||sp.pecas&&sp.pecas.pes,larga:t.bufante});
       if(t.sand){for(const s of[-1,1])foot(s,skin,S_.pele,{});if(t.sand!==2)veste('sandalia',C_.couro,S_.couro,{perna:2});}else if(t.pele)veste('botaPele',mul(C_.couro,.5),S_.couro,{perna:1,lama:t.lama,fora:saia?0:.005,abaixo:saia?.2:0,z:{4:t.cano||[.150,.115,.080]},zs:t.cano?{4:S_.couro}:null});else veste('bota',t.botaAco?C_.aco:t.couro||C_.couro,t.botaAco?S_.aco:S_.couro,{perna:1,lama:t.lama});
       /* debaixo da saia só havia o pé: correndo ou de joelhos ele aparecia solto. A canela vai até perto do joelho */if(saia&&sp.lo<2){const n0=b.n;for(const s of[-1,1])legT(s,yK-.07,yA+(t.sand?.02:.05),t.sand?-.006:-.011,t.sand?skin:t.meia||mul(C_.linho,.30),t.sand?S_.pele:S_.pano,{n:5,flare:0,wr:0});for(let q=n0;q<b.n;q++)b.ft[q*2]=-9;}}
     else for(const s of[-1,1]){legT(s,yL+0.05,CH_&&sp.bare?yA+0.17:yA+0.03,heavyLeg?0.006:0.014,sp.trouser||c2,S_.pano,{n:15,flare:0,wr:heavyLeg?0.015:0.05});
@@ -70159,7 +70320,8 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
         if(!heavyLeg&&!sp.bare)for(let i=0;i<3;i++)legT(s,yA+0.085+i*0.07,yA+0.070+i*0.07,0.027,C_.couro,S_.couro,{n:2,wr:0,mud:0.4});}}
     /* ---- tronco e braços ---- */
     const glove=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada','malha'].includes(A);
-    for(const s of[-1,1]){hand(s,glove?(A==='malha'?C_.couro:C_.acoE):TJ&&TJ.luva?C_.couroE:skin,glove?(A==='malha'?S_.couro:S_.ferro):TJ&&TJ.luva?S_.couro:S_.pele);
+    const LV=sp.pecas&&sp.pecas.maos,lvC=LV==='ferro'?C_.acoE:LV==='la'?mul(C_.linho,.55):C_.couroE,lvS=LV==='ferro'?S_.ferro:LV==='la'?S_.la:S_.couro;/* a luva da casa Luvas veste a mão inteira, dedo por dedo; antes só havia o punho dela */
+    for(const s of[-1,1]){hand(s,glove?(A==='malha'?C_.couro:C_.acoE):LV?lvC:TJ&&TJ.luva?C_.couroE:skin,glove?(A==='malha'?S_.couro:S_.ferro):LV?lvS:TJ&&TJ.luva?S_.couro:S_.pele);
       if(TJ){if(TJ.corpo!=='tunica'){const n0=b.n;sleeve(s,yE+0.19,yWr+0.015,0.004,TJ.corpo==='habito'?TJ.cor:TJ.camisa||mul(C_.linho,1.25),S_.pano,{n:12,wr:0.03,flare:0.002});for(let q=n0;q<b.n;q++)if(b.p[q*3+1]>yE-.05)b.ft[q*2]=-9;}}/* a camisa cobre o antebraço dentro da manga larga; do cotovelo para cima, o vestido ganha dela */
       else if(!sp.rolled)sleeve(s,yS+0.10,yWr+0.02,A?0.008:0.018,c1,S_.pano,{n:14,wr:A?0.02:0.055,flare:sp.wideSleeve?0.05:0.004});
       else{if(!CH_)sleeve(s,yE+0.03,yWr-(hu?0.022:-0.01),0.0,skin,S_.pele,{n:10,wr:0});sleeve(s,yS+0.10,yE-0.03,0.020,c1,S_.pano,{n:10,wr:0.06});sleeve(s,yE+0.015,yE-0.05,0.030,mul(c1,0.8),S_.pano,{n:4,wr:0.12});}}
@@ -70231,9 +70393,9 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
         const S=T.map((_,j)=>{let a=0,f=-9,c=9;for(let q=Math.max(0,j-1);q<=Math.min(N-1,j+1);q++){a=Math.max(a,T[q][0]);f=Math.max(f,T[q][1]);c=Math.min(c,T[q][2]);}return[a,(f-c)/2,(f+c)/2];}),K_=S.map(()=>1);
         for(const[j,x,z]of L){const t=S[j];K_[j]=Math.max(K_[j],Math.min(1.14,Math.hypot(x/t[0],(z-t[2])/t[1])));}
         const Z=S.map((_,j)=>{const o=[0,0,0];let n=0;for(let q=Math.max(0,j-2);q<=Math.min(N-1,j+2);q++){n++;o[0]+=S[q][0]*K_[q];o[1]+=S[q][1]*K_[q];o[2]+=S[q][2];}return o.map(v=>v/n);});
-        return y=>{const f=clamp((y-y0)/D,0,N-1.001),i=Math.floor(f),q=f-i;return{x:x0,rx:mix(Z[i][0],Z[i+1][0],q),rz:mix(Z[i][1],Z[i+1][1],q),z:mix(Z[i][2],Z[i+1][2],q)};};};
+        return y=>{const f=clamp((y-y0)/D,0,N-1.001),i=Math.floor(f),q=f-i,rx=mix(Z[i][0],Z[i+1][0],q);return{x:x0,rx:cl?rx:mix(rx,Math.min(rx,ax*.84),ss(yW,yT,y)),rz:mix(Z[i][1],Z[i+1][1],q),z:mix(Z[i][2],Z[i+1][2],q)};};};
       if(AR_&&AR_.greva)for(let i=0;i<b.n;i++)if(CL[i]===3||CL[i]===4){const y=P0[i*3+1],q=mix(1,.84,ss(yA+.02,yA+.08,y)*(1-ss(yK-.04,yK+.06,y))),c=CL[i]===3?-lx:lx;P0[i*3]=c+(P0[i*3]-c)*q;P0[i*3+2]*=q;}/* a perna recolhe dentro da greva */
-      const M_={yH,yW,yT,yS,yN,yHd,yL,yK,yA,yE,yWr,ax,lx,hc,RX,RY,RZ,olhoY:yHd+hu.olho[1]*hk,olhoX:hu.olho[0]*hx,B,wT,wTor,armW,legW,T:perfil(0,0,yK,yS+.08,ax-.02),br:[perfil(1,-ax,yWr-.02,yS+.06),perfil(2,ax,yWr-.02,yS+.06)],pn:[perfil(3,-lx,yA,yL-.12),perfil(4,lx,yA,yL-.12)]};
+      const M_={yH,yW,yT,yS,yN,yHd,yL,yK,yA,yE,yWr,ax,lx,hc,RX,RY,RZ,olhoY:yHd+hu.olho[1]*hk,olhoX:hu.olho[0]*hx,B,wT,wTor,armW,legW,T:perfil(0,0,yK,yS+.08,ax-.02),br:[perfil(1,-ax,yWr-.02,yS+.06),perfil(2,ax,yWr-.02,yS+.06)],pn:[perfil(3,-lx,yA+.045,yL-.12),perfil(4,lx,yA+.045,yL-.12)]};
       /* o pano que está debaixo da chapa encolhe para dentro dela */
       if(AR_&&AR_.aperta){const y0=AR_.aperta===2?yH-.17:yW+.01;for(let i=0;i<b.n;i++){if(CL[i]===9||CL[i]>2)continue;const y=P0[i*3+1];if(y<y0-.02||y>yS+.05)continue;const E=M_.T(y),x=P0[i*3],z=P0[i*3+2]-E.z,t=Math.atan2(x/E.rx,z/E.rz),h=Math.hypot(x/E.rx,z/E.rz);if(h<.97||Math.abs(x)>ax-.035&&CL[i]||y>V8.topoChapa(t,yS)+.012)continue;const q=.97/h;P0[i*3]=x*q;P0[i*3+2]=E.z+z*q;}}
       if(!sp.cheia)CH0=V8.batechapa(AR_,M_,sp);
@@ -70242,7 +70404,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
         for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i)-M_.T(y).z,j=Math.floor((y-Y0)/DY);if(j<0||j>=NY||y>yS+.04||Math.abs(x)>ax-.01||z>.03)continue;const g=ang(x,z)+j*NA;G[g]=Math.max(G[g],Math.hypot(x,z));}
         const H=new Float32Array(NA*NY);for(let j=NY-1;j>=0;j--)for(let a=0;a<NA;a++){let m=j<NY-1?H[a+(j+1)*NA]:0;for(let v=-2;v<=2;v++)for(let u=-1;u<=1;u++){const jj=j+v;if(jj>=0&&jj<NY)m=Math.max(m,G[(a+u+NA)%NA+jj*NA]);}H[a+j*NA]=m;}
         for(const[i0,i1]of CAPA)for(let i=i0;i<i1;i++){const y=P0[i*3+1],c=M_.T(y).z,x=P0[i*3],z=P0[i*3+2]-c,h=Math.hypot(x,z),j=clamp(Math.floor((y-Y0)/DY),0,NY-1),f=H[ang(x,z)+j*NA];if(f&&h<f+.014){const k=(f+.014)/h;P0[i*3]=x*k;P0[i*3+2]=c+z*k;}}}}
-    const gB=b.build();gB.userData.chapa=CH0;return gB;};
+    V8.esq72.reparte(b,V8.esq72.ossoDe(m,hu,wd).medidas);const gB=b.build();gB.userData.chapa=CH0;return gB;};
 
   /* ---- vestir um rig antigo com o corpo novo ---- */
   const reg=[];V8.bodies=reg;
@@ -70254,14 +70416,13 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
     if(!k.body)strip(k,keep);reprop(k,J,m,sp.wide);
     const pose=[];const bones=bonesOf(k,J);for(const b of bones){pose.push([b,b.rotation.clone(),b.position.clone(),b.scale.clone()]);b.rotation.set(0,0,0);b.scale.setScalar(1);}
     k.hips.position.set(0,m.hips,0);k.torso.position.y=m.torso;
-    /* inversas no espaço da raiz */
-    const inv=[];const world=new Map();const mat=b=>{if(world.has(b))return world.get(b);b.updateMatrix();const p=b.parent===k.g?b.matrix.clone():mat(b.parent).clone().multiply(b.matrix);world.set(b,p);return p;};
-    for(const b of bones)inv.push(mat(b).clone().invert());
+    /* os 17 de comando viram 72 de pele (39d-esqueleto) */
+    const{r,inv}=V8.esq72.prende(bones,k.g,k,m,sp.hum,sp.wide);
     const geo=V8.buildBody(m,sp);
     if(k.body){k.body.geometry.dispose();k.body.geometry=geo;}
     else{const mesh=new T3.SkinnedMesh(geo,V8.bodyMat());mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=true;mesh.boundingSphere=geo.boundingSphere.clone();
-      mesh.userData.corpo=true;k.g.add(mesh);k.body=mesh;mesh.bind(new T3.Skeleton(bones,inv),new T3.Matrix4());reg.push(k);if(k===P)V8.corpoPre(mesh);}
-    k.body.skeleton.boneInverses=inv;
+      mesh.userData.corpo=true;k.g.add(mesh);k.body=mesh;mesh.bind(V8.esq72.esqueleto(r,inv),new T3.Matrix4());reg.push(k);if(k===P)V8.corpoPre(mesh);}
+    {const s=k.body.skeleton;s.boneInverses=inv;s.bones=r.B;s.r=r;s.frame=-1;}
     if(k.chapa){k.g.remove(k.chapa);k.chapa.geometry.dispose();k.chapa=null;}
     if(geo.userData.chapa){const c=k.chapa=new T3.SkinnedMesh(geo.userData.chapa,k===P?V8.chapaDele:V8.chapaM);c.castShadow=!!sp.player;c.receiveShadow=true;c.userData.keep=c.userData.corpo=true;c.boundingSphere=geo.boundingSphere.clone();k.g.add(c);c.bind(k.body.skeleton,new T3.Matrix4());}
     for(const [b,ro,po,sc] of pose){b.rotation.copy(ro);}
@@ -70360,7 +70521,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
   /* cópia para o retrato do inventário: religa a malha aos ossos da cópia */
   P.g.clone=function(){const src=[],dst=[];const inner=new T3.Group();const copy=(a,b)=>{src.push(a);dst.push(b);for(const ch of a.children){if(ch.isLight||ch.userData.pre)continue;let n;
         if(ch.isSkinnedMesh){n=new T3.SkinnedMesh(ch.geometry,ch.material);n.userData.re=ch;n.frustumCulled=false;}else n=ch.clone(false);b.add(n);copy(ch,n);}};
-    copy(P.g,inner);inner.traverse(o=>{if(o.isSkinnedMesh){const s=o.userData.re.skeleton;o.bind(new T3.Skeleton(s.bones.map(q=>dst[src.indexOf(q)]),s.boneInverses.map(q=>q.clone())),new T3.Matrix4());o.userData={};}});
+    copy(P.g,inner);inner.traverse(o=>{if(o.isSkinnedMesh){const s=o.userData.re.skeleton;const r=s.r,B=r.B.map((q,i)=>q.deduzido?{matrixWorld:new T3.Matrix4(),deduzido:q.deduzido}:dst[src.indexOf(q)]);o.bind(V8.esq72.esqueleto({c:r.c.map(q=>dst[src.indexOf(q)]),raiz:inner,k:r.k,B,p:r.p},s.boneInverses.map(q=>q.clone())),new T3.Matrix4());o.userData={};}});
     for(const [n,x,z] of[['armL',0,-0.14],['armR',0,0.14]]){const q=dst[src.indexOf(P[n])];q.rotation.set(x,0,z);}
     for(const q of[P.legL,P.legR,P.J.kneeL,P.J.kneeR,P.J.ankleL,P.J.ankleR,P.hips,P.waist,P.torso])dst[src.indexOf(q)].rotation.set(0,0,0);dst[src.indexOf(P.hips)].position.y=P.m8.hips;
     /* com a câmera colada, o corpo vivo encolhe a cabeça e some para não tapar a vista: o retrato nunca herda isso */
@@ -71643,7 +71804,7 @@ return{FICHA,prontos,carrega};
   V8.ritmo=()=>Math.hypot(player.vel.x,player.vel.z)*(player.fatorV||1);
   /* só o jogador manda ag (agachado, 0..1), eu (corrida com peso) e livre (mão direita sem arma): nos outros corpos, nada muda */
   V8.gait=function(k,o,dt){ // o:{vx,vz,yaw,zone,atk,roll,hurt,block,weight,air,ag,eu,livre,cansa}
-    const ag=o.ag||0,eu=o.eu?1-ag:0;
+    const ag=o.ag||0,eu=o.eu?1-ag:0,E=V8.postura(k,o,dt);
     const mi=k===P&&V8.espelho?-1:1;/* o corpo do jogador é desenhado no espelho (89zzq): o lado e a curva entram trocados */const J=k.J,m=k.m8,g=k.g,S=k.gs||(k.gs={ph:Math.random(),v:0,dx:0,dz:1,lean:0,yaw:o.yaw,t:Math.random()*9,by:0,turn:0,sit:0});
     const sc=g.scale.y||1,sp=Math.hypot(o.vx,o.vz)/sc,e=1-Math.exp(-dt*10);
     S.v+=(sp-S.v)*e;S.t+=dt;if(k.ex&&k.ex.uAnd)k.ex.uAnd.value+=(S.v-k.ex.uAnd.value)*(1-Math.exp(-dt*5));/* o pano chega atrasado */const v=S.v,/* cr: 0 no passo ligeiro, 1 na corrida de verdade; er: tudo que é só do jogador correndo */cr=(S.cr=(S.cr||0)+clamp((o.corre?1:0)-(S.cr||0),-dt/.38,dt/.30))*ss(4.6,6.6,v)*eu,mv=ss(0.06,0.7,v),run=ss(3.4,5.8,v),sy=Math.sin(o.yaw),cy=Math.cos(o.yaw);
@@ -71652,7 +71813,7 @@ return{FICHA,prontos,carrega};
     /* GUARDA: arma na mão é joelho dobrado, ombro do escudo à frente, passo curto. Entra depressa e sai devagar, quando a arma volta ao lugar.
        FERIDA, FRIO e FRAQUEZA pesam no mesmo corpo, por cima da guarda ou do descanso */
     const chega=(n,q,a,b)=>S[n]=(S[n]||0)+clamp(q-(S[n]||0),-dt/b,dt/a),gq=ss(0,1,chega('gu',o.gu?1:0,.34,1.15)),gu=gq*(1-run)*(1-ag),fe=ss(0,1,chega('fe',o.ferido||0,.8,2.5)),fr=ss(0,1,chega('fr',o.gelo||0,1.4,1.8))*(1-gq)*(1-run),fq=chega('fq',o.fraco||0,3,3),gE=S.gE=(S.gE||0)+((o.esc?1:0)-(S.gE||0))*e;
-    const dwarf=m.hips<1,LL=-(m.knee+m.ankle),w=o.weight||0,er=eu*run,/* quem corre abre a passada em vez de picar: 3,1 passos por segundo ligeiro, 3,4 a toda */step=mix(0.50+0.185*v,mix(.62+.225*v,.66+.215*v,cr),er)*(dwarf?0.66:1)*(1-0.08*w)*(1-0.24*ag)*(1-0.20*gu)*(1-0.12*fe),cad=Math.max(v/(2*step),mv*0.25);
+    const dwarf=m.hips<1,LL=-(m.knee+m.ankle),w=o.weight||0,er=eu*run,/* quem corre abre a passada em vez de picar: 3,1 passos por segundo ligeiro, 3,4 a toda */step=mix(0.50+0.185*v,mix(.62+.225*v,.66+.215*v,cr),er)*(dwarf?0.66:1)*(1-0.08*w)*(1-0.24*ag)*(1-0.20*gu)*(1-0.12*fe)*mix(E.passo,1,run*.6),/* parado e girando, o corpo troca os pés em vez de rodar como pião */gira=ss(.7,2.4,Math.abs(S.turn))*(1-mv)*(o.sal&&o.sal.ar>0?0:1),cad=Math.max(v/(2*step),mv*0.25,gira*1.25);
     S.ph=(S.ph+cad*dt)%1;const ph=S.ph,st=mix(mix(mix(0.62,0.54,ss(1.4,3,v)),mix(0.38,mix(.30,.225,cr),eu),run),0.68,ag),SL=2*step*st,
       /* o pé sai do chão e chega nele com a velocidade do chão: a curva do ar emenda com a do apoio. Antes parava no ar duas vezes por passo, e o andar parecia cortado */vm=-(1-st)/st*mix(.85,.45,run),fr0=mix(.43,mix(.46,.40,cr),run);
     const s1=Math.sin(TAU*ph),c1=Math.cos(TAU*ph),s2=Math.sin(TAU*2*ph),c2=Math.cos(TAU*2*ph);
@@ -71661,7 +71822,7 @@ return{FICHA,prontos,carrega};
     /* bacia */
     /* repouso: o peso passa de uma perna para a outra, para e volta; o peito enche mais depressa do que esvazia */
     const idle=1-mv,sh0=Math.sin(S.t*0.36+Math.sin(S.t*0.13)*1.4),shift=sh0*(1.5-0.5*sh0*sh0)*idle,bw=S.t*(1.45+w*0.35),br=Math.sin(bw+0.35*Math.sin(bw)),olha=(Math.sin(S.t*0.23)+0.5*Math.sin(S.t*0.61+1.7))*idle;
-    const crouch=mix(0.012,0.048,mv)+run*mix(0.05,mix(.012,.028,cr),eu)+(o.block?0.05:0)+(o.atk?0.05:0)+w*0.012+ag*(0.285-0.03*mv)+gu*(o.block||o.atk?0.012:0.052)+fe*(0.014+0.030*mv*Math.max(0,Math.sin(TAU*ph)))/* manca de um lado */+(o.sal?o.sal.dobra*(1-o.sal.ar):0);const sA=o.sal?o.sal.ar:0,sV=o.sal?o.sal.vy:0,sP=ss(-3.5,3,sV)/* 1 subindo, 0 caindo */,sF=o.sal?o.sal.solta:0;
+    const crouch=mix(0.012,0.048,mv)+run*mix(0.05,mix(.012,.028,cr),eu)+(o.block?0.05:0)+(o.atk?0.05:0)+w*0.012+ag*(0.285-0.03*mv)+gu*(o.block||o.atk?0.012:0.052)+E.joelho*(1-ag)+fe*(0.014+0.030*mv*Math.max(0,Math.sin(TAU*ph)))/* manca de um lado */+(o.sal?o.sal.dobra*(1-o.sal.ar):0);const sA=o.sal?o.sal.ar:0,sV=o.sal?o.sal.vy:0,sP=ss(-3.5,3,sV)/* 1 subindo, 0 caindo */,sF=o.sal?o.sal.solta:0;
     const bob=mv*(run*-0.040*Math.cos(TAU*2*ph-mix(0.9,TAU*st*.92,eu))/* mais baixo com o pé debaixo do corpo, mais alto no voo */+(1-run)*-0.020*Math.cos(TAU*2*ph-0.35)*(1+w*0.4))*(1-0.6*ag)*(1+0.25*eu*run);
     const base=g.position.y,gx=g.position.x,gz=g.position.z;
     const foot=[0,0];const P_=[];let low=0;const dg=k===P&&!(o.sal&&o.sal.ar>.5)&&V8.degrau&&V8.degrau.w>.01?V8.degrau:null;
@@ -71670,38 +71831,40 @@ return{FICHA,prontos,carrega};
       else{const q=(p-st)/(1-st),q2=q*q,q3=q2*q,E=(-2*q3+3*q2)+vm*(q3-2*q2+q)+vm*(q3-q2);f=SL*(fr0-1+E);y=(0.105+.05*cr)*(1-ss(0,0.42,q))+Math.pow(Math.sin(Math.PI*Math.min(1,q*1.03)),1.5)*mix(0.070,0.28,run)*(1-0.30*q);pit=mix(mix(0.62,0.86+.22*cr,run),-0.26*(1-run*0.8)+.16*cr,ss(0,0.88,q))+0.16*run*Math.sin(Math.PI*ss(0,.5,q));
         /* na corrida o calcanhar sobe atrás, cedo, e o joelho vem alto na frente */if(eu*run>0){const h=er*mix(.62,1,cr);y+=h*0.20*Math.sin(Math.PI*ss(0,0.72,q))+cr*(.13*Math.sin(Math.PI*ss(0,.70,q))+.11*Math.sin(Math.PI*ss(.34,1,q)));f-=h*0.10*SL*Math.sin(Math.PI*Math.min(1,q*1.5))*(q<0.67?1:0);pit+=h*0.45*Math.sin(Math.PI*ss(0,0.7,q));}}
       /* furtivo: a ponta do pé toca antes do calcanhar, e o pé sobe reto, sem raspar */if(ag>0){pit=mix(pit,p<st?0.20*(1-ss(0,0.45,p/st))+0.42*ss(0.70,1,p/st):0.42*(1-ss(0,0.5,(p-st)/(1-st)))+0.20*ss(0.6,1,(p-st)/(1-st)),ag);}
-      f*=mv;y*=mv;pit*=mv;const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)+(o.block||o.atk?0.06:gu*0.048)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.17:0.17)*(1-mv*0.72));
+      f*=mv;y*=Math.max(mv,gira*.62);pit*=Math.max(mv,gira*.35);const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)*mix(E.larg,1,run)+(o.block||o.atk?0.06:gu*0.048)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.17:0.17)*(1-mv*0.72));
       const FX=()=>s*wd+f*S.dx,FZ=()=>f*(sA>0?mix(S.dz,Math.max(.6,S.dz),sA):S.dz)+off*(1-mv*0.5)*(1-sA);
       /* no ar: subindo, um joelho sobe e a outra perna fica para trás; caindo, as duas procuram o chão */
       if(sA>0){const b=Math.sin(S.t*11+i*2.6)*.10*sF;f=mix(f,(i?mix(.15,.30,sP)*mix(.55,1,run):-mix(.12,.34,sP)*mix(.55,1,run))+b,sA);y=mix(y,(i?mix(.09,.30,sP):mix(.05,.15,sP))+Math.abs(b)*.6,sA);pit=mix(pit,i?mix(.22,.10,sP):mix(.35,.75,sP),sA);}
-      const fx=FX(),fz=FZ();
+      let fx=FX(),fz=FZ(),tw=0;if(gira>.01){/* o pé de apoio fica onde pisou */const q=p<st?p/st-.5:.5-(p-st)/(1-st);tw=-clamp(S.turn*q*st/Math.max(cad,.3),-.42,.42)*gira;const c=Math.cos(tw),n=Math.sin(tw),x=fx*c+fz*n;fz=-fx*n+fz*c;fx=x;}
       const wx=gx+(fx*mi*cy+fz*sy)*sc,wz=gz+(-fx*mi*sy+fz*cy)*sc;let gr=sA>.5?0:o.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(gx,gz)-(k===P&&V8.degrau?V8.degrau.off:0))/sc,-0.35,0.45):0;
       let sl=sA>.5?0:o.zone==='vila'?clamp(Math.atan2(pisoH(wx+sy*0.22,wz+cy*0.22)-pisoH(wx-sy*0.22,wz-cy*0.22),0.44),-0.5,0.5):0;
       /* escada (89zzp1): o pé pousa no degrau e fica nele; no ar, vai do que deixou ao que vai pisar */
       if(dg){const f1=SL*fr0*mv,ax=s*wd+f1*S.dx,az=f1*S.dz+off*(1-mv*0.5),ap=p<st,qv=ap?p/st:(p-st)/(1-st),rs=ap?0:(1-qv)*(1-st)/Math.max(cad,.2),lx=gx+(ax*mi*cy+az*sy)*sc+o.vx*rs,lz=gz+(-ax*mi*sy+az*cy)*sc+o.vz*rs,r=dg.pe(i,ap,qv,wx,wz,lx,lz,g.position.y,sc);gr=mix(gr,r[0],r[3]);y+=r[1]*r[3];pit+=r[2]*r[3];sl*=1-r[3];}
-      low=Math.min(low,gr);P_.push([fx,y+gr-m.leg[1]*0-0,fz,pit-sl*(y>0.04?0.3:1)]);}
+      low=Math.min(low,gr);P_.push([fx,y+gr-m.leg[1]*0-0,fz,pit-sl*(y>0.04?0.3:1),tw]);}
     S.by+=(low-S.by)*(1-Math.exp(-dt*12));
     const ankleH=m.hips+m.leg[1]+m.knee+m.ankle,hy=m.hips-crouch*LL+bob+S.by*0.92;
     const lean=mix(mv*(0.035+0.02*v)*S.dz+run*0.06,mix(.125,.235,cr)*S.dz,er)+w*0.03;S.lean+=(lean-S.lean)*e;
     k.hips.position.set(shift*0.046-s1*0.016*mv*(1-run),hy-(o.av?Math.abs(o.av)*.22:0),o.av||0);
-    k.hips.rotation.set(S.lean*0.35+arr*0.4+ag*0.26,-s1*0+c1*(0.10+run*0.10)*mv*S.dz,shift*0.058+s1*0.045*mv*(1-run*0.4)+clamp(S.turn*0.012*v*0.3,-0.12,0.12)+cur*0.45);
+    k.hips.rotation.set(S.lean*0.35+arr*0.4+ag*0.26,-s1*0+c1*(0.10+run*0.10)*mv*S.dz*mix(E.quad,1,run),(shift*0.058+s1*0.045*mv*(1-run*0.4))*E.quad+clamp(S.turn*0.012*v*0.3,-0.12,0.12)+cur*0.45);
     if(gu>0&&!o.atk){k.hips.rotation.y+=gu*0.24*(1-mv*0.5);k.hips.rotation.x+=gu*0.025;k.hips.position.z+=gu*0.015;}if(fe>0)k.hips.rotation.z-=fe*0.035;
     k.hips.updateMatrix();_q.copy(k.hips.quaternion).invert();
     const A=[[k.legL,J.kneeL,J.ankleL],[k.legR,J.kneeR,J.ankleR]];
     for(let i=0;i<2;i++){const t=P_[i],l=A[i];_v.set(t[0],t[1]+ankleH,t[2]).sub(k.hips.position).applyQuaternion(_q);_v.x-=(i?1:-1)*m.leg[0];_v.y-=m.leg[1];
-      leg(l[0],l[1],l[2],_v,-m.knee,-m.ankle,t[3],k.hips.rotation.x,mv*(1-sA));}
+      leg(l[0],l[1],l[2],_v,-m.knee,-m.ankle,t[3],k.hips.rotation.x,mv*(1-sA));if(t[4])l[2].rotation.y=t[4];}
     /* tronco acompanha; braço oposto à perna, com atraso */
     k.waist.rotation.set(S.lean*0.25+arr*0.3+ag*0.20,-c1*(0.07+run*0.06)*mv*S.dz,-k.hips.rotation.z*0.55);
     k.torso.position.y=m.torso+br*(0.0035+0.0055*idle)*(1+w)*(1+1.8*(o.cansa||0));
     if(!o.atk&&!o.roll&&!o.hurt){
       k.torso.rotation.set(S.lean*0.40+br*(0.012+0.016*idle)*(1-mv*0.5)*(1+1.8*(o.cansa||0))+(o.stoop||0)+arr*0.3+ag*0.26+0.16*(o.cansa||0)*idle,-c1*(0.09+run*0.10*(1+0.7*eu))*mv*S.dz*(1-0.5*ag)+olha*(0.045+0.10*ag),-k.hips.rotation.z*0.45+cur*0.35);
       /* porte: peito aberto, ombro atrás, queixo no horizonte */const po=(k.porte??(k.porte=k.spec8&&(k.spec8.player?1:k.spec8.vida?.75:0)||0))*(1-ag)*(1-fe)*(1-fq)*(1-.7*run)*(1-.6*(o.cansa||0));if(po>0){k.torso.rotation.x-=po*.060;k.waist.rotation.x-=po*.018;}
-      const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz,tj=k.spec8&&k.spec8.traje,out=0.075+w*0.06+(dwarf?0.10:0)+(tj?tj.corpo==='vestido'?0.11:tj.corpo==='habito'?0.07:0.03:0);
+      {const h=(1-.6*run)*(1-.7*ag);k.torso.rotation.x+=E.tronco*.62*h;k.waist.rotation.x+=E.tronco*.38*h;if(k.neck)k.neck.rotation.x+=(E.cabeca-E.tronco*.55)*h;/* o olhar volta ao horizonte */}
+      k.ombroAlto=clamp(E.ombro+fr*.17+fe*.05+ag*.07-(o.cansa||0)*.05+br*.012*(1+2*(o.cansa||0)),-.10,.26);
+      const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz*mix(E.braco,1,run*.7),tj=k.spec8&&k.spec8.traje,out=0.075+E.fora+w*0.06+(dwarf?0.10:0)+(tj?tj.corpo==='vestido'?0.11:tj.corpo==='habito'?0.07:0.03:0);
       if(o.cold){k.armL.rotation.set(-0.62,0.35,0.30);k.armR.rotation.set(-0.62,-0.35,-0.30);J.elbowL.rotation.set(-1.75,0,0.35);J.elbowR.rotation.set(-1.75,0,-0.35);}
       else{
-        k.armL.rotation.set(lag*sw+0.04-run*0.10+idle*(shift*0.05-br*0.018),0,-out-run*0.08-idle*(0.012+br*0.016));J.elbowL.rotation.set(-(0.20+run*1.15)-Math.max(0,-lag)*0.35*mv+br*0.01,0,0.05+run*0.18);
+        k.armL.rotation.set(lag*sw+0.04-run*0.10+idle*(shift*0.05-br*0.018),0,-out-run*0.08-idle*(0.012+br*0.016));J.elbowL.rotation.set(-(0.20+E.cotov+run*1.15)-Math.max(0,-lag)*0.35*mv+br*0.01,0,0.05+run*0.18);
         if(o.block){k.armR.rotation.set(-1.05,0.0,-0.42);J.elbowR.rotation.set(-1.25,0,0);k.armL.rotation.set(-0.95,0.25,0.12);J.elbowL.rotation.set(-1.45,0,0.35);k.torso.rotation.y=0.30;}
-        else if(!o.charge){const c=o.carry||0;k.armR.rotation.set(-lag*sw*(1-c*0.5)+0.04-run*0.10-c*0.30+idle*(-shift*0.04-br*0.018),0,out+run*0.08+idle*(0.012+br*0.016));J.elbowR.rotation.set(-(0.24+run*0.95+c*0.5)-Math.max(0,lag)*0.35*mv-br*0.01,0,-0.05-run*0.14);}
+        else if(!o.charge){const c=o.carry||0;k.armR.rotation.set(-lag*sw*(1-c*0.5)+0.04-run*0.10-c*0.30+idle*(-shift*0.04-br*0.018),0,out+run*0.08+idle*(0.012+br*0.016));J.elbowR.rotation.set(-(0.24+E.cotov+run*0.95+c*0.5)-Math.max(0,lag)*0.35*mv-br*0.01,0,-0.05-run*0.14);}
         if(o.light){k.armL.rotation.set(-1.15+lag*0.06,0,-0.22);J.elbowL.rotation.set(-0.85,0,0.10);}}
       /* corrida: cotovelo fechado, a mão sobe até o peito e o cotovelo passa atrás das costelas. Arma na mão direita encurta esse braço */
       if(eu*run>0&&!o.block&&!o.charge&&!o.cold){const h=er,am=mix(.56,1.02,cr),q=(a,x,y,z)=>a.rotation.set(mix(a.rotation.x,x,h),mix(a.rotation.y,y,h),mix(a.rotation.z,z,h)),r=o.livre?1:0.58;
@@ -71739,7 +71902,7 @@ return{FICHA,prontos,carrega};
     if(!player.dead&&player.rollT<=0){const a=ARMORS[player.armor]||{};
       const ag=ss(0,1,V8.agacha||0),lento=1-.48*ag,fora=!!(V8.arma&&V8.arma.fora);/* agachado, o corpo anda a 52% da velocidade: a passada tem de saber, ou o pé patina */
       const nec=q=>q===undefined?0:clamp((24-q)/24,0,1),usa=V8.duasMaos&&V8.duasMaos(player.weapon);
-      V8.gait(P,{gu:!fora&&player.weapon&&V8.ARMAS&&V8.ARMAS[player.weapon]&&!(V8.cena&&V8.cena.maos)&&!V8.gestoOn&&!(typeof creatorOpen!=='undefined'&&creatorOpen)&&!(V8.montado&&V8.montado()),esc:P.shield&&P.shield.visible&&!usa,ferido:clamp((.42-player.hp/player.maxHp)/.24,0,1),gelo:clamp(((player.cold||0)-48)/24,0,1),fraco:Math.max(nec(player.hunger),nec(player.thirst)),ag,eu:!0,livre:fora,corre:!!player.correndo,cansa:clamp(1-player.st/(player.maxSt*.45),0,1),air:V8.pulo>.05,sal:V8.salto,vx:player.vel.x*lento,vz:player.vel.z*lento,yaw:P.g.rotation.y,zone:player.zone,atk:player.atkT>0,hurt:player.hurtT>0,block:player.blocking&&player.atkT<=0,charge:player.charging,
+      V8.gait(P,{...V8.sente(),gu:!fora&&player.weapon&&V8.ARMAS&&V8.ARMAS[player.weapon]&&!(V8.cena&&V8.cena.maos)&&!V8.gestoOn&&!(typeof creatorOpen!=='undefined'&&creatorOpen)&&!(V8.montado&&V8.montado()),esc:P.shield&&P.shield.visible&&!usa,ferido:clamp((.42-player.hp/player.maxHp)/.24,0,1),gelo:clamp(((player.cold||0)-48)/24,0,1),fraco:Math.max(nec(player.hunger),nec(player.thirst)),ag,eu:!0,livre:fora,corre:!!player.correndo,cansa:clamp(1-player.st/(player.maxSt*.45),0,1),air:V8.pulo>.05,sal:V8.salto,vx:player.vel.x*lento,vz:player.vel.z*lento,yaw:P.g.rotation.y,zone:player.zone,atk:player.atkT>0,hurt:player.hurtT>0,block:player.blocking&&player.atkT<=0,charge:player.charging,
         weight:a.weight==='pesado'?1:a.weight==='médio'?0.5:0.1,carry:fora?0:CARRY[P.atkFamily]||0,light:handFlame.visible&&!beltTorch.visible&&!V8.tochaMao&&player.atkT<=0,av:V8.avanco?V8.avanco():0},dt);}
     V8.tickBeasts(dt);V8.tickShield();const cold=weather.cur.rainAmt>0.25&&player.zone==='vila';
     for(const k of V8.bodies){if(k===P)continue;const g=k.g,o=own.get(k)||k.owner||{};if(o.dead||!g.parent)continue;
@@ -71751,6 +71914,30 @@ return{FICHA,prontos,carrega};
   };
   const _r=renderer.render.bind(renderer);let lt=performance.now();
   renderer.render=function(s,c){if(s===scene){const n=performance.now();V8.poseAll((n-lt)/1000);lt=n;V8.tickShadow();/* o three marca o esqueleto como feito ao desenhar a sombra; no quadro sem sombra ele reaproveitava o do quadro anterior, e o corpo ficava atrás da espada e do escudo */if(!V8.esqueletoVelho)renderer.info.render.frame++;}_r(s,c);};
+}
+</script>
+<script type="text/plain" data-p="51-postura">/* ---------- POSTURA (pedido de Felipe, 01/01/2027) ----------
+   Ninguém para igual. A passada (50-andar) é uma só; aqui se diz como cada pessoa a veste: povo, sexo, idade e ofício
+   mudam pouco e sempre; carga, doença, chuva e quase morte mudam mais e passam devagar.
+   Ângulos em radianos, comprimentos em fração da perna. Tudo soma ou multiplica sobre o passo comum, nada troca a passada.
+   passo: comprimento · larg: distância entre os pés · quad: balanço da bacia · braco: amplitude do braço · fora: braço longe do corpo
+   tronco, cabeca: curvar (+ é para a frente) · joelho: quanto fica dobrado · cotov: cotovelo dobrado · ombro: ombro alto */
+{
+  const {clamp,ss}=V8,M=['passo','larg','quad','braco'],S=['fora','tronco','cabeca','joelho','cotov','ombro'],
+  POVO={alder:{tronco:.025,passo:.98,ombro:.02},aure:{tronco:-.030,larg:.96,fora:-.008,cabeca:-.02},hrafir:{larg:1.08,fora:.020,braco:1.06},rugl:{larg:1.08,tronco:.035,joelho:.008,passo:.96,fora:.015},ukhur:{tronco:-.020,passo:1.04,quad:1.08,cabeca:-.02}},
+  OFICIO={cavaleiro:{tronco:-.025,larg:1.05,ombro:-.02},guerreiro:{larg:1.08,fora:.022,braco:1.05},cacador:{joelho:.008,tronco:.020,braco:.92},ladrao:{tronco:.050,joelho:.016,larg:.94,cabeca:-.05,cotov:.08},penitente:{tronco:.070,cabeca:.07,passo:.94,braco:.85},coveiro:{tronco:.060,ombro:.05,fora:.015},druida:{tronco:.015,quad:1.08,cotov:.05},bruxo:{tronco:.045,cabeca:.04,braco:.85,cotov:.10},bardo:{tronco:-.025,quad:1.12,braco:1.12}},
+  MULHER={quad:1.28,larg:.90,fora:-.012,cotov:.05,passo:.98},VELHO={tronco:.110,cabeca:-.05,joelho:.020,passo:.86,braco:.80,larg:1.06,ombro:.04},
+  ESTADO={peso:{tronco:.085,joelho:.014,larg:1.07,braco:.80,ombro:-.05,cabeca:-.04},doente:{tronco:.075,cabeca:.09,passo:.90,braco:.75,ombro:.05},molhado:{ombro:.09,fora:-.030,cotov:.14,cabeca:.05},morre:{tronco:.150,cabeca:.12,joelho:.034,passo:.78,larg:1.12,braco:.60}};
+  const novo=()=>({passo:1,larg:1,quad:1,braco:1,fora:0,tronco:0,cabeca:0,joelho:0,cotov:0,ombro:0}),poe=(E,q,k=1)=>{if(q&&k>0)for(const n in q)if(M.includes(n))E[n]*=1+(q[n]-1)*k;else E[n]+=q[n]*k;return E;};
+  const base=k=>{const s=k.spec8||{},E=novo();if(s.kid||s.deadSkin||s.dwarf)return E;poe(E,POVO[s.povo||s.terra&&s.terra.povo||s.traje&&s.traje.povo]);if(s.fem)poe(E,MULHER);poe(E,VELHO,ss(.45,1,s.old||0));if(k===P)poe(E,OFICIO[player.classe]);return E;};
+  const E=novo();
+  V8.postura=(k,o,dt)=>{const c=k===P?player.classe:0;let b=k.est;if(!b||b.s!==k.spec8||b.c!==c)b=k.est={s:k.spec8,c,E:base(k),q:b?b.q:{}};
+    for(const n of M)E[n]=b.E[n];for(const n of S)E[n]=b.E[n];
+    for(const n in ESTADO){const a=o[n]||0;if(!a&&!b.q[n])continue;const v=b.q[n]=(b.q[n]||0)+clamp(a-(b.q[n]||0),-dt/2.2,dt/1.1);poe(E,ESTADO[n],v);}
+    return E;};
+  V8.postura.tabela={POVO,OFICIO,MULHER,VELHO,ESTADO};
+  /* o que o corpo do jogador sente agora, de 0 a 1 */
+  V8.sente=()=>({peso:V8.peso&&V8.peso.agora?clamp(V8.peso.agora().W,0,1):0,doente:player.diseases&&player.diseases.length?clamp(.45+.25*player.diseases.length,0,1):0,molhado:clamp(((V8.wet||0)-.35)/.5,0,1),morre:clamp((.20-player.hp/Math.max(1,player.maxHp))/.14,0,1)});
 }
 </script>
 <script type="text/plain" data-p="52-rosto">/* ---------- V8.12 — ROSTO VIVO ----------
@@ -90427,22 +90614,70 @@ apuro:{
   V8.prog={AT,K,ef,doze,custo,vida,folego,veste,regra,falta,mult,dano,faixa,aqui,de,PERIGO,NOME,NOTA,vesteClasse,converte,limpo};
 }
 </script>
+<script type="text/plain" data-p="89m9-rostos">/* ---------- ROSTOS: as cabeças dos modelos de Felipe, com cabelo, barba e pele tingidos por máscara ----------
+   Formato, nomes e ponto do pescoço: docs/ROSTOS.md. Feitas por ferramentas/rostos/. Nada aqui mexe no corpo (39 e 40).
+   Máscara: R = fio (cabelo, sobrancelha, barba), G = quanto desse fio é barba, B = no fio, claro e escuro; na pele, quanto tinge. */
+V8.rostos=(()=>{
+  const lin=h=>{const c=new T3.Color(h);return new T3.Vector3(c.r,c.g,c.b);};
+  const malha=(buf,d)=>{const g=new T3.BufferGeometry(),n=d.v,P=new Uint16Array(buf,0,n*4),N=new Int8Array(buf,n*8,n*4),U=new Uint16Array(buf,n*12,n*2),I=new Uint16Array(buf,n*16,d.i),p=new Float32Array(n*3);
+    for(let i=0;i<n;i++)for(let k=0;k<3;k++)p[i*3+k]=d.min[k]+(d.max[k]-d.min[k])*P[i*4+k]/65535;
+    g.setAttribute('position',new T3.BufferAttribute(p,3));g.setAttribute('normal',new T3.BufferAttribute(N.slice(),4,true));g.setAttribute('uv',new T3.BufferAttribute(U,2,true));g.setIndex(new T3.BufferAttribute(I,1));g.computeBoundingSphere();g.userData={p:p.slice(),n:N.slice()};return g;};
+  /* barba aparada: os fios encolhem para o queixo; a malha não é cortada, porque embaixo da barba não existe rosto. O peso de cada ponto vem no quarto byte da normal */
+  const apara=(o,sim)=>{const g=o.geometry,P=g.attributes.position,N=g.attributes.normal,{p,n}=g.userData,Y=-.128,Z=-.035,lon=o.userData.longa,E=lon?.042:.030,T=lon?.10:.06;P.array.set(p);N.array.set(n);
+    if(sim)for(let i=0;i<P.count;i++){const b=n[i*4+3]/127;if(b<.02)continue;let x=p[i*3],y=p[i*3+1],z=p[i*3+2];const e=Math.min(1,Math.max(0,(-.07-y)/.05)),q=1-.16*e;x*=q;z=Z+(z-Z)*(1-.10*e);
+        if(y<Y){const f=Y-y;y=Y-E*(1-Math.exp(-f/E))-f*T;if(lon){const a=1-.42*(1-Math.exp(-f/.07));x*=a;z=.06+(z-.06)*a;}const k=Math.max(.2,Math.exp(-f/E)+T),v=[n[i*4],n[i*4+1]/k,n[i*4+2]],l=Math.hypot(...v)||1;for(let c=0;c<3;c++)N.array[i*4+c]=Math.round(v[c]/l*127);}
+        P.array[i*3]+=(x-P.array[i*3])*b;P.array[i*3+1]+=(y-P.array[i*3+1])*b;P.array[i*3+2]+=(z-P.array[i*3+2])*b;}
+    P.needsUpdate=N.needsUpdate=true;g.computeBoundingSphere();};
+  const foto=(src,cor)=>new Promise((ok,ruim)=>{const i=new Image();i.onload=()=>{const t=new T3.Texture(i);t.flipY=false;t.anisotropy=4;if(cor)t.colorSpace=T3.SRGBColorSpace;t.needsUpdate=true;ok(t);};i.onerror=()=>ruim(new Error('foto do rosto'));i.src=src;});
+  /* d: {buf, cor, nor, mas, dados}; devolve a malha, com a origem entre os olhos, frente em +z e medida em metros */
+  const monta=async d=>{const[map,nor,mas]=await Promise.all([foto(d.cor,1),foto(d.nor),foto(d.mas)]),D=d.dados,
+      U={uMas:{value:mas},uCab:{value:lin(0x4a3220)},uBar:{value:lin(0x4a3220)},uPele:{value:new T3.Vector3(1,1,1)}},
+      m=new T3.MeshStandardMaterial({map,normalMap:nor,normalScale:new T3.Vector2(1,-1),roughness:.62,metalness:0});
+    m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uMas;uniform vec3 uCab,uBar,uPele;float rFio;')
+      .replace('#include <map_fragment>',`#include <map_fragment>
+        {vec3 k=texture2D(uMas,vMapUv).rgb;rFio=smoothstep(.06,.94,k.r);float l=pow(k.b*2.,1.667);
+         vec3 fio=mix(uCab,uBar,smoothstep(.15,.85,k.g))*l;fio=mix(fio,vec3(dot(fio,vec3(.3,.6,.1))),.18*smoothstep(1.2,2.6,l));
+         diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(1.),uPele,smoothstep(.08,.42,k.b)),fio,rFio);}`)
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.5,rFio);');};
+    m.customProgramCacheKey=()=>'rosto';
+    const o=new T3.Mesh(malha(d.buf,D),m);o.name='rosto';o.userData={pescoco:D.pescoco,U,longa:D.min[1]<-.23&&!!D.barba};return o;};
+  const tinge=(o,cab,bar,pele)=>{const U=o.userData.U;U.uCab.value.copy(lin(cab));U.uBar.value.copy(lin(bar));
+    const p=lin(pele),D=o.userData.pele;if(D)U.uPele.value.set(p.x/D[0],p.y/D[1],p.z/D[2]);};
+  const solta=o=>{if(!o)return;if(o.parent)o.parent.remove(o);o.geometry.dispose();o.material.map.dispose();o.material.normalMap.dispose();o.userData.U.uMas.value.dispose();o.material.dispose();};
+  const pronto=async d=>{const o=await monta(d);o.userData.pele=d.dados.pele.map(v=>v*1.55);return o;};
+  /* um pacote por cabeça; só a que se olha fica na memória */
+  const carrega=async n=>{const p=await __pacote('rosto-'+n),t=atob(p[n]),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);
+    return pronto({buf:b.buffer,cor:p[n+'-cor'],nor:p[n+'-nor'],mas:p[n+'-mas'],dados:p.dados});};
+  return{monta:pronto,carrega,tinge,apara,solta};
+})();
+</script>
 <script type="text/plain" data-p="89ma-criacao">/* ---------- CRIAÇÃO DE PERSONAGEM: POVO, OFÍCIO E ROSTO (prévia aprovada por Felipe em 01/01/2027) ----------
    Uma decisão por tela. No povo e no ofício as figuras são pintura em camadas (pacote 'criacao'), que andam devagar com o
-   mouse; só no rosto existe corpo vivo, o próprio P.g numa cena pequena. ← → escolhe, Enter segue, Esc volta.
+   mouse; no rosto aparece a cabeça dos modelos de Felipe (V8.rostos,
+   pacotes 'rosto-*'); em Altura e Porte se vê o corpo vivo, o próprio P.g, com a cabeça escolhida posta no pescoço só nesta vista, até o esqueleto novo receber a cabeça. ← → escolhe, Enter segue, Esc volta.
    O povo muda roupa e aparência, sem bônus. O jogo guardado só é trocado em "Começar": desistir não apaga nada.
    Medidas em 1440×900, escaladas por --b-escala. */
 {
   const $=id=>document.getElementById(id),hyp=Math.hypot;
   const SK=[0xd09c77,0xc39a7c,0xb88a6a,0xa97c5e,0x8a6148,0x6d4a36];/* a ordem de 40-corpo é outra: guardo o índice dela */
   const SKI=[3,0,5,1,2,4];
-  const HC=[0x17120e,0x2a1d14,0x4a3220,0x6b4a2c,0x7a3f22,0x8b8378];
+  const HC=[0x17120e,0x2a1d14,0x4a3220,0x6b4a2c,0x7a3f22,0xa98a58,0x8b8378,0xcfc8b8];
   for(const o of CREATOR_OPTS){if(o[0]==='skin')o[2]=SK;if(o[0]==='hairColor')o[2]=HC;}
   const perto=(v,L)=>{if(L.includes(v))return v;const c=new T3.Color(v);let b=L[0],bd=9;for(const q of L){const d=c.clone().sub(new T3.Color(q));const s=hyp(d.r,d.g,d.b);if(s<bd){bd=s;b=q;}}return b;};
   const ap=player.appearance;ap.skin=perto(ap.skin,SK);ap.hairColor=perto(ap.hairColor,HC);
+  /* ---- rostos: nome de quem escolhe e, para o corpo de hoje, o cabelo e a barba mais parecidos ---- */
+  const ROSTOS={
+    h1:['Desgrenhado','picado','cheia'],h2:['Coque alto','coque','cheia'],h3:['Entradas','curto','longa'],h4:['Careca','careca','longa'],
+    r1:['Cabelo solto','longo'],r2:['Preso atrás','rabo'],r3:['Trança fina','tranca'],r4:['Cachos e trança','tranca'],r5:['Solto de lado','longo'],r6:['Mecha comprida','longo'],r7:['Com gola','rabo'],r8:['Meia cabeça raspada','tranca'],
+    l1:['Mechas no rosto','rabo'],l2:['Trança grossa','tranca'],l4:['Lados raspados','viking']};
+  const doSexo=f=>Object.keys(ROSTOS).filter(k=>(k[0]!=='h')===f),PADRAO={alder:['h1','r2'],aure:['h2','r1'],hrafir:['h4','l2'],rugl:['h3','r4'],ukhur:['h1','r3']};
+  const acerta=a=>{const f=a.sex==='feminino';if(!ROSTOS[a.rosto]||(a.rosto[0]!=='h')!==f)a.rosto=(PADRAO[a.povo]||PADRAO.alder)[f?1:0];
+    if(a.corte!=='aparada')a.corte='inteira';if(!HC.includes(a.beardColor))a.beardColor=perto(a.hairColor,HC);
+    const R=ROSTOS[a.rosto];a.hair=R[1];a.beard=f?'nenhuma':a.corte==='aparada'?'curta':R[2];a.face='sereno';a.scar='nenhuma';return a;};
+  V8.rostoDe=a=>({rosto:ROSTOS[a.rosto]?a.rosto:a.sex==='feminino'?'r2':'h1',cabelo:a.hairColor,barba:a.beardColor??a.hairColor,pele:a.skin,aparada:a.corte==='aparada'});/* o que o esqueleto novo precisa para pôr a cabeça */
 
   /* ---- a aparência vai para o corpo que se vê ---- */
-  const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.hairColor,
+  const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.beardColor??a.hairColor,
       girth:{magro:.92,normal:1,forte:1.06,pesado:1.2}[a.build]||1,wide:{magro:.95,normal:1,forte:1.08,pesado:1.1}[a.build]||1,
       hairLen:{longo:fem?.24:.18,tranca:.12,coque:.1,rabo:.12,repartido:.16,ondulado:.18,viking:.12,queixo:.12,careca:0,raspado:.01,moicano:.03}[a.hair]??.05,bald:a.hair==='careca'?1:0,cabe:{longo:'long01',curto:'short02',picado:'short01',repicado:'short04',queixo:'bob01',tranca:'braid01',rabo:'ponytail01'}[a.hair]||(a.hair==='careca'?undefined:a.hair)||'short02',
       beard:fem||a.beard==='nenhuma'?0:a.beard==='curta'||!a.beard?.12:.2,barba:a.beard||'curta',stub:fem||a.beard!=='nenhuma'?0:.25,
@@ -90458,10 +90693,18 @@ apuro:{
   /* o corpo de profundidade (corpoPre) briga com o pano visto de perto: fica fora do retrato */
   const semPre=f=>{let m=null;P.body.traverse(o=>{if(o.name==='corpoPre')m=o.material;});if(m)m.visible=false;f();if(m)m.visible=true;};
   let LB=[],LC=[];const luz=v=>{for(const l of LB)l.visible=!v;for(const l of LC)l.visible=v;};
-  let RR=null,RS=null,RC=null,ryaw=-.45,arr=null,emp=null,vivo=false,quadro='meio';
+  let RR=null,RS=null,RC=null,ryaw=-.45,arr=null,emp=null,vivo=false,quadro='busto';
   /* a câmera chega perto do que está sendo escolhido: [altura do olhar, distância], em alturas do corpo */
-  const PLANOS={corpo:[.60,2.5],meio:[.76,1.9],rosto:[.895,1.0]},cam=[.60,2.5];
-  const DE={name:'meio',face:'rosto',age:'rosto',scar:'rosto',hair:'rosto',beard:'rosto',skin:'rosto',hairColor:'rosto'};
+  const PLANOS={corpo:[.40,3.72]},cam=[.40,3.72],PESC=new T3.Vector3();/* de pé inteiro: a tela se apaga no quarto de baixo, e os pés ficam acima disso */
+  const DE={height:'corpo',build:'corpo'};
+  /* o busto: [altura do olhar, distância], em metros a partir dos olhos */
+  const BUSTO={meio:[-.06,1.42],rosto:[-.035,1.12],barba:[-.105,1.28]},PERTO={rosto:'rosto',hairColor:'rosto',skin:'rosto',corte:'barba',beardColor:'barba'},cb=[-.06,1.42];
+  let CS=null,CC=null,busto=null,pediu='',olhar='meio',gasto=0;const larga1=()=>{gasto++;V8.rostos.solta(busto);busto=null;pediu='';};
+  const veste=()=>{if(!busto)return;const a=player.appearance;V8.rostos.tinge(busto,a.hairColor,a.beardColor,a.skin);if(a.rosto[0]==='h'){const c=a.corte==='aparada';if(busto.userData.ap!==c){busto.userData.ap=c;V8.rostos.apara(busto,c);}}};
+  const poeRosto=async()=>{const k=player.appearance.rosto;if(pediu===k){veste();return;}pediu=k;const n=++gasto;
+    try{const o=await V8.rostos.carrega(k);if(n!==gasto||!vivo){V8.rostos.solta(o);return;}const v=busto;busto=o;veste();CS.add(o);V8.rostos.solta(v);}catch(e){if(n===gasto)pediu='';console.warn('rosto',k,e);}};
+  const cenaRosto=()=>{if(CS)return;CS=new T3.Scene();CC=new T3.PerspectiveCamera(24,1,.05,10);CS.add(new T3.HemisphereLight(0xa9b6c4,0x4a3d30,1.25));
+    for(const[c,i,x,y,z]of[[0xffe0c0,2.7,-1.7,1.5,3],[0xa9c8e8,2.6,2.6,2.2,-3.4],[0x86a6c8,1.8,-2.6,2.4,-3.4]]){const l=new T3.DirectionalLight(c,i);l.position.set(x,y,z);CS.add(l);}};
   /* quem acabou de sair da água não traz arma: arco, aljava, tocha e escudo somem do retrato e voltam depois */
   const TRALHA=()=>[quiver,backBow,beltTorch,handFlame,P.shield,P.sword,P.cape];
   const retrato=cv=>{if(!RR){RR=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true});RR.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -90477,11 +90720,18 @@ apuro:{
   const empresta=()=>{if(emp)return;emp={pai:P.g.parent,p:P.g.position.clone(),r:P.g.rotation.y,v:P.g.visible,t:TRALHA().map(o=>[o,o.visible])};RS.add(P.g);P.g.position.set(0,0,0);P.g.visible=true;};
   const devolve=()=>{if(!emp)return;(emp.pai||scene).add(P.g);P.g.position.copy(emp.p);P.g.rotation.y=emp.r;P.g.visible=emp.v;for(const[o,v]of emp.t)o.visible=v;emp=null;};
   const desenha=cv=>{if(!vivo)return;requestAnimationFrame(()=>desenha(cv));const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-    const R=retrato(cv);if(cv.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);RC.aspect=w/h;RC.updateProjectionMatrix();
+    const R=retrato(cv);if(cv.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);
+    const agora=performance.now()/1000,pas=1-Math.exp(-Math.min(.1,agora-(desenha.b||agora))*4.5);desenha.b=agora;
+    if(quadro!=='corpo'){const B=BUSTO[olhar];for(const i of[0,1])cb[i]+=(B[i]-cb[i])*pas;if(!busto){R.clear();return;}CC.aspect=w/h;CC.updateProjectionMatrix();CC.position.set(0,cb[0]+.02,cb[1]);CC.lookAt(0,cb[0],0);busto.rotation.y=ryaw+.1+Math.sin(agora*.35)*.07;R.render(CS,CC);return;}
+    RC.aspect=w/h;RC.updateProjectionMatrix();
     const H=1.85*P.g.scale.y,t=performance.now()/1000,al=PLANOS[quadro],k=1-Math.exp(-Math.min(.1,t-(desenha.t||t))*4.5);desenha.t=t;for(const i of[0,1])cam[i]+=(al[i]-cam[i])*k;
     RC.position.set(0,H*(cam[0]-.01),H*cam[1]);RC.lookAt(0,H*cam[0],0);
     if(P.g.parent!==RS)RS.add(P.g);for(const o of TRALHA())o.visible=false;
-    P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);semPre(()=>R.render(RS,RC));};
+    P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);const e=P.g.scale.y,yP=P.head.getWorldPosition(PESC).y-.149*e;/* o corte segue o pescoço de cada corpo: homem e mulher têm alturas diferentes */R.clippingPlanes=[CORTE.set(BAIXO,yP)];semPre(()=>R.render(RS,RC));R.clippingPlanes=[];
+    /* a cabeça escolhida entra no corte do pescoço, só nesta vista; no jogo ela espera o esqueleto novo */
+    if(busto){const g=P.g.rotation.y,q=busto.userData.pescoco;busto.scale.setScalar(e);busto.rotation.y=g;const z=-q.c[2]*e;busto.position.set(PESC.x+Math.sin(g)*z,yP+.118*e,PESC.z+Math.cos(g)*z);
+      R.autoClear=false;R.render(CS,RC);R.autoClear=true;busto.position.set(0,0,0);busto.scale.setScalar(1);}};
+  const BAIXO=new T3.Vector3(0,-1,0),CORTE=new T3.Plane();
   const foto=(d,escudo)=>{/* o retrato de um save: a pessoa dele, com a roupa e as armas dele (tela Carregar). Quem se joga volta inteiro em fotoFim */
     if(vivo)return null;const p=d.player||{},v=d.v6||{},eq=(d.v8||{}).eq||{},g={ap:player.appearance,a:player.armor,w:player.weapon,s:player.shieldType,e:V8.eq};
     const oc=[];try{player.appearance={...g.ap,...(v.appearance||{})};player.armor=ARMORS[p.armor]?p.armor:'trapos';player.weapon=WEAPONS[p.weapon]?p.weapon:'espada';player.shieldType=escudo||'nenhum';V8.eq={...eq};
@@ -90492,7 +90742,7 @@ apuro:{
       R.setPixelRatio(pr);}catch(e){console.warn('retrato do save',e);}
     devolve();player.appearance=g.ap;player.armor=g.a;player.weapon=g.w;player.shieldType=g.s;V8.eq=g.e;return oc.length===2?oc:null;},
   fotoFim=()=>{if(vivo)return;applyAppearance();buildWeaponVisual(player.weapon);V8.buildShield&&V8.buildShield(player.shieldType);},
-  liga=cv=>{retrato(cv);luz(true);empresta();if(!vivo){vivo=true;desenha(cv);}},desliga=()=>{vivo=false;luz(false);devolve();};
+  liga=cv=>{retrato(cv);cenaRosto();luz(true);empresta();if(!vivo){vivo=true;desenha(cv);}poeRosto();},desliga=()=>{vivo=false;luz(false);devolve();larga1();};
 
   /* ---- povos: roupa de todo dia, pele e cabelo de partida; nada disso dá ponto ---- */
   const TERRA={
@@ -90568,13 +90818,13 @@ apuro:{
 
   /* rosto */
   #cria .rt .lago{filter:blur(13px) brightness(.6)}#cria .rt .halo{position:absolute;inset:0;background:radial-gradient(34% 54% at 66% 46%,rgba(150,170,184,.34),transparent)}
-  #cria .rt canvas{position:absolute;right:0;top:0;width:68%;height:100%;cursor:grab;touch-action:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22%)}
+  #cria .rt canvas{position:absolute;right:0;top:0;width:68%;height:100%;cursor:grab;touch-action:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22%),linear-gradient(#000 74%,transparent 92%);-webkit-mask-composite:source-in;mask-composite:intersect}
   #cria .rt .esc{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,9,.9) 18%,rgba(6,7,9,.5) 38%,transparent 52%),linear-gradient(transparent 72%,rgba(6,7,9,.85))}
   #cria .lis{left:72px;top:132px;width:470px}
   #cria .ro{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 26px;margin:0 -26px;font:400 22px/30px var(--b-f-serif);color:#c9bea8;text-shadow:0 1px 4px #000;outline:none;cursor:pointer}
   #cria .ro>span:last-child{display:flex;align-items:center}#cria .ro i{font-style:normal;color:#d9ad6c;padding:0 11px;line-height:54px;opacity:0;cursor:pointer}#cria .ro>span:last-child{position:relative}#cria .ro i:last-child{position:absolute;left:100%;padding:0 8px}
   #cria .ro:is(:focus,:focus-within){font-size:24px;color:#fbf1dc;background:linear-gradient(90deg,transparent,rgba(190,132,66,.34) 14%,rgba(190,132,66,.2) 80%,transparent)}#cria .ro:is(:focus,:focus-within,:hover) i{opacity:1}#cria .ro:hover{color:#f4ecdb}
-  #cria .ro u{display:block;width:26px;height:26px;margin-left:9px;text-decoration:none}#cria .ro u.on{outline:1.5px solid #f0dfb9;outline-offset:3px}#cria .ro.nao{opacity:.38;pointer-events:none}
+  #cria .ro u{display:block;width:26px;height:26px;margin-left:9px;text-decoration:none}#cria .ro u.on{outline:1.5px solid #f0dfb9;outline-offset:3px}
   #cria .ro input{all:unset;width:270px;text-align:right;font:inherit;color:inherit;user-select:text;-webkit-user-select:text}#cria .ro input::placeholder{color:#a0957f}`;
   document.head.appendChild(css);
 
@@ -90601,7 +90851,7 @@ apuro:{
   /* ---- povo ---- */
   const poePovo=(k,toca)=>{const mudou=povo!==k;povo=k;const i=POVOS.indexOf(k),T=TERRA[k];for(const b of Q('.fx'))b.classList.toggle('on',b.dataset.k===k);
     const d=q('.pvt>div');d.style.left=(i*210+300)/1440*100+'%';d.children[0].textContent=T.n;d.children[1].textContent=T.t;
-    player.appearance.povo=k;if(mudou)Object.assign(player.appearance,T.ap);if(toca)som('foco');};
+    player.appearance.povo=k;if(mudou)Object.assign(player.appearance,T.ap,{beardColor:T.ap.hairColor,rosto:PADRAO[k][player.appearance.sex==='feminino'?1:0]});acerta(player.appearance);if(toca)som('foco');};
   /* ---- ofício ---- */
   const NC={'w:gladio':'Gládio','w:arco':'Arco','a:couro':'Gibão de couro','a:trapos':'Roupa da terra','c:food':'Pão','c:water':'Água','c:bandage':'Curativo','c:herb':'Ervas','m:arrows':'Flechas'},nomeDe=k=>NC[k]||(V8.nomeDe&&V8.nomeDe(k)||'').split(', ')[0];
   let troca=0;const poeOf=(k,toca)=>{of=k;const c=CLASSES[k],A=c.at,o=V8.prog.doze(A),tx=q('.tx');for(const b of Q('.si'))b.classList.toggle('on',b.dataset.k===k);
@@ -90613,23 +90863,26 @@ apuro:{
   const atributos=v=>{const t=q('.tx');v=v??!t.classList.contains('at');t.classList.toggle('at',v);atb.textContent=v?'Resumo':'Atributos';atb.setAttribute('aria-pressed',v);};
 
   /* ---- rosto ---- */
-  const ROT={sex:'Corpo'},VAL={masculino:'Homem',feminino:'Mulher'};
-  const linhas=()=>{const a=player.appearance,fem=a.sex==='feminino',at=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#cria .ro'),foco=at&&at.dataset.k;
-    q('.lis').innerHTML=CREATOR_OPTS.map(([k,n,o])=>{const nn=ROT[k]||n;if(k==='name')return'<div class="ro" data-k="name"><span>Nome</span><input id="criaNome" maxlength="24" placeholder="Sem nome" spellcheck="false" autocomplete="off"></div>';
-      if(k==='skin'||k==='hairColor')return'<div class="ro" tabindex="0" data-k="'+k+'"><span>'+nn+'</span><span>'+o.map(c=>'<u data-v="'+c+'" class="'+(a[k]===c?'on':'')+'" style="background:#'+c.toString(16).padStart(6,'0')+'"></u>').join('')+'</span></div>';
-      const e=(o.find(x=>x[0]===a[k])||o[0]),nao=k==='beard'&&fem;return'<div class="ro'+(nao?' nao':'')+'" tabindex="'+(nao?-1:0)+'" data-k="'+k+'"><span>'+nn+'</span><span><i data-d="-1">‹</i>'+(nao?'Nenhuma':VAL[e[0]]||e[1])+'<i data-d="1">›</i></span></div>';}).join('');
+  const VAL={masculino:'Homem',feminino:'Mulher'},velha=k=>CREATOR_OPTS.find(x=>x[0]===k)[2],COR=new Set(['skin','hairColor','beardColor']);
+  const NOMES=new Map([[0x17120e,'Preto'],[0x2a1d14,'Castanho-escuro'],[0x4a3220,'Castanho'],[0x6b4a2c,'Castanho-claro'],[0x7a3f22,'Ruivo'],[0xa98a58,'Loiro'],[0x8b8378,'Grisalho'],[0xcfc8b8,'Branco']]);
+  const opcoes=()=>{const f=player.appearance.sex==='feminino',L=[['name','Nome',null],['sex','Corpo',velha('sex')],['rosto','Rosto',doSexo(f).map(k=>[k,ROSTOS[k][0]])],['hairColor',player.appearance.rosto==='h4'?'Cor da sobrancelha':'Cor do cabelo',HC]];
+    if(!f)L.push(['corte','Barba',[['inteira','Inteira'],['aparada','Aparada']]],['beardColor','Cor da barba',HC]);return[...L,['skin','Pele',SK],['height','Altura',velha('height')],['build','Porte',velha('build')]];};
+  const linhas=()=>{const a=acerta(player.appearance),at=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#cria .ro'),foco=at&&at.dataset.k;
+    q('.lis').innerHTML=opcoes().map(([k,n,o])=>{if(k==='name')return'<div class="ro" data-k="name"><span>Nome</span><input id="criaNome" maxlength="24" placeholder="Sem nome" spellcheck="false" autocomplete="off"></div>';
+      if(COR.has(k))return'<div class="ro" tabindex="0" data-k="'+k+'"><span>'+n+'</span><span>'+o.map(c=>'<u data-v="'+c+'"'+(NOMES.has(c)&&k!=='skin'?' title="'+NOMES.get(c)+'"':'')+' class="'+(a[k]===c?'on':'')+'" style="background:#'+c.toString(16).padStart(6,'0')+'"></u>').join('')+'</span></div>';
+      const e=o.find(x=>x[0]===a[k])||o[0];return'<div class="ro" tabindex="0" data-k="'+k+'"><span>'+n+'</span><span><i data-d="-1">‹</i>'+(VAL[e[0]]||e[1])+'<i data-d="1">›</i></span></div>';}).join('');
     const inp=$('criaNome');inp.value=a.name||'';inp.oninput=()=>{player.appearance.name=inp.value.trim();};
-    for(const r of Q('.ro')){r.addEventListener('focusin',()=>{const z=DE[r.dataset.k]||'corpo';if(quadro!==z)quadro=z;});r.onclick=e=>{const k=r.dataset.k;if(k==='name'){inp.focus();return;}if(e.target.dataset.v)poe(k,+e.target.dataset.v);else if(e.target.dataset.d)muda(k,+e.target.dataset.d);else r.focus({preventScroll:true});};}
+    for(const r of Q('.ro')){r.addEventListener('focusin',()=>{const k=r.dataset.k;quadro=DE[k]||'busto';olhar=PERTO[k]||'meio';});r.onclick=e=>{const k=r.dataset.k;if(k==='name'){inp.focus();return;}if(e.target.dataset.v)poe(k,+e.target.dataset.v);else if(e.target.dataset.d)muda(k,+e.target.dataset.d);else r.focus({preventScroll:true});};}
     if(foco&&foco!=='name'){const r=q('.ro[data-k="'+foco+'"]');if(r)r.focus({preventScroll:true});}};
-  const poe=(k,v)=>{player.appearance[k]=v;som('foco');const r=q('.ro[data-k="'+k+'"]');if(r)r.focus({preventScroll:true});linhas();applyAppearance();};
-  const muda=(k,d)=>{const o=CREATOR_OPTS.find(x=>x[0]===k)[2];if(!o)return;const V=o.map(x=>Array.isArray(x)?x[0]:x),i=V.indexOf(player.appearance[k]);poe(k,V[(i+d+V.length)%V.length]);};
+  const poe=(k,v)=>{player.appearance[k]=v;som('foco');const r=q('.ro[data-k="'+k+'"]');if(r)r.focus({preventScroll:true});linhas();poeRosto();applyAppearance();};
+  const muda=(k,d)=>{const L=opcoes().find(x=>x[0]===k),o=L&&L[2];if(!o)return;const V=o.map(x=>Array.isArray(x)?x[0]:x),i=V.indexOf(player.appearance[k]);poe(k,V[(i+d+V.length)%V.length]);};
   /* o rosto aparece de cabeça descoberta, com a roupa do povo; o que se vestia volta ao sair */
   const despe=()=>{if(guarda)return;guarda={a:player.armor,w:player.weapon,s:player.shieldType,e:{...V8.eq}};for(const k in V8.eq)delete V8.eq[k];player.armor='trapos';player.shieldType='nenhum';applyAppearance();},
     revestir=()=>{if(!guarda)return;player.armor=guarda.a;player.weapon=guarda.w;player.shieldType=guarda.s;for(const k in V8.eq)delete V8.eq[k];Object.assign(V8.eq,guarda.e);guarda=null;applyAppearance();buildWeaponVisual(player.weapon);V8.buildShield&&V8.buildShield(player.shieldType);};
 
   /* ---- andamento ---- */
   const vai=(n,toca)=>{passo=n;if(toca)som(toca);Q('.tela').forEach((t,i)=>t.classList.toggle('on',i===n));Q('.topo button').forEach((b,i)=>{b.classList.toggle('on',i===n);b.disabled=i>n;});seg.textContent=n===2?'Começar':'Seguir';
-    if(n===2){linhas();despe();quadro='meio';ryaw=-.38;cam[0]=.70;cam[1]=2.2;liga(cv);}else{desliga();revestir();}
+    if(n===2){linhas();despe();quadro='busto';olhar='meio';ryaw=.22;liga(cv);}else{desliga();revestir();}
     setTimeout(()=>{if(!aberta||passo!==n)return;const e=n===0?q('.fx.on'):n===1?q('.si.on'):$('criaNome');e&&e.focus({preventScroll:true});},30);};
   const abre=async has=>{if(aberta)return;aberta=true;doSave=!!has;creatorOpen=true;AP0={...player.appearance};document.body.classList.add('v8cria');$('menuNav').style.display='none';
     try{await figuras();}catch(e){console.warn('figuras da criação',e);FIG=FIG||{};}if(!aberta)return;pinta();{const k=TERRA[AP0.povo]?AP0.povo:'alder';povo=AP0.povo===k?k:'';poePovo(k);}poeOf(of);atributos(false);C.hidden=false;void C.offsetWidth;C.classList.add('on');vai(0);anda();};
@@ -90643,7 +90896,7 @@ apuro:{
   for(const b of Q('.fx'))b.onclick=()=>{if(b.dataset.k!==povo)poePovo(b.dataset.k,true);};
   for(const b of Q('.si'))b.onclick=()=>{if(b.dataset.k!==of)poeOf(b.dataset.k,true);};
   openCreator=abre;closeCreator=()=>{if(aberta)desiste();};
-  V8.criacao={abre,vai,poePovo,poeOf,estado:()=>({aberta,passo,povo,of})};
+  V8.criacao={abre,vai,poePovo,poeOf,estado:()=>({aberta,passo,povo,of}),busto:()=>busto};
 
   /* ---- camadas: cada plano anda um tanto, com atraso; parado, não gasta quadro ---- */
   let mx=0,my=0,x=0,y=0,rodando=false;const CAM=Q('.cam').map(e=>[e,+e.dataset.p]);
@@ -90654,13 +90907,13 @@ apuro:{
   /* ---- teclado e controle: antes do atalho do título ---- */
   addEventListener('keydown',e=>{if(!aberta||started)return;const k=e.code,a=document.activeElement,ro=a&&a.closest&&a.closest('#cria .ro'),para=()=>{e.preventDefault();e.stopImmediatePropagation();};
     if(k==='Escape'){para();if(!e.repeat)volta();return;}
-    if(k==='Enter'||k==='NumpadEnter'){if(e.repeat){para();return;}if(ro){para();const R=Q('.ro:not(.nao)'),i=R.indexOf(ro);(R[i+1]||seg).focus({preventScroll:true});return;}if(a===vol||a===atb||a===seg)return;para();segue();return;}
+    if(k==='Enter'||k==='NumpadEnter'){if(e.repeat){para();return;}if(ro){para();const R=Q('.ro'),i=R.indexOf(ro);(R[i+1]||seg).focus({preventScroll:true});return;}if(a===vol||a===atb||a===seg)return;para();segue();return;}
     if(a&&a.id==='criaNome'&&!/^Arrow(Up|Down)$/.test(k)){e.stopImmediatePropagation();return;}
     if(!/^Arrow/.test(k))return;para();const d=k==='ArrowRight'||k==='ArrowDown'?1:-1,lado=k==='ArrowLeft'||k==='ArrowRight';
     if(passo<2){const L=passo?OFS:POVOS,S=passo?'.si.on':'.fx.on';if(lado&&![vol,seg,atb].includes(a)){const v=L[(L.indexOf(passo?of:povo)+d+L.length)%L.length];passo?poeOf(v,true):poePovo(v,true);q(S).focus({preventScroll:true});return;}
       const B=passo?[vol,atb,seg]:[vol,seg];if(lado){B[(B.indexOf(a)+d+B.length)%B.length].focus();return;}if(d>0)seg.focus();else q(S).focus({preventScroll:true});return;}
     if(lado){if(ro)muda(ro.dataset.k,d);else(a===vol?seg:vol).focus();return;}
-    const R=[...Q('.ro:not(.nao)'),seg];let i=ro?R.indexOf(ro):R.indexOf(seg);i=(i+d+R.length)%R.length;const t=R[i];(t.dataset&&t.dataset.k==='name'?$('criaNome'):t).focus({preventScroll:true});som('foco');},true);
+    const R=[...Q('.ro'),seg];let i=ro?R.indexOf(ro):R.indexOf(seg);i=(i+d+R.length)%R.length;const t=R[i];(t.dataset&&t.dataset.k==='name'?$('criaNome'):t).focus({preventScroll:true});som('foco');},true);
   {const _pt=V8.padTitulo;V8.padTitulo=(s,v)=>{if(!aberta)return _pt?_pt(s,v):false;const k=v?'Escape':s[1]>0?'ArrowDown':s[1]<0?'ArrowUp':s[0]>0?'ArrowRight':'ArrowLeft';dispatchEvent(new KeyboardEvent('keydown',{code:k,key:k,bubbles:true,cancelable:true}));return true;};}
   /* o botão A clica no que tem foco: na figura já escolhida, isso é seguir */
   C.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fx.on,.si.on');if(b&&!e.detail&&!e.isTrusted)segue();});
