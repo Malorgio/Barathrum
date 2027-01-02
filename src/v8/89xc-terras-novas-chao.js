@@ -1,5 +1,5 @@
 /* ---------- V8.89xc — AS TERRAS NOVAS: O CHÃO QUE SE MEXEU ----------
-   Oito dos dez lugares da Europa pedidos em 02/01/2027 precisam de chão próprio: riacho, açude, aterro, cova. Entra por cima do relevo final
+   Sete dos dez lugares da Europa pedidos em 02/01/2027 precisam de chão próprio: riacho, açude, aterro, cova. Entra por cima do relevo final
    e da Europa esquecida (89xb). Cada lugar responde só dentro do seu raio, em coordenadas dele (+z é a frente), com a altura medida do centro.
    Aqui moram a altura, a água e o que não nasce ali; a obra está em 89zzi2. Ficha: docs/TERRAS-NOVAS.md */
 chao:if(V8.terrasNovas&&V8.ilha){
@@ -23,7 +23,7 @@ chao:if(V8.terrasNovas&&V8.ilha){
     return{f:(x,z,h,X,Z)=>{let r=h;/* dique e pátio */r=mix(r,M+2.9,ss(3,0,max(0,abs(z+4)-5.5))*ss(32,26,abs(x)));const q=z<-8.6?u(x,z):9;if(q<1.7)r=min(r,mix(M-.10,max(r,M+2.2),ss(.94,1.55,q)));
       /* por baixo da casa e até a praia */if(abs(x)<14&&z>-13){const w=5.1+max(0,z-4)*.16,e=abs(x)-w,fu=z<2?M-.10-ss(-3,2,z)*.75:M-.85;r=min(r,fu+max(0,e+.3)*(z<4?2.6:.75)+(noise(X*.6,Z*.6)-.5)*.10);}return r;},
       ag:(x,z)=>{if(z<-5&&(u(x,z)<1.35||abs(x)<5.4&&z>-15))return nv;if(z>=-5&&abs(x)<5.3+max(0,z-4)*.2&&z<34)return M+.02;},nu:(x,z)=>max(ss(1.5,1.25,u(x,z)),ss(8.5,6.5,abs(x))*ss(-14,-10,z),ss(3.4,1.6,abs(z+4))*ss(30,26,abs(x))*.7),
-      fios:[fio([[0,-4.2,M+.02,5.2],[0,6,M+.02,5.4],[0,16,M+.02,7],[0,30,M+.02,9.5]],8)],discos:[[0,-27,1.28,20.5,nv],[0,-12,1,6.2,nv]]};});
+      fios:[fio([[0,-4.2,M+.02,5.2],[0,6,M+.02,5.4],[0,14,M+.02,6.8],[0,21,M-.03,7.6]],8)],discos:[[0,-27,1.28,20.5,nv],[0,-12,1,6.2,nv]]};});
   /* a nora: tabuleiro redondo de um metro e meio, com rampa na frente */
   poe('nora',26,h0=>({f:(x,z,h,X,Z)=>{const d=hyp(x,z);h=mix(h,h0,ss(19,10,d));let t=d<7.6?mix(h,h0+1.5,ss(7.1,6.35,d)):h;if(z>5&&z<14&&abs(x)<3.4)t=max(t,mix(h,h0+1.5*(1-ss(6.2,13,z)),ss(3,1.9,abs(x))));return t;},nu:(x,z)=>ss(8.4,6.6,hyp(x,z))})) ;
   poe('albergue',34,h0=>({f:(x,z,h,X,Z)=>mix(h,h0+(noise(X*.4,Z*.4)-.5)*.08,ss(1,.55,hyp(x/26,(z+5)/21))),nu:(x,z)=>max(ss(11,9,abs(x))*ss(6.5,4.5,abs(z+8.5)),ss(3.4,1.2,hyp(x*.7,z-1)))}));

@@ -65,4 +65,4 @@ Pedido de Felipe, 02/01/2027, sobre a lista sugerida na conversa da Europa esque
 
 ## Save
 
-Conferido em 01/01/2027 com um save feito na `main` (`7589c07`): descobertas, achados abertos, lugares conhecidos, posição e mochila voltam iguais. Os 74 achados e as 46 guardas antigas têm o mesmo número e o mesmo lugar; os 48 e as 16 novas entraram no fim das listas. **Ao mexer: só acrescente no fim.**
+Conferido em 01/01/2027 com um save feito na `main` (`7589c07`): descobertas, achados abertos, lugares conhecidos, posição e mochila voltam iguais. Conferido de novo em 02/01/2027, na versão com os dez da Europa, com esse save e com um da `main` já com o PR #34. Os 74 achados e as 46 guardas antigas têm o mesmo número e o mesmo lugar que na `main`; os 48 e as 16 novas entraram no fim das listas. **Ao mexer: só acrescente no fim.**
