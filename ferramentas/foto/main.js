@@ -6,7 +6,7 @@ setTimeout(()=>{console.log(">> LIMITE");process.exit(1)},+process.env.LIMITE||3
 app.whenReady().then(async()=>{const w=new BrowserWindow({show:false,x:40,y:40,width:960,height:600,backgroundColor:'#0a0705',webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});w.showInactive();
 const wc=w.webContents;wc.on('console-message',(e,l,m)=>{if(l>=3)log('console '+m.slice(0,300));});const js=s=>wc.executeJavaScript(s,true);
 await w.loadURL('about:blank');await dorme(300);const d=wc.debugger;d.attach('1.3');await d.sendCommand('Page.enable');await d.sendCommand('Emulation.setDeviceMetricsOverride',{width:LW,height:LH,deviceScaleFactor:DS,mobile:false});
-const foto=async n=>{const r=await Promise.race([d.sendCommand('Page.captureScreenshot',{format:'jpeg',quality:90}),dorme(15000).then(()=>null)]);if(!r)return log('SEM FOTO '+n);fs.writeFileSync(D+'/'+n+'.jpg',Buffer.from(r.data,'base64'));};
+const foto=async n=>{const r=await Promise.race([d.sendCommand('Page.captureScreenshot',{format:'jpeg',quality:80}),dorme(40000).then(()=>null)]);if(!r)return log('SEM FOTO '+n);fs.writeFileSync(D+'/'+n+'.jpg',Buffer.from(r.data,'base64'));for(let k=0;k*50000<r.data.length;k++)log('foto IMG '+n+' '+k+' '+r.data.slice(k*50000,(k+1)*50000));};
 const tecla=async(k,ms=60)=>{const [code,key]=k.split(':');const b={code,key:key||code,windowsVirtualKeyCode:{Escape:27,Enter:13,ArrowDown:40,ArrowUp:38,Tab:9}[code]||(/^Key/.test(code)?code.charCodeAt(3):0)};await d.sendCommand('Input.dispatchKeyEvent',{type:'keyDown',...b});await dorme(ms);await d.sendCommand('Input.dispatchKeyEvent',{type:'keyUp',...b});};
 const t0=Date.now();const P=JSON.parse(fs.readFileSync(process.env.ROTEIRO));
 try{const c=(/^http:/.test(process.env.PAGINA)?w.loadURL(process.env.PAGINA):w.loadFile(process.env.PAGINA,process.env.BUSCA?{search:process.env.BUSCA}:undefined)).catch(e=>log('load '+e));
@@ -18,4 +18,4 @@ const perfila=async()=>{const{profile:q}=await d.sendCommand('Profiler.stop');co
  const top=(o,n)=>Object.entries(o).filter(e=>!/^\((root|program|idle)/.test(e[0])).sort((x,y)=>y[1]-x[1]).slice(0,n).map(e=>e[0]+' '+Math.round(e[1])).join(' | ');log('PROPRIO '+top(A,16));log('COM FILHOS '+top(B,40));};
 for(const p of P.passos){let r=null;try{if(p.perfil){await d.sendCommand('Profiler.enable');await d.sendCommand('Profiler.setSamplingInterval',{interval:1000});await d.sendCommand('Profiler.start');}if(p.js)r=await js('(async()=>{'+p.js+'})().catch(e=>"ERRO "+e.message)');if(p.perfil)await perfila();if(p.tecla)await tecla(p.tecla,p.ms);}catch(e){r='FALHA '+e.message;}
  await dorme(p.t||700);if(p.n)await foto(p.n);if(p.v){try{r=await js('(async()=>{'+p.v+'})().catch(e=>"ERRO "+e.message)');}catch(e){r='FALHA '+e.message;}}log((p.n||'-')+' '+(r==null?'':typeof r==='string'?r:JSON.stringify(r)));}
-}catch(e){log('ERRO '+e.stack);}app.quit();});
+}catch(e){log('ERRO '+e.stack);}log('fim');setTimeout(()=>app.quit(),9000);});
