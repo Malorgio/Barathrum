@@ -1,5 +1,6 @@
-ui-unica
-ui-mundo
-ui-pausa
-ui-nova
-rosto
+j-camera
+pega-3p
+pega-1p
+j-save-int
+j-save-main
+j-grafico
