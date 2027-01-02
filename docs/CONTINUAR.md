@@ -2,7 +2,7 @@
 
 ## Dezesseis terras novas no mapa (01/01/2027): no PR em rascunho, falta Felipe ver
 
-Ramo `terras/mais-regioes`. Toda a ilha tem nome agora; cada terra nova tem quatro lugares próprios, achados, guardas, bichos e uma folha no mapa. Lista, regra, save e o que mexer: [TERRAS-NOVAS.md](TERRAS-NOVAS.md). Não medido: a fluidez no Mac dele.
+Ramo `terras/mais-regioes`. Toda a ilha tem nome agora; cada terra nova tem quatro lugares próprios, achados, guardas, bichos e uma folha no mapa. Em 02/01, dez dos 64 lugares deram vez a dez da Europa medieval, a pedido dele. Lista, regra, save e o que mexer: [TERRAS-NOVAS.md](TERRAS-NOVAS.md). Não medido: a fluidez no Mac dele.
 
 ## Versão junta: interface nova e main (01/01/2027; na main por ordem de Felipe às 22h36)
 
