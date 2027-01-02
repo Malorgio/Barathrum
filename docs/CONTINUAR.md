@@ -1,14 +1,11 @@
 # Continuar daqui
 
-## PRIMEIRO AO RETOMAR: câmera presa no corpo (01/01/2027, 20h30)
+## Câmera presa no corpo (01/01/2027): causa achada e consertada, falta instalar
 
-Felipe relatou no app instalado. **Reproduzido na nuvem, causa ainda não achada, nada consertado.**
-
-- Teste `ferramentas/foto/nuvem/camera.json`, rodada 53211030541, versão `2d5f3e7a`: em terceira pessoa a câmera fica a 1,14 m com a distância em 4,3; na vista de cima, a 0,54 m. Nas três vistas ela olha para o chão mesmo com a mira reta. Sem erro de script.
-- Foto boa: HUD de 01/01 18h22. Fotos ruins: da versão `bad2ed09` (18h50) em diante. O código de `V8.tickCam` não mudou entre elas.
-- Para achar onde entrou: o mesmo teste foi enviado em `teste/camera-b4e19a4f`, `teste/camera-bad2ed09` e `teste/camera-main`. Comparar o `camCorpo` e as fotos. A nuvem é lenta: conferir se o defeito não é só dela.
-- O jogo de Felipe estava gravado em primeira pessoa (`vista:1`); F troca a vista.
-- Só instalar com o conserto provado em foto e o jogo fechado.
+- **Causa:** desde `19708cf9`, os Ajustes de volume definiam `V8.mix` em `60b-mesa.js`. `V8.mix` já era a conta de mistura de `00-base.js`, usada por quase todos os módulos: toda mistura passou a devolver 1. Na câmera, distância 1 m, inclinação de 57 graus para baixo e altura 1 m, em qualquer vista. Luz, passada e água também usavam a conta quebrada.
+- **Conserto:** o volume agora é `V8.volumeDe` e `V8.poeVolume`. O `build.py` recusa módulo que troque uma conta de `00-base`.
+- `b4e19a4f` e `main` nunca tiveram o defeito (rodadas 53215951362 e 53215951652: 4,23 m em terceira pessoa). A rodada de `bad2ed09` não chegou a abrir o jogo.
+- Só instalar com o jogo fechado, por ordem de Felipe.
 
 Atualizado em 01/01/2027. Leia este arquivo primeiro. **Status do dia, o que está em obra e a lista do que falta:** [FASES.md, "Status em 01/01/2027"](FASES.md#status-em-01012027). **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
@@ -111,6 +108,7 @@ Pedidos de Felipe na mesma noite: corpo sem cabeça na mochila, capuz aberto tor
 - **Cabelo:** cortes de fio em `FC`, dentro de `40-corpo.js`, mais os prontos. Coroa e entradas ficaram só com o couro pintado (`rente:1`), porque os fios espetavam; `short04` saiu dos sorteios. O fio segue o crânio medido de cada pessoa e o couro é pintado por baixo. O cacheado foi retirado por não ter ficado bom.
 - **Rosto:** idade e cicatriz são desenhadas no material da pele (`rug` e `cicf`), não na malha. `sp.old` de 0 a 1; cicatrizes em `V8.CIC`; quem é guarda, caçador, mercenário ou ferreiro tem `sp.vida` e mais marcas. Na criação há Idade e Cicatriz.
 - **Porte:** `V8.H.pessoa` abre peito e costas e firma a cintura pela medida `mus`, então roupa e armadura acompanham. Parado, o herói fica de peito aberto; com a arma na mão, base mais larga (`50-andar.js`, `89r-anima.js`).
+- **Olho da primeira pessoa (01/01, pedido de Felipe: "a vista olha a barriga e às vezes entra dentro do modelo"):** ao olhar para baixo, o olho avança o que falta para o peito vestido ficar no pé da tela, medido na roupa do momento (`70-comandos.js`, `peito` e `avanca`); antes ele ficava em cima do peito e via o avesso da gola, da malha e da couraça. Ao trocar de vista, a primeira pessoa começa na horizontal (a inclinação da terceira volta ao sair) e a câmera não atravessa mais o pescoço. Subindo ou descendo do cavalo o corpo some da vista, como na esquiva. `V8.olhoFP()` mostra o avanço. O `build.py` recusa módulo que troque uma conta de `00-base` (`V8.mix`, `V8.clamp`, `V8.ss`...).
 - **Esquiva em primeira pessoa:** só o deslocamento, sem mostrar o corpo rolando. **Tela de carga:** o emblema esfria do rubro ao aço no canto, no lugar da chama.
 - **Escudo na mão** (`src/v8/89zze-escudo-na-mao.js`): Felipe disse que os escudos eram pequenos e não estavam na mão. Agora o punho fecha numa empunhadura atrás do centro e a tábua corre por fora do antebraço. Alturas em `V8.escudoAlt`: broquel 0,42 m, tampa de barril 0,72, redondo 0,84, pavês 1,24. Vale para o herói e para os inimigos com escudo. Em primeira pessoa ele desce para a borda da vista.
 - **Funda** (`89zzf-funda.js`): era um aro do protótipo. Agora são dois cordões torcidos, bolsa costurada e pedra; pende da mão, gira sobre a cabeça ao carregar e solta um cordão no disparo.

@@ -20,7 +20,7 @@
 {
 "n": "ajustes",
 "t": 450,
-"js": "cl('.pz [data-m=ajus]');await w2(300);const r={};const i=document.activeElement;r.f=i.getAttribute('aria-label');const v0=settings.volume;i.value=.5;i.dispatchEvent(new Event('input',{bubbles:true}));r.vol=[v0,settings.volume];tec('ArrowDown');await w2(100);r.f2=document.activeElement.getAttribute('aria-label');V8.poeMix('efeito',.4);r.mix=[V8.mix('efeito'),settings.mix];tec('KeyR','r');await w2(300);r.pad=[settings.volume,V8.mix('efeito')];r.er=__er;return r"
+"js": "cl('.pz [data-m=ajus]');await w2(300);const r={};const i=document.activeElement;r.f=i.getAttribute('aria-label');const v0=settings.volume;i.value=.5;i.dispatchEvent(new Event('input',{bubbles:true}));r.vol=[v0,settings.volume];tec('ArrowDown');await w2(100);r.f2=document.activeElement.getAttribute('aria-label');V8.poeVolume('efeito',.4);r.mix=[V8.volumeDe('efeito'),settings.mix];tec('KeyR','r');await w2(300);r.pad=[settings.volume,V8.volumeDe('efeito')];r.er=__er;return r"
 },
 {
 "n": "ajustes-jogo",
