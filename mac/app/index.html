@@ -98480,7 +98480,7 @@ treze:{
 }
 </script>
 <script type="text/plain" data-p="89zt3-joias-corpo">/* ---------- JOIAS NO CORPO (prévia aprovada por Felipe em 02/01/2027) ----------
-   Anel no anular, periapto no peito e diadema na testa, só em quem joga. A forma é a da prévia; a matéria é a do item.
+   Periapto no peito e diadema na testa, só em quem joga. Anel não aparece na mão: pedido de Felipe, 02/01/2027. A forma é a da prévia; a matéria é a do item.
    Tudo vira uma malha só, presa aos ossos do corpo: uma chamada de desenho a mais, e só com joia à mostra.
    Peça com modelo próprio nos itens raros (V8.raros) ou nas armaduras (V8.avulsas) fica com eles. */
 joias:{
@@ -98489,9 +98489,8 @@ joias:{
   const MT={ouro:[0x9a7436,1,.42],ferro:[0x6e6c68,1,.48],prata:[0x8f8b82,1,.38],estanho:[0x7c7a74,1,.52],latao:[0x8a6a3a,1,.50],osso:[0xb0a284,0,.60],crina:[0x3a2a1a,0,.90],couro:[0x2c1d12,0,.75],tira:[0x4a3222,0,.80],pedra:[0x3a1014,0,.22],cinza:[0x6a6660,0,.20],sal:[0xb8aea6,0,.40]};
   for(const k in MT){const c=new T3.Color(MT[k][0]);MT[k]=[c.r,c.g,c.b,MT[k][1],MT[k][2]];}
   /* joia: [matéria, pedra] */
-  const AN={aneis:['ouro','pedra'],anFerreiro:['ferro'],anMula:['ferro'],anGuarda:['prata'],anRemo:['osso'],anParteira:['prata'],anMendigo:['latao'],anCoveiro:['crina'],anVerdugo:['ferro','pedra'],anNoiva:['ouro']},
-    PR={peCinza:['ferro','cinza'],peSal:['tira','sal'],peCulpa:['ferro'],sininho:['latao']},DI={diLuto:['estanho'],diRainha:['ouro','pedra'],diPeregrino:['tira']};
-  const mix=(a,b,k)=>a+(b-a)*k,mat=new T3.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:1,roughness:1,side:T3.DoubleSide});
+  const PR={peCinza:['ferro','cinza'],peSal:['tira','sal'],peCulpa:['ferro'],sininho:['latao']},DI={diLuto:['estanho'],diRainha:['ouro','pedra'],diPeregrino:['tira']};
+  const mat=new T3.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:1,roughness:1,side:T3.DoubleSide});
   mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aMR;varying vec2 vMR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMR=aMR;')
       /* a joia fica a milímetros da pele e caía na sombra do próprio corpo: a sombra é lida 2,5 cm para fora */.replace('#include <shadowmap_vertex>','#ifdef USE_SHADOWMAP\nworldPosition.xyz+=inverseTransformDirection(transformedNormal,viewMatrix)*.025;\n#endif\n#include <shadowmap_vertex>');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vMR;').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=vMR.y;').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=vMR.x;');};
@@ -98507,14 +98506,6 @@ joias:{
     for(const{g,m,w}of L){const P_=g.attributes.position,c=P_.count;p.set(P_.array,o*3);no.set(g.attributes.normal.array,o*3);for(let i=0;i<c;i++){const j=o+i;co.set([m[0],m[1],m[2]],j*3);mr.set([m[3],m[4]],j*2);(typeof w==='function'?w(P_.getY(i)):w).forEach((q,e)=>{si[j*4+e]=q[0];sw[j*4+e]=q[1];});}o+=c;g.dispose();}
     const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(p,3));g.setAttribute('normal',new T3.BufferAttribute(no,3));g.setAttribute('color',new T3.BufferAttribute(co,3));g.setAttribute('aMR',new T3.BufferAttribute(mr,2));g.setAttribute('skinIndex',new T3.BufferAttribute(si,4));g.setAttribute('skinWeight',new T3.BufferAttribute(sw,4));return g;};
 
-  /* a argola veste a primeira falange do anular. O osso corre perto do dorso: o centro e a grossura saem da carne do dedo, medida nos vértices que ele leva */
-  const anel=(L,sk,lado,id)=>{const N=E.IX,osso=n=>new T3.Vector3().setFromMatrixPosition(new T3.Matrix4().copy(sk.boneInverses[N[n]]).invert()),[mt,pd]=AN[id],b=N['dedo30'+lado],b1=N['dedo31'+lado],A=osso('dedo30'+lado),d=osso('dedo31'+lado).sub(A),cp=d.length(),w=[[b,1]];d.normalize();
-    /* corta o dedo no lugar da argola e mede a seção: só triângulos que são deste dedo */const u=new T3.Vector3(1,0,0).addScaledVector(d,-d.x).normalize(),v=new T3.Vector3().crossVectors(d,u),G=P.body.geometry,p=G.attributes.position,si=G.attributes.skinIndex,sw=G.attributes.skinWeight,ix=G.index,B=[9,-9,9,-9],Q=[0,1,2].map(()=>new T3.Vector3()),H=[0,0,0];
-    const meu=i=>{let t=0;for(let e=0;e<4;e++){const k=si.getComponent(i,e);if(k===b||k===b1)t+=sw.getComponent(i,e);}return t>.5;};
-    for(let t=0;t<ix.count;t+=3){let n=0;for(let e=0;e<3;e++){const i=ix.getX(t+e);if(!meu(i))break;Q[e].fromBufferAttribute(p,i).sub(A);H[e]=Q[e].dot(d)-cp*.5;n++;}if(n<3)continue;for(let e=0;e<3;e++){const f=(e+1)%3;if(H[e]<0===H[f]<0)continue;const k=H[e]/(H[e]-H[f]),x=mix(Q[e].dot(u),Q[f].dot(u),k),y=mix(Q[e].dot(v),Q[f].dot(v),k);B[0]=Math.min(B[0],x);B[1]=Math.max(B[1],x);B[2]=Math.min(B[2],y);B[3]=Math.max(B[3],y);}}
-    const ok=B[1]-B[0]>.008&&B[3]-B[2]>.008,cx=ok?(B[0]+B[1])/2:0,cy=ok?(B[2]+B[3])/2:0,rx=ok?(B[1]-B[0])/2+.0010:.0112,ry=ok?(B[3]-B[2])/2+.0010:.0112,M=new T3.Matrix4().makeBasis(u,v,d).setPosition(A.addScaledVector(d,cp*.5).addScaledVector(u,cx).addScaledVector(v,cy));
-    const g=new T3.TorusGeometry(1,.0021/Math.max(rx,ry),8,28);g.scale(rx,ry,Math.max(rx,ry)*1.5);g.applyMatrix4(M);L.push({g,m:MT[mt],w});V8.joias.medida=[rx,ry,cx,cy].map(x=>+(x*1000).toFixed(1));
-    if(pd){const h=new T3.SphereGeometry(.0048,12,8);h.scale(.6,1,1);h.translate(Math.sign(M.elements[12])*(rx+.0013),0,0);h.applyMatrix4(M);L.push({g:h,m:MT[pd],w});}};
   /* cordão de couro que pousa no pescoço e no peito, por cima do que se veste; a medalha pende na frente */
   const periapto=(L,id,yN)=>{const N=E.IX,[mt,pd]=PR[id],yF=yN-.135,yB=yN+.035,fora=medidor([P.body.geometry,P.chapa&&P.chapa.geometry],yF-.05,yB+.005,-.015),pts=[];
     for(let i=0;i<56;i++){const a=i/56*Math.PI*2,k=Math.pow((1+Math.cos(a))/2,4),y=yB+(yF-yB)*k;let r=0;for(const e of[-.05,0,.05])r=Math.max(r,fora(y,a+e));pts.push(new T3.Vector3(Math.sin(a)*(r+.004),y,-.015+Math.cos(a)*(r+.004)));}
@@ -98532,13 +98523,12 @@ joias:{
 
   const raro=id=>!!(V8.raros&&(V8.raros.corpo&&V8.raros.corpo[id]||V8.raros.J&&V8.raros.J[id])),deOutro=id=>raro(id)||!!(V8.avulsas&&DI[id]);
   let malha=null,chave='';
-  const veste=()=>{if(!P.body||!P.m8||!P.spec8||!P.spec8.hum)return;const eq=V8.eq||{},cob=s=>(V8.COB&&V8.COB[player.armor]||'').split(' ').includes(s),us=[];
-    if(!eq.maos&&!cob('maos')){/* de luva, o anel está por baixo. Anel raro ocupa a direita primeiro: o comum vai para a outra mão */const A=['anel1','anel2'].map(s=>eq[s]),nr=A.filter(id=>id&&raro(id)).length;let k=nr;A.forEach((id,i)=>{if(!id||raro(id)||!AN[id])return;const m=nr?k++:i;if(m<2)us.push(['anel',id,'RL'[m]]);});}
+  const veste=()=>{if(!P.body||!P.m8||!P.spec8||!P.spec8.hum)return;const eq=V8.eq||{},us=[];
     if(PR[eq.periapto]&&!deOutro(eq.periapto))us.push(['peri',eq.periapto]);
     const D=V8.ARMADURAS&&V8.ARMADURAS[player.armor];if(DI[eq.diadema]&&!deOutro(eq.diadema)&&!eq.cabeca&&!(D&&D.elmo))us.push(['dia',eq.diadema]);
     const c=us.join('|')+'#'+P.body.uuid+P.body.geometry.uuid+(P.cabeca?P.cabeca.geometry.uuid:'');if(c===chave)return;chave=c;
     if(malha){if(malha.parent)malha.parent.remove(malha);malha.geometry.dispose();malha=null;}V8.joias.malha=null;if(!us.length)return;
-    const m=P.m8,yN=m.hips+m.waist+m.torso+m.neck,L=[];for(const[t,id,l]of us)t==='anel'?anel(L,P.body.skeleton,l,id):t==='peri'?periapto(L,id,yN):diadema(L,id,yN+m.head);
+    const m=P.m8,yN=m.hips+m.waist+m.torso+m.neck,L=[];for(const[t,id]of us)t==='peri'?periapto(L,id,yN):diadema(L,id,yN+m.head);
     malha=new T3.SkinnedMesh(junta(L),mat);malha.name='joias';malha.userData.keep=malha.userData.corpo=true;malha.receiveShadow=true;malha.frustumCulled=false;P.g.add(malha);malha.bind(P.body.skeleton,new T3.Matrix4());V8.joias.malha=malha;};
   V8.joias={veste,malha:null};
   let t=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((t-=dt)<0){t=.5;try{veste();}catch(e){t=1e9;console.warn('joias no corpo',e);}}};
