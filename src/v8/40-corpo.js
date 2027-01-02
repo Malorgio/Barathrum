@@ -102,8 +102,18 @@
           /* trama esticada de um lado só (emenda do pano) vira risca: ali o relevo some */{float ee=dot(dux,dux)+dot(duy,duy),iso=smoothstep(.14,.42,2.*abs(dux.x*duy.y-dux.y*duy.x)/max(ee,1e-12));hx*=iso;hy*=iso;}
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;
           vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}`);};
-    if(pre){/* só a profundidade: a mesma conta de vértice e os mesmos recortes, sem pintar nada */const f=m.onBeforeCompile,g='float roughnessFactor=gR';m.onBeforeCompile=sh=>{f(sh);if(sh.fragmentShader.split(g).length!==2)throw new Error('corpo: gancho da profundidade');sh.fragmentShader=sh.fragmentShader.replace(g,'gl_FragColor=vec4(0.);return;'+g);};m.colorWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=2;m.name='corpoPre';}
-    m.customProgramCacheKey=()=>pre?'v8corpo22tpre':'v8corpo22t';return m;};
+    if(pre){/* só a profundidade: a mesma conta de vértice e os mesmos recortes, sem pintura cara */const f=m.onBeforeCompile,g='float roughnessFactor=gR';m.onBeforeCompile=sh=>{f(sh);if(sh.fragmentShader.split(g).length!==2)throw new Error('corpo: gancho da profundidade');sh.fragmentShader=sh.fragmentShader.replace(g,`vec3 lz=vec3(.25),nz=normalize(vNormal);
+#if NUM_HEMI_LIGHTS>0
+lz+=mix(hemisphereLights[0].groundColor,hemisphereLights[0].skyColor,.5+.5*dot(nz,hemisphereLights[0].direction));
+#endif
+#if NUM_DIR_LIGHTS>0
+lz+=directionalLights[0].color*.7*max(0.,dot(nz,directionalLights[0].direction));
+#endif
+gl_FragColor=vec4(diffuse*vColor.rgb*lz*RECIPROCAL_PI,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+return;`+g);};/* deixa a cor da peça com sol e céu, sem textura nem sombra: na aresta as duas passadas não cobrem os mesmos pontos do pixel, e sem tinta o fundo aparecia em pontos claros (02/01) */m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=2;m.name='corpoPre';}
+    m.customProgramCacheKey=()=>pre?'v8corpo23tpre':'v8corpo22t';return m;};
   /* 28/12: o corpo do jogador pintava também o que ele mesmo esconde (avesso, camada de baixo): 16 a 20 ms no M1. Primeiro a profundidade, depois a pintura só do que se vê. A peça segue o corpo sozinha: malha, ossos e camada são os dele */
   V8.corpoPre=b=>{const m0=b.material,o=new THREE.SkinnedMesh(b.geometry,V8.bodyMat(m0.userData.ex,1)),liga=(k,get)=>Object.defineProperty(o,k,{configurable:true,enumerable:true,get,set(){}});o.bind(b.skeleton,b.bindMatrix);
     liga('geometry',()=>b.geometry);liga('skeleton',()=>b.skeleton);liga('layers',()=>b.layers);liga('boundingSphere',()=>b.boundingSphere);liga('castShadow',()=>false);liga('visible',()=>!V8.semPre&&b.material===m0);
@@ -309,7 +319,7 @@
           return marca(mul(c,1-0.30*ss(-0.11,-0.17,Y)*ss(0.02,0.06,Z)),v);};
       const T=HH.tri([4600,2500,1150][sp.helm==='grande'||sp.helm==='celada'||sp.helm==='bacinete'||sp.armor==='completa'?2:HL]),put=v=>{const x=P[v*3]*hx,y=P[v*3+1]*hk,z=P[v*3+2]*hk,t=HH.wTor[v]/255,q=HH.wPes[v]/255,h=Math.max(0,1-t-q),n=b.v(x,yHd+y,oz+z,Math.atan2(Q[v*3],Q[v*3+2]+0.02)*0.5,Q[v*3+1]*3,cor(v),HH.reg[v]===5?[0.30,0,CH.pele]:(X=>X?[0.40,0,CH.pele]:S_.pele)(Math.abs(Q[v*3])<0.026&&Q[v*3+1]<-0.028&&Q[v*3+1]>-0.051&&Q[v*3+2]>0.1),[[B.head,h],[B.neck,q],[B.torso,t]]);b.id[n]=1+v;return n;};
       let tp=-9;for(let i=1;i<P.length;i+=3)tp=Math.max(tp,P[i]);b.pesc={P,T:HH.cheia.cab.t,wT:HH.wTor,wP:HH.wPes,yHd,oz,hx,hk,olho:hu.olho,alto:yHd+tp*hk,B};
-      if(CH_)cheia(HH.cheia.cab,v=>{const n=put(v);b.c.splice(n*3,3,...corC(v));(b._cab=b._cab||[]).push([n,v]);b.s.splice(n*4,4,Math.abs(Q[v*3])<0.026&&Q[v*3+1]<-0.028&&Q[v*3+1]>-0.051&&Q[v*3+2]>0.1?0.40:0.52,0,8,Math.min(0.45,(BE?Math.max(barbaZ(v)*(.42+.22*hash2(Q[v*3]*900,Q[v*3+1]*900)),barbaS0(v)*.10):(sp.beard?.95:stub)*.55*barbaS0(v))));return n;},0,sp.rosto&&(v=>V8.cabeca.fica(b.pesc,P[v*3+1],P[v*3+2])));else malha(T,put);if(HL<2&&!sp.rosto)malha(HH.dente,v=>{const n=put(v);b.p[n*3]*=0.82;b.p[n*3+2]-=0.0075;return n;});
+      if(CH_)cheia(HH.cheia.cab,v=>{const n=put(v);if(sp.rosto){const k=V8.cabeca.afunda(b.pesc,P[v*3+1],P[v*3+2]),c=b.pesc.oz-.02;b.p[n*3]*=k;b.p[n*3+2]=c+(b.p[n*3+2]-c)*k;}b.c.splice(n*3,3,...corC(v));(b._cab=b._cab||[]).push([n,v]);b.s.splice(n*4,4,Math.abs(Q[v*3])<0.026&&Q[v*3+1]<-0.028&&Q[v*3+1]>-0.051&&Q[v*3+2]>0.1?0.40:0.52,0,8,Math.min(0.45,(BE?Math.max(barbaZ(v)*(.42+.22*hash2(Q[v*3]*900,Q[v*3+1]*900)),barbaS0(v)*.10):(sp.beard?.95:stub)*.55*barbaS0(v))));return n;},0,sp.rosto&&(v=>V8.cabeca.fica(b.pesc,P[v*3+1],P[v*3+2])));else malha(T,put);if(HL<2&&!sp.rosto)malha(HH.dente,v=>{const n=put(v);b.p[n*3]*=0.82;b.p[n*3+2]-=0.0075;return n;});
       if(!sp.rosto)for(const s of[-1,1]){const e=hu.olho,er=e[3]*0.945*hk,iris=sp.glow?sp.glow:col([0x46565c,0x3a2717,0x4c5438,0x291b12][Math.floor((sp.seed*37)%4)]),n0=b.n;
         b.ball([s*e[0]*hx,yHd+e[1]*hk,oz+e[2]*hk],[er,er,er*1.01],{dir:[s*0.06,-0.02,1],sa:CH_?28:14,sb:CH_?18:10,p1:1.75,s:[0.06,0,CH.pele],w:wH,cf:q=>{const a=q*1.75;return a<0.17?(sp.glow||[0.003,0.003,0.003]):a<0.40?mul(iris,0.62+a*1.4):a<0.46?mul(iris,0.28):a<0.6?[0.40,0.365,0.335]:[0.36,0.30,0.275];}});
         for(let i=n0;i<b.n;i++){const z=(b.p[i*3+2]-oz-e[2]*hk)/er;b.id[i]=1+20000+Math.round(100*ss(0.35,0.95,z));if(CH_&&!sp.glow){b.s[i*4]=0.07;b.s[i*4+2]=9;b.c[i*3]=iris[0];b.c[i*3+1]=iris[1];b.c[i*3+2]=iris[2];b.ft[i*2]=(b.p[i*3]-s*e[0]*hx)/er;b.ft[i*2+1]=(b.p[i*3+1]-yHd-e[1]*hk)/er;if(z<0)b.ft[i*2]=2;}}}}

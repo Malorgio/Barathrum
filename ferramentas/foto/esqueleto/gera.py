@@ -75,6 +75,8 @@ if 'video-luta' in grupos:
 if 'arma' in grupos:
     for n, an in (('frente', .45), ('costas', 2.7)):
         folha('armadura-' + n, "window.__an=%s;await guarda();for(const s of %s)for(const a of['couro','malha','peitoral','placa','completa']){await veste('alder',s,a);await w2(300);await tira(a+' '+s[0],5,2);}" % (an, SEXOS))
+if 'aresta' in grupos: # pontos claros nas arestas: com a passada de profundidade, sem ela, e sem relevo
+    folha('aresta', "await guarda();let m=null;const acha=()=>{m=null;P.body.traverse(o=>{if(o.name==='corpoPre')m=o.material;});if(!m)throw new Error('sem corpoPre');};try{for(const[p,s,a]of[['aure','feminino',''],['alder','masculino','couro']]){await veste(p,s,a);await w2(300);acha();for(const an of[.45,2.7])for(const[n,c,q]of[['antes',0,0],['agora',1,0],['uma passada',1,1]]){window.__an=an;m.colorWrite=!!c;V8.semPre=q;await w2(400);await tira(n+' '+an,6,2);}}}finally{V8.semPre=0;if(m)m.colorWrite=true;}")
 if 'cabeca' in grupos:
     for nome, L in (('homens', ['h1', 'h2', 'h3', 'h4']), ('mulheres', ['r2', 'l2', 'r4', 'r7'])):
         folha('cabeca-' + nome, "window.__f=16;window.__d=3.6;window.__o=()=>P.head;window.__y=-.02;window.__h=.06;await guarda();for(const n of %s){window.__rosto=n;await veste(n==='r4'||n==='h3'?'ukhur':'alder',n[0]==='h'?'masculino':'feminino');for(const a of[0,.8,1.57,2.5,3.14]){window.__an=a;await w2(250);await tira(n+' '+a,5,4);}}window.__rosto=null" % json.dumps(L))
