@@ -177,7 +177,7 @@
   },
   {
    "n": "3p-05",
-   "js": "await __arma('dragaoGarra');return await __folha(\"Duas m\\u00e3os, 1\\u00ba golpe leve (montante)\",1,0,[.10,.22,.33,.41,.54,.74],-.85)",
+   "js": "await __arma('flambergue');return await __folha(\"Duas m\\u00e3os, 1\\u00ba golpe leve (montante)\",1,0,[.10,.22,.33,.41,.54,.74],-.85)",
    "t": 350
   },
   {
@@ -218,7 +218,7 @@
   },
   {
    "n": "3p-06",
-   "js": "await __arma('dragaoGarra');return await __folha(\"Duas m\\u00e3os, 2\\u00ba golpe leve (montante)\",2,0,[.10,.22,.33,.41,.54,.74],-.85)",
+   "js": "await __arma('flambergue');return await __folha(\"Duas m\\u00e3os, 2\\u00ba golpe leve (montante)\",2,0,[.10,.22,.33,.41,.54,.74],-.85)",
    "t": 350
   },
   {

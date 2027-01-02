@@ -23,7 +23,7 @@
    bispoEspada:'O nome está gravado, e o fio gasto de um lado só: nunca virou a mão.|O bispo absolvia antes do golpe, para não carregar o morto.|Quem o absolveu não apareceu.',
    casteloMachado:'Abre placa como abre lenha. Ferrugal.|O carcereiro-mor tinha a chave de todas as celas e uma lista de quem era inocente.|A lista foi achada no cabo.',
    montanhaLanca:'Folha estreita, de fila longa.|A fila subiu a serra com cem homens que juraram não largar uns aos outros.|A corda que os prendia foi cortada por dentro.',
-   dragaoGarra:'Osso negro, afiado por outra coisa que não pedra.|Um guarda-costas a comprou para nunca mais ter medo, e pagou com o nome do patrão.|Deixou de ter medo na mesma noite.',
+   flambergue:'Lâmina em ondas, forjada em Aurelia para duas mãos.|Um guarda-costas a comprou para nunca mais ter medo, e pagou com o nome do patrão.|Deixou de ter medo na mesma noite.',
    machadoLenhador:'Quarenta riscos, de cinco em cinco. Não são árvores.|Ambrósio riscava um a cada vez que prometia parar.|O último está pela metade.'};
   const A={
    couro:'Fervido em cera, seco no corpo do dono. Aurelia.|O dono engordou, e a couraça passou ao filho.|O filho não voltou, e o pai a vestiu para o enterro, aberta nas costas.',

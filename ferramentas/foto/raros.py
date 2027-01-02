@@ -3,7 +3,7 @@
 Uso: python3 ferramentas/foto/raros.py  (escreve nuvem/raros-*.json)"""
 import json,os
 AQUI=os.path.dirname(os.path.abspath(__file__))
-ARMAS=['estilete','sabre','khopesh','espadaArmar','espadaLonga','bispoEspada','dragaoGarra','maca','estrela','mangual','marteloGuerra','macaGuerra','badalo','machado','machadoLenhador','machadoDanes','casteloMachado','glaive','alabarda','montanhaLanca','partasana','bicoCorvo','arcoComposto','arcoLongo','besta']
+ARMAS=['espadaBastarda','sabre','khopesh','espadaArmar','espadaLonga','bispoEspada','flambergue','maca','estrela','mangual','marteloGuerra','macaGuerra','badalo','machado','machadoLenhador','machadoDanes','casteloMachado','glaive','alabarda','montanhaLanca','partasana','machadoGuerra','arcoComposto','arcoLongo','besta']
 ARMADURAS=['cacador','couroRef','linotorax','couroBatido','escamas','lamelar','malhaSineiro','peitoral','talas','mantoNeve','vigilia','placaEnferrujada','bandas','placa','meiaArmadura','armaduraBispo','completa']
 ESCUDOS=['porta','redondo','broquel','torre','barril']
 ADORNOS=['anGuarda','anParteira','anVerdugo','anNoiva','sininho','peSal','peCulpa','palida','anGuarda']

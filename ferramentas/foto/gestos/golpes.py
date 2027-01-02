@@ -34,7 +34,7 @@ def folha(n, arma, tit, c, pes, an, T=T3):
 
 A = '-.85'
 F3 = [('espada', 'Espada, 1º golpe leve', 1, 0), ('espada', 'Espada, 2º golpe leve', 2, 0), ('espada', 'Espada, 3º golpe leve, o fecho', 3, 0), ('espada', 'Espada, golpe pesado', 1, 1),
-      ('dragaoGarra', 'Duas mãos, 1º golpe leve (montante)', 1, 0), ('dragaoGarra', 'Duas mãos, 2º golpe leve (montante)', 2, 0), ('machado', 'Machado e maça, golpe leve', 1, 0), ('machado', 'Machado e maça, golpe pesado', 1, 1),
+      ('flambergue', 'Duas mãos, 1º golpe leve (montante)', 1, 0), ('flambergue', 'Duas mãos, 2º golpe leve (montante)', 2, 0), ('machado', 'Machado e maça, golpe leve', 1, 0), ('machado', 'Machado e maça, golpe pesado', 1, 1),
       ('lanca', 'Lança, golpe leve', 1, 0), ('lanca', 'Lança, golpe pesado', 1, 1), ('adaga', 'Adaga, estocada', 1, 0), ('mangual', 'Mangual, golpe leve', 1, 0), ('tochaArma', 'Tocha usada como arma, 1º golpe', 1, 0)]
 F1 = [('espada', 'Espada em primeira pessoa, 1º golpe leve', 1, 0), ('espada', 'Espada em primeira pessoa, 2º golpe leve', 2, 0), ('espada', 'Espada em primeira pessoa, o fecho', 3, 0), ('espada', 'Espada em primeira pessoa, pesado', 1, 1),
       ('machado', 'Machado em primeira pessoa, golpe leve', 1, 0), ('lanca', 'Lança em primeira pessoa, golpe leve', 1, 0), ('adaga', 'Adaga em primeira pessoa, estocada', 1, 0), ('lanca', 'Lança em primeira pessoa, pesado', 1, 1)]
@@ -69,7 +69,7 @@ grava('golpes-jogo', [{"js": JOGA, "n": "jogo", "t": 300}])
 grava('golpes-filme', [{"js": VISTA % 3, "t": 300}, {"js": FILME, "t": 50}] + sum([filme(f'f{i+1:02d}', a, c, p, A) for i, (a, t, c, p) in enumerate(F3) if a in ('espada', 'machado', 'lanca')], []))
 
 # armas de duas mãos (89zzzz-golpes-zpesadas) e o tamanho de cada arma e escudo no corpo (89zzz21-escala-armas)
-FP = [('dragaoGarra', 'Montante, 1º golpe', 1, 0), ('dragaoGarra', 'Montante, 2º golpe', 2, 0), ('dragaoGarra', 'Montante, fecho e pesado', 1, 1),
+FP = [('flambergue', 'Montante, 1º golpe', 1, 0), ('flambergue', 'Montante, 2º golpe', 2, 0), ('flambergue', 'Montante, fecho e pesado', 1, 1),
       ('casteloMachado', 'Machado de duas mãos, golpe leve', 1, 0), ('marteloGuerra', 'Martelo de guerra, golpe pesado', 1, 1),
       ('alabarda', 'Alabarda, 1º golpe', 1, 0), ('alabarda', 'Alabarda, golpe pesado', 1, 1)]
 PROP = r"""window.__prop=async(tit,L,cols)=>{const g=__k.getContext('2d'),S=renderer.domElement,rows=Math.ceil(L.length/cols),W=1920/cols,H=(1080-44)/rows;__k.style.display='none';g.fillStyle='#14110e';g.fillRect(0,0,1920,1080);g.fillStyle='#e8dcc0';g.font='26px Alegreya,serif';g.fillText(tit,16,32);const R=[];
@@ -79,7 +79,7 @@ PROP = r"""window.__prop=async(tit,L,cols)=>{const g=__k.getContext('2d'),S=rend
  __k.style.display='block';{const m=document.createElement('canvas');m.width=1600;m.height=900;m.getContext('2d').drawImage(__k,0,0,1600,900);window.__img=m.toDataURL('image/jpeg',.78).split(',')[1];}return[V8.escalaArmas&&V8.escalaArmas.altura,R,__er.slice(0,4)];};return typeof __prop"""
 def prop(n, tit, L, cols=6):
     return [{"n": n, "js": f"return await __prop({json.dumps(tit)},{json.dumps(L)},{cols})", "t": 350}] + [{"js": f"const s=__img.slice({i}*60000,{i+1}*60000);return s?'IMG {n} {i} '+s+' FIM':''", "t": 20} for i in range(9)]
-duas = ['dragaoGarra', 'espadaLonga', 'casteloMachado', 'machadoDanes', 'marteloGuerra', 'machado', 'maca', 'picareta', 'bicoCorvo', 'mangual', 'alabarda', 'glaive']
+duas = ['flambergue', 'espadaLonga', 'casteloMachado', 'machadoDanes', 'marteloGuerra', 'machado', 'maca', 'picareta', 'machadoGuerra', 'mangual', 'alabarda', 'glaive']
 uma = ['espada', 'espadaArmar', 'sabre', 'falcione', 'gladio', 'adaga', 'facao', 'clava', 'estrela', 'macaGuerra', 'machadinha', 'badalo']
 hastes = ['lanca', 'montanhaLanca', 'voulge', 'foiceGuerra', 'partasana', 'arpao', 'bordao', 'arco', 'arcoLongo', 'arcoComposto', 'besta', 'bestaLeve']
 ESCU = ['redondo', 'broquel', 'torre', 'barril', 'grande', 'pequeno']

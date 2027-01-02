@@ -1,10 +1,10 @@
-/* ---------- AS ARMAS DE DUAS MÃOS, REDESENHADAS ----------
+/* ---------- AS ARMAS DE DUAS MÃOS E A BASTARDA, REDESENHADAS ----------
    Felipe (02/01/2027): "achei as armas mal modeladas"; "texturas mais bem resolvidas e modelos mais limpos".
    Desenhadas em centímetros no tamanho em que aparecem no corpo de 2,07 m. Regras: o contorno do ícone manda; cabeça
    em cunha, grossa no olho e fina no fio; um fio só, claro e contínuo; superfície lisa onde o ícone é liso;
    enfeite só o que se lê de longe. A mão fecha num cabo de 3,4 a 4,4 cm. */
 if(V8.raros&&V8.raros.fe){
-const{G,L,S,X,B,U,F,rep,haste}=V8.banca,{mt,gv,M,folha,espelha,fita,pende,trapo,pena,enr,esp,corrente}=V8.raros.fe,PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max;
+const{G,L,S,X,B,U,F,O,rep,haste}=V8.banca,{mt,gv,M,folha,espelha,fita,pende,trapo,pena,enr,esp,corrente}=V8.raros.fe,PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max;
 const arma=(id,n,f,...z)=>{if(!V8.ARMAS[id])return;V8.raros.MOD[id]={n,f};V8.armaria.troca(id,V8.raros.MOD[id],...z);};
 /* cores do ícone, sem clarear: metal escuro e fosco, um fio claro */
 const c_=V8.banca.mt,g_=(a,b,c,o={})=>c_('gravado',a,b,c,{m:1,r:.5,b:1.1,vc:1,...o});
@@ -75,26 +75,30 @@ arma('alabarda','Gondrath',()=>{const y=84;return[pau(-102,y-12,1.65,escura),
  folha([0,y+12],espelha([0,y+12],[[[2,y+13]],[[6,y+18]],[[2.9,y+20]],['f',[3.5,y+27],[2.6,y+38]],['f',[0,y+54]]])[1],{th:2.8,fio:1.5,b:.5,eb:.5,st:1.6,af:fio},aco),
  anel(y-27,2.1,2.4,gAco),punho(y-44,y-29,1.9,M.panoA),pende([1.6,y-31,0],.25,trapo(42,5,M.panoA,.24,2.9)),anel(y-46,1.9,1.8,gAco),punho(-60,24,1.76,couro,0),anel(26,1.85,1.8,gAco),anel(-62,1.85,1.8,gAco),roda([[0,-114],[1.4,-108],[2.2,-103],[2.3,-100],[1.7,-99]],aco)];},-18,[18,62]);
 
-/* Montante Morgathil: osso negro. Os espinhos fazem parte do contorno; no meio, uma crista e duas nervuras */
-arma('dragaoGarra','Morgathil',()=>{const N=11,y0=12,y1=112,w=t=>8.2+4.2*t+1.1*sin(t*9+.6),T=[],E=[];
- for(let l=0;l<2;l++){const s=l?-1:1,Q=[];for(let k=0;k<N;k++){const t=(k+.15+(l?.35:0))/N,y=y0+(y1-y0)*t,h=(y1-y0)/N,e=2.6+1.7*abs(sin(k*2.3+l));Q.push([s*w(t),y],[s*(w(t)+e),y+h*.50],[s*(w(t)+.3),y+h*.56]);}l?E.push(...Q.reverse()):T.push(...Q);}
- const coroa=[[16.8,127],[10.4,119],[9,128.4],[4.4,120],[1,131],[-3.6,120.4],[-8,127.4],[-10.4,118],[-18,124]],cont=[...T,...coroa,...E,[-6,6]].map(p=>[p]);
- return[pau(-46,4,1.75,negro),folha([6,6],[...cont,[[6,6]]],{th:5.6,b:1.3,eb:.18,st:3},negro),
-  folha([0,8],espelha([0,8],[[[3.6,14],[4.6,60],[6,96]],[[3.6,104]],[[0,118]]])[1],{th:8.4,b:2.3,eb:.55,st:5},osso),
-  rep(2,l=>rep(5,k=>{const s=l?-1:1,y=20+k*17;return[1,-1].map(z=>U([[s*3.6,y,z*3.4],[s*7,y+7,z*3.1],[s*(w((y-y0)/100)-.4),y+17,z*1.8]],t=>1.05*(1-t*.75),negro,{n:16,s:14}));})),
-  /* guarda: nó de osso e duas garras */S(6.6,osso,[0,5,0],[0,0,0],[1.15,.85,.72],34),rep(2,l=>{const s=l?-1:1;return[U([[0,5,0],[s*10,2.6,0],[s*18,6.4,0],[s*25,4.4,0]],t=>3*(1-t*.62),osso,{n:30,s:20}),[[14,4.6,1],[19,6,-1],[24,5,1]].map(([x,y,d])=>esp(1.4,5,negro,[s*x,y,0],[s*.5,d,0],6))];}),
-  punho(-42,-4,1.86,M.couroN),pende([0,1,2.6],.2,trapo(40,5,M.panoN,.55,3.6)),pende([0,1,-2.6],.2,trapo(36,4,M.panoN,.5,3.6)),
-  folha([0,-58],espelha([0,-58],[[[2.4,-52]],[[5,-50]],[[3,-46.6]],[[2,-43]]])[1],{th:4,b:.7,eb:.4},osso)];},-12,[-38,-24]);
+/* Flambergue: espada de duas mãos com os dois fios em onda. Base reta com dois ganchos, guarda larga de pontas viradas, punho comprido */
+arma('flambergue','Flambergue',()=>{const N=50,y0=27,y1=124,w=t=>4.7-1.5*t,on=t=>1.15*sin(t*PI*2*6.5)*min(1,t*8),lado=s=>rep(N,(k,t)=>[s*w(t)+on(t),y0+(y1-y0)*t]);
+ const D=lado(1),E=lado(-1).reverse(),alma=rep(30,(k,t)=>[on(t*.97)*.9,y0+(y1-y0)*t*.97]);
+ return[folha([3,0],[[[3,20]],['f',...D],['f',[2.1,133],[1.1,139.4]],['f',[0,142]],['f',[-1.1,139.4]],['f',[-2.1,133],...E],[[-3,20]],[[-3,0]],[[3,0]]],{th:1.5,fio:1.5,b:.4,eb:.6,st:1.7,af:fio,hz:(x,y)=>max(.12,min(1,(143-y)/16))},aco),
+  /* ganchos da base */folha([0,17],espelha([0,17],[[[3,17.6]],[[7,20.4],[10.6,25.4]],[[6.4,25]],[[3,24.6]],[[0,26.4]]])[1],{th:2.1,b:.45,eb:.4},ferro),
+  /* canal que acompanha a onda */[1,-1].map(l=>U([[0,2,l*.74],[0,24,l*.76],...alma.map(([x,y])=>[x,y,l*.76])],t=>.42*(1-t*.75),negro,{n:120,s:6,z:.5})),
+  [1,-1].map(l=>folha([-1.9,3],[[[1.9,3]],[[1.6,15]],[[0,18]],[[-1.6,15]],[[-1.9,3]]],{th:.4,b:.12},gAco,[0,0,l*.78])),
+  /* guarda */U([[-25,3.6,0],[-22.4,.2,0],[-15,-1.6,0],[0,-1.8,0],[15,-1.6,0],[22.4,.2,0],[25,3.6,0]],t=>1.25+.55*Math.pow(abs(t-.5)*2,4)+.7*max(0,1-abs(t-.5)*7),ferro,{n:60,s:16}),[1,-1].map(l=>S(2.1,ferro,[l*25,4.4,0],[0,0,0],1,20)),
+  [1,-1].map(l=>O(3.9,.62,ferro,[0,-1.6,l*3.6],[PI/2,0,0])),folha([0,-5],espelha([0,-5],[[[3.2,-1.8]],[[2.4,2]],[[0,4]]])[1],{th:4.6,b:.6,eb:.5},gAco),
+  pau(-46,-3,1.5,couro),punho(-44,-27,1.66),punho(-22,-4,1.66,couro,0),anel(-24.5,1.75,2.6,gAco),anel(-45,1.6,1.8,gAco),
+  L([[0,-55],[1.6,-54.6],[3.5,-51.6],[3.3,-49],[2,-46.6],[1.7,-45.6]],ferro,[0,0,0],[0,0,0],[1,1,.9],{n:40}),S(.9,fio,[0,-55,0],[0,0,0],[1,.6,1],14)];},-12,[-38,-24]);
 
-/* Bico de corvo: cabeça de corvo, bico em duas peças, penas em leque */
-arma('bicoCorvo','Corvath',()=>{const y=72,bico=c_('metal',0x231a15,0x19120f,0x0d0907,{m:.8,r:.40,b:.5,vc:1}),pn=M.pena;return[pau(-84,y-4,1.75,escura),
- G([U([[-12,y+2,0],[-5,y+2.6,0],[3,y+2.6,0],[11,y+1.6,0]],t=>2.2+5.2*sin(PI*min(1,.12+t*.62)),gFerro,{n:26,s:26}),
-  U([[9,y+2.2,0],[20,y+2.6,0],[32,y-1.5,0],[43,y-9,0],[51,y-18,0]],t=>6.1*Math.pow(1-t,.72)+.12,bico,{n:40,s:22}),
-  U([[8,y-3.2,0],[19,y-3.6,0],[30,y-7.4,0],[39,y-14,0]],t=>3.1*Math.pow(1-t,.7)+.1,bico,{n:30,s:16}),
-  U([[-6,y+5,0],[-18,y+8.6,0],[-31,y+9.4,0],[-43,y+6,0]],t=>2.5*Math.pow(1-t,.8)+.1,bico,{n:26,s:14})],[0,0,0],[0,0,0],[1,1,.66]),
- [1,-1].map(l=>[S(1.35,V8.raros.fe.gema(0x5c1008),[6,y+2,l*4.6],[0,0,0],[1,1,.6],18),U([[2.6,y+3.6,l*3.9],[6.4,y+4.9,l*3.9],[10,y+3.2,l*3]],.6,bico,{n:14,s:12})]),
- rep(4,c=>rep(7,k=>{const z=(k/6-.5)*2;return G(pena(13+c*3.4+2.2*sin(k*2.7+c),0,pn,2.5,z*.14),[3-c*4.4,y+6.6-c*1.1-abs(z)*4.4,z*4.3],[0,0,-PI*.5-.16+c*.05+abs(z)*.34+.07*sin(k*3.1+c)]);})),
- pende([-1,y-9,0],.2,pena(27,-.34,pn,2.9),pena(24,.05,pn,2.7,.07),pena(20,.36,pn,2.4,-.07)),
- roda([[1.8,y-20],[2.7,y-19],[2.4,y-16],[3.4,y-8],[4.2,y-4],[3,y]],gFerro),anel(y-21,2.1,2.2,gFerro),punho(-78,-34,1.88),punho(-6,y-26,1.84,couro,0),[-32,-8].map(q=>anel(q,1.98,2,gFerro)),
- L([[0,-94],[2.4,-93],[3.4,-90],[2.4,-86],[2.6,-84.6],[1.9,-83]],ferro,[0,0,0],[0,0,0],1,{n:8})];},-34,[-12,24]);
+/* Machado de guerra: duas luas iguais, grossas no olho, num cabo de duas mãos */
+arma('machadoGuerra','Machado de guerra',()=>{const y=68,lua=s=>gume([s*1.5,y-7],[[[s*7,y-7.6],[s*11.6,y-11.4],[s*13.4,y-19]],[[s*16.4,y-25]],['f',[s*23.6,y-14.6],[s*26,y],[s*23.6,y+14.6],[s*16.4,y+25]],[[s*13.4,y+19],[s*11.6,y+11.4],[s*7,y+7.6],[s*1.5,y+7]],[[s*1.5,y-7]]],5.4,{hz:cunha(3,24),fio:2.9,mo:[.8,.80]},gFerro);return[
+ pau(-62,y+8,2,escura),lua(1),lua(-1),olho(y-9.4,y+9.4,3.7,3.9,gAco),
+ /* losango lavrado que prende as luas */[1,-1].map(l=>folha([0,y-8],[[[4.4,y]],[[0,y+8]],[[-4.4,y]],[[0,y-8]]],{th:1.4,b:.4,eb:.4},ferro,[0,0,l*3.5])),[1,-1].map(l=>S(1,fio,[0,y,l*4.3],[0,0,0],[1,1,.6],16)),
+ roda([[2.9,y+9],[3.5,y+10.2],[2.6,y+12],[1.7,y+13.4],[0,y+25]],ferro),tala(y-32,y-9,2.05,ferro),anel(y-11,2.6,2.6,gFerro),anel(y-33,2.2,2),
+ punho(-56,-26,2.06),punho(-6,16,2.02,couro,0),[-24,-8,18].map(q=>anel(q,2.05,2)),L([[0,-71],[2.6,-70],[4,-66.6],[2.8,-63.4],[3,-62],[2.1,-60.6]],ferro,[0,0,0],[0,0,0],1,{n:8})];},-34,[-14,16]);
+
+/* Espada bastarda: lâmina que afina direto até a ponta, punho de mão e meia com cintura, pomo em disco */
+arma('espadaBastarda','Espada bastarda',()=>[folha([0,0],espelha([0,0],[[[3.3,0]],['f',[3.15,18],[2.8,46],[2.25,76],[1.6,95],[.9,103]],['f',[0,106]]])[1],{th:1.35,fio:1.35,b:.35,eb:.6,st:2.2,af:fio,hz:(x,y)=>max(.12,min(1,(107-y)/18))},aco),
+ [1,-1].map(l=>U([[0,1.5,l*.66],[0,40,l*.68],[0,72,l*.66]],t=>.62*(1-t*.62),negro,{n:30,s:8,z:.4})),[1,-1].map(l=>folha([-1.7,1],[[[1.7,1]],[[1.3,9]],[[0,12.6]],[[-1.3,9]],[[-1.7,1]]],{th:.4,b:.12},gAco,[0,0,l*.72])),
+ /* guarda de pontas que descem para a lâmina */U([[-13.6,1.9,0],[-11,.1,0],[-6,-1.3,0],[0,-1.6,0],[6,-1.3,0],[11,.1,0],[13.6,1.9,0]],t=>.95+.42*Math.pow(abs(t-.5)*2,3)+.5*max(0,1-abs(t-.5)*7),ferro,{n:48,s:14}),
+ folha([0,-4],espelha([0,-4],[[[2.3,-1.6]],[[1.8,1.2]],[[0,2.8]]])[1],{th:3.4,b:.5,eb:.5},gAco),
+ L([[1.25,-23],[1.35,-19],[1.75,-14.6],[1.62,-12],[1.5,-8],[1.55,-2.6]],couro,[0,0,0],[0,0,0],[1,1,.84],{n:30}),enr(1.5,1.62,-13.6,-3,4.6,couro,.86,.16),enr(1.3,1.55,-22.6,-15.4,7,M.couroN,.86,.14),[-3,-14.5,-23].map(q=>anel(q,1.45,1.3,gAco)),
+ /* pomo: disco com chanfro e botão */L([[0,-1.5],[1.7,-1.5],[3.1,-.8],[3.25,0],[3.1,.8],[1.7,1.5],[0,1.5]],ferro,[0,-26.6,0],[PI/2,0,0],1,{n:40}),[1,-1].map(l=>S(1.3,gAco,[0,-26.6,l*1.35],[0,0,0],[1,1,.4],20)),S(.7,fio,[0,-29.9,0],[0,0,0],1,12)],-6,[-19,-13]);
 }

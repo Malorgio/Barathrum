@@ -26,7 +26,7 @@ const espelha=(i,T)=>{const S_=[];let u=i;for(const t of T){const f=t[0]==='f',q
 const folha=(i,T,o={},a=M.gAco,p,q,s)=>{const e=(o.th||1)/2,st=(o.st||1.5)/max(.45,d_(100,1)/100)*.62,P=trechos(i,T,st),n=P.length;let ar=0;for(let k=0;k<n;k++){const A_=P[k],C_=P[(k+1)%n];ar+=A_[0]*C_[1]-C_[0]*A_[1];}if(ar<0)P.reverse();
  const d=(k,l)=>Math.hypot(P[k][0]-P[l][0],P[k][1]-P[l][1]),N=P.map((p_,k)=>{const a_=P[(k+n-1)%n],b=P[(k+1)%n],e1=[p_[0]-a_[0],p_[1]-a_[1]],e2=[b[0]-p_[0],b[1]-p_[1]],l1=Math.hypot(...e1)||1,l2=Math.hypot(...e2)||1,n1=[-e1[1]/l1,e1[0]/l1],n2=[-e2[1]/l2,e2[0]/l2],c=1+n1[0]*n2[0]+n1[1]*n2[1],k_=min(1/max(c,.25),2.4);return[(n1[0]+n2[0])*k_,(n1[1]+n2[1])*k_];});
  const ac=[0];for(let k=0;k<n;k++)ac.push(ac[k]+d(k,(k+1)%n));const tot=ac[n],livre=P.map((_,k)=>{let w=1e9;for(let l=0;l<n;l++){const ds=abs(ac[k]-ac[l]),al=min(ds,tot-ds),g=d(k,l);if(al>1.7*g+.01&&g<w)w=g;}return w;});
- const wf=o.fio||1.6,wb=o.b??.3,ins=(w1,w0)=>P.map((p_,k)=>{const w=min(p_[2]?w1:w0,livre[k]*.40);return[p_[0]+N[k][0]*w,p_[1]+N[k][1]*w];}),I1=ins(wf,wb),nk=o.nk||0,E_=P.map((p_,k)=>{if(!p_[2]||!nk)return p_;const w=r()<.22?r(.5,1)*nk:r(0,.28)*nk;return[p_[0]+N[k][0]*w,p_[1]+N[k][1]*w,1];}),z0=P.map(p_=>p_[2]?e*.05:e*(o.eb??.55));
+ const wf=o.fio||1.6,wb=o.b??.3,ins=(w1,w0)=>P.map((p_,k)=>{let w=min(p_[2]?w1:w0,livre[k]*.40);/* ponta aguda: o recuo não passa do vizinho, senão ela se abre em duas */const a_=Math.hypot(...N[k]);if(p_[2]&&a_>1.5)w=min(w,.6*min(d(k,(k+n-1)%n),d(k,(k+1)%n))/a_);return[p_[0]+N[k][0]*w,p_[1]+N[k][1]*w];}),I1=ins(wf,wb),nk=o.nk||0,E_=P.map((p_,k)=>{if(!p_[2]||!nk)return p_;const w=r()<.22?r(.5,1)*nk:r(0,.28)*nk;return[p_[0]+N[k][0]*w,p_[1]+N[k][1]*w,1];}),z0=P.map(p_=>p_[2]?e*.05:e*(o.eb??.55));
  const mo=o.mo,H=(o.h||[]),hz=o.hz||(()=>1),L_=[];
  const anel=(R0,zA,R1,zB,mat,cor)=>{const pos=[],c=[],ix=[];for(const l of[1,-1])for(let k=0;k<n;k++){const j=(k+1)%n,b=pos.length/3,a0=R0[k],a1=R0[j],b0=R1[k],b1=R1[j];pos.push(a0[0],a0[1],l*zA[k],a1[0],a1[1],l*zA[j],b1[0],b1[1],l*zB[j],b0[0],b0[1],l*zB[k]);const q_=cor(k),w=cor(j);c.push(q_,q_,q_,w,w,w,w,w,w,q_,q_,q_);l>0?ix.push(b,b+1,b+2,b,b+2,b+3):ix.push(b,b+2,b+1,b,b+3,b+2);}const o_=faz(pos,c,ix,mat),N_=o_.geometry.attributes.normal,Q=rep(2*n,(k)=>new THREE.Vector3().fromBufferAttribute(N_,k*4));for(let l=0;l<2;l++)for(let k=0;k<n;k++){const a=Q[l*n+k],u=Q[l*n+(k+n-1)%n],w=Q[l*n+(k+1)%n],b=(l*n+k)*4,e=a.dot(u)>.8?a.clone().add(u).normalize():a,g=a.dot(w)>.8?a.clone().add(w).normalize():a;for(const[j,v]of[[0,e],[1,g],[2,g],[3,e]])N_.setXYZ(b+j,v.x,v.y,v.z);}if(o_.geometry.attributes.ln)o_.geometry.attributes.ln.copy(N_);L_.push(o_);};
  const faz=(pos,c,ix,mat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();return m(g,mat);};
@@ -59,30 +59,10 @@ const fe={mt,M,gv,gema,folha,espelha,fita,pende,tira,trapo,pena,elo,corrente,enr
 V8.raros={fe,MOD:{}};
 /* ================= AS ARMAS ================= */
 /* a proporção do ícone é mais cheia que a da peça antiga: [largura, altura, de onde cresce, só o que está acima] */
-const PROP={espadaArmar:[1.3,1,0],espadaLonga:[1.35,1,0],bispoEspada:[1.3,1,0],sabre:[1.3,1,0],estilete:[1.18,1.08,0]},CHEIA={glaive:[1.28,62],alabarda:[1.3,58],partasana:[1.26,62],montanhaLanca:[1.35,74],machadoDanes:[1.22,54],casteloMachado:[1.25,46],machado:[1.25,22],marteloGuerra:[1.12,27],maca:[1.2,6]};
+const PROP={espadaArmar:[1.3,1,0],espadaLonga:[1.35,1,0],bispoEspada:[1.3,1,0],sabre:[1.3,1,0]},CHEIA={glaive:[1.28,62],alabarda:[1.3,58],partasana:[1.26,62],montanhaLanca:[1.35,74],machadoDanes:[1.22,54],casteloMachado:[1.25,46],machado:[1.25,22],marteloGuerra:[1.12,27],maca:[1.2,6]};
 const cresce=(id,f)=>()=>{const L_=[f()].flat(9).filter(Boolean),p=PROP[id],c=CHEIA[id];if(p)return G(L_,[0,0,0],[0,0,0],[p[0],p[1],p[0]*.92]);if(!c)return L_;const[k,y0]=c;/* cabeça: o que mora inteiro acima de y0-20 e não é o cabo */const b=new THREE.Box3(),a=[],d=[];for(const o of L_){o.updateMatrixWorld(true);b.setFromObject(o);(b.min.y>y0-34&&b.getSize(new THREE.Vector3()).x>3.2?a:d).push(o);}return[G(a,[0,y0*(1-k),0],[0,0,0],k),G(d,[0,0,0],[0,0,0],[1.16,1,1.16])];};
 const MOD=V8.raros.MOD,arma=(id,n,f,pega,g2,arc)=>{MOD[id]={n,f:cresce(id,f)};if(V8.ARMAS[id])V8.armaria.troca(id,MOD[id],pega,g2,arc);};
 const faz=(i,T)=>espelha(i,T);
-
-/* Morgathil: osso de dragão que não morreu. Serra dos dois lados, alarga para a ponta e acaba rombo. */
-arma('dragaoGarra','Morgathil',()=>{const len=98,w=t=>6.2+3.6*Math.pow(t,1.5)+.7*sin(t*19)-(t>.93?(t-.93)*34:0),gancho=(x,y,z,dx,l,R)=>U([[x-dx*1.5,y-1,z],[x+dx*l*.55,y+l*.12,z],[x+dx*l*.9,y+l*.62,z*.6]],t=>R*(1-t*.94),M.osso,{n:12,s:4,z:.7});
- return[
-  /* o corpo: casca viva, mais grossa no meio */
-  F((u,v)=>{const a=u*PI*2,x=cos(a),n=1+.10*sin(v*61+a*2)+.07*sin(v*37-a*5);return[x*w(v)*n,2+len*v,Math.sign(sin(a))*Math.pow(abs(sin(a)),1.5)*(2.1-.7*v)*n];},M.osso,44,96),
-  /* serra dos dois lados: ganchos desiguais virados para a ponta */
-  rep(2,l=>rep(19,k=>{const t=(k+.35+l*.4)/19.4,d=l?-1:1;return gancho(d*w(t),3+len*t,0,d,[6.4,3.6,5,3][(k+l)%4]*r(.9,1.2),1.5);})),
-  /* tendões e vértebras trançados no meio */
-  rep(4,j=>rep(2,l=>U(rep(15,(k,t)=>[sin(t*9+j*1.57)*(2+2.4*t),1+len*t*.99,(l?-1:1)*(1.9-.7*t+.7*cos(t*9+j*1.57))]),t=>.95*(1-.3*t)+.25*sin(t*70+j),M.osso,{n:72,s:8}))),
-  rep(30,k=>{const t=(k+.5)/30,l=k%2?1:-1,x=r(-.8,.8)*w(t);return esp(r(.6,1),r(2.4,4.4),M.osso,[x,4+len*t*.96,l*1.1],[x*.12,.9,l*.8],4);}),
-  /* a ponta não fura: arrebenta */
-  rep(9,k=>{const x=-8+k*2;return gancho(x,len-1,0,x<0?-.5:.5,r(7,12)+(k%4===0?4:0),1.5);}),
-  /* guarda de garras */
-  rep(2,l=>[U([[0,1,0],[(l?-1:1)*6,2.2,0],[(l?-1:1)*11,0,.6],[(l?-1:1)*15,3.6,0]],t=>2.9*(1-.66*t)+.4*sin(t*26),M.osso,{n:30}),esp(.9,5,M.osso,[(l?-1:1)*9,1.6,0],[(l?-1:1)*.3,1,.2],4),esp(.8,4.6,M.osso,[(l?-1:1)*12,1,0],[(l?-1:1)*.8,-1,0],4),esp(.9,5.4,M.osso,[(l?-1:1)*5,0,0],[(l?-1:1)*.5,-1,.3],4)]),
-  S(5,M.osso,[0,1.4,0],[0,0,0],[1.15,1.2,.8]),
-  enr(1.75,1.5,-34,-1,13,M.couroN),[-9,-19,-29].map(y=>cinta(y,1.7,1.5,M.negro)),
-  L([[0,-4.5],[1.1,-3.4],[2.5,-1],[1.7,1.4],[1.5,2]],M.osso,[0,-36,0],[0,0,0],[1,1,.8],{n:7}),rep(5,k=>esp(.7,3.6,M.osso,[cos(k*1.257)*1.8,-37,sin(k*1.257)*1.4],[cos(k*1.257),-.8,sin(k*1.257)],4)),
-  /* penas negras sob a guarda */
-  pende([2.6,-1,0],.55,rep(12,k=>pena(r(22,36),-.62+k*.13,M.pena,2.5,(k%3-1)*.16)))];},-9,[-31,-20]);
 
 /* Cuthalion: o sino rachou e virou martelo. */
 arma('badalo','Cuthalion',()=>{const y=28,per=[[2.2,-13.4],[6.4,-13],[7.6,-11.6],[7.8,-9.4],[7.1,-8.4],[7.1,-7.2],[8,-6.6],[8,-5.2],[7.2,-4.6],[7.3,2],[7.9,6.6],[8.3,7.2],[8.2,8.2],[9,10.6],[10.6,13.6],[10.9,14.4],[10,14.6],[8.6,12.2],[7.4,7],[6.6,0],[6,-8],[0,-9.4]];
@@ -98,37 +78,12 @@ arma('badalo','Cuthalion',()=>{const y=28,per=[[2.2,-13.4],[6.4,-13],[7.6,-11.6]
   L([[0,-5.4],[1,-5],[2.9,-2.6],[2.6,-1.4],[1.7,0],[1.9,1]],M.ferro,[0,-36,0],[0,0,0],1.3,{n:8}),
   pende([-11,y-3,0],0,guizo(7,1.1)),pende([2.6,y-9,1],.25,guizo(13,1.5)),pende([5,y-9.6,-1],.5,guizo(9,1.35)),pende([-2.4,y-12,0],-.1,corrente(12,.55,M.negro),[trapo(7,3,M.panoM,.3,1)].map(t=>G(t,[0,-11,0])))];},-30,[-16,-8]);
 
-/* Corvath: cabeça de corvo inteira, bico que desce e penas que ninguém arrancou. */
-arma('bicoCorvo','Corvath',()=>{const y=66;
- const cab=F((u,v)=>{const t=v,w=u*PI*2,cx=-9+17*t,cy=y+2.6+2.4*sin(t*PI)-.6*t,R=(1.3+5*Math.pow(sin(PI*min(1,t*.86+.07)),.72))*(1+.06*sin(w*7+t*30)+.05*sin(t*40));return[cx-sin(w)*.6,cy+sin(w)*R*.95,cos(w)*R*.62];},M.gNegro,30,26);
- /* bico em dois: a maxila comprida e curva, a mandíbula curta */
- const bi=(P,R,a,z)=>U(P,t=>R*Math.pow(1-t,.72)+.12,a,{n:34,s:10,z});
- const plu=(x,yy,z,l,an,k=0)=>{const g=pena(l,0,M.pena,1.7,0);g.position.set(x,yy,z);g.rotation.set(0,k,an);return g;};
- const ca=[cab,
-  bi([[5,y+3.2,0],[13,y+4,0],[22,y-1,0],[30,y-10.5,0],[35.4,y-21,0]],4.1,M.gFerro,.62),bi([[5,y-.4,0],[12,y-1.6,0],[20,y-6.4,0],[27.4,y-15,0]],2.5,M.ferro,.7),
-  U([[6,y+6.8,0],[14,y+7.3,0],[23,y+2,0],[31.4,y-8.6,0],[35.5,y-21,0]],t=>.55*(1-.8*t),M.fio,{n:22,s:5}),
-  rep(2,l=>[S(1.15,gema(0x1a0806,0x3a120a),[4.6,y+4,(l?-1:1)*3.1]),O(1.45,.42,M.negro,[4.6,y+4,(l?-1:1)*3],[0,0,0]),U([[1,y+6.8,(l?-1:1)*2.2],[5,y+6.4,(l?-1:1)*3.3],[9,y+4,(l?-1:1)*2.6]],t=>.75*sin(PI*(t*.9+.08)),M.negro,{n:12,s:5})]),
-  /* crista e nuca eriçadas, para trás */
-  rep(15,k=>{const t=k/14,z=(k%3-1);return plu(6-15*t,y+7.4-3.2*t*t,z*1.6,r(7,10)+6*t,-(1.95+r(-.14,.14)-.34*t),z*.25);}),rep(8,k=>plu(-7-r(2),y+4-k*1.1,(k%2?1:-1)*1.5,r(11,18),-(1.56-k*.09),0)),
-  rep(10,k=>{const a=k*.628;return plu(cos(a)*1.9,y-.5,sin(a)*1.9,r(7,10),cos(a)*.34,0);}),
-  U([[-6,y+5,0],[-15,y+9.4,0],[-25,y+10.4,0]],t=>1.5*(1-t)+.1,M.gFerro,{n:14,s:6,z:.6})];
- return[haste(-58,y+1,1.75,M.madeira),G(ca,[0,-y*.38,0],[0,0,0],1.38),
-  pende([-1.6,y-10,0],-.55,rep(3,k=>pena(r(24,29),-.28+k*.3,M.pena,3,.05*k))),pende([1.8,y-10,0],.28,rep(4,k=>pena(r(28,36),-.25+k*.17,M.pena,3,.06*(k-1)))),
-  enr(2.2,2,y-15,y-5,5,M.couro),enr(1.98,1.9,10,46,12,M.couro),enr(1.95,2,-50,-10,13,M.couro),[48,8,-8,-51].map(k=>cinta(k,1.95,2.2,M.gFerro)),
-  L([[0,-6],[1.2,-5.6],[2.7,-2.6],[2.2,-1.2],[1.6,0],[1.8,1.6]],M.ferro,[0,-57,0],[0,0,0],1.3,{n:7})];},-14,[14,50]);
-
 /* ---- peças que se repetem nos ícones, nunca iguais duas vezes ---- */
 const punho=(y0,y1,R,a,n,an,k=3)=>[enr(R,R*.94,y0,y1,n,a),rep(k,(i,t)=>cinta(y0+(y1-y0)*(.04+.92*t),R*1.03,1.5,an))];
 /* lâmina reta de dois fios com nervuras: cada canela é uma aresta de verdade */
 const nervura=(len,xs,a,z,y0=1)=>xs.map(x=>rep(2,l=>U([[x,y0,(l?-1:1)*z],[x*.8,len*.5,(l?-1:1)*z*.86],[x*.12,len*.93,(l?-1:1)*z*.28]],t=>.2*(1-.5*t),a,{n:12,s:4})));
 const cruz=(i,T,a,y,o={})=>{const[j,T2]=espelha(i,T);return folha(j,T2,{th:2.2,b:.42,eb:.4,mo:[.3,.72],am:o.am,a2:o.a2,...o},a,[0,y,0]);};
 const losango=(y,w,h,a,g,z=1.5)=>[folha([0,-h],[[[w,0]],[[0,h]],[[-w,0]],[[0,-h]]],{th:z*2,b:.45,eb:.4},a,[0,y,0]),rep(2,l=>joia([0,y,(l?-1:1)*z*.82],[w*.5,h*.56,.9],g))];
-
-/* Nauriel: punhal negro que cabe na manga, farpas na base e uma ametista que ninguém vendeu. */
-arma('estilete','Nauriel',()=>{const g=gema(0x4a1a86,0x6a2cb0),[i,T]=espelha([0,0],[[[1.9,.4]],[[2.5,3],[3.3,3.9]],[[2.1,4.6]],[[2.3,6.6],[3.1,7.7]],[[1.8,8.2]],[[1.75,9.4]],[[0,11.5]]]),[j,Q]=espelha([0,-1.6],[[[1.4,-1.3]],[[3.4,-.5],[5,-.9]],[[5.4,-2.4]],[[6,-.7]],[[8.2,-.4]],[[6.6,.5]],[[7.4,2.2]],[[5.4,1]],[[3.2,1.3],[1.5,2]],[[0,2.8]]]);
- return[K({len:27,w:t=>1.95*Math.pow(max(0,1-t),.8),th:.62,su:.5,nk:.25},M.aco),nervura(26,[-.55,.55],M.negro,.58),folha(i,T,{th:1.5,b:.35,mo:[.3,.8]},M.gNegro),folha(j,Q,{th:1.7,b:.4,eb:.35},M.gNegro),rep(2,l=>joia([0,.4,(l?-1:1)*1],[.5,.8,.4],g)),
-  enr(1.12,1,-9.4,-1.2,9,M.couroN),[-1.6,-9.2].map(y=>cinta(y,1.1,.9,M.gNegro)),
-  folha([0,-16.2],espelha([0,-16.2],[[[1.3,-14.6]],[[2.9,-14.4]],[[2.2,-12.9]],[[2.5,-11]],[[1.2,-10.4]],[[0,-9.4]]])[1],{th:1.7,b:.4,eb:.4},M.gNegro),rep(2,l=>joia([0,-12.7,(l?-1:1)*.75],[1.15,1.6,.8],g))];},-4.6,0);
 
 /* Sarnath: areia. Folha larga com ondas lavradas, degrau no dorso, concha de corda. */
 arma('sabre','Sarnath',()=>{const g=gema(0xb85408,0xd87418);return[

@@ -31,7 +31,7 @@ window.__folha=async(tit,L,Q)=>{const g=k.getContext('2d'),S=renderer.domElement
 VILA = "teleport('vila',-3766,1314,0,true);await espera();setDayHour(11);weather.kind='limpo';return[Math.round(player.pos.x),player.weapon,!!V8.pulso,__er]"
 Q3 = "[['parado',__corpo(-.75),'parado'],['parado',__mao(0,-1.3),'mão direita'],['parado',__mao(1,.75),'mão esquerda'],['anda',__corpo(-.75),'andando'],['apara',__corpo(-.75),'aparando'],['g.33',__corpo(-.85),'golpe 33%'],['g.41',__corpo(-.85),'golpe 41%'],['g.41',__mao(0,-1.3,1.5),'mão no golpe']]"
 Q1 = "[['parado',null,'parado'],['apara',null,'aparando'],['g.33',null,'golpe 33%'],['g.41',null,'golpe 41%']]"
-G = [('a', 'Espada, adaga e maça', [('espada', 'Espada e escudo'), ('adaga', 'Adaga'), ('maca', 'Maça')]), ('b', 'Duas mãos', [('dragaoGarra', 'Montante'), ('machado', 'Machado'), ('lanca', 'Lança')]),
+G = [('a', 'Espada, adaga e maça', [('espada', 'Espada e escudo'), ('adaga', 'Adaga'), ('maca', 'Maça')]), ('b', 'Duas mãos', [('flambergue', 'Montante'), ('machado', 'Machado'), ('lanca', 'Lança')]),
      ('c', 'Atirar e malhar', [('arco', 'Arco'), ('besta', 'Besta'), ('mangual', 'Mangual')]), ('d', 'Tocha', [('espada', 'Espada e tocha', 1), ('lanca', 'Lança e tocha', 1), ('tochaArma', 'Tocha como arma')])]
 VISTA = "__k.style.display='none';__cam=null;V8.poeVista(%d);player.yaw=camYaw;await w2(2500);return[V8.fp,V8.fpOn]"
 
@@ -48,7 +48,7 @@ LUG = [('cavaleiro', 'V8.cavaleiroErrante.posto', 12), ('guardas', 'V8.posto', 1
 # a sala da foto
 BUSTO = r'''const T=V8.masmorra.casas.aures;T.vai(29,121,Math.PI/2);for(let i=0;i<200&&player.zone!=='aures';i++)await w2(250);await w2(6000);for(const e of T.ronda)e.aggro=0;[player.pos.x,player.pos.z]=T.mu(36,117);player.yaw=camYaw=Math.PI/2;await w2(2500);await __arma('espada');return[player.zone,!!T.O,String(T.erro),__er]'''
 CENA = r'''const S=renderer.domElement,g=__k.getContext('2d');__k.style.display='none';const R=[];await __para((passo,pose)=>{const V=%s;g.fillStyle='#14110e';g.fillRect(0,0,1920,1080);V.forEach(([est,cam],j)=>{const u=pose(est);__cam=cam;passo(true,u);R.push(est+' '+__dobra(0)+'/'+__dobra(1));const W=960,H=540,w=Math.min(S.width,S.height*W/H);g.drawImage(S,(S.width-w)/2,0,w,S.height,(j%%2)*W+1,(j>>1)*H+1,W-2,H-2);});});__k.style.display='block';return[R,__er.slice(0,3)]'''
-JOGA = r'''__k.style.display='none';__cam=null;player.torchOn=false;const R={},med=[];for(const id of['espada','lanca','dragaoGarra','arco']){await __arma(id);let mx=0,ml=0,n=0;const t0=performance.now();let q=1;const mede=()=>{if(!q)return;n++;mx=Math.max(mx,__dobra(0));ml=Math.max(ml,__dobra(1));requestAnimationFrame(mede);};mede();
+JOGA = r'''__k.style.display='none';__cam=null;player.torchOn=false;const R={},med=[];for(const id of['espada','lanca','flambergue','arco']){await __arma(id);let mx=0,ml=0,n=0;const t0=performance.now();let q=1;const mede=()=>{if(!q)return;n++;mx=Math.max(mx,__dobra(0));ml=Math.max(ml,__dobra(1));requestAnimationFrame(mede);};mede();
  for(let i=0;i<4;i++){V8.acao('atacar');await w2(i===3?520:60);V8.acao('atacar',true);await w2(900);}V8.acao('bloquear');await w2(700);V8.acao('bloquear',true);await w2(300);V8.arma.troca();await w2(1300);V8.arma.troca();await w2(1300);q=0;R[id]={dir:mx,esq:ml,quadros:Math.round(n/(performance.now()-t0)*1000)};}
  /* quanto custa a pose inteira */const t=performance.now();for(let i=0;i<400;i++){animatePlayerRig(1/60);V8.poseAll(1/60);}R.poseMs=+((performance.now()-t)/400).toFixed(3);R.er=__er;return R'''
 

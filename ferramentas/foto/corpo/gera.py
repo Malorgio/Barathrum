@@ -2,7 +2,7 @@
 grupos: olho (1a pessoa, sem tocha) · olhot (com tocha) · fora (3a pessoa com tocha) · mov (andar, correr, parar, virar, golpe em sequência)"""
 import json, sys
 saida, grupos = sys.argv[1], sys.argv[2].split(',')
-ARMAS = ['bordao', 'espada', 'espadaLonga', 'machado', 'lanca', 'adaga', 'dragaoGarra', 'arco', 'besta', 'tochaArma', 'maos', 'escudo']
+ARMAS = ['bordao', 'espada', 'espadaLonga', 'machado', 'lanca', 'adaga', 'flambergue', 'arco', 'besta', 'tochaArma', 'maos', 'escudo']
 INI = r"""window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}if(!started)beginGame(false);
 window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;for(const t of['mousemove','pointermove'])addEventListener(t,e=>e.stopImmediatePropagation(),true);
 const pq=document.getElementById('pas');for(let i=0;i<240&&(i<4||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w2(250);}
@@ -22,7 +22,7 @@ L = json.dumps(ARMAS)
 if 'olho' in grupos: folha('1p-dia', "V8.fpOn=true;camPitch=.12;tocha(false);await w2(900);for(const a of %s){await arma(a);await tira(a,4,4);}" % L)
 if 'olhot' in grupos: folha('1p-tocha', "V8.fpOn=true;camPitch=.12;setDayHour(22);tocha(true);await w2(900);for(const a of %s){await arma(a);await tira(a,4,4);}tocha(false);setDayHour(15);" % L)
 if 'baixo' in grupos: folha('1p-baixo', "V8.fpOn=true;camPitch=.95;tocha(false);await w2(900);for(const a of %s){await arma(a);await tira(a,4,3);}camPitch=.12;" % L)
-if 'olhom' in grupos: folha('1p-mov', "V8.fpOn=true;camPitch=.12;for(const [a,t] of[['bordao',1],['espada',0],['dragaoGarra',0]]){tocha(!!t);await arma(a);casa();keys.KeyW=true;for(let i=0;i<4;i++){await w2(i?170:700);await tira(a+' anda',4,3);}solta();casa();await w2(500);player.st=player.maxSt;tryAttack(false,0);await w2(60);const T=player.atkDur||.6;}limpa();for(const [a,t] of[['bordao',1],['espada',0],['machado',0]]){tocha(!!t);await arma(a);casa();player.st=player.maxSt;await w2(400);tryAttack(false,0);for(let i=0;i<4;i++){await w2(i?110:60);await tira(a+' golpe',4,3);}await w2(600);}")
+if 'olhom' in grupos: folha('1p-mov', "V8.fpOn=true;camPitch=.12;for(const [a,t] of[['bordao',1],['espada',0],['flambergue',0]]){tocha(!!t);await arma(a);casa();keys.KeyW=true;for(let i=0;i<4;i++){await w2(i?170:700);await tira(a+' anda',4,3);}solta();casa();await w2(500);player.st=player.maxSt;tryAttack(false,0);await w2(60);const T=player.atkDur||.6;}limpa();for(const [a,t] of[['bordao',1],['espada',0],['machado',0]]){tocha(!!t);await arma(a);casa();player.st=player.maxSt;await w2(400);tryAttack(false,0);for(let i=0;i<4;i++){await w2(i?110:60);await tira(a+' golpe',4,3);}await w2(600);}")
 if 'fora' in grupos:
     for n, an in (('frente', .55), ('tras', 2.55)):
         folha('3p-tocha-' + n, "V8.fpOn=false;await w2(600);window.__an=%s;tocha(true);setDayHour(18.2);for(const a of %s){await arma(a);await tira(a,6,2);}tocha(false);window.__an=null;setDayHour(15);" % (an, L))

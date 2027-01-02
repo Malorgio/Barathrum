@@ -142,3 +142,19 @@ Felipe: o ícone é encurtado para caber no quadro. Ele manda na forma e no mate
 | Machado dinamarquês | | 1,92 m |
 
 Dano, alcance e duração iguais. Visto na bancada; no jogo ainda não.
+
+## Três armas trocadas (02/01/2027, em teste)
+
+Pedido de Felipe: saem Garra do dragão (Montante), Bico de corvo e Estilete; entram estas.
+
+| Sai | Entra | Código novo | Comprimento | Triângulos | Números |
+|---|---|---|---:|---:|---|
+| Montante `dragaoGarra` | Flambergue | `flambergue` | 1,98 m | 6614 | os mesmos do montante; 1373 Lume |
+| Bico de corvo `bicoCorvo` | Machado de guerra | `machadoGuerra` | 1,46 m | 7474 | os mesmos do bico; 521 Lume |
+| Estilete `estilete` | Espada bastarda | `espadaBastarda` | 1,35 m | 3258 | novos, entre a de armar e a longa: dano 43, 0,52 s, alcance 2,8 m; 258 Lume |
+
+- Quem tinha a antiga recebe a nova, pela troca do catálogo (`SAI`, em `89zz5-catalogo.js`). As fichas antigas ficam no código só para isso; modelo e ícone saíram.
+- Saque, passagem, ofício, donos, cartas e golpes apontam para as novas. O bônus de golpe certeiro do estilete saiu com ele.
+- Os ícones novos são fotos do próprio modelo, alargadas para encher o quadro.
+- Falta fora desta frente (`89zz4-gestos.js`, do esqueleto): pôr `espadaBastarda` em `TEM`, para ela ter bainha.
+- O machado antigo `machado` segue com o nome "Machado de guerra de barba longa".

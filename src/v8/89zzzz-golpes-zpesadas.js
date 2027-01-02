@@ -50,8 +50,8 @@ golpesPesados:{
     novo('haste: engancha e sobe',[-1,-.2,0],[[.14,.34,-.66,.20,.20,-.45,.85],[.28,.38,-.68,.00,.20,-.72,.55],[.34,.28,-.66,.38,.12,-.60,.78],[.42,.12,-.36,.68,0,0,1],[.57,.14,.04,.48,-.10,.80,.58],[.80,.22,-.36,.44,0,.70,.72]],[.42,-.36,.28,-.10],.22)];
 
   /* ---- quem usa qual ---- */
-  const MARRETA=new Set(['casteloMachado','machadoDanes','machado','maca','marteloGuerra','picareta','bicoCorvo']),HASTE=new Set(['alabarda','glaive','voulge','foiceGuerra','partasana']);
-  const familia=V8.familiaPesada=id=>id==='dragaoGarra'?'montante':HASTE.has(id)?'haste':MARRETA.has(id)&&V8.duasMaos(id)?'marreta':null;
+  const MARRETA=new Set(['casteloMachado','machadoDanes','machado','maca','marteloGuerra','picareta','machadoGuerra']),HASTE=new Set(['alabarda','glaive','voulge','foiceGuerra','partasana']);
+  const familia=V8.familiaPesada=id=>id==='flambergue'?'montante':HASTE.has(id)?'haste':MARRETA.has(id)&&V8.duasMaos(id)?'marreta':null;
   const j0=A.jeito;A.jeito=()=>{const f=V8.tochaL?null:familia(player.weapon);if(!f)return j0();
     const n=((player.combo||1)-1)%3,pes=player.atkHeavy||player.charging;
     if(f==='montante')return pes||n===2?'mp':n?'mv':'ma';

@@ -21,7 +21,7 @@
   },
   {
    "n": "1p-b",
-   "js": "return await __folha(\"Duas m\\u00e3os, em primeira pessoa\",[[\"dragaoGarra\", \"Montante\"], [\"machado\", \"Machado\"], [\"lanca\", \"Lan\\u00e7a\"]],[['parado',null,'parado'],['apara',null,'aparando'],['g.33',null,'golpe 33%'],['g.41',null,'golpe 41%']])",
+   "js": "return await __folha(\"Duas m\\u00e3os, em primeira pessoa\",[[\"flambergue\", \"Montante\"], [\"machado\", \"Machado\"], [\"lanca\", \"Lan\\u00e7a\"]],[['parado',null,'parado'],['apara',null,'aparando'],['g.33',null,'golpe 33%'],['g.41',null,'golpe 41%']])",
    "t": 400
   },
   {

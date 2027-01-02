@@ -17,7 +17,7 @@
   },
   {
    "n": "prop-1",
-   "js": "return await __prop(\"Armas de duas m\\u00e3os no corpo\",[[\"dragaoGarra\", 0], [\"espadaLonga\", 0], [\"casteloMachado\", 0], [\"machadoDanes\", 0], [\"marteloGuerra\", 0], [\"machado\", 0], [\"maca\", 0], [\"picareta\", 0], [\"bicoCorvo\", 0], [\"mangual\", 0], [\"alabarda\", 0], [\"glaive\", 0]],6)",
+   "js": "return await __prop(\"Armas de duas m\\u00e3os no corpo\",[[\"flambergue\", 0], [\"espadaLonga\", 0], [\"casteloMachado\", 0], [\"machadoDanes\", 0], [\"marteloGuerra\", 0], [\"machado\", 0], [\"maca\", 0], [\"picareta\", 0], [\"machadoGuerra\", 0], [\"mangual\", 0], [\"alabarda\", 0], [\"glaive\", 0]],6)",
    "t": 350
   },
   {

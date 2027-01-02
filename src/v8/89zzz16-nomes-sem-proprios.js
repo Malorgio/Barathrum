@@ -14,7 +14,7 @@
    então a troca vale em todo lugar de uma vez. */
 nomesSemProprios: {
   const ARMAS = {
-    estilete: 'Adaga de estilete fino',
+    espadaBastarda: 'Espada bastarda',
     espadaLonga: 'Espada de lâmina longa',
     khopesh: 'Espada curva de gancho',
     machadoDanes: 'Machado de folha larga',
@@ -30,7 +30,7 @@ nomesSemProprios: {
     machadoLenhador: 'Machado de lenhador de quarenta riscos',
     glaive: 'Haste de lâmina larga',
     partasana: 'Lança alada de guarda',
-    bicoCorvo: 'Martelo de bico de corvo',
+    machadoGuerra: 'Machado de guerra',
     arcoLongo: 'Arco longo de guerra',
     arcoComposto: 'Arco composto de chifre',
     mangual: 'Mangual de corrente',
@@ -38,7 +38,7 @@ nomesSemProprios: {
     bispoEspada: 'Espada de lâmina gravada',
     casteloMachado: 'Machado grande de duas mãos',
     montanhaLanca: 'Lança de guerra de folha estreita',
-    dragaoGarra: 'Espada montante de duas mãos',
+    flambergue: 'Flambergue',
     gladio: 'Espada curta de gládio',
     machadinha: 'Machadinha de arremesso',
     arpao: 'Arpão de farpa e corda',

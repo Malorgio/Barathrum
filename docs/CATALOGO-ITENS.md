@@ -3,7 +3,7 @@
 Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é ferramenta do mundo, raro tem dono, épico tem nome, único tem lenda.
 
 - **Onde está:** `src/v8/89zz5-catalogo.js` (nomes, história, efeito, preço, trocas), `assets/itens/` (um PNG transparente por item), `ferramentas/icones/` (o recorte das pranchas).
-- **Nome do ícone:** o código do item com `_` no lugar de `:` (`w:estilete` é `w_estilete.png`). Pôr um PNG com esse nome já o liga à mochila, loja, cinto, carga e aviso de pegar.
+- **Nome do ícone:** o código do item com `_` no lugar de `:` (`w:sabre` é `w_sabre.png`). Pôr um PNG com esse nome já o liga à mochila, loja, cinto, carga e aviso de pegar.
 - **Ficam 279, saem 111.** Além dos 210 da lista ficaram o que o mundo produz e gasta (carne, lenha, sebo, preparos de erva) e as quinze coisas das três vidas.
 - **Save antigo:** o que saiu vira o item que o substitui, ou o preço em Lume. Quem o vestia ou empunhava passa a usar o substituto.
 
@@ -13,7 +13,7 @@ Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é f
 
 | Item | O que faz | Lume | Ícone |
 |---|---|---:|---|
-| Nauriel, Pena da Viúva | O golpe certeiro fere um quarto a mais. | 158 | sim |
+| Espada bastarda | Alcança mais que a espada de uma mão e ainda deixa usar escudo. | 258 | sim |
 | Sarnath, Dente de Areia | O golpe sai mais depressa que o de outra espada. | 223 | sim |
 | Ukhârz, Gancho do Poço Seco | Puxa o escudo antes de cortar: desequilibra quem apara. | 233 | sim |
 | Seis de Ferrugal | Equilibrada: serve com escudo e aceita o golpe pesado. | 243 | sim |
@@ -33,11 +33,11 @@ Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é f
 | Sîrion, Corda Cortada | Estocada rápida, de longe. | 489 | sim |
 | Andoriel, Porta Que Conversa | Estoca e corta a meia distância. | 489 | sim |
 | Cuthalion, Voz Rachada | Quebra a guarda. Tine baixo quando você anda. | 505 | sim |
-| Corvath, Bico de Corvo | O bico entra onde a lâmina escorrega. Quebra a guarda. | 521 | sim |
+| Machado de guerra | Pesado, para duas mãos. Quebra a guarda. | 521 | sim |
 | Ambrôth, Quarenta Riscos | Pesa na mão e fere fundo. | 750 | sim |
 | Aelindor, Absolvição Antes | Rápida para o tamanho, e não perde o fio cedo. | 1008 | sim |
 | Carcath, Lista no Cabo | Abre placa como abre lenha: fere mais quem veste ferro. | 1251 | sim |
-| Morgathil, Osso Negro | O golpe mais fundo que um homem consegue dar. | 1373 | sim |
+| Flambergue | O golpe mais fundo que um homem consegue dar. | 1373 | sim |
 | Laerion, Verde de Partida | Quem caça percebe você mais tarde. | 281 | sim |
 | Nodhrim, Doze Nós | Couro que verga: protege sem prender o corpo. | 341 | sim |
 | Ukhâlim, Doze Camadas | Leve para o que protege. | 360 | sim |

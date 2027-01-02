@@ -6,7 +6,7 @@
    "t": 300
   },
   {
-   "js": "const V=__v8,p=V.player,k=document.getElementById('folha'),g=k.getContext('2d'),S=V.renderer.domElement;p.god=true;window.__an=2.5;g.fillRect(0,0,1440,900);const R=[];let i=0;\nfor(const id of [\"lanca\", \"machado\", \"arco\", \"dragaoGarra\", \"besta\", \"maca\", \"adaga\", \"espadaLonga\"]){V.dar('w:'+id);for(let n=0;n<40&&p.weapon!==id;n++){V.acao('arma');await w2(30);}V.arma.st='guardada';V.arma.u=0;await w2(650);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,(i>>2)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(p.weapon,(i%4)*360+8,(i>>2)*450+20);r();})));i++;R.push(p.weapon);}k.style.display='block';return R.join(',')",
+   "js": "const V=__v8,p=V.player,k=document.getElementById('folha'),g=k.getContext('2d'),S=V.renderer.domElement;p.god=true;window.__an=2.5;g.fillRect(0,0,1440,900);const R=[];let i=0;\nfor(const id of [\"lanca\", \"machado\", \"arco\", \"flambergue\", \"besta\", \"maca\", \"adaga\", \"espadaLonga\"]){V.dar('w:'+id);for(let n=0;n<40&&p.weapon!==id;n++){V.acao('arma');await w2(30);}V.arma.st='guardada';V.arma.u=0;await w2(650);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,(i>>2)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(p.weapon,(i%4)*360+8,(i>>2)*450+20);r();})));i++;R.push(p.weapon);}k.style.display='block';return R.join(',')",
    "t": 250,
    "n": "costas"
   },

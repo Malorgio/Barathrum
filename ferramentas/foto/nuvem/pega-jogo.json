@@ -22,7 +22,7 @@
   },
   {
    "n": "jogo",
-   "js": "__k.style.display='none';__cam=null;player.torchOn=false;const R={},med=[];for(const id of['espada','lanca','dragaoGarra','arco']){await __arma(id);let mx=0,ml=0,n=0;const t0=performance.now();let q=1;const mede=()=>{if(!q)return;n++;mx=Math.max(mx,__dobra(0));ml=Math.max(ml,__dobra(1));requestAnimationFrame(mede);};mede();\n for(let i=0;i<4;i++){V8.acao('atacar');await w2(i===3?520:60);V8.acao('atacar',true);await w2(900);}V8.acao('bloquear');await w2(700);V8.acao('bloquear',true);await w2(300);V8.arma.troca();await w2(1300);V8.arma.troca();await w2(1300);q=0;R[id]={dir:mx,esq:ml,quadros:Math.round(n/(performance.now()-t0)*1000)};}\n /* quanto custa a pose inteira */const t=performance.now();for(let i=0;i<400;i++){animatePlayerRig(1/60);V8.poseAll(1/60);}R.poseMs=+((performance.now()-t)/400).toFixed(3);R.er=__er;return R",
+   "js": "__k.style.display='none';__cam=null;player.torchOn=false;const R={},med=[];for(const id of['espada','lanca','flambergue','arco']){await __arma(id);let mx=0,ml=0,n=0;const t0=performance.now();let q=1;const mede=()=>{if(!q)return;n++;mx=Math.max(mx,__dobra(0));ml=Math.max(ml,__dobra(1));requestAnimationFrame(mede);};mede();\n for(let i=0;i<4;i++){V8.acao('atacar');await w2(i===3?520:60);V8.acao('atacar',true);await w2(900);}V8.acao('bloquear');await w2(700);V8.acao('bloquear',true);await w2(300);V8.arma.troca();await w2(1300);V8.arma.troca();await w2(1300);q=0;R[id]={dir:mx,esq:ml,quadros:Math.round(n/(performance.now()-t0)*1000)};}\n /* quanto custa a pose inteira */const t=performance.now();for(let i=0;i<400;i++){animatePlayerRig(1/60);V8.poseAll(1/60);}R.poseMs=+((performance.now()-t)/400).toFixed(3);R.er=__er;return R",
    "t": 300
   },
   {

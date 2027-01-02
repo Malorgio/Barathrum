@@ -13,7 +13,7 @@
   },
   {
    "n": "ps3-1",
-   "js": "await __arma('dragaoGarra');return await __folha(\"Montante, 1\\u00ba golpe\",1,0,[.10,.22,.33,.41,.54,.74],-.85)",
+   "js": "await __arma('flambergue');return await __folha(\"Montante, 1\\u00ba golpe\",1,0,[.10,.22,.33,.41,.54,.74],-.85)",
    "t": 350
   },
   {
@@ -54,7 +54,7 @@
   },
   {
    "n": "ps3-2",
-   "js": "await __arma('dragaoGarra');return await __folha(\"Montante, 2\\u00ba golpe\",2,0,[.10,.22,.33,.41,.54,.74],-.85)",
+   "js": "await __arma('flambergue');return await __folha(\"Montante, 2\\u00ba golpe\",2,0,[.10,.22,.33,.41,.54,.74],-.85)",
    "t": 350
   },
   {
@@ -95,7 +95,7 @@
   },
   {
    "n": "ps3-3",
-   "js": "await __arma('dragaoGarra');return await __folha(\"Montante, fecho e pesado\",1,1,[.10,.22,.33,.41,.54,.74],-.85)",
+   "js": "await __arma('flambergue');return await __folha(\"Montante, fecho e pesado\",1,1,[.10,.22,.33,.41,.54,.74],-.85)",
    "t": 350
   },
   {

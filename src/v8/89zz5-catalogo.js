@@ -6,7 +6,7 @@ catalogo:{
   const BASE='@DADOS@itens/',A=k=>k.split(':')[0],B=k=>k.split(':')[1],R=Math.random,PNG=new Set(/*@ITENS@*/[]);
   /* ---- raro para cima: [nome, história, o que faz, preço] ---- */
   const NOME={
-   'w:estilete':['Nauriel, Pena da Viúva','Fina como pena, cabe na manga. A viúva assinava o luto de dia e riscava um nome de noite. Quem vê a lâmina, conta.','O golpe certeiro fere um quarto a mais.',158],
+   'w:espadaBastarda':['Espada bastarda','Comprida demais para uma mão, curta demais para duas. O filho que não herdou a casa levou a espada, e ninguém foi atrás.','Alcança mais que a espada de uma mão e ainda deixa usar escudo.',258],
    'w:sabre':['Sarnath, Dente de Areia','Corta passando, não parando. O cavaleiro atravessou o deserto para não voltar, e voltou: sem cavalo, sem água e sem pressa.','O golpe sai mais depressa que o de outra espada.',223],
    'w:khopesh':['Ukhârz, Gancho do Poço Seco','Ukhumar fechou os poços um ano. O gancho desceu em todos e subiu vazio.','Puxa o escudo antes de cortar: desequilibra quem apara.',233],
    'w:espadaArmar':['Seis de Ferrugal','Aço de Rugl, com marca e número. Os cinco primeiros donos morreram com ela na mão. O sexto vendeu antes de usar.','Equilibrada: serve com escudo e aceita o golpe pesado.',243],
@@ -26,11 +26,11 @@ catalogo:{
    'w:montanhaLanca':['Sîrion, Corda Cortada','A fila subiu a serra amarrada para ninguém se largar. A corda foi cortada por dentro.','Estocada rápida, de longe.',489],
    'w:partasana':['Andoriel, Porta Que Conversa','Porta fechada também conversa. Quem bate com partasana não pede licença.','Estoca e corta a meia distância.',489],
    'w:badalo':['Cuthalion, Voz Rachada','O sino de St. Cuthbert rachou. O badalo, não. Há mortos que reconhecem o som e param para escutar.','Quebra a guarda. Tine baixo quando você anda.',505],
-   'w:bicoCorvo':['Corvath, Bico de Corvo','Martelo de um lado, pergunta do outro. O corvo aprendeu a esperar a resposta.','O bico entra onde a lâmina escorrega. Quebra a guarda.',521],
+   'w:machadoGuerra':['Machado de guerra','Duas luas de ferro no mesmo cabo. Quem o ergue não escolhe o lado que volta.','Pesado, para duas mãos. Quebra a guarda.',521],
    'w:machadoLenhador':['Ambrôth, Quarenta Riscos','Riscos de cinco em cinco, e não são árvores. Ambrósio riscava cada promessa de parar. O último ficou pela metade.','Pesa na mão e fere fundo.',750],
    'w:bispoEspada':['Aelindor, Absolvição Antes','O bispo absolvia antes do golpe. Quem devia absolver o bispo não apareceu.','Rápida para o tamanho, e não perde o fio cedo.',1008],
    'w:casteloMachado':['Carcath, Lista no Cabo','O carcereiro-mor tinha a chave de todas as celas. No oco do cabo, acharam a lista dos inocentes. Era a letra dele.','Abre placa como abre lenha: fere mais quem veste ferro.',1251],
-   'w:dragaoGarra':['Morgathil, Osso Negro','Afiado por outra coisa que não pedra. O guarda-costas o comprou para nunca mais ter medo, e pagou com o nome do patrão. Deixou de ter medo na mesma noite.','O golpe mais fundo que um homem consegue dar.',1373],
+   'w:flambergue':['Flambergue','A lâmina ondula como chama. O ferreiro disse que era enfeite até ver a primeira ferida.','O golpe mais fundo que um homem consegue dar.',1373],
    'a:cacador':['Laerion, Verde de Partida','Tingido de verde para o filho não ver o pai partir. O filho viu, e não chamou.','Quem caça percebe você mais tarde.',281],
    'a:couroRef':['Nodhrim, Doze Nós','A esposa dava um nó por ano que ele passava fora. Há doze nós. Ele ficou fora nove.','Couro que verga: protege sem prender o corpo.',341],
    'a:linotorax':['Ukhâlim, Doze Camadas','Linho colado e escama de bronze. Não cozinha quem veste. Cozinha quem espera no sol.','Leve para o que protege.',360],
@@ -72,6 +72,7 @@ catalogo:{
   /* ---- o que saiu da mochila: no que virou, ou 0 quando vira Lume ---- */
   const SAI={};const sai=(alvo,l)=>l.split(' ').forEach(k=>{SAI[k]=alvo;});
   /* a lista fechada tem 210; além dela só fica o que o mundo produz e gasta (carne, lenha, sebo, erva de preparo) e as quinze coisas das vidas */
+  sai('w:flambergue','w:dragaoGarra');sai('w:machadoGuerra','w:bicoCorvo');sai('w:espadaBastarda','w:estilete');/* Felipe, 02/01/2027 */
   sai('w:clava','w:pedraMao w:garrafa w:gancho w:corrente w:porrete');sai(0,'w:enxada w:enxo w:forcado w:remo w:martelo');sai('w:machadinha','w:machadoLenha');sai('w:punhal','w:adaga');sai('w:gladio','w:espada');sai('w:foiceGuerra','w:foice');sai('w:bordao','w:cajado');
   sai(0,'a:couracaOgro');sai('a:mantoPele','a:gibaoPeles');
   sai('p:capuz','p:gorro p:cachecol');sai(0,'p:palha p:golaPele p:coifaA p:camisa p:tunica p:armar p:calcas p:calcasLa p:cotovel p:joelheiras p:bracCouro p:ombCouro p:grevasCouro p:sandalias p:coldre p:bolsaMoedas p:brincos p:colarDentes p:sacola');sai('p:luvasCouro','p:luvasLa');
@@ -92,9 +93,9 @@ catalogo:{
   for(const k in IT)if(k.startsWith('k:sec_')){const f='g:'+k.slice(6);if(IT[f]){IT[k][1]=IT[f][1]+' (seca)';KIT_NAME[B(k)]=IT[k][1];}}
   V8.valor=k=>NOME[k]&&A(k)!=='g'?NOME[k][3]:VA(k);if(GOODS.palida){GOODS.palida.base=355;if(market.prices.palida!==undefined)market.prices.palida=355;}
   /* ---- o que o nome promete ---- */
-  for(const w of['maca','estrela','mangual','marteloGuerra','macaGuerra','badalo','bicoCorvo'])if(WEAPONS[w])WEAPONS[w].poise=Math.max(WEAPONS[w].poise||1,1.9);for(const w of['khopesh','machado'])if(WEAPONS[w])WEAPONS[w].poise=Math.max(WEAPONS[w].poise||1,1.5);
+  for(const w of['maca','estrela','mangual','marteloGuerra','macaGuerra','badalo','machadoGuerra'])if(WEAPONS[w])WEAPONS[w].poise=Math.max(WEAPONS[w].poise||1,1.9);for(const w of['khopesh','machado'])if(WEAPONS[w])WEAPONS[w].poise=Math.max(WEAPONS[w].poise||1,1.5);
   if(WEAPONS.sabre)WEAPONS.sabre.dur=Math.min(WEAPONS.sabre.dur,.40);if(WEAPONS.arcoLongo)WEAPONS.arcoLongo.range=Math.max(WEAPONS.arcoLongo.range,(WEAPONS.arcoComposto||{range:0}).range+4);
-  {const o=damageEnemy;damageEnemy=function(e,d,crit,...r){if(crit&&player.weapon==='estilete')d*=1.25;if(player.weapon==='casteloMachado'&&e&&/cavaleir|guarda|soldad|carcereir|escudeir|lanceir|milícia|paladin/i.test((e.name||'')+' '+(e.baseName||'')))d*=1.15;return o.call(this,e,d,crit,...r);};}
+  {const o=damageEnemy;damageEnemy=function(e,d,crit,...r){if(player.weapon==='casteloMachado'&&e&&/cavaleir|guarda|soldad|carcereir|escudeir|lanceir|milícia|paladin/i.test((e.name||'')+' '+(e.baseName||'')))d*=1.15;return o.call(this,e,d,crit,...r);};}
   {const o=contractDisease;contractDisease=function(...a){if(V8.eq.cabeca==='mascara'&&R()<.5)return;return o.apply(this,a);};}
   /* a aguardente também lava ferida: evita a infecção por um dia. Curar a que já pegou é do pano-verde */
   if(V8.usoExtra){const o=V8.usoExtra,fere=()=>player.bleed>0||player.hp<player.maxHp*.7;V8.usoExtra=k=>{const u=o(k);if(!u||k!=='k:con_aguard'||!V8.consumo)return u;return[fere()?'Lavar a ferida':u[0],it=>{if(fere())V8.faz('lavando a ferida',2,()=>{V8.tiraItem({k,est:''},1);player.bleed=0;V8.consumo.limpo=V8.agoraR()+1;player.pain=Math.min(100,player.pain+18);flashPrompt('Arde até o osso. Hoje isso não apodrece.');});else u[1](it);}];};}

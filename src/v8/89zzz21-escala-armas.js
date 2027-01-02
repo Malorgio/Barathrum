@@ -15,7 +15,7 @@
      Na espada divide logo acima da guarda: a lâmina alonga sem esticar guarda nem punho. No machado, logo abaixo da cabeça. */
   const CLASSE = {
     /* adaga: lâmina de um palmo a um palmo e meio */
-    estilete: [4, .27, .15, .95, 1], adaga: [3, .27, .14, 1.25, 1.1], punhal: [3.4, .31, .15, 1, 1], misericordia: [3.4, .35, .15, .95, 1],
+    adaga: [3, .27, .14, 1.25, 1.1], punhal: [3.4, .31, .15, 1, 1], misericordia: [3.4, .35, .15, .95, 1],
     /* faca longa */
     seax: [2, .41, .16, 1, 1], facao: [2, .52, .16, 1, 1],
     /* espada curta: do quadril ao joelho */
@@ -23,19 +23,21 @@
     /* espada de uma mão */
     falcione: [3.4, .84, .19, 1.15, 1.1], khopesh: [3, .70, .28, 1.05, 1], sabre: [3, .92, .20, 1.05, 1], espadaArmar: [4, .94, .22, 1.15, 1.15], bispoEspada: [4, .98, .23, 1.08, 1.1],
     /* longa: punho para duas mãos, lâmina até o peito de quem a finca no chão */
+    /* bastarda, ou de uma mão e meia: entre a de armar e a longa */
+    espadaBastarda: [4, 1.05, .30, 1, 1],
     espadaLonga: [4, 1.18, .37, 1.32, 1.25],
     /* montante: quase a altura da pessoa */
-    dragaoGarra: [8, 1.44, .54, 1.08, 1.05],
+    flambergue: [8, 1.44, .54, 1, 1],
     /* machados: de cinto, de guerra, de duas mãos, dinamarquês */
-    machadinha: [.5, .19, .31, .82, .85], machado: [17, .42, .74, 1, 1], casteloMachado: [40, .55, 1.07, 1.08, 1.05], machadoDanes: [38, .60, 1.32, 1.10, 1]
+    machadinha: [.5, .19, .31, .82, .85], machado: [17, .42, .74, 1, 1], machadoGuerra: [44, .50, .96, 1, 1], casteloMachado: [40, .55, 1.07, 1.08, 1.05], machadoDanes: [38, .60, 1.32, 1.10, 1]
   };
   /* comprimento de ponta a ponta, em metros, no corpo de 2,07 m */
   const ALVO = {
-    adaga: .42, misericordia: .48, punhal: .45, estilete: .44, seax: .54, facao: .64, gancho: .34, foice: .54,
+    adaga: .42, misericordia: .48, punhal: .45, seax: .54, facao: .64, gancho: .34, foice: .54,
     espada: .82, gladio: .74, espadaArmar: 1.06, sabre: 1.06, falcione: .98, khopesh: .92, bispoEspada: 1.10, espadaQuebrada: .64,
-    espadaLonga: 1.32, dragaoGarra: 1.82,
+    espadaLonga: 1.32,
     machadinha: .54, machadoLenha: .86, machadoLenhador: 1.10, martelo: .46, enxo: .60, clava: .86, porrete: .80, estrela: .80, macaGuerra: .92, badalo: 1.02,
-    machado: 1.12, maca: .98, mangual: 1.05, marteloGuerra: 1.32, picareta: 1.20, casteloMachado: 1.62, machadoDanes: 1.76, bicoCorvo: 1.78,
+    machado: 1.12, maca: .98, mangual: 1.05, marteloGuerra: 1.32, picareta: 1.20, casteloMachado: 1.62, machadoDanes: 1.76,
     lanca: 2.40, montanhaLanca: 2.65, alabarda: 2.42, glaive: 2.40, voulge: 2.28, foiceGuerra: 2.25, forcado: 1.90, arpao: 2.16,
     partasana: 2.52, bordao: 1.98, cajado: 1.88, remo: 1.95, pa: 1.48, enxada: 1.55,
     arco: 1.32, arcoLongo: 2.02, arcoComposto: 1.22, bestaLeve: .86, besta: 1.06

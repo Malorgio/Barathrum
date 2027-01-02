@@ -21,7 +21,7 @@
   },
   {
    "n": "3p-b",
-   "js": "return await __folha(\"Duas m\\u00e3os\",[[\"dragaoGarra\", \"Montante\"], [\"machado\", \"Machado\"], [\"lanca\", \"Lan\\u00e7a\"]],[['parado',__corpo(-.75),'parado'],['parado',__mao(0,-1.3),'mão direita'],['parado',__mao(1,.75),'mão esquerda'],['anda',__corpo(-.75),'andando'],['apara',__corpo(-.75),'aparando'],['g.33',__corpo(-.85),'golpe 33%'],['g.41',__corpo(-.85),'golpe 41%'],['g.41',__mao(0,-1.3,1.5),'mão no golpe']])",
+   "js": "return await __folha(\"Duas m\\u00e3os\",[[\"flambergue\", \"Montante\"], [\"machado\", \"Machado\"], [\"lanca\", \"Lan\\u00e7a\"]],[['parado',__corpo(-.75),'parado'],['parado',__mao(0,-1.3),'mão direita'],['parado',__mao(1,.75),'mão esquerda'],['anda',__corpo(-.75),'andando'],['apara',__corpo(-.75),'aparando'],['g.33',__corpo(-.85),'golpe 33%'],['g.41',__corpo(-.85),'golpe 41%'],['g.41',__mao(0,-1.3,1.5),'mão no golpe']])",
    "t": 400
   },
   {
