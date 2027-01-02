@@ -1,5 +1,2 @@
-ui-unica
-ui-mundo
-ui-pausa
-ui-nova
-rosto
+pega-alto
+pega-jogo
