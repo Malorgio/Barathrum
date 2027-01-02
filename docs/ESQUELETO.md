@@ -133,6 +133,8 @@ Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste traba
 | sapato ao lado da barra da calça | bota 4 a 5 cm para fora do tornozelo, barra 1,4 cm para dentro | as duas no eixo da canela | malha |
 | braço esquerdo por dentro do peito no golpe de duas mãos | cotovelo sempre para baixo e para trás | vem para a frente quando a mão cruza | movimento |
 | mangual e corrente: os dois braços para trás das costas depois do impacto | a conta antiga do golpe passava do ponto | o giro fica; a queda e a volta são as do golpe de cima | movimento |
+| arco guardado continuava na mão | guardar só aceitava a mão direita, e o arco vive na esquerda | vai às costas, rente à roupa ou à chapa; a esquerda o saca por cima do ombro | movimento |
+| mão direita esticada no vazio, em guarda com arco | a guarda era a da espada | descansa ao lado do corpo | postura |
 | calça furando a saia sob couraça, no homem | a chapa aperta a saia mais do que a coxa | a coxa recolhe debaixo da saia | malha |
 | pescoço do corpo furando a pele da cabeça, e degrau na nuca | o de baixo não recolhia; o encaixe ignorava a nuca, a 2,5 cm do eixo | recolhe por dentro; a cor passa aos poucos para a do corpo | malha |
 | pontos claros nas costuras de bota, calça e túnica (já existiam no jogo antigo) | o corpo é desenhado em duas passadas, que não cobrem os mesmos pontos do pixel na aresta; o fundo aparecia | a primeira passada deixa a cor da peça, com sol e céu | desenho |
@@ -156,6 +158,7 @@ Tudo abaixo foi visto em foto do jogo, na nuvem ou neste Mac, em 01 e 02/01/2027
 - **Filmes de antes e depois:** passada do homem, passada da mulher e luta, gravados neste Mac pelo mesmo roteiro. À esquerda o jogo antigo, à direita o novo. Não estão no repositório, pelo peso.
 - **Emenda do pescoço:** oito cabeças, sem furo nem corte de cor de frente e de lado. De costas o escudo tapa a nuca; ali vale a bancada.
 - **Pontos claros:** mulher Aûre e homem Alder, antes, agora e com uma passada só, lado a lado (lote 53271630145).
+- **Arco:** guardar e sacar quadro a quadro; troca com a espada nos dois sentidos; arco longo às costas sobre as cinco armaduras (lotes 53294097590 e 53294878822).
 - **Só na bancada:** corrente, inimigo com mangual e a nuca vista de costas.
 
 Dois achados sem causa conhecida: uma malha com medida inválida, avisada uma vez na base antiga e nunca mais; e o primeiro golpe de machado, que em dois lotes não saiu, com o corpo avermelhado. Essa parece ser a cor de quem leva dano; o que fere ali não foi achado.
