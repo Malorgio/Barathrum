@@ -12,6 +12,7 @@ O pulso girava até 69 graus só para alinhar o túnel dos dedos com o cabo, e a
 - **O pulso desvia pouco**: 17 graus em guarda e 25 no golpe, para os lados.
 - **O cabo atravessa a palma de viés**, e a arma acompanha o que faltar. No golpe a lâmina quase não sai da linha que já tinha.
 - **Duas mãos**: a esquerda volta ao cabo depois que o pulso se acerta. Em guarda, as duas ficam à frente do corpo; antes a esquerda ficava a meio metro do cabo.
+- **Defesa**: o cabo fica reto na mão, para o pomo não entrar no pulso.
 - **Escudo**: o punho da tábua fica dentro dos dedos, e não no pulso.
 - **Primeira pessoa**: as mesmas contas. No golpe em que o cabo passa do alcance da esquerda, ela sai da vista em vez de ficar no ar.
 - **Corpos esculpidos**: a palma e a arma ficam onde a pose mandou, o pulso para no limite e o braço se refaz até ela. Deitado, agachado ou de mãos no chão, nada muda.

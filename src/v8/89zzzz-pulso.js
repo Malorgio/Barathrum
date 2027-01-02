@@ -12,7 +12,7 @@ pulso:{
   const qF=Q(),qA=Q(),qB=Q(),qG=Q(),t=V(),d=V(),h=V(),g0=V(),g1=V(),eT=new THREE.Euler(),I=new THREE.Matrix4();
   /* limites em radianos. ul: para o lado do mindinho; ra: para o do polegar; in: quanto o cabo se atravessa na palma */
   const CALMO={ul:.30,ra:.22,in:.32},GOLPE={ul:.44,ra:.38,in:.95},LIM={ul:0,ra:0,in:0},SUP=1.35,PRO=1.55;
-  const limite=g=>{for(const k in LIM)LIM[k]=CALMO[k]+(GOLPE[k]-CALMO[k])*clamp(g,0,1);return LIM;};
+  const limite=g=>{for(const k in LIM)LIM[k]=CALMO[k]+(GOLPE[k]-CALMO[k])*clamp(g,0,1);if(g<0)LIM.in=.10;/* defesa: cabo reto na mão, senão o pomo entra no pulso */return LIM;};
   /* o que foi mexido, por corpo, para desfazer */
   const feito=new Map(),guarda=(k,o)=>{let m=feito.get(k);if(!m)feito.set(k,m=new Map());if(!m.has(o))m.set(o,[o.quaternion.clone(),o.position.clone()]);};
   const desfaz=k=>{const m=feito.get(k);if(!m)return;for(const[o,q]of m){o.quaternion.copy(q[0]);o.position.copy(q[1]);}feito.delete(k);};
@@ -55,7 +55,7 @@ pulso:{
   /* a tocha é posta no mundo (79-fogo): a mão vai ao rumo dela, lido no corpo sem espelho */
   const daTocha=(w,dt,olho)=>{if(!handTorch.visible||torchMode()!=='hand')return false;const D=V8.tochaMao?1:0,q=V8.tochaInc;P.g.getWorldQuaternion(qG);tocha.set(0,1,0).applyEuler(eT.set(q[0],0,(D?-1:1)*q[1],'YXZ')).applyQuaternion(qG);return mao(P,D?0:1,tocha,w,limite(.6),dt,olho)||true;};V8.pulso.tocha=daTocha;
   const heroi=dt=>{if(player.dead||rola()||nada()||sela()||!P.J.wristR)return;const vira=P.g.scale.x<0;if(vira){P.g.scale.x*=-1;P.g.updateMatrixWorld(true);}
-    const G=P.sword,M=fichaDe(),A=V8.arma,em=P.em||{},arco=M&&M[3]==='arco',gol=Math.max(em.gol||0,em.ap||0,player.charging||player.blocking?.7:0);
+    const G=P.sword,M=fichaDe(),A=V8.arma,em=P.em||{},arco=M&&M[3]==='arco',de=player.blocking&&!(player.atkT>0)&&!(em.gol>.05),gol=de?-1:Math.max(em.gol||0,em.ap||0,player.charging?.7:0);
     /* saindo da bainha a mão chega à pegada junto com a arma */
     const w=A&&A.fora?ss(.70,.97,A.u):1;
     if(G&&G.visible&&player.weapon!=='funda'&&!V8.gestoOn){const g2=M&&M[2]&&!V8.tochaL&&!arco&&M[3]!=='besta'?(em.duas||0)*(1-(em.gol||0))*(1-(pr+=((player.blocking||player.charging||player.atkT>0/* o mangual golpeia sem passar por em.gol */?1:0)-pr)*(1-Math.exp(-dt*12)))):0;guarda2(P,G,player.weapon,g2);if(arma(P,G,arco?1:0,w,gol,dt,arco)&&!arco&&em.duas>.01&&!V8.tochaL&&M&&M[2]){/* a outra mão volta ao cabo, que pode ter saído do lugar */
