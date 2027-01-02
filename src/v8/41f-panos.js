@@ -12,6 +12,15 @@ let M_=null;const lã=()=>{if(M_)return M_;const N=256,h=new Float32Array(N*N);f
 /* névoa: a mesma lã, rala, com fiapos que deixam ver através */
 let N_=null;const nevoa=()=>{if(N_)return N_;const b=lã(),W=128,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),I=x.createImageData(W,W);for(let j=0;j<W;j++)for(let i=0;i<W;i++){const u=i/W*TAU,v=j/W*TAU,f=Math.sin(u*3+1.3*Math.sin(v+1))+.7*Math.sin(u*7+1.1*Math.sin(v*2))+.5*Math.sin(u*13+Math.sin(v*3)+2),k=130+46*f+22*h2(i,j);I.data.set([k,k,k,255],(j*W+i)*4);}x.putImageData(I,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
  return N_=T.pinta(new THREE.MeshStandardMaterial({map:b.map,normalMap:b.normalMap,normalScale:new THREE.Vector2(.3,.3),alphaMap:t,transparent:true,opacity:1,depthWrite:true,roughness:.95,metalness:0,vertexColors:true,side:THREE.DoubleSide}),2);};
+/* couro: grão fino e vinco largo, sem luz pintada */
+let gr=null;const co={};const couro=obra=>{if(co[obra])return co[obra];if(!gr){const N=256,h=new Float32Array(N*N),vr=(x,y,c)=>{const i=Math.floor(x/c),j=Math.floor(y/c),n=N/c,a=ss(0,1,x/c-i),b=ss(0,1,y/c-j),q=(u,v)=>h2((i+u)%n+c*3.1,(j+v)%n+c*7.7);return mix(mix(q(0,0),q(1,0),a),mix(q(0,1),q(1,1),a),b);};for(let y=0;y<N;y++)for(let x=0;x<N;x++)h[y*N+x]=.34*vr(x,y,32)+.30*vr(x,y,8)+.24*vr(x,y,4)+.12*vr(x,y,2);
+  const tx=(q,cor)=>{const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),I=x.createImageData(N,N);for(let i=0;i<N*N;i++)I.data.set(q(i%N,i/N|0),i*4);x.putImageData(I,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(cor)t.colorSpace=THREE.SRGBColorSpace;return t;},H=(x,y)=>h[((y+N)%N)*N+(x+N)%N];
+  gr=[tx((x,y)=>{const k=150+95*H(x,y);return[k,k,k,255];},1),tx((x,y)=>{const a=(H(x-1,y)-H(x+1,y))*2.4,b=(H(x,y-1)-H(x,y+1))*2.4,l=hyp(a,b,1);return[127.5+a/l*127.5,127.5+b/l*127.5,127.5+127.5/l,255];})];}
+ const m=new THREE.MeshStandardMaterial({map:gr[0],normalMap:gr[1],normalScale:new THREE.Vector2(.55,.55),roughness:.72,metalness:0,vertexColors:true,side:THREE.DoubleSide});return co[obra]=T.pinta(m,0,obra);};
+/* a túnica marcada sai do corpo e volta como malha própria, de couro */
+const muda=(g,obra)=>{const S=g.attributes.aS,I=g.index.array,nv=new Int32Array(S.count).fill(-1),L=[],fica=[],ix=[],m=i=>Math.abs(S.getX(i)-.7031)<2e-4;for(let t=0;t<I.length;t+=3){const k=[I[t],I[t+1],I[t+2]];if(!k.every(m)){fica.push(...k);continue;}for(const i of k){if(nv[i]<0){nv[i]=L.length;L.push(i);}ix.push(nv[i]);}}if(!L.length)return null;
+ const b=new THREE.BufferGeometry();for(const n of['position','normal','uv','color','skinIndex','skinWeight']){const a=g.attributes[n];if(!a)continue;const q=new a.array.constructor(L.length*a.itemSize);L.forEach((i,j)=>{for(let c=0;c<a.itemSize;c++)q[j*a.itemSize+c]=a.array[i*a.itemSize+c];});b.setAttribute(n,new THREE.BufferAttribute(q,a.itemSize,a.normalized));}
+ b.setAttribute('aSolto',new THREE.BufferAttribute(new Float32Array(L.map(i=>clamp((-S.getW(i)-.0005)/.0185,0,1)*.5)),1));b.setIndex(L.length>65535?new THREE.BufferAttribute(new Uint32Array(ix),1):new THREE.BufferAttribute(new Uint16Array(ix),1));g.setIndex(fica);b.userData={mat:couro(obra)};return b;};
 const novo=()=>({p:[],c:[],uv:[],w:[],s:[],i:[],n:[]});
 const poe=(g,p,c,uv,w,s)=>{g.p.push(p);g.c.push(c);g.uv.push(uv);g.w.push(w);g.s.push(s);return g.p.length-1;};
 /* tufos semeados por cima de uma superfície já feita */
@@ -61,7 +70,7 @@ const junta=(g,M)=>{const n=g.p.length,P=new Float32Array(g.p.flat()),ix=n>65535
 /* ---- uma ficha por capa: cor linear, comprimento a partir do ombro, rasgo, prega e pelo ---- */
 const PELO_={cor:[.085,.055,.032],ponta:[.24,.17,.105]};
 const CAPAS={
- /* o casaco comprido e aberto de quem anda de trapos */trapos:{cor:[.062,.060,.046],L:1.20,rasga:.34,pregas:13,onda:.026,golaR:.020,abre:.05,semente:31,manga:1,lama:[.075,.058,.038]},
+ /* o casaco comprido e aberto de quem anda de trapos */trapos:{cor:[.062,.060,.046],L:1.20,rasga:.34,pregas:13,onda:.026,golaR:.020,abre:.05,semente:31,lama:[.075,.058,.038]},
  capaLa:{cor:[.120,.106,.086],L:1.12,rasga:.10,pregas:15,onda:.030,golaR:.026,semente:3},
  capaPele:{cor:[.055,.037,.023],L:.92,rasga:.14,pregas:9,onda:.020,pelo:{...PELO_,n:6400,L:.070,w:.0085},tB:1.55,semente:5},
  capaChuva:{cor:[.100,.098,.090],L:1.26,rasga:.05,pregas:11,onda:.022,golaR:.030,abre:.08,semente:8,manga:1},
@@ -100,7 +109,7 @@ const saiote=(L,M,o)=>{const g=novo(),{rente,cz}=mede(L,M,.25),NT=120,N=28,sd=o.
   for(let c=0;c<NT;c++)for(let r=0;r<=N;r++){const a=id[c][r],b=id[c+1][r],d=id[c][r+1],e=id[c+1][r+1];tri.push(a,b,d,b,e,d);}g.i.push(...tri);return junta(g,M);};
 /* manga larga do casaco de chuva: sai de baixo da capa, franze no cotovelo e acaba em farrapo antes do punho */
 const mangas=(M,o)=>{const g=novo();for(const s of[0,1]){const A=s?M.B.armR:M.B.armL,E=s?M.B.elbowR:M.B.elbowL,NT=40,N=26,y1=M.yS-.045,y0=M.yE-.205,id=[];for(let c=0;c<=NT;c++){const t=c/NT*TAU,col=[];id.push(col);const rg=.055*Math.pow(ruidoA(c%NT*.62+s*9,o.semente),1.6);
-   for(let k=0;k<=N;k++){const v=k/N,y=mix(y1,y0+rg,v),b=M.br[s](y),on=Math.sin(t*5+v*3+s)+.5*Math.sin(t*9+v*7),fr=.0028*Math.sin(v*41+t*2.3+2*Math.sin(t*2))*ss(.40,.6,v)*(1-ss(.72,.9,v)),e=.013+.013*v*v+(.002+.006*v)*(on+1)+fr,n=T.ruido(t*2+9,y*13,o.semente+s),q=ss(M.yE+.05,M.yE-.05,y);
+   for(let k=0;k<=N;k++){const v=k/N,y=mix(y1,y0+rg,v),b=(B=>({x:B[2].x,z:B[2].z,rx:(B[0].rx+B[1].rx+B[2].rx+B[3].rx+B[4].rx)/5,rz:(B[0].rz+B[1].rz+B[2].rz+B[3].rz+B[4].rz)/5}))([-.08,-.04,0,.04,.08].map(d=>M.br[s](clamp(y+d,M.yE-.22,M.yS-.05)))),on=Math.sin(t*5+v*3+s)+.5*Math.sin(t*9+v*7),fr=.0028*Math.sin(v*41+t*2.3+2*Math.sin(t*2))*ss(.40,.6,v)*(1-ss(.72,.9,v)),e=.006+.016*v*v+(.002+.006*v)*(on+1)+fr,n=T.ruido(t*2+9,y*13,o.semente+s),q=ss(M.yE+.05,M.yE-.05,y);
     col.push(poe(g,[b.x+Math.sin(t)*(b.rx+e),y,b.z+Math.cos(t)*(b.rz+e)-.010*v*v],o.cor.map(h=>h*(.50+.75*n)*(.82+.2*on*.5)*mix(1,.62,ss(.8,1,v))),[t*.5,y*4],[[A,1-q],[E,q]],0));}
    const P=g.p[col[N]],b=M.br[s](P[1]),l=hyp(P[0]-b.x,P[2]-b.z)||1;col.push(poe(g,[P[0]-(P[0]-b.x)/l*.008,P[1]+.022,P[2]-(P[2]-b.z)/l*.008],g.c[col[N]].map(h=>h*.5),[0,0],g.w[col[N]],0));}
   for(let c=0;c<NT;c++)for(let r=0;r<=N;r++){const a=id[c][r],b=id[c+1][r],d=id[c][r+1],e=id[c+1][r+1];g.i.push(a,d,b,b,d,e);}}return junta(g,M);};
@@ -163,5 +172,5 @@ const colete=(L,M)=>{const g=novo(),{alt,raio,cz}=mede(L,M),NC=60,id=[],tri=[],y
     const rg=.05*Math.pow(ruidoA(a*7+30,41),2);for(let k=1;k<=18;k++){const f=k/18,y=ya-(ya-yb-rg)*f,r=tr(y)+.006*Math.sin(a*9+f*2)*f;l.push(poe(g,[Math.sin(a)*r,y,cz-Math.cos(a)*r],cor(a,y),[a,y*4],peso(Math.sin(a)*r,y),ss(M.yH,yb,y)*.25));}}
   for(let c=0;c<NC;c++)for(let r=0;r<id[0].length-1;r++){const a=id[c][r],b=id[c+1][r],d=id[c][r+1],e=id[c+1][r+1];tri.push(a,b,d,b,e,d);}g.i.push(...tri);
   pelo(g,tri,{n:4200,L:.055,w:.011,cor:[.070,.047,.030],ponta:[.22,.16,.105],cx:0,cz});return junta(g,M);};
-return{mangas,nevoa,saiote,SAIOTES,capa,cano,colete,toca,TOCAS,gola,CAPAS,pelo,junta,mede};
+return{muda,mangas,nevoa,saiote,SAIOTES,capa,cano,colete,toca,TOCAS,gola,CAPAS,pelo,junta,mede};
 })();
