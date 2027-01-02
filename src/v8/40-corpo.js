@@ -102,7 +102,17 @@
           /* trama esticada de um lado só (emenda do pano) vira risca: ali o relevo some */{float ee=dot(dux,dux)+dot(duy,duy),iso=smoothstep(.14,.42,2.*abs(dux.x*duy.y-dux.y*duy.x)/max(ee,1e-12));hx*=iso;hy*=iso;}
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;
           vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}`);};
-    if(pre){/* só a profundidade: a mesma conta de vértice e os mesmos recortes, sem pintura cara */const f=m.onBeforeCompile,g='float roughnessFactor=gR';m.onBeforeCompile=sh=>{f(sh);if(sh.fragmentShader.split(g).length!==2)throw new Error('corpo: gancho da profundidade');sh.fragmentShader=sh.fragmentShader.replace(g,'gl_FragColor=vec4(diffuse*vColor.rgb*.35,1.);return;'+g);};/* deixa a cor da peça, escura: na aresta as duas passadas não cobrem os mesmos pontos do pixel, e sem tinta o fundo aparecia em pontos claros (02/01) */m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=2;m.name='corpoPre';}
+    if(pre){/* só a profundidade: a mesma conta de vértice e os mesmos recortes, sem pintura cara */const f=m.onBeforeCompile,g='float roughnessFactor=gR';m.onBeforeCompile=sh=>{f(sh);if(sh.fragmentShader.split(g).length!==2)throw new Error('corpo: gancho da profundidade');sh.fragmentShader=sh.fragmentShader.replace(g,`vec3 lz=vec3(.25),nz=normalize(vNormal);
+#if NUM_HEMI_LIGHTS>0
+lz+=mix(hemisphereLights[0].groundColor,hemisphereLights[0].skyColor,.5+.5*dot(nz,hemisphereLights[0].direction));
+#endif
+#if NUM_DIR_LIGHTS>0
+lz+=directionalLights[0].color*.7*max(0.,dot(nz,directionalLights[0].direction));
+#endif
+gl_FragColor=vec4(diffuse*vColor.rgb*lz*RECIPROCAL_PI,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+return;`+g);};/* deixa a cor da peça com sol e céu, sem textura nem sombra: na aresta as duas passadas não cobrem os mesmos pontos do pixel, e sem tinta o fundo aparecia em pontos claros (02/01) */m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=2;m.name='corpoPre';}
     m.customProgramCacheKey=()=>pre?'v8corpo22pre':'v8corpo22';return m;};
   /* 28/12: o corpo do jogador pintava também o que ele mesmo esconde (avesso, camada de baixo): 16 a 20 ms no M1. Primeiro a profundidade, depois a pintura só do que se vê. A peça segue o corpo sozinha: malha, ossos e camada são os dele */
   V8.corpoPre=b=>{const m0=b.material,o=new THREE.SkinnedMesh(b.geometry,V8.bodyMat(m0.userData.ex,1)),liga=(k,get)=>Object.defineProperty(o,k,{configurable:true,enumerable:true,get,set(){}});o.bind(b.skeleton,b.bindMatrix);
