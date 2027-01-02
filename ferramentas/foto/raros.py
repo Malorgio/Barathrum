@@ -37,8 +37,9 @@ ADORNO=r"""const ids=%s;folha();const R=[];V8.dar('a:couro',1);equipArmor('couro
  R.push(id,await icone(ch,0,y,W,h));if(pc){V8.dar('p:'+id,1);for(const s in V8.eq)delete V8.eq[s];const sl=pc[1]==='anel'?'anel1':pc[1];V8.eq[sl]=id;equipArmor('couro');}V8.arma.guardar();await w2(1700);
  const alvo=pc&&{anel:P.J.wristR,anel1:P.J.wristR,maos:P.J.wristR,periapto:P.torso,pescoco:P.torso,pernas:P.J.kneeL||P.J.ankleL||P.hips,pes:P.J.kneeL||P.hips}[pc[1]]||P.head,p=new V8.V3();
  const mira=(an,D,f)=>c=>{alvo.getWorldPosition(p);p.y+=p.dy||0;const a=player.yaw+an;c.fov=f;c.position.set(p.x+Math.sin(a)*D,p.y+.12*D,p.z+Math.cos(a)*D);c.lookAt(p.x,p.y+(alvo===P.torso?.2:0),p.z);};
- await foto(corpo(.45,4.1),W,y,W-2,h);const an=pc&&/^anel/.test(pc[1]),pt=pc&&/periapto|pescoco/.test(pc[1]);if(an)p.dy=-.085;await foto(mira(an?1.35:.25,an?.42:pt?.95:1.1,34),W*2,y,W-2,h);await foto(mira(an?.35:pt?-.7:-1.5,an?.42:pt?.95:1.1,34),W*3,y,W-2,h);
- R.push(await chao(ch,pc?pc[0]:V8.nomeDe(ch),W*4,y,W,h),pc&&pc[1]);linha((pc?pc[0]:id)+' ('+id+')',y);}catch(e){R.push(String(e.stack).slice(0,300));}}
+ await foto(corpo(.45,4.1),W,y,W-2,h);const an=pc&&/^anel/.test(pc[1]),pt=pc&&/periapto|pescoco/.test(pc[1]);const noAnel=(da,al)=>c=>{/* o anel de verdade, no dedo, visto do lado de fora do corpo */const m=V8.raros.malha,v=new V8.V3(),s=new V8.V3(),n=m?m.geometry.attributes.position.count:0;let k=0;for(let i=0;i<n;i+=7){m.getVertexPosition(i,v);s.add(v.applyMatrix4(m.matrixWorld));k++;}if(k)s.multiplyScalar(1/k);const q=P.g.position,a=Math.atan2(s.x-q.x,s.z-q.z)+da;c.fov=30;c.near=.02;c.position.set(s.x+Math.sin(a)*.30,s.y+al,s.z+Math.cos(a)*.30);c.lookAt(s);};
+ await foto(an?noAnel(0,.05):mira(.25,pt?.95:1.1,34),W*2,y,W-2,h);await foto(an?noAnel(-.9,.12):mira(pt?-.7:-1.5,pt?.95:1.1,34),W*3,y,W-2,h);
+ R.push(await chao(ch,pc?pc[0]:V8.nomeDe(ch),W*4,y,W,h),pc&&pc[1]);linha((pc?pc[0]:V8.nomeDe(ch))+' ('+id+')',y);}catch(e){R.push(String(e.stack).slice(0,300));}}
 window.__cam=null;__k.style.display='block';return[R,__er.slice(0,3)]"""
 ESCUDO=r"""const ids=%s;folha();const R=[];for(let i=0;i<ids.length;i++){const id=ids[i],y=i*360,h=358,W=384;try{
  R.push(id,await icone('k:esc_'+id,0,y,W,h));player.kit['esc_'+id]=1;V8.escudos.poe(id);V8.arma.st='mao';equipWeapon('machadinha');V8.arma.sacar(true);await w2(1500);

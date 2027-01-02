@@ -6,7 +6,7 @@
 {
 const B_=V8.banca,{m,G,L,C,S,O,X,B,U,W,F,K,r,rep,A,d_,haste}=B_,PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max,V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
 /* cores lidas no ícone, clareadas para a luz do jogo (medido na praça, 13 h) */
-const CLARO={metal:1.15,gravado:1.25,forja:1.35,couro:1.4,pano:1.6,madeira:1.4,crosta:1.6,liso:1.3,pelo:1.2},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),me=/metal|gravado|forja/.test(k),Y=.3*a.c.r+.6*a.c.g+.1*a.c.b,/* o que o ícone tem de mais escuro é o que mais sobe: o ouro fica como está, o ferro negro deixa de sumir na sombra */f=(CLARO[k]||1)*(me||/couro|madeira/.test(k)?min(me?2:1.3,max(1,Math.pow(.11/max(.004,Y),me?.40:.2))):1),/* clarear sem avermelhar */cz=me?.42*min(1,f-1):/couro/.test(k)?.30:0;for(const c_ of[a.c,a.c2,a.c3]){const l=.3*c_.r+.6*c_.g+.1*c_.b;c_.r+=(l-c_.r)*cz;c_.g+=(l-c_.g)*cz;c_.b+=(l-c_.b)*cz;}a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(k==='gravado'?.7:f*.8);a.m*=me?.66:.82;/* metal velho: parte da cor aparece também na sombra */return a;};
+const CLARO={metal:1.15,gravado:1.25,forja:1.35,couro:1.4,pano:1.6,madeira:1.4,crosta:1.6,liso:1.3,pelo:1.2},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),me=/metal|gravado|forja/.test(k),Y=.3*a.c.r+.6*a.c.g+.1*a.c.b,/* o que o ícone tem de mais escuro é o que mais sobe: o ouro fica como está, o ferro negro deixa de sumir na sombra */f=(CLARO[k]||1)*(me||/couro|madeira/.test(k)?min(me?2.1:1.35,max(1,Math.pow(.11/max(.004,Y),me?.42:.22))):1),/* clarear sem avermelhar */cz=me?.42*min(1,f-1):/couro/.test(k)?.30:0;for(const c_ of[a.c,a.c2,a.c3]){const l=.3*c_.r+.6*c_.g+.1*c_.b;c_.r+=(l-c_.r)*cz;c_.g+=(l-c_.g)*cz;c_.b+=(l-c_.b)*cz;}a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(k==='gravado'?.7:f*.8);a.m*=me?.58:.82;/* metal velho: parte da cor aparece também na sombra */return a;};
 const gv=(c,c2,c3,o={})=>mt('gravado',c,c2,c3,{m:1,r:.4,b:1,vc:1,...o});
 /* as matérias dos ícones: escuras, gastas, com o fundo do lavrado sujo */
 const M={
@@ -15,7 +15,7 @@ const M={
  ferro:mt('forja',0x2e2723,0x211815,0x3a160c,{m:.85,r:.54,b:1,vc:1}),negro:mt('forja',0x191819,0x101010,0x24120c,{m:.85,r:.48,b:.8,vc:1}),ouro:mt('metal',0x785826,0x4e3614,0x1a0f07,{m:1,r:.42,b:.6,vc:1}),bronze:mt('metal',0x604e30,0x403220,0x180f07,{m:1,r:.38,b:.7,vc:1}),
  gMadeira:gv(0x3e2a1a,0x281a10,0x080503,{m:0,r:.72}),madeira:mt('madeira',0x34241a,0x1f150e,0x0e0906,{r:.76,b:1}),crua:mt('madeira',0x46321f,0x2c1e12,0x120b06,{r:.82,b:1.1}),
  couro:mt('couro',0x2e1b10,0x1c1009,0x0b0704,{r:.68,b:.9}),couroN:mt('couro',0x14110f,0x0c0a09,0x1e1610,{r:.62,b:.8}),couroA:mt('couro',0x141a26,0x0d1119,0x060709,{r:.62,b:.8}),trapoC:mt('pano',0x43362a,0x2c231a,0x15100b,{r:1,b:.5}),
- osso:mt('crosta',0x121112,0x0a0909,0x1e1a18,{r:.58,b:.9,m:.3}),pena:mt('liso',0x08090d,0x0e1017,0x040405,{r:.78,b:.3}),
+ osso:mt('crosta',0x1b191b,0x0f0e0f,0x2c2723,{r:.52,b:1.1,m:.25}),pena:mt('liso',0x0e1016,0x171a23,0x08090b,{r:.66,b:.4}),
  panoN:mt('pano',0x121112,0x0a0a0a,0x181513,{r:1,b:.5}),panoA:mt('pano',0x1e2c40,0x131c2a,0x0a0d12,{r:1,b:.5}),panoV:mt('pano',0x3e1210,0x260c0a,0x120605,{r:1,b:.5}),panoO:mt('pano',0x5c4524,0x3c2c16,0x1a1209,{r:1,b:.5}),panoM:mt('pano',0x241813,0x160f0c,0x0a0605,{r:1,b:.5})};
 const gema=(c,c2)=>mt('liso',c,c2||c,c2||c,{r:.07,m:.25,b:.05});
 /* ---- contorno por trechos: cada trecho é uma curva que começa onde a outra acabou; 'f' marca o fio ---- */

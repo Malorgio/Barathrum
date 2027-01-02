@@ -224,7 +224,7 @@ float px(vec2 u,float v){vec4 q=texture2D(uT,u);return v>.5?q.r:q.g;}
 float ftt(vec3 p,vec3 n,float v){p*=vFq.x;n=abs(n);n=n*n*n*n;n/=n.x+n.y+n.z;if(v>.5)return mix(px(vec2(p.y*.42,p.x),v),px(vec2(p.y*.42+.37,p.z),v),n.x/max(n.x+n.z,.001));return px(p.zy,v)*n.x+px(p.xz,v)*n.y+px(p.xy,v)*n.z;}
 /* altura, mistura de gasto e sujeira de cada matéria */
 vec3 mat(float k,vec3 p){
- if(k>9.5){float n=ns(p*2.7+ns(p*1.9+5.)*1.9)*2.3,e=length(fwidth(p))*9.,l=smoothstep(.46,.82,abs(fract(n)-.5)*2.)*(1.-smoothstep(.3,1.1,e));return vec3((1.-l)*.16+fb(p*2.)*.05,smoothstep(.3,.7,fb(p*1.3)),max(l*1.15,smoothstep(.50,.80,fb(p*2.4+4.))*.75));}
+ if(k>9.5){float n=ns(p*4.2+ns(p*2.6+5.)*2.)*2.3,e=length(fwidth(p))*8.,l=smoothstep(.56,.90,abs(fract(n)-.5)*2.)*(1.-.7*smoothstep(.4,1.6,e));return vec3((1.-l)*.16+fb(p*2.)*.05,smoothstep(.3,.7,fb(p*1.3)),max(l,smoothstep(.50,.80,fb(p*2.4+4.))*.6));}
  if(k<.5)return vec3(fb(p*3.)*.35,smoothstep(.3,.65,fb(p*1.1)),0.);
  if(k<1.5)return vec3(fb(vec3(p.x*7.,p.y*.5,p.z*7.))*.05,smoothstep(.3,.7,fb(p*1.3)),smoothstep(.60,.78,fb(p*2.4+4.))*.5);
  if(k<2.5)return vec3(fb(p*2.)*.08,smoothstep(.38,.62,fb(p*1.5+2.)),smoothstep(.52,.72,fb(p*2.6+1.))*.6);
