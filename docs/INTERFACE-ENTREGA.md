@@ -58,7 +58,7 @@ A nota de antes é a da auditoria. **A nota de depois é de Felipe**; aqui fica 
 
 ## 6. O que falta
 
-- **Sistema Carmesim (02/01/2027, visual aprovado por Felipe):** está no branch `teste/interface-sistema`. Falta fotografar no jogo pausa, ofício, fogo azul e conversa depois das últimas correções, passar teclado e mouse por todas as telas e medir FPS.
+- **Sistema Carmesim (02/01/2027, visual aprovado por Felipe):** está no branch `teste/interface-sistema`. Telas, teclado e cliques simulados passaram na nuvem sem erro. No Mac de Felipe, na bateria, 1440 × 900, Lagoa da Revelação, parado: 30 quadros por segundo com e sem ele (o jogo trava em 30, então a folga não aparece). As brasas do botão principal somem com "reduzir movimento" ligado, de propósito. Falta medir em luta, corrida e cidade, e juntar à versão do jogo.
 
 - FPS com as telas abertas, medido no M1 na tomada, com o jogo de Felipe fechado.
 - Passar todas as telas com um controle de verdade. A navegação foi provada só por teclado e clique.
