@@ -1,5 +1,1 @@
-ficha-montaria
-funda
-cabelos
-mira
-comeco
+camera
