@@ -1,5 +1,3 @@
-ui-unica
-ui-mundo
-ui-pausa
-ui-nova
-rosto
+dez-0
+dez-1
+dez-2
